@@ -1,3 +1,4 @@
+
 # Table
 
 Most Caseflow users' default view is to see cases assigned to them in a table. We have a few iterations of this table based on user type. 
