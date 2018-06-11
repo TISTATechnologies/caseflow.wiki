@@ -27,8 +27,11 @@ Timeliness nudges:
 
 ### Attorneys
 Attorneys currently have the following columns:
-- Veteran name | Veteran ID
--  
+- Case details: Veteran name | Veteran ID
+- Type: AOD, CAVC, Original, Post-Remand, etc.
+- Docket number:
+- Days waiting:
+- Claims folder docs: Link to Reader
 
 ### Task 
 - Custom columns for unique users, like attorneys and judges, could be added to this base table. 
