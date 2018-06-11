@@ -1,3 +1,11 @@
+To do:
+- Tables
+  - Attorneys
+  - Judges
+  - Co-located
+  - AMA
+- Case details - sources for data
+- Backwards compatibility with VACOLS
 
 # Table
 
