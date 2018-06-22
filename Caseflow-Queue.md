@@ -4,7 +4,7 @@ Caseflow Queue is a workflow management tool that will allow BVA employees proce
 To do:
 - Backwards compatibility with VACOLS
 
-## [Data elements and definitions](#data-dictionary)
+## [Data elements and definitions](https://github.com/department-of-veterans-affairs/caseflow/wiki/Queue-data-dictionary)
 
 ## Features
 It contains the following high level features:
