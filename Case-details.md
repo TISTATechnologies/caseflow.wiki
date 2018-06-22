@@ -2,7 +2,7 @@
 - link or write goal 
 - link to requirements
 
-# Aspects of case details (and their goals)
+# Aspects of case details, and their goals
 - case snapshot
 - issues
 - about the veteran
