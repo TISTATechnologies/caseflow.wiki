@@ -18,7 +18,7 @@ Timeliness nudges:
   - Days waiting = days since the case was assigned or reassigned to a judge
      - Calculation: https://github.com/department-of-veterans-affairs/caseflow/blob/e31116bfb7d19954418ddf12f027f6a712e9bf80/app/models/legacy_tasks/judge_legacy_task.rb#L5
 
-### Attorneys
+## Attorneys
 Attorneys currently have the following columns:
 - Case details: Veteran name | Veteran ID
 - Type: AOD, CAVC, Original, Post-Remand, etc.
@@ -26,9 +26,9 @@ Attorneys currently have the following columns:
 - Days waiting:
 - Veteran documents: Link to Reader
 
-### Judges
+## Judges
 
-#### Review Cases (X)
+### Review Cases (X)
 This view allows judges to see cases assigned to them to review and sign.
 - Case details: Veteran name | Veteran ID
 - Document ID: Document ID and attorney who assigned the case to the judge
@@ -37,9 +37,9 @@ This view allows judges to see cases assigned to them to review and sign.
 - Days waiting:
 - Veteran documents: Link to Reader
 
-### Co-located
+## Co-located
 
-#### New cases tab
+### New cases tab
 - Case details: Veteran name | Veteran ID
 - Task Type: Admin action type
 - Type: AOD, CAVC, Original, Post-Remand, etc.
@@ -47,7 +47,7 @@ This view allows judges to see cases assigned to them to review and sign.
 - Days waiting:
 - Veteran documents: Link to Reader
 
-### Current state: (can probably delete this)
+## Current state: (can probably delete this)
 
 Field | Attorney | Judge cases to sign | Judge cases to assign/attorney queues | Co-located|
 ---|---|---|---|---|
