@@ -10,7 +10,7 @@
 - hearings
  
 
-# Data on case details, and where it lives
+# Data in case details, and where it lives
 - [Constants](https://github.com/department-of-veterans-affairs/caseflow/tree/master/client/constants) (or data that is dependent on the Veteran's life/circumstance) includes:
   - Remand reasons
   - Co-located admin actions
