@@ -1,6 +1,9 @@
 # Table 
 
 Most Caseflow users' default view is to see cases assigned to them in a table. We have a few iterations of this table based on user type. 
+- [Attorneys](#attorneys)
+- [Judges](#judges)
+- [Co-located](#colocated)
 
 All users should have the following:
 - Veteran identifiers:
