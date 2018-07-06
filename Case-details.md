@@ -17,3 +17,6 @@
   - Diagnostic code descriptions (for issues)
   - Dispositions (for issues)
   - Judge case evaluation options
+
+# Types of dispositions
+- [List of all dispositions](https://github.com/department-of-veterans-affairs/caseflow/blob/086eb06b087a34c014fecabf17c96b9926878d01/app/models/appeal_event.rb)
