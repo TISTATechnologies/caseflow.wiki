@@ -7,3 +7,6 @@ Users for [caseflowdemo.com](http://www.caseflowdemo.com/):
 ### Attorney
 - BVASCASPER1
 - BVASRITCHIE - no cases assigned
+
+### Co-located
+- x
