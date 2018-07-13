@@ -8,6 +8,12 @@ Users for [caseflowdemo.com](http://www.caseflowdemo.com/) and local Caseflow in
 ### BVARERDMAN
 - Attorneys on their team have cases assigned.
 
+### BVAOFRANECKI
+- Has a case to assign.
+
+### BVAJWEHNER
+- Has a case to assign but no team.
+
 ## Attorneys
 - BVASCASPER1
 - BVASRITCHIE - no cases assigned
