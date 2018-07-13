@@ -1,12 +1,16 @@
 Users for [caseflowdemo.com](http://www.caseflowdemo.com/):
 
-### Judge
-- BVAAABSHIRE
-- BVARERDMAN - no cases to review
+## Judges
+### BVAAABSHIRE
+- Has a case to assign.
+- Has decisions to review/sign.
 
-### Attorney
+### BVARERDMAN
+- Attorneys on their team have cases assigned.
+
+## Attorneys
 - BVASCASPER1
 - BVASRITCHIE - no cases assigned
 
-### Co-located
+### Co-located Admins
 - x
