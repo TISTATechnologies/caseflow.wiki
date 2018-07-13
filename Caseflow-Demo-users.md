@@ -18,5 +18,6 @@ Users for [caseflowdemo.com](http://www.caseflowdemo.com/) and local Caseflow in
 - BVASCASPER1
 - BVASRITCHIE - no cases assigned
 
-### Co-located Admins
-- x
+## Co-located Admins
+### BVALSPORER
+- Has no cases.
