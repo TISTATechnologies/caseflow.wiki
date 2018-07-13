@@ -1,4 +1,4 @@
-Users for [caseflowdemo.com](http://www.caseflowdemo.com/):
+Users for [caseflowdemo.com](http://www.caseflowdemo.com/) and local Caseflow instances:
 
 ## Judges
 ### BVAAABSHIRE
