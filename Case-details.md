@@ -17,3 +17,24 @@
   - Diagnostic code descriptions (for issues)
   - [Dispositions](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/VACOLS_DISPOSITIONS_BY_ID.json) (for issues)
   - Judge case evaluation options
+
+Field | Data source for legacy cases | Data source for AMA cases
+---|---|---
+Veteran name | VACOLS | BGS
+Veteran ID | 
+Veteran address | VACOLS | BGS
+Veteran DOB | BGS | BGS
+Veteran gender pronoun | VACOLS |
+Docket number | VACOLS | Caseflow
+Appellant | VACOLS | BGS
+Appellant address | VACOLS | BGS
+Power of Attorney | VACOLS + BGS | BGS
+Power of Attorney address |
+Issues | VACOLS | Caseflow
+Appeal type (e.g. AOD) | VACOLS | Caseflow
+Hearing type | VACOLS | Caseflow
+Hearing date | VACOLS | Caseflow
+Hearing disposition | VACOLS | Caseflow
+Hearing judge | VACOLS | Caseflow
+Regional office | VACOLS | N/A for now
+
