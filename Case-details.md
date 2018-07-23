@@ -31,6 +31,7 @@ Appellant address | VACOLS | BGS
 Power of Attorney | VACOLS + BGS | BGS
 Power of Attorney address |
 Issues | VACOLS | Caseflow
+Issue dispositions | VACOLS | Caseflow
 Appeal type (e.g. AOD) | VACOLS | Caseflow
 Hearing type | VACOLS | Caseflow
 Hearing date | VACOLS | Caseflow
