@@ -21,7 +21,7 @@
 Field | Data source for legacy cases | Data source for AMA cases
 ---|---|---
 Veteran name | VACOLS | BGS
-Veteran ID | 
+Veteran ID | VACOLS | Caseflow
 Veteran address | VACOLS | BGS
 Veteran DOB | BGS | BGS
 Veteran gender pronoun | VACOLS |
@@ -29,7 +29,7 @@ Docket number | VACOLS | Caseflow
 Appellant | VACOLS | BGS
 Appellant address | VACOLS | BGS
 Power of Attorney | VACOLS + BGS | BGS
-Power of Attorney address |
+Power of Attorney address | VACOLS + BGS | BGS
 Issues | VACOLS | Caseflow
 Issue dispositions | VACOLS | Caseflow
 Appeal type (e.g. AOD) | VACOLS | Caseflow
