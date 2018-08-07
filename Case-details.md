@@ -25,7 +25,7 @@ Veteran ID | VACOLS | Caseflow
 Veteran address | VACOLS | BGS
 Veteran DOB | BGS | BGS
 Veteran gender pronoun | VACOLS |
-Docket number | VACOLS | Caseflow
+Docket number | VACOLS | Caseflow - `receipt_date` + database ID
 Appellant | VACOLS | BGS
 Appellant address | VACOLS | BGS
 Power of Attorney | VACOLS + BGS | BGS
