@@ -15,8 +15,8 @@ Users for [caseflowdemo.com](http://www.caseflowdemo.com/) and local Caseflow in
 - Has a case to assign but no team.
 
 ## Attorneys
+- BVASRITCHIE - Has cases assigned
 - BVASCASPER1
-- BVASRITCHIE - no cases assigned
 
 ## Co-located Admins
 ### BVALSPORER
