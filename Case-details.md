@@ -39,3 +39,33 @@ Hearing disposition | VACOLS | Caseflow
 Hearing judge | VACOLS | Caseflow
 Regional office | VACOLS | N/A for now
 
+---
+
+# Case snapshot
+
+### About the case
+- To be added
+
+### Task area
+*Why are we doing it this way? see [slack conversation](https://dsva.slack.com/archives/C6E41RE92/p1536344818000100) and [#6015](https://github.com/department-of-veterans-affairs/caseflow/issues/6015#issuecomment-405953742)*
+
+Co located (for both legacy and AMA)
+- "Task"
+- "From"
+- "Task instructions"
+
+Attorneys:
+- "Task information"
+- "Assigned to"
+- "Assigned by"
+- "Assigned on"
+
+Judges (when they are reviewing an attorney's work)
+- "Prepared by"
+- "Document ID" > we will be moving this to "About the case" section within Case Snapshot, as a copy-able component
+
+Unassigned
+- "Assigned to"
+
+### Actions
+- To be added
