@@ -60,11 +60,12 @@ Attorneys:
 - "Assigned by"
 - "Assigned on"
 
-Judges (when they are reviewing an attorney's work)
+Judges (when they are reviewing an attorney's work):
 - "Prepared by"
-- "Document ID" > we will be moving this to "About the case" section within Case Snapshot, as a copy-able component
+- "Document ID"
+  - we will be moving this to "About the case" section within Case Snapshot, as a copy-able component
 
-Unassigned
+Unassigned:
 - "Assigned to"
 
 ### Actions
