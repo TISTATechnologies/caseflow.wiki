@@ -49,7 +49,18 @@ Regional office | VACOLS | N/A for now
 ### Task information
 *Why are we doing it this way? see [slack conversation](https://dsva.slack.com/archives/C6E41RE92/p1536344818000100) and [#6015](https://github.com/department-of-veterans-affairs/caseflow/issues/6015#issuecomment-405953742)*
 
-Co located (for both legacy and AMA):
+Colocated, attorneys, judges (for legacy and AMA cases):
+- "Task"
+- "From"
+- "Task instructions"
+
+Unassigned:
+- "Assigned to"
+
+```
+Task information (pre-October, pre-AMA)
+
+Colocated:
 - "Task"
 - "From"
 - "Task instructions"
@@ -64,9 +75,7 @@ Judges (when they are reviewing an attorney's work):
 - "Prepared by"
 - "Document ID"
   - we will be moving this to "About the case" section within Case Snapshot, as a copy-able component
-
-Unassigned:
-- "Assigned to"
+```
 
 ### Actions
 - To be added
