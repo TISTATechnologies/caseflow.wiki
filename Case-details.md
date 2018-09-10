@@ -44,7 +44,10 @@ Regional office | VACOLS | N/A for now
 # Case snapshot
 
 ### About the case
-- To be added
+- Type
+- Docket
+- Document ID (as a copy-able component)
+- Total days waiting (if you currently have a task associated with this case)
 
 ### Task information
 *Why are we doing it this way? see [slack conversation](https://dsva.slack.com/archives/C6E41RE92/p1536344818000100) and [#6015](https://github.com/department-of-veterans-affairs/caseflow/issues/6015#issuecomment-405953742)*
