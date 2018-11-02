@@ -20,24 +20,24 @@
 
 Field | Data source for legacy cases | Data source for AMA cases
 ---|---|---
-Veteran name | VACOLS | BGS
-Veteran ID | VACOLS | Caseflow
-Veteran address | VACOLS | BGS
-Veteran DOB | BGS | BGS
-Veteran gender pronoun | VACOLS |
-Docket number | VACOLS | Caseflow<br>`receipt_date` + database ID
-Appellant | VACOLS | BGS
-Appellant address | VACOLS | BGS
-Power of Attorney | VACOLS + BGS | BGS
-Power of Attorney address | VACOLS + BGS | BGS
-Issues | VACOLS | Caseflow
-Issue dispositions | VACOLS | Caseflow
-Appeal type (e.g. AOD) | VACOLS | Caseflow
-Hearing type | VACOLS | Caseflow
-Hearing date | VACOLS | Caseflow
-Hearing disposition | VACOLS | Caseflow
-Hearing judge | VACOLS | Caseflow
-Regional office | VACOLS | N/A for now
+Veteran name | VACOLS - edit in VACOLS | BGS - no edit
+Veteran ID | VACOLS - no edit | Caseflow - no edit
+Veteran address | VACOLS - edit in VACOLS | BGS - edit in SHARE
+Veteran DOB | BGS - no edit | BGS - no edit
+Veteran gender pronoun | VACOLS - edit in VACOLS | 
+Docket number | VACOLS - Jed edits sometimes | Caseflow<br>`receipt_date` + database ID - Caseflow team to edit
+Appellant | VACOLS - edit in VACOLS | BGS - edit in SHARE
+Appellant address | VACOLS - edit in VACOLS | BGS - edit in SHARE
+Power of Attorney | BGS - edit in SHARE | BGS - edit in SHARE
+Power of Attorney address | BGS (no addresses for VSOs, yet) - no users should edit | BGS - no users should edit
+Issues | VACOLS - edit in VACOLS | Caseflow - edit in Caseflow
+Issue dispositions | VACOLS - edit in VACOLS | Caseflow - edit in Caseflow
+Appeal type (e.g. AOD) | VACOLS - edit in VACOLS | Caseflow - edit in Caseflow
+Hearing type | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
+Hearing date | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
+Hearing disposition | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
+Hearing judge | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
+Regional office | VACOLS - edit in VACOLS | N/A for now
 
 ---
 
