@@ -2,6 +2,8 @@
 
 ## Knowledge Base
 
+The **Caseflow Intake** application facilitates the data entry of forms, and management of the issues contained in those forms, specific to Appeals Modernization Act and Rapid Appeals Modernization Project at the VA.
+
 _WIP Placeholder_
 
 ### How to Intake a Form
