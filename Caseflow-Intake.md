@@ -6,6 +6,9 @@ The **Caseflow Intake** application facilitates the data entry of forms, and man
 
 _WIP Placeholder_
 
+### How to Access
+- Please contact your supervisor for instructions on access.
+
 ### How to Intake a Form
 - RAMP Election Opt-In Form
 - RAMP VA Form 21-4183 Statement In Support of Claim
@@ -18,3 +21,4 @@ _WIP Placeholder_
 
 ### How to Edit Issues
 - WIP
+
