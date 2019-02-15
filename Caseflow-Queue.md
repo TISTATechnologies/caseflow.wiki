@@ -8,14 +8,15 @@ To do:
 
 ## Features
 It contains the following high level features:
-- [Table](https://github.com/department-of-veterans-affairs/caseflow/wiki/Table): Allowing users to view their work (cases assigned to them) in a table form
+- [Queue table](https://github.com/department-of-veterans-affairs/caseflow/wiki/Table): Allowing users to view their work (cases with tasks assigned to them) in a table form
 - [Case details](https://github.com/department-of-veterans-affairs/caseflow/wiki/Case-details): Allowing users to view data about the appeal and Veteran
-- [Assigning]: Allowing users to assign cases to other users at the Board
-  - [Co-located interactions with other teams](https://github.com/department-of-veterans-affairs/caseflow/wiki/Co-located-interactions-with-other-teams)
-- [Finalizing]: Allowing users to finalize issue dispositions, signaling that the case has a decision and is ready to leave BVA
+- [Task tree]: Allowing users to assign tasks to teams and individuals at the Board
+
+## User groups
+- [VSOs](https://github.com/department-of-veterans-affairs/caseflow/wiki/VSOs)
+- [VLJ Support Staff](https://github.com/department-of-veterans-affairs/caseflow/wiki/VLJ-Support)
 
 ## Calculations and complexities
-
 - Quality Review
   - [Github issue](https://github.com/department-of-veterans-affairs/caseflow/issues/6407#issuecomment-408878849) with history
   - QR_SELECTION_PROBABILITY = 0.04
