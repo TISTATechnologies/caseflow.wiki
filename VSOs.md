@@ -39,6 +39,17 @@ This is likely where the bulk of the functionality lives.
 - As a VSO representative, I need to see which AMA or legacy docket the appeal is in, so I know how quickly I need to complete my work (Direct Reviews have a 365 day goal).
 - When a VSO representative has finished writing the IHP, they need transfer the case back to the Board, so that the attorney and judge can consider it for the BVA decision.
 
+## Caseflow URLs
+URLs:
+- PVA: `appeals.cf.ds.va.gov/organizations/pva`
+- American Legion: `appeals.cf.ds.va.gov/organizations/american-legion`
+- DAV: `appeals.cf.ds.va.gov/organizations/disabled-american-veterans`
+- VVA: `appeals.cf.ds.va.gov/organizations/vietnam-veterans-of-america`
+- AMVETS:
+- VFW: `https://appeals.cf.ds.va.gov/organizations/veterans-of-foreign-wars`
+
+
+
 ## Open Questions
 - What data can/can't VSOs see that Board employees can?
 - What access hurdles do we need to get over first? (none; requisite users have CSS access)
@@ -48,7 +59,6 @@ This is likely where the bulk of the functionality lives.
 - What is our strategy for answering VSO questions about getting access to Reader?
 - What can we do / how does the Board want to manage timeliness by VSOs? The Board has mentioned not requiring or waiting for IHPs, especially for Direct Docket cases and the 365 day goal.
 - What is our stance on providing VSOs access to the hearing schedule and how might it fit into the Hearing Schedule roadmap
-
 
 ## Resources
 - Jed's answers to a few questions - https://github.com/department-of-veterans-affairs/dsva-vacols/issues/9
