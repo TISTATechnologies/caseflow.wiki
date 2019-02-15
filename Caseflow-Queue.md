@@ -15,5 +15,7 @@ It contains the following high level features:
 ## User groups
 - [VSOs](https://github.com/department-of-veterans-affairs/caseflow/wiki/VSOs)
 - [VLJ Support Staff](https://github.com/department-of-veterans-affairs/caseflow/wiki/VLJ-Support)
+- [Attorneys and Judges]
+- [BVA Dispatch]
 - [Quality Review](https://github.com/department-of-veterans-affairs/caseflow/wiki/Quality-Review)
 
