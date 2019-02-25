@@ -12,7 +12,7 @@ It contains the following high level features:
 - [Case details](https://github.com/department-of-veterans-affairs/caseflow/wiki/Case-details): Allowing users to view data about the appeal and Veteran
 - [Task tree]: Allowing users to assign tasks to teams and individuals at the Board
 - [Editing AMA issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Editing-AMA-issues)
-- [Automatic case distribution]
+- [Automatic case distribution](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution)
 
 ## User groups
 - [VSOs](https://github.com/department-of-veterans-affairs/caseflow/wiki/VSOs)
