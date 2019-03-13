@@ -23,3 +23,24 @@ If an appellant is suffering a serious illness, in financial distress, or for an
 Board decisions can be appealed to the Court of Appeals for Veterans Claims. If CAVC disagrees with the Board's decision, they will remand it back to the Board for another decision. These post-CAVC remands are also prioritized.
 
 There is no differentiation between the various reasons for prioritizing cases. All priority cases are prioritized equally.
+
+# AMA dockets
+
+The Appeals Modernization Act created two new dockets, in addition to the existing "legacy" docket, an allowed VA to create as many additional dockets as it wants. VA decided to make one additional docket, bringing the total number to four.
+
+1) *Legacy docket.* The original flavor docket. This docket contains appeals of decisions before AMA took effect. As there was previously only one docket, the legacy docket contains both hearing and non-hearing appeals. It also has an open record, meaning that evidence can be added to an appeal at any time.
+1) *Direct Review docket.* This AMA docket contains appeals where the Veteran has decided they do not to add new evidence and do not want a hearing. To encourage people to use this option, the Board has promised that the average number of days to complete on this docket will be 365 days, on year.
+1) *Evidence Submission docket.* On this AMA docket, a Veteran can add evidence during the 90 days after they begin their appeal. There is no timeliness goal for this docket.
+1) *Hearing Request docket.* On this AMA docket, the Veteran has requested a hearing with a judge. They can also submit evidence at their hearing, or during the 90 days after the hearing.
+
+# Policy Objectives
+
+In designing the automatic case distribution, there were a number of policy objectives that the team sought to realize.
+
+* Priority cases should be balanced among judges. No judge should request a distribution and receive all priority cases.
+* Priority cases should be distributed quickly.
+* Docket order should be respected. An appeal that has an earlier docket date should be distributed before one with a later docket date. A certain amount of allowance is made on the legacy docket, where some appeals are tied to judges. In this case, we'll want to maximize the docket efficiency, that is the extent to which we do not need to look too deep on the docket to find cases for a given judge.
+* Nonpriority appeals on the Direct Review docket should receive a decision about 365 days after VA received the form starting the appeal.
+* However, the Board should also start to work some Direct Review cases straight away, and not just wait for one year before starting to work the Direct Review docket. As a result, we want to ramp up to the 365 day timeline.
+* The other dockets, legacy, Evidence Submission, and Hearing Request, should be balanced proportionately. That is the number of nonpriority cases distributed from each docket should be proportionate to the number of cases on each docket.
+* Clearing the legacy backlog should be prioritized, but meeting the Direct Review timeliness goal is a higher priority.
