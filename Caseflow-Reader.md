@@ -8,4 +8,6 @@ Users need to have the "Reader" CSS role to access Reader. In our development mo
 
 From the user's Queue you can navigate to Reader for any of the cases assigned to them. These cases have different numbers and different types of documents to make it easy to test different scenarios.
 
+[[images/ViewDocuments.png]]
+
 # Feature set
