@@ -1,5 +1,6 @@
 # Changing users
 Our demo environment has a number of test users that can access different parts of the application. To switch users you can click on the dropdown menu and select `Switch User`.
+[[images/SwitchUsers.png]]
 
 Here you'll have a dropdown with all our test users. You can use this to change to any of the users defined below.
 
