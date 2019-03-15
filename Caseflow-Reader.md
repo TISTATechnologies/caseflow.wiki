@@ -10,4 +10,15 @@ From the user's Queue you can navigate to Reader for any of the cases assigned t
 
 [[images/ViewDocuments.png]]
 
-# Feature set
+# Screens
+Reader has two main screens.
+
+## Document List
+[[images/ReaderDocumentList.png]]
+
+The document list is the page users will land on first. It's a directory of all the available documents. The image above is numbered to point out some of the major features:
+
+1. This accordion expands to show the user some basic information about the appeal such as the docket number, and what issues are on appeal. This feature may now be obviated by Queue's Case Details page.
+2. Reader provides metadata search to allow users to quickly find the document they're looking for. Users can search by date, document type, comments, issue tags, or category.
+3. The table allows users to both filter and sort by various columns to make case review as efficient as possible.
+4. Each row in the table shows metadata of the document, as well as a link to the document viewer. The link is bolded, until clicked on. Once a user has viewed a document it becomes unbolded (like a G-Mail inbox). The most recently viewed document is denoted by a small triangle.
