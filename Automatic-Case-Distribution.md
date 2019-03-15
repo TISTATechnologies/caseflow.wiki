@@ -30,6 +30,12 @@ When a judge requests a distribution of cases, they will receive a certain numbe
 
 We also can calculate a number called a total batch size, which is the sum of all of the individual judge's batch sizes. The total batch size is used as a denominator for calculating things like the optimal percentage of priority cases to distribute.
 
+## Legacy docket range
+
+The legacy docket combines hearing and non-hearing appeals. As a result, it is not optimal to always grab the frontmost case; there may be cases farther back on the docket that can only be distributed to this specific judge, and it will be advantageous to overall timeliness to distribute them ahead of genpop cases that could be worked by anybody. But we still need to respect docket order, and we do this, similar to how the legacy docket was manually managed, by calculating a docket range. This is the range of cases on the legacy docket that are close enough to the front of the line to be distributed.
+
+The legacy docket range is equal to the total batch size, minus the count of priority cases, times the legacy docket proportion (see Docket Proportions below). A hearing case within that range is considered eligible to be distributed to its judge as if it was at the front of the line.
+
 # AMA dockets
 
 The Appeals Modernization Act created two new dockets, in addition to the existing "legacy" docket, an allowed VA to create as many additional dockets as it wants. VA decided to make one additional docket, bringing the total number to four.
@@ -82,3 +88,14 @@ The other dockets are balanced proportionate to the number of cases on the docke
 The legacy docket has two exceptions to this rule. First, in addition to counting the cases on the docket, we also count the number of cases where the Agency of Original Jurisdiction has received a Notice of Disagreement but where the appeal has not yet reached the Form 9 stage. We count these cases at a 40% discount, reflecting the likelihood that they will come to the Board and providing a fuller picture of what is waiting.
 
 Second, the legacy docket is subject to a 10% minimum. This ensures that even as the legacy docket is winnowed, VA does not let up off the gas of finishing these older cases. Note that the sum of this minimum and the direct review maximum should not exceed 100%.
+
+# Case distribution
+
+When a judge requests the distribution, we distribute cases according to the following steps:
+
+1) We distribute priority legacy cases that are tied to a judge. As many as available, up to the limit of the batch size.
+1) We distribute priority AMA hearing cases that are tied to a judge. Again, as many as available.
+1) We distribute nonpriority legacy cases that are tied to a judge. We'll distribute as many as available, but they must be within the legacy docket range.
+1) We distribute nonpriority AMA hearing cases that are tied to a judge. As many as available.
+1) At this point, we may have distributed some priority appeals. We'll deduct those appeals from the priority target to get the number of additional priority appeals that we should distribute.
+1) We ask each docket for its priority appeals that have been waiting the longest, and distribute the oldest ones up to the priority remaining number, irrespective of docket.
