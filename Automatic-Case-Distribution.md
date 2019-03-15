@@ -24,6 +24,12 @@ Board decisions can be appealed to the Court of Appeals for Veterans Claims. If 
 
 There is no differentiation between the various reasons for prioritizing cases. All priority cases are prioritized equally.
 
+## Batch size
+
+When a judge requests a distribution of cases, they will receive a certain number of cases in their queue. This number is called the batch size. It is a multiple of the number of attorneys on the judge's team (currently 3 x the number of attorneys). If the judge does not have their own team, for example if they are a DVC, they receive a set number of cases known as an alternative match size (currently 15 cases).
+
+We also can calculate a number called a total batch size, which is the sum of all of the individual judge's batch sizes. The total batch size is used as a denominator for calculating things like the optimal percentage of priority cases to distribute.
+
 # AMA dockets
 
 The Appeals Modernization Act created two new dockets, in addition to the existing "legacy" docket, an allowed VA to create as many additional dockets as it wants. VA decided to make one additional docket, bringing the total number to four.
@@ -44,3 +50,27 @@ In designing the automatic case distribution, there were a number of policy obje
 * However, the Board should also start to work some Direct Review cases straight away, and not just wait for one year before starting to work the Direct Review docket. As a result, we want to ramp up to the 365 day timeline.
 * The other dockets, legacy, Evidence Submission, and Hearing Request, should be balanced proportionately. That is the number of nonpriority cases distributed from each docket should be proportionate to the number of cases on each docket.
 * Clearing the legacy backlog should be prioritized, but meeting the Direct Review timeliness goal is a higher priority.
+
+# Wrangling the dockets
+
+## Priority Target
+
+How much of a given distribution should be priority cases? If we were to just always distribute a priority case if one was available, we would see that some judges would get far more priority cases than others, just by virtue of the timing of their request. Instead, we'll calculate an optimal number of cases for a given distribution that should be priority.
+
+We start by [counting](https://github.com/department-of-veterans-affairs/caseflow/blob/a349110aa64f93561aa52297738dcf537ba28364/app/models/docket_coordinator.rb#L62) all of the  priority cases that are ready to be distributed on any docket. We then [divide this number by the total batch size](https://github.com/department-of-veterans-affairs/caseflow/blob/a349110aa64f93561aa52297738dcf537ba28364/app/models/concerns/ama_case_distribution.rb#L111) to get an target percentage, and then multiply by the individual judge's batch size (rounding up) to get the target number of priority cases that should be distributed.
+
+## Docket Proportions
+
+We don't have to worry about which docket priority cases come from; all priority cases are treated the same. But for nonpriority cases, we must balance the four dockets, calculating the percentage of cases that we want to come from each docket.
+
+### Direct Review docket
+
+Unlike the other dockets, cases on the Direct Review docket are distributed based on the Board's 365 day timeliness goal. We do this by giving each Direct Review case a `target_decision_date` at intake of 365 days after the `receipt_date` (this allows the Board the option of increasing the goal, while respecting the promises made to Veterans who are already in the door). We can then mark cases as due a [set number of days](https://github.com/department-of-veterans-affairs/caseflow/blob/a349110aa64f93561aa52297738dcf537ba28364/app/models/dockets/direct_review_docket.rb#L5) before their `target_decision_date`. We then [count the number of due cases](https://github.com/department-of-veterans-affairs/caseflow/blob/a349110aa64f93561aa52297738dcf537ba28364/app/models/dockets/direct_review_docket.rb#L11), and like we do with the priority target, [divide by the total batch size](https://github.com/department-of-veterans-affairs/caseflow/blob/a349110aa64f93561aa52297738dcf537ba28364/app/models/docket_coordinator.rb#L36) (this time after excluding the count of priority cases from the denominator) to get the direct review proportion.
+
+However, this proportion would remain at zero for nearly a year, waiting for cases to become due, and this is contrary to the Board's goal of beginning to work these cases immediately. So we will also calculate an [interpolated minimum direct review proportion](https://github.com/department-of-veterans-affairs/caseflow/blob/a349110aa64f93561aa52297738dcf537ba28364/app/models/docket_coordinator.rb#L73). We use the rate at which Direct Reviews are arriving to calculate a pacesetting proportion, or the proportion of nonpriority decision capacity that would need to go to the Direct Review docket in order to keep pace with what's arriving. We will then interpolate between 0 and the pacesetting proportion based on the age of the oldest Direct Review in the system. Finally, to accelerate the curve out, we multiply this interpolated figure by the [interpolated direct review proportion adjustment](https://github.com/department-of-veterans-affairs/caseflow/blob/a349110aa64f93561aa52297738dcf537ba28364/app/models/docket_coordinator.rb#L10). This gives us a curve out of the direct review proportion that would look something like the following:
+
+[insert image here]
+
+The "jolt" in this chart shows when the calculated switched from using the interpolated minimum to using the standard due proportion.
+
+The direct review proportion is also subject to a maximum. It currently cannot exceed 80%. This prevents a complete halt to work on other dockets should demand for direct reviews approach the Board's capacity.
