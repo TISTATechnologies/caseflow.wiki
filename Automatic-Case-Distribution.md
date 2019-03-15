@@ -71,6 +71,14 @@ However, this proportion would remain at zero for nearly a year, waiting for cas
 
 ![](https://user-images.githubusercontent.com/5375557/54441014-3246e080-4712-11e9-9d30-b9db06a26705.png)
 
-The "jolt" in this chart shows when the calculated switched from using the interpolated minimum to using the standard due proportion.
+The "jolt" in this chart shows when the calculation switched from using the interpolated minimum to using the standard due proportion.
 
 The direct review proportion is also subject to a maximum. It currently cannot exceed 80%. This prevents a complete halt to work on other dockets should demand for direct reviews approach the Board's capacity.
+
+## Balanced dockets
+
+The other dockets are balanced proportionate to the number of cases on the docket. After the direct review proportion is deducted, the remaining proportions are divided among the other dockets according to their weight, the number of cases waiting.
+
+The legacy docket has two exceptions to this rule. First, in addition to counting the cases on the docket, we also count the number of cases where the Agency of Original Jurisdiction has received a Notice of Disagreement but where the appeal has not yet reached the Form 9 stage. We count these cases at a 40% discount, reflecting the likelihood that they will come to the Board and providing a fuller picture of what is waiting.
+
+Second, the legacy docket is subject to a 10% minimum. This ensures that even as the legacy docket is winnowed, VA does not let up off the gas of finishing these older cases. Note that the sum of this minimum and the direct review maximum should not exceed 100%.
