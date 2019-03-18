@@ -51,8 +51,10 @@ We return the list of documents to the frontend which then makes calls directly 
 
 There is a second store of documents known as Virtual VA (or sometimes referred to as the Legacy Content Manager). eFolder Express integrates with VVA, so when we call the `manifest` endpoint we get VVA as well as VBMS documents. We can also retrieve VVA documents via the `record` endpoint.
 
-Unfortunately, not all of the documents in VVA are PDFs. Some are instead TIFF files. Our frontend can only render PDFs so we've set up a small Docker service which converts TIFF files into PDFs. There are a small set of TIFFs which currently cannot be converted like this that we can therefore not render.
+Unfortunately, not all of the documents in VVA are PDFs. Some are instead TIFF files. Our frontend can only render PDFs so we've set up a small Docker service which uses ImageMagick to convert TIFF files into PDFs. There are a small set of TIFFs which currently cannot be converted like this that we can therefore not render.
+
+# Technical structure
 
 # Optimizations
 
-# Technical points
+We aim to empower our users to review documents as quickly as possible. Load times are both frustrating for users and hurt Veterans by making VA employees less efficient at their work. So making the application quick, is a worthwhile investment. Here we discuss two of the more intricate technical decisions we've made to improve Reader performance.
