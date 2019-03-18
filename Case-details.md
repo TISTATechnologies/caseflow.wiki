@@ -1,14 +1,14 @@
 # Goal 
-- link or write goal 
-- link to requirements
+- Caseflow users have enough information about the Veteran and appeal to complete their task
 
 # Aspects of case details, and their goals
-- case snapshot
+- case title
+- currently active tasks
 - issues
+- hearings
+- power of attorney
 - about the veteran
 - about the appellant
-- hearings
- 
 
 # Data in case details, and where it lives
 - [Constants](https://github.com/department-of-veterans-affairs/caseflow/tree/master/client/constants) (or data that is dependent on the Veteran's life/circumstance) includes:
@@ -20,11 +20,10 @@
 
 Field | Data source for legacy cases | Data source for AMA cases
 ---|---|---
-Veteran name | VACOLS - edit in VACOLS | BGS - no edit
+Veteran name | BGS - no edit | BGS - no edit
 Veteran ID | VACOLS - no edit | Caseflow - no edit
-Veteran address | VACOLS - edit in VACOLS | BGS - edit in SHARE
+Veteran address | BGS - edit in SHARE | BGS - edit in SHARE
 Veteran DOB | BGS - no edit | BGS - no edit
-Veteran gender pronoun | VACOLS - edit in VACOLS | 
 Docket number | VACOLS - Jed edits sometimes | Caseflow<br>`receipt_date` + database ID - Caseflow team to edit
 Appellant | VACOLS - edit in VACOLS | BGS - edit in SHARE
 Appellant address | VACOLS - edit in VACOLS | BGS - edit in SHARE
@@ -37,7 +36,7 @@ Hearing type | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
 Hearing date | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
 Hearing disposition | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
 Hearing judge | VACOLS - edit in VACOLS | Caseflow - TBD, hearing schedule
-Regional office | VACOLS - edit in VACOLS | N/A for now
+Regional office | Geo-match based on Veteran address in BGS | Geo-match based on Veteran address in BGS
 
 ---
 
