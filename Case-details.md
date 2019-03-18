@@ -26,7 +26,7 @@ Veteran address | BGS - edit in SHARE | BGS - edit in SHARE
 Veteran DOB | BGS - no edit | BGS - no edit
 Docket number | VACOLS - Jed edits sometimes | Caseflow<br>`receipt_date` + database ID - Caseflow team to edit
 Appellant | VACOLS - edit in VACOLS | BGS - edit in SHARE
-Appellant address | VACOLS - edit in VACOLS | BGS - edit in SHARE
+Appellant address | If appellant is not a Veteran, we pull address from VACOLS. If appellant is veteran, we first check BGS, if not found, we pull from VACOLS | BGS - edit in SHARE
 Power of Attorney | BGS - edit in SHARE | BGS - edit in SHARE
 Power of Attorney address | BGS (no addresses for VSOs, yet) - no users should edit | BGS - no users should edit
 Issues | VACOLS - edit in VACOLS | Caseflow - edit in Caseflow
