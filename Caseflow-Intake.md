@@ -14,9 +14,9 @@ _WIP Placeholder_
 - VA Form 20-0995 Supplemental Claim Application
 - VA Form 10182 Notice of Disagreement
 
-### How to Add Issues
-- WIP
-
-### How to Edit Issues
-- WIP
+### [AMA Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/AMA-Issues)
+- Definitions of request issues, decision issues, etc. and why
+  - Note: link Wisdom Wednesday presentation
+- How to Add Issues
+- How to Edit Issues
 
