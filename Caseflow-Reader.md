@@ -39,6 +39,8 @@ The document view is what users see when they click on the link on the document 
 
 # Integrations
 
+[[ArchitectureDiagrams/ReaderArchitecture.png]]
+
 ## VBMS
 
 VBMS is the ultimate source of truth of Veteran documents. Each Veteran has a claims folder with documents. Reader doesn't directly integrate with VBMS, instead, Reader pulls all of the documents from another Caseflow product, eFolder Express. eFolder Express acts as Caseflow's document service, offering a number of features that make it easier to integrate with than calling VBMS directly.
@@ -53,7 +55,17 @@ There is a second store of documents known as Virtual VA (or sometimes referred 
 
 Unfortunately, not all of the documents in VVA are PDFs. Some are instead TIFF files. Our frontend can only render PDFs so we've set up a small Docker service which uses ImageMagick to convert TIFF files into PDFs. There are a small set of TIFFs which currently cannot be converted like this that we can therefore not render.
 
-# Technical structure
+## VACOLS
+
+Reader uses VACOLS to get metadata for legacy appeals. This data appears in the Claims Folder Details accordion as well as the Document Information accordion on the Document View page.
+
+## BGS
+
+Reader uses BGS to get metadata for appeals. Just like the information pulled from VACOLS, the data appears in the Claims Folder Details and Document Information accordions.
+
+# Frontend
+
+Reader is a frontend heavy application. We used two main libraries to build the PDF reader, [PDFJS](https://mozilla.github.io/pdf.js/api/draft/index.html) and React Virtualized(https://github.com/bvaughn/react-virtualized).
 
 # Optimizations
 
