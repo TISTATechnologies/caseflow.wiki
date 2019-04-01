@@ -67,6 +67,22 @@ Reader uses BGS to get metadata for appeals. Just like the information pulled fr
 
 Reader is a frontend heavy application. We used two main libraries to build the PDF reader, [PDFJS](https://mozilla.github.io/pdf.js/api/draft/index.html) and React Virtualized(https://github.com/bvaughn/react-virtualized).
 
+## PDFJS
+
+PDFJS is an open source PDF renderer written in JavaScript. It's maintained by Mozilla. PDFJS has a complete PDF viewer solution, with a standard UI to go along with the PDF renderer. The PDF renderer packaged with FireFox is built using PDFJS. However, we decided to build out own UI around the PDF rendering engine provided by PDFJS. There were two motivations for this:
+1) We wanted the ability to add comments which would have required a lot of hacking to get working with the default PDFJS UI.
+2) We wanted to render multiple PDFs at once, both the currently viewed PDF as well as the next and previous documents. This way transitioning between them would be smooth. Doing this with the full viewer felt more complicated.
+
+We structured our classes using the same hierarchy that PDFJS provides. At the top level is [PdfFile.jsx](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/app/reader/PdfFile.jsx) which corresponds to [PdfDocument](https://mozilla.github.io/pdf.js/api/draft/PDFDocumentProxy.html). In our componentDidMount we make the API request to retrieve the document, pass the result to PDFJS to create the PdfDocument. We set this document in the redux store. PdfFile.jsx renders the document in a `Grid` structure defined by React Virtualized. We'll dive more into what exactly this means soon, but for now assume that it acts like a table. Each row of this table is defined by PdfPage.jsx.
+
+[PdfPage.jsx](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/app/reader/PdfPage.jsx) maps to PDFJS's [PdfPage](https://mozilla.github.io/pdf.js/api/draft/PDFPageProxy.html). In componentDidMount we call `getPage` on the document passed in. This returns a promise that when successful returns a PdfPage object. We can then use this PdfPage object to get at the data on the page.
+
+The first method it provides is `render`. `render` takes a canvas context and a viewport object (retrieved by calling PdfPage's `getViewport` method with a scale), to render the page on the canvas. `render` returns a promise, that succeeds when the page is fully drawn. We use this to maintain the state of drawing the page. We store a boolean `isDrawing`. When true, we cannot try to render the page a second time. When the promise succeeds or fails, we set this variable to false. Similarly if the status of the page has changed during rendering, i.e. if the document has been zoomed while rendering, we need to draw it again at the new scale. This is checked in the then block of the promise.
+
+The second method is `getTextContent`
+
+The application is written in React, but PDFJS is not. To integrate the two, we create a div
+
 # Optimizations
 
 We aim to empower our users to review documents as quickly as possible. Load times are both frustrating for users and hurt Veterans by making VA employees less efficient at their work. So making the application quick, is a worthwhile investment. Here we discuss two of the more intricate technical decisions we've made to improve Reader performance.
