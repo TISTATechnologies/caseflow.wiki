@@ -35,7 +35,7 @@ The current core of logic used to process intake of paper forms could be easily 
 ### 4. To have a single application manage and distribute AMA tasks 
 AMA decision reviews can be requested of almost every business line at the VA. Also, an appeal to the Board can contain issues contesting decisions from multiple different business lines. Coordinating the tasks and data of these issues that span different organizational boundaries of the VA can be challenging, and requires a central software system.
 
-## Accessing
+## Accessing Caseflow Intake
 - Please contact your supervisor for instructions on access.
 
 ## How to Intake a Form
