@@ -3,12 +3,12 @@
 The **Caseflow Intake** application facilitates the data entry of forms, and management of the issues contained in those forms, specific to Appeals Modernization Act and Rapid Appeals Modernization Project at the VA.
 
 
-## What is Caseflow Intake
+## What is Caseflow Intake?
 The **Caseflow Intake** feature facilitates data entry of AMA decision review requests, and converts them in to structured data that can be used to process and report on those decision reviews.
 
 It also contains the many of the triggered data flows between different VA systems upon the completion of AMA reviews. For example, Caseflow Intake automatically creates a supplemental claim as a response to any duty to assist (DTA) error decisions.
 
-## Why Caseflow Intake
+## Why Caseflow Intake?
 ### 1. To collect comprehensive data for AMA decision reviews.
 
 VACOLS is the system of record for the legacy appeals process. Architecturally, the VACOLS database exists on an island. There is no digital connection to the VBA corporate database, and any data points shared between the two databases are synchronized manually, often incorrectly (see #2).
