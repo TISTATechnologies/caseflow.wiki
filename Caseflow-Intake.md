@@ -30,6 +30,8 @@ Decision review requests can be difficult for Veterans to fill out, and it's eas
 
 An online form could provide digital assistance for Veterans attempting to submit a decision review. For example, it could show all reviewable VA decisions, so Veterans would simply select from a list, instead of having to write each disagreement down, which opens the door for misinterpretations. It could also immediately tell the veteran if the decision is eligible to be reviewed in the selected lane, and why. Additionally, if the data appears to be incorrect, the veteran could notify the VA in a much more informed way, noting exactly how the VA's data differs from what they expected. 
 
+The current core of logic used to process intake of paper forms could be easily adapted into an API, used to power such an online form.
+
 ### 4. To have a single application manage and distribute AMA tasks 
 AMA decision reviews can be requested of almost every business line at the VA. Also, an appeal to the Board can contain issues contesting decisions from multiple different business lines. Coordinating the tasks and data of these issues that span different organizational boundaries of the VA can be challenging, and requires a central software system.
 
