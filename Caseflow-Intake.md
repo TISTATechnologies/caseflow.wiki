@@ -1,8 +1,3 @@
-## Knowledge Base
-
-The **Caseflow Intake** application facilitates the data entry of forms, and management of the issues contained in those forms, specific to Appeals Modernization Act and Rapid Appeals Modernization Project at the VA.
-
-
 ## What is Caseflow Intake?
 The **Caseflow Intake** feature facilitates data entry of AMA decision review requests, and converts them in to structured data that can be used to process and report on those decision reviews.
 
