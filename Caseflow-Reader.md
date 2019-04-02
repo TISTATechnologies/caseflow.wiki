@@ -96,3 +96,9 @@ We also need to provide the width and height of each row to enable React Virtual
 # Optimizations
 
 We aim to empower our users to review documents as quickly as possible. Load times are both frustrating for users and hurt Veterans by making VA employees less efficient at their work. So making the application quick, is a worthwhile investment. Here we discuss two of the more intricate technical decisions we've made to improve Reader performance.
+
+## Rendering multiple documents
+On the document view page, we don't just render the current document, but also the next and previous documents. The advantage here is that flipping between documents becomes much smoother. They're already rendered, and the initial processing is already done. This can make debugging the rendering flow tricky because adding a breakpoint in the main flow might get triggered for all of the rendered documents, even those that are invisible.
+
+## Eagerly caching documents in S3
+The RetrieveDocumentsForReaderJob job runs every hour, pulling the list of appeals assigned to any user that uses Reader. This job calls eFolder to pull all the documents for those appeals, caching them in S3. Such that when a user later tries to access one of these cases, they can download the documents very quickly.
