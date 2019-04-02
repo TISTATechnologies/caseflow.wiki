@@ -87,6 +87,12 @@ Another complex feature is how to deal with zooming and rotating the document. Z
 
 ## React Virtualized
 
+Originally we would render an entire document in the DOM at one time. However, this would lead to a major browser slow down for large documents. To address this, we started using the [React Virtualized](https://github.com/bvaughn/react-virtualized) windowing library. React Virtualized provides a number of primitives that provide windowed rendering. We use the [Grid](https://github.com/bvaughn/react-virtualized/blob/master/docs/Grid.md) primitive. Grids are 2D lists, i.e. you can zoom up and down as well as left and right. React Virtualized renders the cell that is currently visible, plus all cells in a small range around the currently visible cell. These rendered cells that are off screen are defined by the overscan count. The larger the overscan count, the smoother scrolling is, but the more that has to be rendered at one time. As pages that were rendered move out of the overscan section, the pages are unmounted, and new pages that enter the section are rendered.
+
+As users zoom out, if we can fit more than one page across the width of the screen, we add extra columns to our grid. This requires a decent bit of calculations. We need to tell the `Grid` how many columns and rows we have, and then when it asks us for a page to render in our `getPage` function, we need to find the right page based on the row and column.
+
+We also need to provide the width and height of each row to enable React Virtualized to calculate how large of a scroll bar to make. We do this by asynchronously getting all the page dimensions when a PdfFile is mounted and then using these to provide React Virtualized with the size of each page.
+
 # Optimizations
 
 We aim to empower our users to review documents as quickly as possible. Load times are both frustrating for users and hurt Veterans by making VA employees less efficient at their work. So making the application quick, is a worthwhile investment. Here we discuss two of the more intricate technical decisions we've made to improve Reader performance.
