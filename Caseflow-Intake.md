@@ -12,7 +12,7 @@ The parallel, issue-oriented nature of AMA decision reviews is far more complex 
 
 Any software tooling used to improve the processes of AMA or automate collection of many of these metrics is going to require a much more complex and integrated data model than VACOLS provides. Namely, one that can track individual issues as they are contested, decided, and potentially re-contested through different types of decision reviews. 
 
-The data structure for Caseflow Intake does just this. It distinguishes between issues as they are requested by the veteran (request issues), and issues as they are decided by attorneys or case workers (decision issues). It accounts for a myriad of different possibilities, such as when one decision satisfies many request issues, or vice versa, when one request issue is decided by many decision issues. It creates data that can trace the initial claim for a disability, through the initial decision, through any requests to contest that decision or subsequent decisions, all the way to the final decision(s).
+The data structure for Caseflow Intake does just this. It distinguishes between issues as they are requested by the veteran (request issues), and issues as they are decided by attorneys or case workers (decision issues). It accounts for a myriad of different possibilities, such as when one decision satisfies many request issues, or vice versa, when one request issue is decided by many decision issues. It creates data that can trace a claim through its initial decision, through any requests to contest that decision or subsequent decisions, all the way to the final decision(s).
 
 Structuring the data in this way helps present data to veterans online in the same way they already view decision reviews, as an extension to their original claim. This was not possible with VACOLS.
 
@@ -20,15 +20,15 @@ Structuring the data in this way helps present data to veterans online in the sa
 
 Uncaught errors can cause major issues with how veterans' appeals are processed. They can cause veterans to not be notified of mistakes made on their form for weeks, months or years. They can cause decision reviews to wait in the wrong queue unnecessarily, or worse, never be processed at all.
 
-Additionally, when building early Caseflow features, it quickly became apparent that our options for improving the appeals workflow were extremely limited without trustworthy data. Improving the correctness of data will open up options for process improvements that were previously unviable.
+Additionally, when building early Caseflow features, it quickly became apparent that our options for improving the appeals workflow were extremely limited without trustworthy data. Improving the correctness of data will open up options for process improvements in the future that were previously unviable.
 
-We found that the best place to catch errors was at the very beginning of the process, the point at which claims assistants intake veteran decision review request forms. We use canonical VBA corporate data when possible to ensure consistency of data between the AMA and the rest of the VBA processes.
+We found that the best place to catch errors was at the very beginning of the process, the point at which claims assistants intake veteran form data. We use canonical VBA corporate data when possible to ensure consistency of data between the AMA and the rest of the VBA processes. We also perform a number of other automated form specific validations during this process.
 
 ### 3. To provide a logic core to enable veterans to submit decision review requests online and receive real time feedback.
 
 Decision review requests can be difficult for veterans to fill out, and it's easy to make mistakes. It can be especially frustrating to only be notified of those mistakes after an entire round trip of paper mail and manual processing.
 
-An online form could provide digital assistance for veterans attempting to submit a decision review. For example, it could show all reviewable VA decisions, so veterans would simply select from a list, instead of having to write each disagreement down, which opens the door for misinterpretations. It could also immediately tell the veteran if the decision is ineligible to be reviewed in the selected lane, and why. Additionally, if the data appears to be incorrect, the veteran could notify the VA in a much more informed way, noting exactly how the VA's data differs from what they expected. 
+An online form could provide digital assistance for veterans attempting to submit a decision review. For example, it could show all reviewable VA decisions, so veterans would simply select from a list, instead of having to write each disagreement down, which opens the door for misinterpretations. It could also immediately tell the veteran if the decision is ineligible for review in the selected lane, and why. Additionally, if the data appears to be incorrect, it could empower the veteran to notify the VA in a much more informed way, noting exactly how the VA's data differs from what they expected. 
 
 The current core of logic used to process intake of paper forms could be easily adapted into an API, used to power such an online form.
 
