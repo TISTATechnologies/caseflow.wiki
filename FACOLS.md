@@ -26,11 +26,11 @@ In order to get develop against real data we created a data pipeline to get sani
 
 # Circle CI
 
-We have a pipeline that  
+We use Circle CI to run all of our tests before devs can merge their changes. To enable Oracle on Circle, we publish our built image to ECR. This can be done with the [following script](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/build_and_push.sh). Our [Circle CI configuration file](https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml) then specifies this container to pull in and run against. The `dockerInitWithSchema.sh` script specified in the `CMD` of the Dockerfile will run and setup the schema. The Circle CI config file also runs `rake local:vacols:wait_for_connection` in the main container, which pings FACOLS until it gets a response. This indicates the container is ready to run tests.
 
 # Crashes
 
-Our Docker setup can be unstable on some machines. This can result in crashes. You might notice this when a request to the rails server hangs or a test hangs. For some people this happens at 5pm EST. You can try to restart the container: `docker-compose restart`. 
+Our Docker setup can be unstable on some machines. This can result in crashes. You might notice this when a request to the rails server hangs or a test hangs. For some people this happens at 5pm EST. You can try to restart the container: `docker-compose restart`. If that fails, restarting the docker service from the UI, and then running `docker-compose restart` when it comes back up should solve it.
 
 # Debugging FACOLS
 
