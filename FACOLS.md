@@ -1,18 +1,46 @@
 FACOLS is our fake version of VACOLS which we use for local development and testing. We built it so that we could run our code in CI and while development in an environment as close to production as possible.
 
-As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the schema to a few files. To build FACOLS we built a Docker image on top of the Oracle provided [DB image](https://hub.docker.com/_/oracle-database-enterprise-edition). Our [Dockerfile](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile) adds the sql files dumped by the above script. We also copy over a script we created called [`/home/oracle/setup/dockerInitWithSchema.sh`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/dockerInitWithSchema.sh). This script is mostly from the Oracle Docker image, with a few modifications so that at runtime we'll run our own scripts to setup the DB schema.
+As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the schema to a few files. To build FACOLS we built a Docker image on top of the Oracle provided [DB image](https://hub.docker.com/_/oracle-database-enterprise-edition). Our [Dockerfile](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile) adds the sql files dumped by the above script. This is a snapshot of VACOLS' schema from 2017, but we don't expect many changes to it, and has sufficed so far. We can always update it in the future. We also copy over a script we created called [`/home/oracle/setup/dockerInitWithSchema.sh`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/dockerInitWithSchema.sh). This script is mostly from the Oracle Docker image, with a few modifications so that at runtime we'll run our own scripts to setup the DB schema.
 
 # Running the image
 
+We have an automated script that you can run with `rake local:build` that runs commands to bring up your development and test environment. To just setup the VACOLS containers you can do the following.
+
+```
+rake local:vacols:setup
+```
+
+To bring up the test container run:
+
+```
+RAILS_ENV=test rake local:vacols:setup
+```
+
+This starts up the container, and applies the schema files. When it says it's ready, you should be able to connect and use it.
+
+To seed data, run `rake local:vacols:seed`.
+
 # Development data pipeline
+
+In order to get develop against real data we created a data pipeline to get sanitized data from a prod copy into FACOLS. [This document](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/FACOLS.md) explains how to add new data and new tables into our FACOLS records.
 
 # Circle CI
 
 We have a pipeline that  
 
+# Crashes
+
+Our Docker setup can be unstable on some machines. This can result in crashes. You might notice this when a request to the rails server hangs or a test hangs. For some people this happens at 5pm EST. You can try to restart the container: `docker-compose restart`. 
+
 # Debugging FACOLS
 
 We've encountered a few types of problems with the FACOLS setup.
 
-1) Something gets corrupted. This is the most common case. To solve this problem run `docker system prune --volumes`. This pretty much nukes your Docker setup so you can start over. Beware, if you use Docker for other projects, this will remove those volumes as well. If you need to keep some around, you might need to be more precise in what volumes and images you remove.
-2) Not enough memory/cpu. Unfortunately the docker container is really heavy, so many devs have found the need to increase the amount of resources available to Docker. You can do this in the 
+1) Something gets corrupted. This is the most common case. To solve this problem run `docker system prune --volumes`. This pretty much nukes your Docker setup so you can start over. Beware, if you use Docker for other projects, this will remove those volumes as well. If you need to keep some around, you might need to be more precise in what volumes and images you remove. Docker keeps all persisted information in volumes. These volumes are defined in our docker-compose file. If your setup is corrupted and you don't remove the volumes using `docker system prune --volumes` or individually with `docker volume rm <volume_name>` then restarting the container will not help as the volume will be the same.
+2) Not enough memory/cpu. Unfortunately running the docker container is really heavy. Many devs have found the need to increase the amount of resources available to Docker. You can do this in the preferences menu from the Docker UI. You should try this if running `docker system prune --volumes` and then setting up the container didn't work. Increasing disk space, memory, or CPUs might help. Consult other members of the team for what combinations work for them.
+
+Setting docker preferences: [[images/DockerPreferences.png]]
+
+Setting docker resources: [[images/DockerResources.png]]
+
+Setting docker disk space: [[images/DockerDiskSpace.png]]
