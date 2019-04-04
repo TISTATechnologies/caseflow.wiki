@@ -50,9 +50,4 @@ We've encountered a few types of problems with the FACOLS setup.
     Try running docker-compose down --rmi all -v --remove-orphans and then running the setup again.
 1) `OCIError: ORA-24454: client host name is not set`. The fix is to edit your `/etc/hosts` file and alias `127.0.0.1` to the hostname of your computer. You'll need to keep updating this if your hostname changes. Then restart your docker containers via `docker-compose restart`, otherwise the hostname mappings aren't picked up and you'll hit this error: `OCIError: ORA-12514: TNS:listener does not currently know of service requested in connect descriptor`
 1) Not enough memory/cpu. Unfortunately running the docker container is really heavy. Many devs have found the need to increase the amount of resources available to Docker. You can do this in the preferences menu from the Docker UI. You should try this if running `docker system prune --volumes` and then setting up the container didn't work. Increasing disk space, memory, or CPUs might help. Consult other members of the team for what combinations work for them.
-
-Setting docker preferences: [[images/DockerPreferences.png]]
-
-Setting docker resources: [[images/DockerResources.png]]
-
-Setting docker disk space: [[images/DockerDiskSpace.png]]
+    [[images/DockerSettings.png]]
