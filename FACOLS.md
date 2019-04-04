@@ -6,7 +6,9 @@ As part of our DMS backup of VACOLS, we have the following [script](https://gith
 
 # Running the image
 
-We have an automated script that you can run with `rake local:build` that runs commands to bring up your development and test environment. To just setup the VACOLS containers you can do the following.
+We have an automated script that you can run with `rake local:build` that runs commands to bring up your development and test environment. To destroy it all you can run `rake local:destroy`.
+
+To just setup the VACOLS containers you can do the following.
 
 ```
 rake local:vacols:setup
@@ -39,7 +41,15 @@ Our Docker setup can be unstable on some machines. This can result in crashes. Y
 We've encountered a few types of problems with the FACOLS setup.
 
 1) Something gets corrupted. This is the most common case. To solve this problem run `docker system prune --volumes`. This nukes your Docker setup so you can start over. Beware, if you use Docker for other projects, this will remove those volumes as well. If you need to keep some around, you might need to be more precise in what volumes and images you remove. Docker keeps all persisted information in volumes. These volumes are defined in our docker-compose file. If your setup is corrupted and you don't remove the volumes using `docker system prune --volumes` or individually with `docker volume rm <volume_name>` then restarting the container will not help as the volume will be the same.
-2) Not enough memory/cpu. Unfortunately running the docker container is really heavy. Many devs have found the need to increase the amount of resources available to Docker. You can do this in the preferences menu from the Docker UI. You should try this if running `docker system prune --volumes` and then setting up the container didn't work. Increasing disk space, memory, or CPUs might help. Consult other members of the team for what combinations work for them.
+1) Running rake local:vacols:setup logs out: 
+    ```
+    [36mVACOLS_DB-development     |[0m tail: cannot open '/u01/app/oracle/diag/rdbms/bvap/BVAP/trace/alert_BVAP.log' for reading: No such file or directory
+    [36mVACOLS_DB-development     |[0m tail: no files remaining
+    [36mVACOLS_DB-development exited with code 1
+    ```
+    Try running docker-compose down --rmi all -v --remove-orphans and then running the setup again.
+1) `OCIError: ORA-24454: client host name is not set`. The fix is to edit your `/etc/hosts` file and alias `127.0.0.1` to the hostname of your computer. You'll need to keep updating this if your hostname changes. Then restart your docker containers via `docker-compose restart`, otherwise the hostname mappings aren't picked up and you'll hit this error: `OCIError: ORA-12514: TNS:listener does not currently know of service requested in connect descriptor`
+1) Not enough memory/cpu. Unfortunately running the docker container is really heavy. Many devs have found the need to increase the amount of resources available to Docker. You can do this in the preferences menu from the Docker UI. You should try this if running `docker system prune --volumes` and then setting up the container didn't work. Increasing disk space, memory, or CPUs might help. Consult other members of the team for what combinations work for them.
 
 Setting docker preferences: [[images/DockerPreferences.png]]
 
