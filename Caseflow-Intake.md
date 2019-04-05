@@ -100,10 +100,3 @@ _COMING SOON_
 ## Queue for non-VBMS Supplemental Claims and Higher Level Reviews
 _COMING SOON_
 
-## [AMA Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/AMA-Issues)
-- Definitions of request issues, decision issues, etc. and why
-  - Note: link Wisdom Wednesday presentation
-- How to Add Issues
-- Issue validations
-- How to Edit Issues
-
