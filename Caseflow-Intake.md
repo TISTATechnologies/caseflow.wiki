@@ -97,6 +97,9 @@ _COMING SOON_
 ## Synchronizing Decision Reviews with VBMS
 _COMING SOON_
 
+## Caseflow Queue for Supplemental Claims and Higher Level Reviews
+_COMING SOON_
+
 ## [AMA Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/AMA-Issues)
 - Definitions of request issues, decision issues, etc. and why
   - Note: link Wisdom Wednesday presentation
