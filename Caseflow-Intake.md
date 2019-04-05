@@ -97,7 +97,7 @@ _COMING SOON_
 ## Synchronizing Decision Reviews with VBMS
 _COMING SOON_
 
-## Caseflow Queue for Supplemental Claims and Higher Level Reviews
+## Queue for non-VBMS Supplemental Claims and Higher Level Reviews
 _COMING SOON_
 
 ## [AMA Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/AMA-Issues)
