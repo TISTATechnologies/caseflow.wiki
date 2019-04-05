@@ -92,7 +92,10 @@ These operations are complex and must be performed in a very specific order. The
 If the user deems the intake as not able to be completed for any reason, they can cancel the intake by selecting the "Cancel Intake" button at the bottom of the screen. Caseflow records the reason for canceling the intake, and this data can be used to better understand how Caseflow can be improved.
 
 ## Editing Issues
+_COMING SOON_
+
 ## Synchronizing Decision Reviews with VBMS
+_COMING SOON_
 
 ## [AMA Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/AMA-Issues)
 - Definitions of request issues, decision issues, etc. and why
