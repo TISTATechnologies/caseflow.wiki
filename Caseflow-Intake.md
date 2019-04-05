@@ -94,9 +94,16 @@ If the user deems the intake as not able to be completed for any reason, they ca
 ## Editing Issues
 _COMING SOON_
 
-## Synchronizing Decision Reviews with VBMS
-_COMING SOON_
-
 ## Queue for non-VBMS Supplemental Claims and Higher Level Reviews
 _COMING SOON_
 
+## Processing Decisions
+
+### Synchronizing Decision Reviews with VBMS
+_COMING SOON_
+
+### Automatic Creation of Supplemental Claims
+_COMING SOON_
+
+### Board Grant Effectuations
+_COMING SOON_
