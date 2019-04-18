@@ -1,5 +1,3 @@
-# VLJ Support Staff
-
 ## Background
 VLJ Support Staff complete administrative actions assigned to them by attorneys. Administrative actions include things like hearing clarifications, POA clarifications, IHP requests, etc
 
