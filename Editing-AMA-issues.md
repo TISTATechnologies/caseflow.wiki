@@ -44,6 +44,7 @@ After AMA went into effect, we did a light audit of all completed AMA cases. We 
 
 Caseflow can better guide and support attorneys and judges as they log decisions and complete a case. We've addressed abbreviations by adding instructional text that tells attorneys to copy and paste the order from their BVA decision letter. To maintain the integrity of Caseflow metrics, we need to re-visit the designs for adding the same decision to multiple issues so that attorneys don't select issues by mistake. Currently, a multi-step process lives in a singular modal. One path forward could be ditching the modal and presenting each step on separate screens, making it clear that the last step is optional. More investigation and data analysis should be done to understand if this is a widespread usability issue. 
 
+Below is the current modal design, or the mechanism by which attorneys can log their decision on any particular issue on a case:
 ![Current modal design, for reference.](https://user-images.githubusercontent.com/40216950/56981218-4c1a7680-6b4c-11e9-853e-725f6218dea8.png) 
 
 ## More resources
