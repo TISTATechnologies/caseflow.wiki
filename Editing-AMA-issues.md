@@ -4,7 +4,7 @@ Before the Appeals Modernization Act (AMA) went into effect, the Caseflow-Queue 
 ## Purpose
 **Or, why we designed a new interface and process for issues on AMA cases.**
 
-Before AMA went into effect, attorneys and judges (along with other pilot groups of BVA employees) worked legacy cases in Caseflow. Caseflow was/is also backwards compatible with the issues that are listed in VACOLS. Any modifications that were made to issues in VACOLS would result in modifications to the issues listed in Caseflow. While this gave attorneys and judges a great level of flexibility in adding, removing, or changing the wording of issues on appeal, the "VACOLS-way" doesn't allow BVA or Congress to track issues in a meaningful way. Under section ____ of the Appeals Modernization Act, Congress needs to track _________. 
+Before AMA went into effect, attorneys and judges (along with other pilot groups of BVA employees) worked legacy cases in Caseflow. Caseflow was/is also backwards compatible with the issues that are listed in VACOLS. Any modifications that were made to issues in VACOLS would result in modifications to the issues listed in Caseflow. While this gave attorneys and judges a great level of flexibility in adding, removing, or changing the wording of issues on appeal, the "VACOLS-way" doesn't allow BVA or Congress to track issues in any meaningful way. Under [section 5](https://www.congress.gov/115/plaws/publ55/PLAW-115publ55.pdf) of the Appeals Modernization Act, Congress needs to track different appeals processing metrics. Caseflow was designed to support those metrics. 
 
 ## How we got started
 With this section of the law top of mind, we started our work. A few of our main considerations were: 
