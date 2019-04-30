@@ -1,3 +1,12 @@
+## Overview
+Before the Appeals Modernization Act (AMA) went into effect, the Caseflow-Queue team was tasked with researching, designing, and implementing a process for attorneys and judges to log decisions on AMA cases. We started this work in June 2018. We piloted the new AMA issues process with a small group of attorneys and judges in early February 2019. On February 19, 2019, all attorneys and judges who had RAMP or AMA cases assigned to them were using the functionality.
+
+## Why we designed a new interface and process for issues on AMA cases
+Before AMA went into effect, attorneys and judges (along with other pilot groups of BVA employees) worked legacy cases in Caseflow. Caseflow was/is also backwards compatible with the issues that are listed in VACOLS. Any modifications that were made to issues in VACOLS would result in modifications to the issues listed in Caseflow. While this gave attorneys and judges a great level of flexibility in adding, removing, or changing the wording of issues on appeal, the "VACOLS-way" doesn't allow BVA or Congress to track issues in a meaningful way. Under section ____ of the Appeals Modernization Act, Congress needs to track _________. 
+
+With this section of the law top of mind, we started the design process. 
+
+
 Caseflow users across Intake and Queue will need to edit appeal data, especially issues.
 
 We are talking about two separate things here:
