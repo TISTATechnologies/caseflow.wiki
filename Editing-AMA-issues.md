@@ -4,24 +4,27 @@ Before the Appeals Modernization Act (AMA) went into effect, the Caseflow-Queue 
 ## Why we designed a new interface and process for issues on AMA cases
 Before AMA went into effect, attorneys and judges (along with other pilot groups of BVA employees) worked legacy cases in Caseflow. Caseflow was/is also backwards compatible with the issues that are listed in VACOLS. Any modifications that were made to issues in VACOLS would result in modifications to the issues listed in Caseflow. While this gave attorneys and judges a great level of flexibility in adding, removing, or changing the wording of issues on appeal, the "VACOLS-way" doesn't allow BVA or Congress to track issues in a meaningful way. Under section ____ of the Appeals Modernization Act, Congress needs to track _________. 
 
-With this section of the law top of mind, we started the design process. 
+## How we got started
+With this section of the law top of mind, we started our work. A few of our main considerations were: 
+- BVA Decisions that attorneys and judges log in Caseflow need to be connected to a previous VBA claim decision
+- If attorneys want to add an issue to an appeal to better reflect what the Veteran is appealing (also known as "attorney magic), those issues also need to be connected to a previous VBA claim decision
 
+The Caseflow Intake tool is the front door for all decision reviews. We worked closely with the Caseflow-Intake team to understand how Veterans requested a decision review, how their appeal was written on the NOD form, how the Intake staff would accurately select the issues on appeal, and what the case would look like when it finally landed with an attorney. It was important for us to understand the "journey of an issue" from person to person and system to system. 
 
-Caseflow users across Intake and Queue will need to edit appeal data, especially issues.
+## Goals
+Aka, what Caseflow needed to support. 
 
-We are talking about two separate things here:
-1. Correcting mistakes - when the intake user made a mistake inputting data from the AMA NOD
-2. Modifying/adding issues ("attorney magic") - when attorneys change issues regardless of what was on the AMA NOD to better reflect what the Veteran is appealing
-    - Today, attorneys can even add brand new issues in this way
+1. Attorneys and judges need the ability to correct clerical errors. Or, when the Intake user makes a mistake when selecting the issues the Veteran is appealing in the Intake too. 
+2. Attorneys and judges need the flexibility to modify the wording of issues or add new issues ("attorney magic") to an appeal to best reflect what the Veteran is appealing. 
+3. On rarer occurrences, attorneys and judges need to add the same decision to multiple issues on appeal if they feel that the issues warrant one decision rather than separate decisions. 
+4. Require all Caseflow users to link BVA decisions (including additional decision issues) to prior VA decisions so that we can track the journey of an issue from its inception. And, we need to adhere to section 5 reporting requirements.
 
 View definitions, user flows, and four scenarios on this [Mural](https://app.mural.co/t/workqueue2001/m/workqueue2001/1530197104426/ad25f0911c9e16551dbef41615fbd70c96c91f27)
 
 View the progression of research and design in this [Mural room](https://app.mural.co/t/workqueue2001/r/1538145329940).
 
 ## Goals
-- Require all Caseflow users to link issues, even modified issues, to prior VA decisions to ensure there is a connection all the way through
-- To adhere to section 5 reporting requirements
-- Allow attorneys to represent the issues Veterans are appealing, regardless of what the Veteran puts on the NOD
+
 
 ## Scenarios
 1. Correct issues on appeals - "Checkbox":  Post-intake, users (likely VBA and BVA) need to add/remove which request issues to reflect which issues were on the Veteran's NOD.
