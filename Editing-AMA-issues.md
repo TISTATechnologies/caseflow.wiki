@@ -34,7 +34,19 @@ Once our user stories were final, we translated them into separate tickets for t
 1. [Editing/remove decision issues](https://github.com/department-of-veterans-affairs/caseflow/issues/7966)
 1. [Correcting clerical errors from Intake](https://github.com/department-of-veterans-affairs/caseflow/issues/7920)
 
-Resources
+## Current status
+We finished our initial design and development work. After attorneys had been using the functionality for a month, we set up three observation and feedback sessions to understand how the process was going for them and what could be improved. To view insights and next steps from those follow-up sessions, search "AMA Issues Feedback Sessions" in Mural.
+
+## Potential risks
+After AMA went into effect, we did a light audit of all completed AMA cases. We compared the BVA decision letter with what the attorney/judge logged in Caseflow to understand how they were using the functionality we built and designed. We noticed a few things: 
+1. Some attorneys/judges were using abbreviations in decision issues in Caseflow (ex: SC for RN is denied), which is only understandable by BVA attorneys. 
+1. Some attorneys mistakenly added the same decision to multiple issues when they didn't intend to. During our follow up sessions, the three attorneys we met with couldn't explain what this feature did, so it's likely that the use case for it isn't understood. 
+
+Caseflow can better guide and support attorneys and judges as they log decisions and complete a case. We've addressed abbreviations by adding instructional text that tells attorneys to copy and paste the order from their BVA decision letter. To maintain the integrity of Caseflow metrics, we need to re-visit the designs for adding the same decision to multiple issues so that attorneys don't select issues by mistake. Currently, a multi-step process lives in a singular modal. One path forward could be ditching the modal and presenting each step on separate screens, making it clear that the last step is optional. More investigation and data analysis should be done to understand if this is a widespread usability issue. 
+
+Current modal design, for reference: 
+
+## More resources
 
 To learn more about definitions, different user flows, scenarios we outlined when we first started this work in June, see this [Mural](https://app.mural.co/t/workqueue2001/m/workqueue2001/1530197104426/ad25f0911c9e16551dbef41615fbd70c96c91f27)
 
