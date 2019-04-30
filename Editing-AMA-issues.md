@@ -14,30 +14,26 @@ With this section of the law top of mind, we started our work. A few of our main
 The Caseflow Intake tool is the front door for all decision reviews. We worked closely with the Caseflow-Intake team to understand how Veterans requested a decision review, how their appeal was written on the NOD form, how the Intake staff would accurately select the issues on appeal, and what the case would look like when it finally landed with an attorney. It was important for us to understand the "journey of an issue" from person to person and system to system. 
 
 ## Goals
-Aka, what Caseflow needed to support. 
+**Or, what Caseflow needed to support.**
 
 1. Attorneys and judges need the ability to correct clerical errors. Or, when the Intake user makes a mistake when selecting the issues the Veteran is appealing in the Intake too. 
 2. Attorneys and judges need the flexibility to modify the wording of issues or add new issues ("attorney magic") to an appeal to best reflect what the Veteran is appealing. 
 3. On rarer occurrences, attorneys and judges need to add the same decision to multiple issues on appeal if they feel that the issues warrant one decision rather than separate decisions. 
 4. Require all Caseflow users to link BVA decisions (including additional decision issues) to prior VA decisions so that we can track the journey of an issue from its inception. And, we need to adhere to section 5 reporting requirements.
+5. If an Intake user doesn't understand what the Veteran is appealing, they can mark it as an "unknown issue" for an attorney or judge to review. Attorneys and judges needs the ability to select the correct issue on appeal when unknown issues are present. 
 
-View definitions, user flows, and four scenarios on this [Mural](https://app.mural.co/t/workqueue2001/m/workqueue2001/1530197104426/ad25f0911c9e16551dbef41615fbd70c96c91f27)
-
-View the progression of research and design in this [Mural room](https://app.mural.co/t/workqueue2001/r/1538145329940).
-
-## Goals
-
-
-## Scenarios
-1. Correct issues on appeals - "Checkbox":  Post-intake, users (likely VBA and BVA) need to add/remove which request issues to reflect which issues were on the Veteran's NOD.
-2. Edit unknowns - "Unknown": Post-intake, users (likely VBA and BVA) can correct/add detail to a non-rated request issue that was categorized as "unknown".
-3. Attorney magic - "Add": Post-intake, an attorney can add a decision issue to better reflect what the Veteran is appealing (while maintaining a link to a request issue).
-
-## Design + development ownership
-- Intake team is designing and developing scenarios about correcting request issues
-- Queue team is designing and developing attorney magic
+## Who was involved
+- The Intake team designed and developed functionality for correcting the issues on appeal
+- The Queue team designed and developed the UI that attorneys and judges see when viewing issues on the Case Details page and adding decision issues to a case. 
 
 ## User Stories
+This is the epic ticket for this work (where we developed user stories and discussed thew work).
+Once our user stories were final, we translated them into separate tickets for the engineering team: 
+1. Viewing issues in Case Details
+1. Adding decision issues to a case
+1. Adding the same decision to more than one request issue
+1. Editing decision issues
+1. Correcting clerical errors from Intake
 
 *Viewing Issues in Case Details: Attorneys (and all other BVA users)* 
 - https://github.com/department-of-veterans-affairs/caseflow/issues/7957 - As an attorney, I want to see a veteran's request issues in Case Details as they are displayed in Caseflow intake so that I can understand what the veteran is appealing. - 
@@ -89,3 +85,9 @@ Note: Depending on how the designs evolve, attorneys may not need to manually co
 *Correcting Clerical Errors* 
 - https://github.com/department-of-veterans-affairs/caseflow/issues/7920 - When attorneys are viewing issues in Case details and they recognize that issues listed are not what the Veteran listed on the NOD, they need to fix those mistakes from the Case details page. They need the ability to fix clerical mistakes made by Intake so that I can accurately reflect what the veteran is appealing. (uses the flow already developed by the Intake team)
 - As an attorney, I need the ability to select the correct request issues if Intake could not determine which issues to select. 
+
+Resources
+
+To learn more about definitions, different user flows, scenarios we outlined when we first started this work in June, see this [Mural](https://app.mural.co/t/workqueue2001/m/workqueue2001/1530197104426/ad25f0911c9e16551dbef41615fbd70c96c91f27)
+
+To view the progression of our research, usability testing synthesis, and design, see this [Mural room](https://app.mural.co/t/workqueue2001/r/1538145329940).
