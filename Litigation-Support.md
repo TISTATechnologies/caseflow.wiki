@@ -24,3 +24,4 @@ Some of the Lit Support team members that we spoke with in 2017 have moved on to
 - Caseflow Queue team: Sneha, Eric, Allyce (Design); Marvo and Lauren (Product), Anya, Fareez, and Moncef (Engineering)
 
 ## User stories
+Our users stories shift and evolve as we understand what our MVP is. For the latest user stories and phases of work, see [#8547](https://github.com/department-of-veterans-affairs/caseflow/issues/8547).
