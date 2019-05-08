@@ -37,6 +37,10 @@ Once our user stories were final, we translated them into separate tickets for t
 ## Current status
 We finished our initial design and development work. After attorneys had been using the functionality for a month, we set up three observation and feedback sessions to understand how the process was going for them and what could be improved. To view insights and next steps from those follow-up sessions, search "AMA Issues Feedback Sessions" in Mural.
 
+As an immediate follow up from this session, we updated the UI that attorneys/judges use to add or edit decision issues. Our goal was to quickly address usability concerns. See #9561 for our latest recommendation. 
+
+We are also working on displaying how withdrawn, removed, or stayed issues are displayed on AMA cases in Caseflow. #8936 contains discussion and latest design proposals. The collective list of issue dispositions we need to accommodate for decision issues are: Allowed, denied, remanded, vacated. For request issues, we need to accommodate the following states: Stayed, withdrawn, dismissed (matter of law), dismissed (death).
+
 ## Potential risks
 After AMA went into effect, we did a light audit of all completed AMA cases. We compared the BVA decision letter with what the attorney/judge logged in Caseflow to understand how they were using the functionality we built and designed. We noticed a few things: 
 1. Some attorneys/judges were using abbreviations in decision issues in Caseflow (ex: SC for RN is denied), which is only understandable by BVA attorneys. 
