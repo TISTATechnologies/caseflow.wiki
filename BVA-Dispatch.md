@@ -74,3 +74,4 @@ While contested claims are rare, Caseflow will eventually support them. BVA Disp
 
 If you're curious about what the IDT looks like for legacy appeals (note: the AMA IDT has different prompts), check out this [InVision prototype](https://va-gov.invisionapp.com/share/7YNN0AOPE5C#/315620229_IDT_-_Decision_Letter).
 
+This [Mural](https://app.mural.co/t/workqueue2001/m/workqueue2001/1533058069435/a1c4f35005d5603493f9a102f761dd1bd7284aa2) shows what VACOLS outcoding for BVA decisions looks like.
