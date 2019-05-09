@@ -69,3 +69,8 @@ BVA Dispatchers (and others at BVA) are mailing letters to the Veteran's rep usi
 BVA Dispatchers need a reliable, up-to-date list of congresspeople and addresses so that decision letters aren't returned to BVA. Caseflow can consider using an API for this information rather than maintaining a list that changes every few years. We should monitor the amount of returned congressional mail to ensure that our list is reliable. 
 
 While contested claims are rare, Caseflow will eventually support them. BVA Dispatchers need this information so that they can mail copies of the decision letter to contested claimants and their rep(s). When we add contested claimant and congressional data fields to Caseflow, BVA Dispatch needs to be alerted so that they can update their SOPs for their department and prepare for this process change. Paul should also be alerted so that the IDT will automatically generate these letters like it does for legacy appeals.
+
+## Other resources
+
+If you're curious about what the IDT looks like for legacy appeals (note: the AMA IDT has different prompts), check out this [InVision prototype](https://va-gov.invisionapp.com/share/7YNN0AOPE5C#/315620229_IDT_-_Decision_Letter)
+
