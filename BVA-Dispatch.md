@@ -12,7 +12,7 @@ Note on terminology: the term BVA Dispatch is often confused with the "Dispatch"
 
 We started this work in June 2018 so that we could support the BVA Dispatch process for AMA cases before the law went into effect. We also wanted to pilot Caseflow with the BVA Dispatch team. While we could've simply integrated Caseflow and the IDT to support RAMP/AMA decisions, we wanted to more deeply understand their workflow, inefficiencies, and pain points they currently experience and how Caseflow could address them.
 
-[note about future of branch]
+We've also heard the sentiment: "This branch shouldn't exist." Rather than having GS-12s mail decision letters and stuff envelopes, the former branch chief challenged the existence of the department and thought that employees could do more challenging work. Options to reimagine this department could include hiring a contract company to mail decision letters or allowing judges and attorneys to handle name and address updates rather than having to send the case to VLJ Support staff (or rely on BVA Dispatch) to catch corrections. We wanted to understand if this could be possible. 
 
 ## How we got started
 
