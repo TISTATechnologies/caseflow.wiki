@@ -12,6 +12,8 @@ Note on terminology: the term BVA Dispatch is often confused with the "Dispatch"
 
 We started this work in June 2018 so that we could support the BVA Dispatch process for AMA cases before the law went into effect. We also wanted to pilot Caseflow with the BVA Dispatch team. While we could've simply integrated Caseflow and the IDT to support RAMP/AMA decisions, we wanted to more deeply understand their workflow, inefficiencies, and pain points they currently experience and how Caseflow could address them.
 
+[note about future of branch]
+
 ## How we got started
 
 1. We created a [research brief](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/Research%20Brief.md) to outline our discovery goals. 
