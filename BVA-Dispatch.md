@@ -28,7 +28,7 @@ We've also heard the sentiment: "This branch shouldn't exist." Rather than havin
 1. We created some "How Might We" statements and brainstormed around how we could address them. This allowed us to be aspirational and define our ideal state vision.
 1. After our brainstorming session, we created an ideal state flow and "extra ideal" state flow. Since we couldn't do everything in our inital phase, we aligned around an MVP scope of work that we would pilot in October. To see these flows, search "Ideal State Flows - BVA Dispatch" in Mural. 
 1. We created user stories for our MVP scope. See #5590 for user stories.
-1. We created a prototype and conducted usability testing with the BVA Dispatch team. The sessions were guided by a [usability testing script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/Usability%20Testing/Testing%20Protocol.md). 
+1. We created a [prototype](https://va-gov.invisionapp.com/d/main#/projects/prototypes/15360184) and conducted usability testing with the BVA Dispatch team. The sessions were guided by a [usability testing script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/Usability%20Testing/Testing%20Protocol.md). 
 1. We piloted the functionality with two BVA Dispatchers. We shared [this deck](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/Training/BVA%20Dispatch%20-%20Pilot%20Training.pdf) with them when we did training. 
 
 ## Goals
