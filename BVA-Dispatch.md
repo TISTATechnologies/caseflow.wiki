@@ -72,5 +72,5 @@ While contested claims are rare, Caseflow will eventually support them. BVA Disp
 
 ## Other resources
 
-If you're curious about what the IDT looks like for legacy appeals (note: the AMA IDT has different prompts), check out this [InVision prototype](https://va-gov.invisionapp.com/share/7YNN0AOPE5C#/315620229_IDT_-_Decision_Letter)
+If you're curious about what the IDT looks like for legacy appeals (note: the AMA IDT has different prompts), check out this [InVision prototype](https://va-gov.invisionapp.com/share/7YNN0AOPE5C#/315620229_IDT_-_Decision_Letter).
 
