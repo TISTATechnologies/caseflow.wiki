@@ -16,7 +16,7 @@ We started this work in June 2018 so that we could support the BVA Dispatch proc
 
 ## How we got started
 
-1. We created a [research brief](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Research%20Brief.md) to outline our discovery goals. 
+1. We created a [research brief](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/Discovery/Research%20Brief.md) to outline our discovery goals. 
 1. We talked to judges, attorneys, the reporting team (Maria Braswell), and the BVA Dispatch team to understand the journey of a decision letter from person to person. Below are our research scripts: 
   - [Attorney research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Interview%20Questions-Attorneys.md)
   - [Judge research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Interview%20Questions-Judge.md)
