@@ -16,20 +16,20 @@ We started this work in June 2018 so that we could support the BVA Dispatch proc
 
 ## How we got started
 
-1. We created a [research brief](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/Research%20Brief.md) to outline our discovery goals. 
+1. We created a [research brief](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Research%20Brief.md) to outline our discovery goals. 
 1. We talked to judges, attorneys, the reporting team (Maria Braswell), and the BVA Dispatch team to understand the journey of a decision letter from person to person. Below are our research scripts: 
-  - [Attorney research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/Interview%20Questions-Attorneys.md)
-  - [Judge research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/Interview%20Questions-Judge.md)
-  - [BVA Dispatch research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/Interview%20Questions-Dispatch.md)
-  - [Reporting research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/Interview%20Questions-Reporting.md)
+  - [Attorney research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Interview%20Questions-Attorneys.md)
+  - [Judge research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Interview%20Questions-Judge.md)
+  - [BVA Dispatch research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Interview%20Questions-Dispatch.md)
+  - [Reporting research script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Discovery/Interview%20Questions-Reporting.md)
 1. We documented current state workflows for the BVA Dispatch team; specifically, for their legacy process (before they had the IDT), for their "new" process (using the IDT with VACOLS), and for handling returned mail. To see these workflows, go to the BVA Dispatch Room in Mural and/or search "BVA Dispatch Current State Workflows". 
 1. We also created an Actor Map to document the structure of the team and the way they work. To see this, search "BVA Dispatch Team - Actor Map" in Mural. 
 1. We synthesized our research. To see insights and observations, search "BVA Dispatch Research Synthesis" in Mural. 
 1. We created some "How Might We" statements and brainstormed around how we could address them. This allowed us to be aspirational and define our ideal state vision.
 1. After our brainstorming session, we created an ideal state flow and "extra ideal" state flow. Since we couldn't do everything in our inital phase, we aligned around an MVP scope of work that we would pilot in October. To see these flows, search "Ideal State Flows - BVA Dispatch" in Mural. 
 1. We created user stories for our MVP scope. See #5590 for user stories.
-1. We created a prototype and conducted usability testing with the BVA Dispatch team. The sessions were guided by a [usability testing script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/Usability%20Testing/Testing%20Protocol.md). 
-1. We piloted the functionality with two BVA Dispatchers. We shared [this deck](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Projects/Caseflow%20Queue/Research/BVA-Dispatch/BVA%20Dispatch%20-%20Pilot%20Training.pdf) with them when we did training. 
+1. We created a prototype and conducted usability testing with the BVA Dispatch team. The sessions were guided by a [usability testing script](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Usability%20Testing/Testing%20Protocol.md). 
+1. We piloted the functionality with two BVA Dispatchers. We shared [this deck](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/BVA%20Dispatch/BVA-Dispatch/Training/BVA%20Dispatch%20-%20Pilot%20Training.pdf) with them when we did training. 
 
 ## Goals
 
