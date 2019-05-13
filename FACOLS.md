@@ -2,27 +2,24 @@ Our [README](https://github.com/department-of-veterans-affairs/caseflow#start-yo
 
 FACOLS is our fake version of VACOLS which we use for local development and testing. We built it to run our test and development code in an environment as close to production as possible.
 
-As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the VACOLS schema. To build FACOLS we build a Docker image on top of the Oracle provided [DB image](https://hub.docker.com/_/oracle-database-enterprise-edition). Our [Dockerfile](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile) adds the sql files dumped by the above script. This is a snapshot of VACOLS's schema from 2017, but we don't expect many changes to it, and we haven't needed to update it yet. We also copy over a script we created called [`/home/oracle/setup/dockerInitWithSchema.sh`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/dockerInitWithSchema.sh). This script is mostly from the Oracle Docker image, with a few modifications so that at runtime we'll run our own scripts to setup the DB schema.
+As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the VACOLS schema. To build FACOLS we created our own Oracle image based on the information from [here] https://github.com/oracle/docker-images/tree/master/OracleDatabase/SingleInstance. We modified provided [Dockerfile](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile) to include our own set of scripts and schema. 
 
 # Running the image
 
 We have an automated script that you can run with `rake local:build` that runs commands to bring up your development and test environment. To destroy it all you can run `rake local:destroy`.
 
-To just setup the VACOLS containers you can do the following.
-
-```
-rake local:vacols:setup
-```
-
-To bring up the test container run:
-
-```
-RAILS_ENV=test rake local:vacols:setup
-```
-
 This starts up the container, and applies the schema files. When it says it's ready, you should be able to connect and use it.
 
-To seed data, run `rake local:vacols:seed`.
+You can also download the FACOLS image instead if building it. Follow these steps:
+
+Note: in this example, the latest image is `facols:20190508`. To find the latest image name, check [circleci config] https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml#L25
+
+1. Get MFA
+2. `eval $(aws ecr get-login --no-include-email --region us-gov-west-1)`
+3. `docker login`
+4. `docker pull 008577686731.dkr.ecr.us-gov-west-1.amazonaws.com/facols:20190508`
+5. `docker tag 008577686731.dkr.ecr.us-gov-west-1.amazonaws.com/facols:20190508 vacols_db:latest`
+6. `docker-compose up -d`
 
 # Development data pipeline
 
@@ -30,7 +27,7 @@ In order to develop against real data we created a data pipeline to pull data fr
 
 # Circle CI
 
-We use Circle CI to run all of our tests before devs can merge their changes. To enable Oracle on Circle, we publish our built image to ECR. This can be done with the [following script](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/build_and_push.sh). Our [Circle CI configuration file](https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml) then specifies this container to pull in and run against. The `dockerInitWithSchema.sh` script specified in the `CMD` of the Dockerfile will run and setup the schema. The Circle CI config file also runs `rake local:vacols:wait_for_connection` in the main container, which pings FACOLS until it gets a response. This indicates the container is ready to run tests.
+We use Circle CI to run all of our tests before devs can merge their changes. To enable Oracle on Circle, we publish our built image to ECR. This can be done with the [following script](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/build_push.sh). Our [Circle CI configuration file](https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml) then specifies this container to pull in and run against. The Circle CI config file also runs `rake local:vacols:wait_for_connection` in the main container, which pings FACOLS until it gets a response. This indicates the container is ready to run tests.
 
 # Crashes
 
@@ -40,14 +37,12 @@ Our Docker setup can be unstable on some machines. This can result in crashes. Y
 
 We've encountered a few types of problems with the FACOLS setup.
 
-1) Something gets corrupted. This is the most common case. To solve this problem run `docker system prune --volumes`. This nukes your Docker setup so you can start over. Beware, if you use Docker for other projects, this will remove those volumes as well. If you need to keep some around, you might need to be more precise in what volumes and images you remove. Docker keeps all persisted information in volumes. These volumes are defined in our docker-compose file. If your setup is corrupted and you don't remove the volumes using `docker system prune --volumes` or individually with `docker volume rm <volume_name>` then restarting the container will not help as the volume will be the same.
-1) Running rake local:vacols:setup logs out: 
-    ```
-    [36mVACOLS_DB-development     |[0m tail: cannot open '/u01/app/oracle/diag/rdbms/bvap/BVAP/trace/alert_BVAP.log' for reading: No such file or directory
-    [36mVACOLS_DB-development     |[0m tail: no files remaining
-    [36mVACOLS_DB-development exited with code 1
-    ```
-    Try running docker-compose down --rmi all -v --remove-orphans and then running the setup again.
-1) `OCIError: ORA-24454: client host name is not set`. The fix is to edit your `/etc/hosts` file and alias `127.0.0.1` to the hostname of your computer. You'll need to keep updating this if your hostname changes. Then restart your docker containers via `docker-compose restart`, otherwise the hostname mappings aren't picked up and you'll hit this error: `OCIError: ORA-12514: TNS:listener does not currently know of service requested in connect descriptor`
-1) Not enough memory/cpu. Unfortunately running the docker container is really heavy. Many devs have found the need to increase the amount of resources available to Docker. You can do this in the preferences menu from the Docker UI. You should try this if running `docker system prune --volumes` and then setting up the container didn't work. Increasing disk space, memory, or CPUs might help. Consult other members of the team for what combinations work for them.
-    [[images/DockerSettings.png]]
+1) Something gets corrupted. This is the most common case. To solve this problem run `docker system prune`. This nukes your Docker setup so you can start over.
+
+1) Not enough memory/cpu. Unfortunately running the docker container is really heavy. Many devs have found the need to increase the amount of resources available to Docker. You can do this in the preferences menu from the Docker UI. You should try this if running `docker system prune` and then setting up the container didn't work. Increasing disk space, memory, or CPUs might help. We recommend the following settings:
+```
+Disk image size: 96.0 GB
+CPUs: 4
+Memory: 4.0 GiB
+Swap: 1.0 GiB
+```
