@@ -12,7 +12,7 @@ This starts up the container, and applies the schema files. When it says it's re
 
 You can also download the FACOLS image instead if building it. Follow these steps:
 
-Note: in this example, the latest image is `facols:20190508`. To find the latest image name, check [circleci config] (https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml#L25)
+Note: in this example, the latest image is `facols:20190508`. To find the latest image name, check our [circleci config](https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml#L25)
 
 1. Get MFA
 2. `eval $(aws ecr get-login --no-include-email --region us-gov-west-1)`
