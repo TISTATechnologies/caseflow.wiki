@@ -14,7 +14,7 @@ You can also download the FACOLS image instead if building it. Follow these step
 
 Note: in this example, the latest image is `facols:20190508`. To find the latest image name, check our [circleci config](https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml#L25)
 
-1. Get MFA
+1. Follow the instructions [here](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/README.md#getting-a-session-from-the-aws-cli) to get MFA 
 2. `eval $(aws ecr get-login --no-include-email --region us-gov-west-1)`
 3. `docker login`
 4. `docker pull 008577686731.dkr.ecr.us-gov-west-1.amazonaws.com/facols:20190508`
