@@ -2,7 +2,7 @@ Our [README](https://github.com/department-of-veterans-affairs/caseflow#start-yo
 
 FACOLS is our fake version of VACOLS which we use for local development and testing. We built it to run our test and development code in an environment as close to production as possible.
 
-As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the VACOLS schema. To build FACOLS we created our own Oracle image based on the information from [here] https://github.com/oracle/docker-images/tree/master/OracleDatabase/SingleInstance. We modified provided [Dockerfile](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile) to include our own set of scripts and schema. 
+As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the VACOLS schema. To build FACOLS we created our own Oracle image based on the information from [] (https://github.com/oracle/docker-images/tree/master/OracleDatabase/SingleInstance). We modified provided Dockerfile to include our own set of scripts and schema. Our Dockerfile is located [here](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile).
 
 # Running the image
 
@@ -12,7 +12,7 @@ This starts up the container, and applies the schema files. When it says it's re
 
 You can also download the FACOLS image instead if building it. Follow these steps:
 
-Note: in this example, the latest image is `facols:20190508`. To find the latest image name, check [circleci config] https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml#L25
+Note: in this example, the latest image is `facols:20190508`. To find the latest image name, check [circleci config] (https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml#L25)
 
 1. Get MFA
 2. `eval $(aws ecr get-login --no-include-email --region us-gov-west-1)`
