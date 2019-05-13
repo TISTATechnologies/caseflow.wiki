@@ -2,7 +2,7 @@ Our [README](https://github.com/department-of-veterans-affairs/caseflow#start-yo
 
 FACOLS is our fake version of VACOLS which we use for local development and testing. We built it to run our test and development code in an environment as close to production as possible.
 
-As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the VACOLS schema. To build FACOLS we created our own Oracle image based on the information from [here] (https://github.com/oracle/docker-images/tree/master/OracleDatabase/SingleInstance). We modified provided Dockerfile to include our own set of scripts and schema. Our Dockerfile is located [here](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile).
+As part of our DMS backup of VACOLS, we have the following [script](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/utility-roles/vacols-schema-update/files/get_vacols_schema_ddl.sql) which dumps the VACOLS schema. To build FACOLS we created our own Oracle image based on the information from [here](https://github.com/oracle/docker-images/tree/master/OracleDatabase/SingleInstance). We modified provided Dockerfile to include our own set of scripts and schema. Our Dockerfile is located [here](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/Dockerfile).
 
 # Running the image
 
