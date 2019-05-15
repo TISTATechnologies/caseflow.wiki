@@ -6,7 +6,7 @@ It also contains the many of the triggered data flows between different VA syste
 ## Why Caseflow Intake?
 ### 1. To collect comprehensive data for AMA decision reviews.
 
-VACOLS is the system of record for the legacy appeals process. Architecturally, the VACOLS database exists on an island. There is no digital connection to the VBA corporate database, and any data points shared between the two databases are synchronized manually, often incorrectly (see #2).
+VACOLS is the system of record for the legacy appeals process. Architecturally, the VACOLS database exists on an island. It does not integrate to the VBA corporate database, and any data points shared between the two databases are synchronized manually, often incorrectly (see #2).
 
 The parallel, issue-oriented nature of AMA decision reviews is far more complex than the serial legacy appeals process. There are also a number of complex metrics that are congressionally mandated to be reported on.
 
