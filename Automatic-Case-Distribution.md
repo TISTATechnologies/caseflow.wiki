@@ -107,3 +107,4 @@ When a judge requests the distribution, we distribute cases according to the fol
 # Further reading
 
 [Presentation with cute robots describing how Automatic Case Distribution works](https://github.com/department-of-veterans-affairs/caseflow/files/2971837/2018-11-14.Automatic.Case.Distribution.UPDATED.pdf)
+[Jupyter Notebooks](https://github.com/department-of-veterans-affairs/docketeer)
