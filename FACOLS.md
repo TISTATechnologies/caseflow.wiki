@@ -21,6 +21,7 @@ Note: in this example, the latest image is `facols:20190508`. To find the latest
 4. `docker pull 008577686731.dkr.ecr.us-gov-west-1.amazonaws.com/facols:20190508`
 5. `docker tag 008577686731.dkr.ecr.us-gov-west-1.amazonaws.com/facols:20190508 vacols_db:latest`
 6. `docker-compose up -d`
+7. Seed FACOLS: `bundle exec rake local:vacols:seed`
 
 # Development data pipeline
 
