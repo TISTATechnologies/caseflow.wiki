@@ -20,11 +20,16 @@ There is no differentiation between the various reasons for prioritizing cases. 
 
 ## Genpop
 
-Before AMA, if a judge held a hearing with the appellant, that same judge would be required to write the decision on the appeal. We would say that this appeal is "tied to the judge." A Veteran could waive this right, enabling their appeal to go to any judge. They would be asked to do this if the judge retired, for example. At this point, their case would be deemed "genpop" — eligible to go to any judge. All cases without a hearing are automatically genpop.
+Before AMA, if a judge held a hearing with the appellant, that same judge would be required to write the decision on the appeal. We would say that this appeal is "tied to the judge." A Veteran could waive this right, enabling their appeal to go to any judge. They would be asked to do this if the judge retired, for example. At this point, their case would be deemed "genpop" — eligible to go to any judge.
 
 Under AMA, this is no longer a requirement under law. However, it is still preferable for an appeal to go to the same judge who heard the hearing, provided they are still active at the Board.
 
 An additional caveat, AOD appeals that are remanded by CAVC are tied to the same judge as wrote the original decision.
+
+In the app, appeals that meet either one of these conditions are considered genpop:
+- All appeals without a hearing
+- All appeals with hearings, but none that are held (`disposition == "held"`)
+- All appeals whose most recently held hearing is not tied to any active judge. A judge is considered active if they have logged in within the past 60 days. The hearing date is obtained by joining on the `HearingDay` table's `scheduled_for` field.
 
 ## Batch size
 
