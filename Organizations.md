@@ -16,3 +16,6 @@ Organizations are how Caseflow groups members of various BVA (and beyond!) teams
 * Click the "+ Add Judge Team" button beside the "Judge teams" heading. A modal will appear.
 * Search for the name of the judge you would like to create the judge team for, click on their name, and click "Submit".
 * Their name should appear as a row at the bottom of the list of "Judge teams".
+
+### How do I create a specific Board team organization?
+In order to create an organization that maps directly to a specific Board team and can be addressed in the application code by calling `MyNewTeam.singleton`, you will need to create a new class for that team [in the models/organizations/ directory](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/organizations) following the pattern laid out by other organizations there.
