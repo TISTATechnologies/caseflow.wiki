@@ -13,6 +13,7 @@ It contains the following high level features:
 - [Task tree]: Allowing users to assign tasks to teams and individuals at the Board
 - [Editing AMA issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Editing-AMA-issues)
 - [Automatic case distribution](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution)
+- [Organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations)
 
 ## User groups
 - [VSOs](https://github.com/department-of-veterans-affairs/caseflow/wiki/VSOs)
