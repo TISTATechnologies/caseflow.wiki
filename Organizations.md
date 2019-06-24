@@ -1,0 +1,15 @@
+### How do I add somebody to an existing organization?
+![image](https://user-images.githubusercontent.com/32683958/60031152-2dc78780-9672-11e9-8ed5-2b37b50fb1cf.png)
+* Visit `/organizations/{TEAM URL}/users` (or click the "{TEAM NAME} team management" link the dropdown that appears after you click your CSS ID in the top-right of each page).
+    * You must be an admin of the selected organization or have the "System Admin" Caseflow function granted [in order to visit this page](https://github.com/department-of-veterans-affairs/caseflow/blob/87b42892191995bc72dba75bc38f1f89c3f9d291/app/controllers/organizations/users_controller.rb#L48).
+* Search for the person you would like to add to the team in the "Select user to add" dropdown bar and click their name.
+    * The you would like to add to the team must have already logged in to Caseflow in order to be selectable in this list.
+* Their name should appear as an item in the list of names below the "{TEAM NAME} team" heading.
+
+### How do I create a new Judge Team?
+![image](https://user-images.githubusercontent.com/32683958/60032005-b7c42000-9673-11e9-84b4-32ff61f06420.png)
+* Visit `/team_management` (or click the "Caseflow team management" link the dropdown that appears after you click your CSS ID in the top-right of each page).
+    * You must be a member of the `Bva` organization in Caseflow [in order to visit this page](https://github.com/department-of-veterans-affairs/caseflow/blob/87b42892191995bc72dba75bc38f1f89c3f9d291/app/controllers/team_management_controller.rb#L66).
+* Click the "+ Add Judge Team" button beside the "Judge teams" heading. A modal will appear.
+* Search for the name of the judge you would like to create the judge team for, click on their name, and click "Submit".
+* Their name should appear as a row at the bottom of the list of "Judge teams".
