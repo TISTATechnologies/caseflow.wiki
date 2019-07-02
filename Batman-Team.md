@@ -7,7 +7,7 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 * Take a look at [VACOLS database tables](https://github.com/department-of-veterans-affairs/appeals-pm/blob/master/VA%20Tech%20System%20Documentation/VACOLS/VACOLS%20Database%20Tables.csv)
 * If this question cannot be answered by the Caseflow team, create a Github issue in `dsva-vacols` [repo](https://github.com/department-of-veterans-affairs/dsva-vacols/issues)
 
-#### If I receive a support issue related to a Dispatch stuck claim.
+#### If I receive a support issue regarding Dispatch claim being "stuck".
 1. Look for a Sentry error in `#appeals-dispatch` channel1
 1. If the error is related to `AASM::InvalidTransition`, that means the state transition is invalid.
 1. Find the associated dispatch task in the `dispatch_tasks` table.
