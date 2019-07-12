@@ -1,6 +1,9 @@
 # About Queue
 Caseflow Queue is a workflow management tool that will allow BVA employees process legacy and AMA appeals at the Board. 
 
+## Queue History
+[Queue History and key decision-making points (WIP)](https://github.com/department-of-veterans-affairs/caseflow/wiki/Queue-history-&-key-decision-making-points)
+
 To do:
 - Backwards compatibility with VACOLS
 
