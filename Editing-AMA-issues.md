@@ -1,6 +1,9 @@
 ## Overview
 Before the Appeals Modernization Act (AMA) went into effect, the Caseflow-Queue team was tasked with researching, designing, and implementing a process for attorneys and judges to log decisions on AMA cases. We started this work in June 2018. We piloted the new AMA issues process with a small group of attorneys and judges in early February 2019. On February 19, 2019, all attorneys and judges who had RAMP or AMA cases assigned to them were using the functionality.
 
+## Resource
+In depth [presentation](https://github.com/department-of-veterans-affairs/appeals-design-research/blob/master/Project%20Folders/Caseflow%20Projects/Intake/AMA%20ISSUES.pdf) about issues and how AMA affects them.
+
 ## Purpose
 **Or, why we designed a new interface and process for issues on AMA cases.**
 
