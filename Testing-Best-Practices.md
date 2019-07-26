@@ -20,7 +20,7 @@ end
 ```
 - If a test needs both Postgres and VACOLS, add `require "support/vacols_database_cleaner"` at the top of the file (below the frozen string comment). Additionally, tag each test that needs the DB with the `:vacols` tag.
 - Avoid VACOLS if you can because it makes tests very slow. I noticed that the only reason many tests need VACOLS is to create the `staff` factory.
-- If you're not sure if a test writes to the DB, run `rm log/test.log`, then run the test, then look for any `INSERT` statements in `test.log`.
+- If you're not sure if a test writes to the DB, or to which DB, run `rm log/test.log`, then run the test, then look for any `INSERT` statements in `test.log`.
  
 ## Factories
 - Default factories should only contain the minimum amount of attributes required. Create new factories for different scenarios. If some attribute or association doesn't apply globally, don't set it on the default factory. 
