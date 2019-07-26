@@ -43,4 +43,4 @@ factory :legacy_task do
   association :appeal, factory: :legacy_appeal
 end
 ```
-
+The problem with using `create` for associations in factories is it prevents the parent factory from being stubbed. For example, if we don't need to use the DB, we can use `build_stubbed(:task)`, but if the `task` factory defines the `appeal` association by creating a new appeal, calling `build_stubbed(:task)` will write to the DB. We can get around that by specifying a stubbed appeal: `build_stubbed(:task, appeal: build_stubbed(:appeal)` but that is more verbose than necessary. The default should be to easily allow stubbing factories along with their associations.
