@@ -41,5 +41,6 @@ or if you want a different class and attributes for the association:
 ```ruby
 factory :legacy_task do
   association :appeal, factory: :legacy_appeal
+end
 ```
 
