@@ -19,7 +19,10 @@ RSpec.describe SomeController, :postgres, type: :controller do
 end
 ```
 - If a test needs both Postgres and VACOLS, add `require "support/vacols_database_cleaner"` at the top of the file (below the frozen string comment). Additionally, tag each test that needs the DB with the `:vacols` tag.
-- Avoid VACOLS if you can because it makes tests very slow. I noticed that the only reason many tests need VACOLS is to create the `staff` factory.
+- Avoid VACOLS if you can because it makes tests slower. Currently, we have several tests where the only need for VACOLS is to create the `staff` factory. If possible, prefer to stub out the logic you need. For example, if the only reason the staff is needed is to check a user's `vacols_roles`, you can stub that out by doing something like this: 
+```ruby
+allow(UserRepository).to receive(:user_info_from_vacols).with(user.css_id).and_return(roles: ["attorney"])
+```
 - If you're not sure if a test writes to the DB, or to which DB, run `rm log/test.log`, then run the test, then look for any `INSERT` statements in `test.log`.
  
 ## Factories
