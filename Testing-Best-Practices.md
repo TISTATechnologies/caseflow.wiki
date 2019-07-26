@@ -1,0 +1,45 @@
+## High level guidelines
+- Keep tests fast. 
+- Don't use the DB if you don't have to. 
+- Prefer the FactoryBot `build_stubbed` method.
+- Don't write a feature spec if you're not testing user-facing changes
+
+## Caseflow conventions
+### Tests that write to the DB
+- If a test only needs Postgres, add `require "support/database_cleaner"` at the top of the file (below the frozen string comment). Additionally, tag each test that needs Postgres with the `:postgres` tag. For example, if all the tests in a file write to the DB, add the tag like so:
+```ruby
+RSpec.describe SomeController, :postgres do
+...
+end
+```
+If the spec type is specified, put the tag before the type hash:
+```ruby
+RSpec.describe SomeController, :postgres, type: :controller do
+...
+end
+```
+- If a test needs both Postgres and VACOLS, add `require "support/vacols_database_cleaner"` at the top of the file (below the frozen string comment). Additionally, tag each test that needs the DB with the `:vacols` tag.
+- Avoid VACOLS if you can because it makes tests very slow. I noticed that the only reason many tests need VACOLS is to create the `staff` factory.
+- If you're not sure if a test writes to the DB, run `rm log/test.log`, then run the test, then look for any `INSERT` statements in `test.log`.
+ 
+## Factories
+- Default factories should only contain the minimum amount of attributes required. Create new factories for different scenarios. If some attribute or association doesn't apply globally, don't set it on the default factory. 
+- Don't create associations with a block in factories. Example:
+```ruby
+factory :task do
+  appeal { create(:legacy_appeal, vacols_case: create(:case)) }
+end
+```
+Instead, use the [documented way of setting up associations](https://github.com/thoughtbot/factory_bot/blob/master/GETTING_STARTED.md#associations):
+```ruby
+# This will use the `appeal` factory
+factory :task do
+  appeal
+end
+```
+or if you want a different class and attributes for the association:
+```ruby
+factory :legacy_task do
+  association :appeal, factory: :legacy_appeal
+```
+
