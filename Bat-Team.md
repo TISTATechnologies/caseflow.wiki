@@ -5,7 +5,6 @@
 * [ ] #appeals-app-alerts
 * [ ] #appeals-certification
 * [ ] #appeals-demo
-* [ ] #appeals-dep-status
 * [ ] #appeals-dispatch
 * [ ] #appeals-efolder
 * [ ] #appeals-hearings
