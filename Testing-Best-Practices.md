@@ -23,7 +23,7 @@ do this instead:
 ```ruby
 first_hearing = create(:hearing)
 hearings = JSON.parse(response.body)["hearings"]
-first_hearing_result = hearings.select { |hash| hash["id"] == first_hearing.id }
+first_hearing_result = hearings.find { |hash| hash["id"] == first_hearing.id }
 expect(first_hearing_result["judge_last_name"]).to eq "Smith"
 ```
 
