@@ -3,6 +3,12 @@
 - Don't use the DB if you don't have to. 
 - Prefer the FactoryBot `build_stubbed` method.
 - Don't write a feature spec if you're not testing user-facing changes
+- Don't rely on order in tests.
+
+### Ordering in tests
+- It is not guaranteed that the order in which you create factories will be the same order in the result.
+Examples:
+- Testing that a DB query sorts results by `created_at` or some other timestamp. Don't assume that if you create 2 factories in the test, the first one will always come first. Instead, specify a specific timestamp for each factory to ensure the test will be idempotent.
 
 ## Caseflow conventions
 ### Tests that write to the DB
