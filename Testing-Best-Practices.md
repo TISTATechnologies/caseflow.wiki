@@ -6,9 +6,26 @@
 - Don't rely on order in tests.
 
 ### Ordering in tests
-- It is not guaranteed that the order in which you create factories will be the same order in the result.
+It is not guaranteed that the order in which you create factories will be the same order in the result.
+
 Examples:
+
 - Testing that a DB query sorts results by `created_at` or some other timestamp. Don't assume that if you create 2 factories in the test, the first one will always come first. Instead, specify a specific timestamp for each factory to ensure the test will be idempotent.
+
+- Testing that the JSON rendered by the controller has certain attributes for some of the entries. Don't assume that if you create multiple factories, the JSON will return them in the same order. Instead of doing something like this:
+```ruby
+create(:hearing)
+create(:hearing)
+hearings = JSON.parse(response.body)["hearings"]
+expect(hearings[0]["judge_last_name"]).to eq "Smith"
+```
+do this instead:
+```ruby
+first_hearing = create(:hearing)
+hearings = JSON.parse(response.body)["hearings"]
+first_hearing_result = hearings.select { |hash| hash["id"] == first_hearing.id }
+expect(first_hearing_result["judge_last_name"]).to eq "Smith"
+```
 
 ## Caseflow conventions
 ### Tests that write to the DB
