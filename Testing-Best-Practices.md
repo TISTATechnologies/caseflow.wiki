@@ -5,6 +5,10 @@
 - Don't write a feature spec if you're not testing user-facing changes
 - Don't rely on order in tests.
 
+### Testing messages between objects
+- Avoid `allow_any_instance_of` and `expect_any_instance_of`:
+https://relishapp.com/rspec/rspec-mocks/docs/working-with-legacy-code/any-instance
+
 ### Ordering in tests
 It is not guaranteed that the order in which you create factories will be the same order in the result.
 
