@@ -4,6 +4,7 @@
 - Prefer the FactoryBot `build_stubbed` method.
 - Don't write a feature spec if you're not testing user-facing changes
 - Don't rely on order in tests.
+- Don't create more entries in the DB than necessary.
 
 ### Testing messages between objects
 - Avoid `allow_any_instance_of` and `expect_any_instance_of`:
