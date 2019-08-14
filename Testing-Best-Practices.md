@@ -2,7 +2,8 @@
 - Keep tests fast. 
 - Don't use the DB if you don't have to. 
 - Prefer the FactoryBot `build_stubbed` method.
-- Don't write a feature spec if you're not testing user-facing changes
+- Don't write a feature spec if you're not testing user-facing changes.
+- Don't write a feature spec for every scenario.
 - Don't rely on order in tests.
 - Don't create more entries in the DB than necessary.
 
@@ -75,3 +76,9 @@ factory :legacy_task do
 end
 ```
 The problem with using `create` for associations in factories is it prevents the parent factory from being stubbed. For example, if we don't need to use the DB, we can use `build_stubbed(:task)`, but if the `task` factory defines the `appeal` association by creating a new appeal, calling `build_stubbed(:task)` will write to the DB. We can get around that by specifying a stubbed appeal: `build_stubbed(:task, appeal: build_stubbed(:appeal)` but that is more verbose than necessary. The default should be to easily allow stubbing factories along with their associations.
+
+## Feature specs
+### Don't write a separate feature spec for each scenario
+If we're testing that errors are being sent to the frontend and displayed, we only need one feature test with a failure scenario. If there are multiple failing scenarios, those should be unit tests on the class that performs the validations.
+
+Similarly, if we're testing a dropdown that gets populated with different values in different scenarios, we only need one feature test to make sure the dropdown appears. The logic for the other scenarios should be tested at the unit level.
