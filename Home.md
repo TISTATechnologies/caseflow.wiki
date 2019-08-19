@@ -1,5 +1,7 @@
 # Welcome to Caseflow's wiki!
 
+## How to use this wiki
+This wiki is a work in progress, and is a living document. You can navigate through existing Caseflow products and features, below. 
 
 ## Caseflow is a lot of different things, and will continue to evolve over time
 * A case/task management system for many distinct users & roles, inside and out of VA
