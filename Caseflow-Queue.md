@@ -19,13 +19,13 @@ All Board teams use Caseflow Queue to view and complete their tasks. Some branch
 
 Team | Primary Caseflow functionality
 ---|---
-Case Review|Caseflow Intake<br>Caseflow Queue<br>Caseflow Reader
+Case Review|Caseflow Intake<br>Caseflow Queue<br>Caseflow Reader<br>Issues
 Mail|Caseflow Queue
-Translation|Caseflow Queue
+Translation|Caseflow Queue<br>Caseflow Reader
 Hearing Branch|Caseflow Queue<br>Caseflow Hearings
 Privacy Team|Caseflow Queue<br>eFolder Express
-Decision-drafting attorneys|Caseflow Queue<br>Caseflow Reader
-Judges & acting judges |Caseflow Queue<br>Caseflow Reader<br>Caseflow Hearings
+Decision-drafting attorneys|Caseflow Queue<br>Caseflow Reader<br>Issues
+Judges & acting judges |Caseflow Queue<br>Caseflow Reader<br>Caseflow Hearings<br>Issues<br>Automatic Case Distribution
 [VLJ Support Staff](https://github.com/department-of-veterans-affairs/caseflow/wiki/VLJ-Support)|Caseflow Queue<br>Caseflow Reader
 [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)|Caseflow Queue<br>Caseflow Reader<br>Interactive Decision Template
 [Quality Review](https://github.com/department-of-veterans-affairs/caseflow/wiki/Quality-Review)|Caseflow Queue<br>Caseflow Reader
