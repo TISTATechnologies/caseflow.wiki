@@ -11,7 +11,7 @@
 ## How to use this wiki
 This wiki is a work in progress, and is a living document. You can navigate through existing Caseflow products and features, below. 
 
-## Products and features
+## Caseflow products and features
 - [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader)
 - [Caseflow Queue](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Queue)
   - Automatic case distribution
@@ -26,3 +26,5 @@ This wiki is a work in progress, and is a living document. You can navigate thro
 - Caseflow Certification
 - Caseflow Dispatch
 - eFolder Express
+
+## Caseflow demo
