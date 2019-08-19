@@ -31,5 +31,6 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 #### If an Automatic Case Distribution job fails to run and errors with ActiveRecord::RecordNotUnique how do I fix it?
 1. Look for the Sentry error and identify the `case_id` value.
 1. If it's an integer, it's a legacy (VACOLS) case.
-1. Update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value: `DistributedCase.find_by(case_id: the_case_id).update!(case_id: "#{the_case_id}-attempt1")`
+1. Review the tasks assigned to the `LegacyAppeal` with that vacols_id. If it does not have any tasks assigned to anyone it may need to be re-distributed. In that case, update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value: `DistributedCase.find_by(case_id: the_case_id).update!(case_id: "#{the_case_id}-attempt1")`
 1. The judge should be able to re-run the Distribution job via the "Request more cases" button.
+1. If the `LegacyAppeal` has assigned tasks, the VACOLS location may just need to be updated, which will pull it out of the eligible-for-distribution pool.
