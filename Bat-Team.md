@@ -26,3 +26,13 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 1. Find the associated dispatch task in the `dispatch_tasks` table.
 1. Choose the appropriate state for the task by referencing the `aasm` machine in `Dispatch::Task` model and update the task manually using production console.
 1. Example of a similar problem can be found [here](https://dsva.slack.com/archives/CHX8FMP28/p1561996067122700).
+
+
+#### If an Automatic Case Distribution job fails to run and errors with ActiveRecord::RecordNotUnique how do I fix it?
+1. Look for the Sentry error and identify the `case_id` value.
+1. If it's an integer, it's a legacy (VACOLS) case.
+1. Update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value:
+```
+DistributedCase.find_by(case_id: the_case_id).update!(case_id: "#{the_case_id}-attempt1")
+```
+1. The judge should be able to re-run the Distribution job via the "Request more cases" button.
