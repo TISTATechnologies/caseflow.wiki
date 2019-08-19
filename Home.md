@@ -1,4 +1,5 @@
-# Welcome to Caseflow wiki!
+# Welcome to Caseflow's wiki!
+
 
 ## Caseflow is a lot of different things, and will continue to evolve over time
 * A case/task management system for many distinct users & roles, inside and out of VA
@@ -7,9 +8,6 @@
 * Document viewer and annotator
 * Appeal system of record - centralizes Veteran and appeal data from disparate source systems
 * API that shares Veteran and appeal data to other systems, including VA.gov for Veterans themselves
-
-## How to use this wiki
-This wiki is a work in progress, and is a living document. You can navigate through existing Caseflow products and features, below. 
 
 ## Caseflow products and features
 - [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader)
