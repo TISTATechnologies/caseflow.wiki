@@ -32,5 +32,4 @@ This wiki is a work in progress, and is a living document. You can navigate thro
 - Caseflow Certification
 - Caseflow Dispatch
 - eFolder Express
-
-## Caseflow demo
+- [Caseflow demo](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Demo-users)
