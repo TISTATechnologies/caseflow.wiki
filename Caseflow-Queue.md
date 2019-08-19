@@ -36,7 +36,3 @@ Private attorneys and claims agents |Caseflow Queue<br>Caseflow Reader<br>Casefl
 
 ### Other VA
 - VA call center
-
-### VA external
-- [VSOs](https://github.com/department-of-veterans-affairs/caseflow/wiki/VSOs)
-- Private attorneys and claims agents
