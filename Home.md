@@ -33,3 +33,8 @@ This wiki is a work in progress, and is a living document. You can navigate thro
 - Caseflow Dispatch
 - eFolder Express
 - [Caseflow demo](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Demo-users)
+
+## Other teams that work with Caseflow
+- Board data / Tableau team
+- VA.gov (Appeals Status)
+- Lighthouse API team 
