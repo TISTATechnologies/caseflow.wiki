@@ -20,14 +20,14 @@ or for all tasks and their descendants attached to an appeal:
 ```ruby
 > puts LegacyAppeal.find(426531).structure_render(:id, :status, :closed_at)
 
-LegacyAppeal 426531
-├── RootTask 29177, on_hold, (closed_at)
-│   └── HearingTask 279113, on_hold, (closed_at)
-│       └── ScheduleHearingTask 279114, assigned, (closed_at)
-├── AddressVerificationColocatedTask 34338, completed, 2019-02-11 15:22:17 UTC
-│   └── AddressVerificationColocatedTask 34339, completed, 2019-02-11 15:22:17 UTC
-└── ScheduleHearingColocatedTask 34340, completed, 2019-02-11 15:21:31 UTC
-    └── ScheduleHearingColocatedTask 34341, completed, 2019-02-11 15:21:31 UTC
+LegacyAppeal 98765
+├── RootTask 87654, on_hold, (closed_at)
+│   └── HearingTask 76543, on_hold, (closed_at)
+│       └── ScheduleHearingTask 65432, assigned, (closed_at)
+├── AddressVerificationColocatedTask 54321, completed, 2019-02-11 15:22:17 UTC
+│   └── AddressVerificationColocatedTask 43210, completed, 2019-02-11 15:22:17 UTC
+└── ScheduleHearingColocatedTask 32109, completed, 2019-02-11 15:21:31 UTC
+    └── ScheduleHearingColocatedTask 21098, completed, 2019-02-11 15:21:31 UTC
 ```
 
 The symbols you pass the method are the attributes that'll be printed next to each task in the tree.
