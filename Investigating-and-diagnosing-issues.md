@@ -18,7 +18,7 @@ RootTask 12345, on_hold, (closed_at)
 ```
 or for all tasks and their descendants attached to an appeal:
 ```ruby
-> puts LegacyAppeal.find(426531).structure_render(:id, :status, :closed_at)
+> puts LegacyAppeal.find(98765).structure_render(:id, :status, :closed_at)
 
 LegacyAppeal 98765
 ├── RootTask 87654, on_hold, (closed_at)
