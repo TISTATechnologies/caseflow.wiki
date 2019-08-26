@@ -35,3 +35,7 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 1. The judge should be able to re-run the Distribution job via the "Request more cases" button.
 1. If the `LegacyAppeal` has assigned tasks, the VACOLS location may just need to be updated, which will pull it out of the eligible-for-distribution pool.
     - If the appeal has open hearing tasks, the location should be updated to 'Caseflow'.
+      ```
+      appeal = LegacyAppeal.find_by(vacols_id: #{the_case_id})
+      AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
+      ```
