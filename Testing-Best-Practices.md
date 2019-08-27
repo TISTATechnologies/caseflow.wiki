@@ -11,6 +11,16 @@
 - Avoid `allow_any_instance_of` and `expect_any_instance_of`:
 https://relishapp.com/rspec/rspec-mocks/docs/working-with-legacy-code/any-instance
 
+### Controller tests
+
+To avoid creating a new user, most controller specs that only require a user to be authenticated, but isn’t specifically testing authentication, we should be using 
+
+```ruby
+allow(controller).to receive(:verify_authentication).and_return(true)
+```
+
+as opposed to `User.authenticate!`
+ 
 ### Ordering in tests
 It is not guaranteed that the order in which you create factories will be the same order in the result.
 
