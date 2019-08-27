@@ -1,5 +1,9 @@
 ## Frequently Asked Questions
 
+#### First responder
+
+[Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/first-responder-manual.md)
+
 #### Slack channels we monitor
 
 * [ ] #appeals-app-alerts
