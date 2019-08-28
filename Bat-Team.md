@@ -43,3 +43,6 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
       appeal = LegacyAppeal.find_by(vacols_id: #{the_case_id})
       AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
       ```
+#### Stop Sentry from sending [Alert] on to Slack
+
+sentry to slack alerts are controlled here: https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/ansible/roles/caseflow-jobs/files/sentry-to-slack
