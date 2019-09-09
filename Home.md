@@ -1,7 +1,7 @@
 # Welcome to Caseflow's wiki!
 This wiki serves as a repository for all Caseflow technical documentation. 
 
-**Target audience: **Current and prospective team members and teams external to Caseflow who need to understand the product on a more detailed and specific level. 
+**Target audience:** Current and prospective team members and teams external to Caseflow who need to understand the product on a more detailed and specific level. 
 
 Documentation always runs the risk of getting out of date, because Caseflow is in constant development. So, this is a work in progress, and is a living document. 
 
