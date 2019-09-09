@@ -35,13 +35,14 @@ Caseflow is referred to as a suite of products. The longer we build it, the blur
   - Non-compensation queues
   - Add/Remove/Edit issues
 - [Caseflow Queue](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Queue) - Case/task management system
-  - Case details
+  - [Case details](https://github.com/department-of-veterans-affairs/caseflow/wiki/Case-details)
+  - [Queue table view](https://github.com/department-of-veterans-affairs/caseflow/wiki/Table)
   - Case timeline
   - Case search
-  - Automatic case distribution
-  - Add/Remove/Edit issues
-  - Tasks
-  - Organizations
+  - [Automatic case distribution](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution)
+  - [Add/Remove/Edit issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Editing-AMA-issues)
+  - [Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks)
+  - [Organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations)
 - [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) - Document viewer & annotator
 - eFolder Express
 - Caseflow Hearings
