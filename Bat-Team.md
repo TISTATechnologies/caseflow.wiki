@@ -14,6 +14,7 @@
 * [ ] #appeals-hearings
 * [ ] #appeals-idt
 * [ ] #appeals-intake-alerts
+* [ ] #appeals-job-alerts
 * [ ] #appeals-queue-alerts
 * [ ] #appeals-reader
 
