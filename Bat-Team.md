@@ -5,21 +5,23 @@
 [Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/first-responder-manual.md)
 
 ## Slack channels we monitor
+Channels & general volume (updated 2019/09/23)
 
-* [ ] #appeals-app-alerts
-* [ ] #appeals-certification
-* [ ] #appeals-demo
-* [ ] #appeals-dispatch
-* [ ] #appeals-efolder
-* [ ] #appeals-hearings
-* [ ] #appeals-idt
-* [ ] #appeals-intake-alerts
-* [ ] #appeals-job-alerts
-* [ ] #appeals-queue-alerts
-* [ ] #appeals-reader
+* [ ] #appeals-app-alerts (many) 
+* [ ] #appeals-certification (v. quiet)
+* [ ] #appeals-demo (v. quiet)
+* [ ] #appeals-dispatch (1-5/day)
+* [ ] #appeals-efolder  (1-5/day)
+* [ ] #appeals-hearings (1-5/day)
+* [ ] #appeals-idt (1-5/day)
+* [ ] #appeals-job-alerts (many) 
+* [ ] #appeals-queue-alerts (many) 
+* [ ] #appeals-reader (many) 
 
 ### Slack channels we currently don't monitor
 Due to high number of alerts we can't do anything with, we are not actively watching these channels
+* [ ] #appeals-intake-alerts (many) 
+
 ## If VBMS API is throwing an error, whom do I contact?
 Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GUID. Example can be found [here](https://dsva.slack.com/archives/CK466V65V/p1561997500004300)
 
