@@ -53,3 +53,26 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 ## Stop Sentry from sending [Alert] on to Slack
 
 sentry to slack alerts are controlled here: https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/ansible/roles/caseflow-jobs/files/sentry-to-slack
+
+## Uncancel an Appeal accidentally closed by Closing Last Issue
+
+If a user closes an issue trying to replace it, they will trigger cancellation of the case. See [this slack thread](https://dsva.slack.com/archives/CHX8FMP28/p1569254042098800)
+
+The process to fix this is to reopen the issue, uncancel the Root, JudgeDecisionReview, and AttorneyTasks, and instruct the User to add the corrected issue before closing the other one.
+
+Example code:
+```
+uuid = ""
+appeal = Appeal.find_by(uuid: uuid)
+appeal.eligible_request_issues.count
+appeal.issues[:request_issues].last.update!(closed_at: nil, closed_status: nil)
+appeal.eligible_request_issues.count 
+puts appeal.structure_render(:id,:status)
+attorney_task_id = ""
+judge_dr_task_id = ""
+root_task_id= ""
+Task.find(root_task_id).update!(status: Constants.TASK_STATUSES.on_hold)
+Task.find(judge_dr_task_id).update!(status: Constants.TASK_STATUSES.on_hold)
+Task.find(attorney_task_id).update!(status: Constants.TASK_STATUSES.assigned)
+puts appeal.structure_render(:id,:status)
+```
