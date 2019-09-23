@@ -5,7 +5,9 @@
 [Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/first-responder-manual.md)
 
 ## Slack channels we monitor
-Channels & general volume (updated 2019/09/23)
+Channels & general volume (updated 2019/09/23).
+
+Consider updating the channel topics with who is watching the channel for the week
 
 * [ ] #appeals-app-alerts (many) 
 * [ ] #appeals-certification (v. quiet)
