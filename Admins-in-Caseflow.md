@@ -12,6 +12,13 @@ There is no way to tell in the system if an action was taken by the user directl
 
 Global Admin is specified per application+environment (Cert prod, Cert preprod, Cert UAT, efolder prod, etc), but only prod environments have any at the moment.
 
+### Adding a Global Admin
+
+1. go to the [Configuration document](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/functions-config.yml)
+2. make sure you're on the master branch and create a PR
+3. add the user's CSS ID to the `Certification > Prod > Global Admin` grant list.
+4. Request a review of the PR in the DSVA slack.
+
 ### Technical Implementation
 
 Access to Global Admin is controlled via Ansible. The user list is maintained as CSSIDs in the [Appeals Deployment repo](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/functions-config.yml#L144)
