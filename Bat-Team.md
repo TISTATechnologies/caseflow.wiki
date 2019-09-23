@@ -1,10 +1,10 @@
-## Frequently Asked Questions
+# Frequently Asked Questions
 
-#### First responder
+## First responder
 
 [Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/first-responder-manual.md)
 
-#### Slack channels we monitor
+## Slack channels we monitor
 
 * [ ] #appeals-app-alerts
 * [ ] #appeals-certification
@@ -18,14 +18,16 @@
 * [ ] #appeals-queue-alerts
 * [ ] #appeals-reader
 
-#### If VBMS API is throwing an error, whom do I contact?
+### Slack channels we currently don't monitor
+Due to high number of alerts we can't do anything with, we are not actively watching these channels
+## If VBMS API is throwing an error, whom do I contact?
 Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GUID. Example can be found [here](https://dsva.slack.com/archives/CK466V65V/p1561997500004300)
 
-#### If I have a question about VACOLS.
+## If I have a question about VACOLS.
 * Take a look at [VACOLS database tables](https://github.com/department-of-veterans-affairs/appeals-pm/blob/master/VA%20Tech%20System%20Documentation/VACOLS/VACOLS%20Database%20Tables.csv)
 * If this question cannot be answered by the Caseflow team, create a Github issue in `dsva-vacols` [repo](https://github.com/department-of-veterans-affairs/dsva-vacols/issues)
 
-#### If I receive a support issue regarding Dispatch claim being "stuck".
+## If I receive a support issue regarding Dispatch claim being "stuck".
 1. Look for a Sentry error in `#appeals-dispatch` channel.
 1. If the error is related to `AASM::InvalidTransition`, that means the state transition is invalid.
 1. Find the associated dispatch task in the `dispatch_tasks` table.
@@ -33,7 +35,7 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 1. Example of a similar problem can be found [here](https://dsva.slack.com/archives/CHX8FMP28/p1561996067122700).
 
 
-#### If an Automatic Case Distribution job fails to run and errors with ActiveRecord::RecordNotUnique how do I fix it?
+## If an Automatic Case Distribution job fails to run and errors with ActiveRecord::RecordNotUnique how do I fix it?
 1. Look for the Sentry error and identify the `case_id` value.
 1. If it's an integer, it's a legacy (VACOLS) case.
 1. Review the tasks assigned to the `LegacyAppeal` with that vacols_id. If it does not have any tasks assigned to anyone it may need to be re-distributed. In that case, update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value: `DistributedCase.find_by(case_id: the_case_id).update!(case_id: "#{the_case_id}-attempt1")`
@@ -44,6 +46,6 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
       appeal = LegacyAppeal.find_by(vacols_id: #{the_case_id})
       AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
       ```
-#### Stop Sentry from sending [Alert] on to Slack
+## Stop Sentry from sending [Alert] on to Slack
 
 sentry to slack alerts are controlled here: https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/ansible/roles/caseflow-jobs/files/sentry-to-slack
