@@ -79,14 +79,29 @@ puts appeal.structure_render(:id,:status)
 
 ## Creating a new Job Alert for Slack
 
-### General Guidelines
-Prepend your alert with `INFO` if no actions are needed for the alert. Consider moving this to DataDog instead of Slack if we don't need to be assured all-is-well by this alert.
-Alerts with required actions should have `ERROR` prepended to them to clearly indicate an action is needed.
+[See this guide](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/setting-up-a-caseflow-cron-job.md)
 
-If the alert has known context, next steps, or debugging steps, consider adding those to the alert.
+## Cancel an Attorney Task & Return to Judge Assign Queue
 
-Always include in your alert what the resolved state looks like, and any external systems that may be involved (VBMS, GBS, etc)
+[This will soon be an option for the Judge the JudgeDecisionReview Task is assigned to.](https://github.com/department-of-veterans-affairs/caseflow/issues/12115)
 
-### How To
+Info needed: Appeal ID, designed assignee for the JudgeAssignTask.
 
-TODO
+```                                                                                                                     
+uuid = ""
+user_to_assign_id = ""
+appeal = Appeal.find_by(uuid: uuid)
+puts appeal.structure_render(:id, :type, :assigned_to_id, :status)
+attorney_task_id = ""
+judge_dr_task_id = ""       
+completed_judge_assign_task_id = ""
+atty_task = Task.find(attorney_task_id)    
+judge_dr_task = Task.find(judge_dr_task_id)
+completed_judge_assign_task = Task.find(completed_judge_assign_task_id)
+user_to_assign = User.find(user_to_assign_id)             
+ActiveRecord::Base.transaction do
+  atty_task.update!(status: Constants.TASK_STATUSES.cancelled)
+  judge_dr_task.update!(status: Constants.TASK_STATUSES.cancelled)  
+  JudgeAssignTask.create!(appeal: appeal, parent: appeal.root_task, assigned_to: user_to_assign)  
+end
+```
