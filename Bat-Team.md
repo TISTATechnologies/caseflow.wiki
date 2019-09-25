@@ -76,3 +76,17 @@ Task.find(judge_dr_task_id).update!(status: Constants.TASK_STATUSES.on_hold)
 Task.find(attorney_task_id).update!(status: Constants.TASK_STATUSES.assigned)
 puts appeal.structure_render(:id,:status)
 ```
+
+## Creating a new Job Alert for Slack
+
+### General Guidelines
+Prepend your alert with `INFO` if no actions are needed for the alert. Consider moving this to DataDog instead of Slack if we don't need to be assured all-is-well by this alert.
+Alerts with required actions should have `ERROR` prepended to them to clearly indicate an action is needed.
+
+If the alert has known context, next steps, or debugging steps, consider adding those to the alert.
+
+Always include in your alert what the resolved state looks like, and any external systems that may be involved (VBMS, GBS, etc)
+
+### How To
+
+TODO
