@@ -46,7 +46,7 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 
 ```
 appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
-puts appeal.structure_by(:id, :status)
+puts appeal.structure_render(:id, :status)
 ```
 
 3a. If it does not have any tasks where the `status` is `assigned`, it may need to be re-distributed. In that case, update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value. The judge should then be able to re-run the Distribution job via the "Request more cases" button.
