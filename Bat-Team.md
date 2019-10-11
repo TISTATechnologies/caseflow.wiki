@@ -41,8 +41,11 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 
 ## If an Automatic Case Distribution job fails to run and errors with ActiveRecord::RecordNotUnique how do I fix it?
 1. Look for the Sentry error and identify the `case_id` (or `vacols_id`) value.
-1. If it's an integer, it's a legacy (VACOLS) case.
-1. Review the tasks assigned to the `LegacyAppeal` with that vacols_id. If it does not have any tasks where the `status` is `assigned`, it may need to be re-distributed. In that case, update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value: 
+2. If it's an integer, it's a legacy (VACOLS) case.
+3. Review the tasks assigned to the `LegacyAppeal` with that vacols_id.
+```appeal = LegacyAppeal.find_by(vacols_id: the_case_id)```
+
+3a. If it does not have any tasks where the `status` is `assigned`, it may need to be re-distributed. In that case, update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value. The judge should then be able to re-run the Distribution job via the "Request more cases" button.
 ```
 the_case_id = # case ID value identified above
 DistributedCase.find_by(case_id: the_case_id).update!(case_id: "#{the_case_id}-attempt1")
@@ -50,13 +53,13 @@ DistributedCase.find_by(case_id: the_case_id).update!(case_id: "#{the_case_id}-a
 DistributedCase.find_by(case_id: the_case_id)
 # should return nil
 ```
-1. The judge should be able to re-run the Distribution job via the "Request more cases" button.
-1. If the `LegacyAppeal` has assigned tasks, the VACOLS location may just need to be updated, which will pull it out of the eligible-for-distribution pool.
-    - If the appeal has open hearing tasks, the location should be updated to 'Caseflow'.
-      ```
-      appeal = LegacyAppeal.find_by(vacols_id: #{the_case_id})
-      AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
-      ```
+
+3b. If the `LegacyAppeal` has assigned tasks, the VACOLS location may just need to be updated, which will pull it out of the eligible-for-distribution pool.
+* If the appeal has open hearing tasks, the location should be updated to 'Caseflow'.
+    ```
+    appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
+    AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
+    ```
 ## Stop Sentry from sending [Alert] on to Slack
 
 sentry to slack alerts are controlled here: https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/ansible/roles/caseflow-jobs/files/sentry-to-slack
