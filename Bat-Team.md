@@ -43,7 +43,11 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 1. Look for the Sentry error and identify the `case_id` (or `vacols_id`) value.
 2. If it's an integer, it's a legacy (VACOLS) case.
 3. Review the tasks assigned to the `LegacyAppeal` with that vacols_id.
-```appeal = LegacyAppeal.find_by(vacols_id: the_case_id)```
+
+```
+appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
+puts appeal.structure_by(:id, :status)
+```
 
 3a. If it does not have any tasks where the `status` is `assigned`, it may need to be re-distributed. In that case, update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value. The judge should then be able to re-run the Distribution job via the "Request more cases" button.
 ```
