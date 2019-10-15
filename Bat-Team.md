@@ -1,5 +1,13 @@
 # Frequently Asked Questions
 
+## Preparations
+
+To serve on Bat Team you will need to have:
+
+* SSM access to production environment
+* A working CAG or GFE/VPN system
+* A production Caseflow account
+
 ## First responder
 
 [Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/first-responder-manual.md)
