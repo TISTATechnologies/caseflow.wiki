@@ -10,6 +10,8 @@ The VLJ support staff may send some correspondence to a Veteran's attorney reque
 
 In order to acheive this behaviour the application uses three similarly-named entities: [`TimedHoldTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb), [`TimeableTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/concerns/timeable_task.rb), and [`TaskTimer`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/task_timer.rb). `TimedHoldTask` is the task in the task tree representing this waiting period. `TimeableTask` is the mix-in that encapsulates the behaviour that allows for actions to be taken automatically on the `TimedHoldTask`. And the `TaskTimer` is the component of the system that keeps track of them the action should happen.
 
+### `TimedHoldTask`
+
 The `TimedHoldTask` task will always be a part of the task tree which might look like the following:
 
 ```
@@ -51,7 +53,11 @@ The `TimedHoldTask` task will always be a part of the task tree which might look
 
 ```
 
+### `TimeableTask`
+
 `TimeableTask` will never be instantiated directly, rather it is a mix-in that requires the implementing class define two methods: `when_timer_ends` describing the behaviour of the application when the timer ends, and `timer_ends_at` indicating when the timer for an instance of the implementing class will end. Continuing to use `TimedHoldTask` as our example, [`TimedHoldTask.when_timer_ends`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L35) updates the status of the task to `completed`, and [`TimedHoldTask.timer_ends_at`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L40) simply adds the desired number of days for the task to be "on hold" to the timestamp of the task's creation.
+
+### `TaskTimer`
 
 In order to trigger the behaviour defined by the `when_timer_ends` method, the application creates a `TaskTimer` object associated with a task instance that keeps track of the timer. We expect every instance of a `TimeableTask` to have exactly 1 associated `TaskTimer`. We can confirm this expectation with the following SQL query which should [return no rows](https://caseflow-looker.va.gov/sql/wwpkkmfmk5nkjm):
 
