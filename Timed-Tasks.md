@@ -44,3 +44,5 @@ The `TimedHoldTask` task will always be a part of the task tree which might look
                                                                     +-------------------------+
 
 ```
+
+`TimeableTask` will never be instantiated directly, rather it is a mix-in that requires the implementing class define two methods: `when_timer_ends` describing the behaviour of the application when the timer ends, and `timer_ends_at` indicating when the timer for an instance of the implementing class will end. Continuing to use `TimedHoldTask` as our example, [`TimedHoldTask.when_timer_ends`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L35) updates the status of the task to `completed`, and [`TimedHoldTask.timer_ends_at`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L40) simply adds the desired number of days for the task to be "on hold" to the timestamp of the task's creation.
