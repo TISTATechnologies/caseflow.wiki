@@ -1,6 +1,12 @@
+## What are timed tasks?
+
 Tasks indicate that an action needs to be performed by somebody or some automated process. A member of the quality review team may need to review a decision (`QualityReviewTask`) or  the automatic case distribution process may need to distribute a case to a judge (`DistributionTask`). In addition to these proactive task actions, sometimes an appeal just needs to wait for some time to pass, so we create tasks to record these events as well.
 
+## Why do we need timed tasks?
+
 The VLJ support staff may send some correspondence to a Veteran's attorney requesting some response within 30 days. In order to record this waiting period and remove the case from that employees active task queue we create a task to indicate that the appeal is "on hold". Caseflow users place tasks on hold, specifying some number of days for the hold, and after that many days have elapsed the task that was placed on hold is returned to their active queue.
+
+## How do timed tasks work?
 
 In order to acheive this behaviour the application uses three similarly-named entities: [`TimedHoldTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb), [`TimeableTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/concerns/timeable_task.rb), and [`TaskTimer`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/task_timer.rb). `TimedHoldTask` is the task in the task tree representing this waiting period. `TimeableTask` is the mix-in that encapsulates the behaviour that allows for actions to be taken automatically on the `TimedHoldTask`. And the `TaskTimer` is the component of the system that keeps track of them the action should happen.
 
@@ -46,3 +52,18 @@ The `TimedHoldTask` task will always be a part of the task tree which might look
 ```
 
 `TimeableTask` will never be instantiated directly, rather it is a mix-in that requires the implementing class define two methods: `when_timer_ends` describing the behaviour of the application when the timer ends, and `timer_ends_at` indicating when the timer for an instance of the implementing class will end. Continuing to use `TimedHoldTask` as our example, [`TimedHoldTask.when_timer_ends`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L35) updates the status of the task to `completed`, and [`TimedHoldTask.timer_ends_at`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L40) simply adds the desired number of days for the task to be "on hold" to the timestamp of the task's creation.
+
+In order to trigger the behaviour defined by the `when_timer_ends` method, the application creates a `TaskTimer` object associated with a task instance that keeps track of the timer. We expect every instance of a `TimeableTask` to have exactly 1 associated `TaskTimer`. We can confirm this expectation with the following SQL query which should [return no rows](https://caseflow-looker.va.gov/sql/wwpkkmfmk5nkjm):
+
+```sql
+select task_id, count(*)
+from task_timers
+group by task_id
+having count(*) > 1;
+```
+
+We have [a job](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/jobs/task_timer_job.rb#L9) that [runs every hour](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/6ee5174c1089f872e6b4c99ba025d6ecbd608a07/ansible/vars/aws-config.yml#L423) checking for `TaskTimer`s that have reached their expiration and calls `when_timer_ends` on the associated task, completing the timed task process.
+
+ ## Why did we implement timed tasks this way?
+
+At the time of this writing there are only two task classes that include `TimeableTask`: `TimedHoldTask` and [`EvidenceSubmissionWindowTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/evidence_submission_window_task.rb). We anticipate more types of tasks needed the ability to have some action happen after a defined amount of time. For example, it may be desirable for the window for a VSO to submit an IHP to be closed after 90 days which could be accomplished by `InformalHearingPresentationTask` including `TimeableTask`.
