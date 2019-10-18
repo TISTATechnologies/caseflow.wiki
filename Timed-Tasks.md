@@ -1,6 +1,8 @@
 ## What are timed tasks?
 
-Tasks indicate that an action needs to be performed by somebody or some automated process. A member of the quality review team may need to review a decision (`QualityReviewTask`) or  the automatic case distribution process may need to distribute a case to a judge (`DistributionTask`). In addition to these proactive task actions, sometimes an appeal just needs to wait for some time to pass, so we create tasks to record these events as well.
+Tasks (models which count `Task` amongst their superclasses) indicate that an action needs to be performed by somebody or some automated process. A member of the quality review team may need to review a decision (`QualityReviewTask`) or the automatic case distribution process may need to distribute a case to a judge (`DistributionTask`). 
+
+In addition to these proactive task actions, sometimes an appeal just needs to wait for some time to pass, so we have extended the task model to account for these waiting periods.
 
 ## Why do we need timed tasks?
 
@@ -53,7 +55,7 @@ The `TimedHoldTask` task will always be a part of the task tree which might look
 
 ```
 
-### `TimeableTask`
+### `TimeableTask` 
 
 `TimeableTask` will never be instantiated directly, rather it is a mix-in that requires the implementing class define two methods: `when_timer_ends` describing the behaviour of the application when the timer ends, and `timer_ends_at` indicating when the timer for an instance of the implementing class will end. Continuing to use `TimedHoldTask` as our example, [`TimedHoldTask.when_timer_ends`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L35) updates the status of the task to `completed`, and [`TimedHoldTask.timer_ends_at`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/timed_hold_task.rb#L40) simply adds the desired number of days for the task to be "on hold" to the timestamp of the task's creation.
 
