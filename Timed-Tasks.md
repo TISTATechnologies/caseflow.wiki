@@ -61,7 +61,7 @@ The `TimedHoldTask` task will always be a part of the task tree which might look
 
 ### `TaskTimer`
 
-In order to trigger the behaviour defined by the `when_timer_ends` method, the application creates a `TaskTimer` object associated with a task instance that keeps track of the timer. We expect every instance of a `TimeableTask` to have exactly 1 associated `TaskTimer`. We can confirm this expectation with the following SQL query which should [return no rows](https://caseflow-looker.va.gov/sql/wwpkkmfmk5nkjm):
+In order to trigger the behaviour defined by the `when_timer_ends` method, the application creates a `TaskTimer` object associated with a task instance that keeps track of the timer. **We expect every instance of a `TimeableTask` to have exactly 1 associated `TaskTimer`.** We can confirm this expectation with the following SQL query which should [return no rows](https://caseflow-looker.va.gov/sql/wwpkkmfmk5nkjm):
 
 ```sql
 select task_id, count(*)
@@ -70,7 +70,7 @@ group by task_id
 having count(*) > 1;
 ```
 
-We have [a job](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/jobs/task_timer_job.rb#L9) that [runs every hour](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/6ee5174c1089f872e6b4c99ba025d6ecbd608a07/ansible/vars/aws-config.yml#L423) checking for `TaskTimer`s that have reached their expiration and calls `when_timer_ends` on the associated task, completing the timed task process.
+We have [a `TaskTimerJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/jobs/task_timer_job.rb#L9) that [runs every hour](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/6ee5174c1089f872e6b4c99ba025d6ecbd608a07/ansible/vars/aws-config.yml#L423) checking for `TaskTimer`s that have reached their expiration and calls `when_timer_ends` on the associated task, completing the timed task process.
 
  ## Why did we implement timed tasks this way?
 
