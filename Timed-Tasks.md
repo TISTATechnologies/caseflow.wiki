@@ -61,7 +61,7 @@ The `TimedHoldTask` task will always be a part of the task tree which might look
 
 ### `TaskTimer`
 
-In order to trigger the behaviour defined by the `when_timer_ends` method, the application creates a `TaskTimer` object associated with a task instance that keeps track of the timer. **We expect every instance of a `TimeableTask` to have exactly 1 associated `TaskTimer`.** We can confirm this expectation with the following SQL query which should [return no rows](https://caseflow-looker.va.gov/sql/wwpkkmfmk5nkjm):
+In order to trigger the behaviour defined by the `when_timer_ends` method, the application creates a `TaskTimer` object associated with a task instance that keeps track of the timer. **We expect every instance of a class that mixes in `TimeableTask` to have exactly 1 associated `TaskTimer`.** We can confirm this expectation with the following SQL query which should [return no rows](https://caseflow-looker.va.gov/sql/wwpkkmfmk5nkjm):
 
 ```sql
 select task_id, count(*)
