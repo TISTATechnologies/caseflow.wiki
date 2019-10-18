@@ -51,8 +51,15 @@ Caseflow is referred to as a suite of products. The longer we build it, the blur
 - [Appeal Status API](https://github.com/department-of-veterans-affairs/caseflow/wiki/Appeal-Status-API) - API to other systems, like VA.gov
 
 Legacy appeals only:
-- Caseflow Certification - Form/data intake
+- Caseflow Certification
+  - Form/data intake
 - Caseflow Dispatch
+  - Work management
+  - Manager view
+  - Missing decisions
+
+Non-user facing products:
+- Caseflow Monitor
 
 ## How to play around in Caseflow
 Go to www.caseflowdemo.com (Caseflow demo site) and try various [Caseflow users](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Demo-users).
