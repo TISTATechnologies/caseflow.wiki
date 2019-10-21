@@ -72,6 +72,12 @@ having count(*) > 1;
 
 We have [a `TaskTimerJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/jobs/task_timer_job.rb#L9) that [runs every hour](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/6ee5174c1089f872e6b4c99ba025d6ecbd608a07/ansible/vars/aws-config.yml#L423) checking for `TaskTimer`s that have reached their expiration and calls `when_timer_ends` on the associated task, completing the timed task process.
 
- ## Why did we implement timed tasks this way?
+## Why did we implement timed tasks this way?
 
 At the time of this writing there are only two task classes that include `TimeableTask`: `TimedHoldTask` and [`EvidenceSubmissionWindowTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/evidence_submission_window_task.rb). We anticipate more types of tasks needed the ability to have some action happen after a defined amount of time. For example, it may be desirable for the window for a VSO to submit an IHP to be closed after 90 days which could be accomplished by `InformalHearingPresentationTask` including `TimeableTask`.
+
+## Can a `TimeableTask` be cancelled?
+
+Yes. Tasks that implement `TimeableTask` (only `TimedHoldTask` and `EvidenceSubmissionWindowTask`) are cancelled in the same manner as all other tasks, using [the "Cancel Task" action](https://github.com/department-of-veterans-affairs/caseflow/blob/1c61e46fb3e9b04881864780516215ec3aa2f7e4/app/models/task.rb#L183). Cancellation of a task that implements `TimeableTask` will [cause associated `TaskTimer`s to be closed](https://github.com/department-of-veterans-affairs/caseflow/blob/1c61e46fb3e9b04881864780516215ec3aa2f7e4/app/models/task.rb#L36) as well.
+
+While `TimedHoldTask`s do not have task actions available directly on the task itself, the parent task (the one that is "on hold") [has the option](https://github.com/department-of-veterans-affairs/caseflow/blob/1c61e46fb3e9b04881864780516215ec3aa2f7e4/app/models/task.rb#L181) to cancel the associated `TimedHoldTask`.
