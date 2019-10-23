@@ -190,7 +190,7 @@ puts appeal.structure_render(:id,:status)
 
 ## Creating a new Job Alert for Slack
 
-[See this guide](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/setting-up-a-caseflow-cron-job.md)
+[See this guide](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/How-to-Create-a-Caseflow-cron-job)
 
 ## Cancel an Attorney Task & Return to Judge Assign Queue
 
