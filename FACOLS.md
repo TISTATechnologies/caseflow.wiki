@@ -1,4 +1,4 @@
-Our [README](https://github.com/department-of-veterans-affairs/caseflow#start-your-dev-environment) has basic FACOLS setup information. We also have documentation on [how to add new data to FACOLS](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/FACOLS.md). This page goes into more details and specifies some debugging steps as well as how to add new data to FACOLS.
+Our [README](https://github.com/department-of-veterans-affairs/caseflow#start-your-dev-environment) has basic FACOLS setup information. This page goes into more details and specifies some debugging steps as well as how to add new data to FACOLS.
 
 FACOLS is our fake version of VACOLS which we use for local development and testing. We built it to run our test and development code in an environment as close to production as possible.
 
