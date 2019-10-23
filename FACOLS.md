@@ -25,7 +25,7 @@ Note: in this example, the latest image is `facols:20190508`. To find the latest
 
 # Development data pipeline
 
-In order to develop against real data we created a data pipeline to pull data from a prod copy, sanitize, save it into CSVs and import it into FACOLS. [This document](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/FACOLS.md) explains how to add new data and new tables into our FACOLS records.
+In order to develop against real data we created a data pipeline to pull data from a prod copy, sanitize, save it into CSVs and import it into FACOLS. [This section](#Adding-new-cases-to-FACOLS) explains how to add new data and new tables into our FACOLS records.
 
 # Circle CI
 
