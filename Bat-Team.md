@@ -99,7 +99,7 @@ To serve on Bat Team you will need to have:
 
 ## First responder
 
-[Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/first-responder-manual.md)
+[Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/First-Responder-Manual)
 
 ## Slack channels we monitor
 Channels & general volume (updated 2019/09/23).
