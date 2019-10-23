@@ -1,5 +1,3 @@
-# Appeals Bat Team
-
 ## Definition
 
 The Bat Team focuses on removing obstacles for regular sprint work. Each week two engineers are on-call
