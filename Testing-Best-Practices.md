@@ -63,6 +63,30 @@ end
 allow(UserRepository).to receive(:user_info_from_vacols).with(user.css_id).and_return(roles: ["attorney"])
 ```
 - If you're not sure if a test writes to the DB, or to which DB, run `rm log/test.log`, then run the test, then look for any `INSERT` statements in `test.log`.
+
+### Use `aggregate_failures` metadata
+
+Setup for tests occupies a significant amount of time in Caseflow. If you have a group of tests for a particular `subject`, you can use [`aggregate_failures`](https://relishapp.com/rspec/rspec-core/docs/expectation-framework-integration/aggregating-failures) to avoid the cost of redundant setup time:
+
+This:
+
+```
+it { expect(subject.status).to eq 200 }
+it { expect(JSON.parse(subject.body)["veteran"]["email_address"]).to eq "test@test.com" }
+it { expect(JSON.parse(subject.body)["veteran"]["full_name"]).to eq "Test User" }
+```
+
+can become:
+
+```
+it "returns expected response", :aggregate_failures do
+  expect(subject.status).to eq 200
+  expect(JSON.parse(subject.body)["veteran"]["email_address"]).to eq "test@test.com"
+  expect(JSON.parse(subject.body)["veteran"]["full_name"]).to eq "Test User"
+end
+```
+
+The `test-prof` gem also has a [RuboCop that can automatically apply this pattern to some of our tests](https://test-prof.evilmartians.io/#/rubocop). You can enable this in your development environment by modifying the `.rubocop.yml` file as described. [Unfortunately, this can't be enabled in Code Climate because they do not allow installing of gems.](https://github.com/codeclimate/codeclimate-rubocop/issues/199)
  
 ## Factories
 - Default factories should only contain the minimum amount of attributes required. Create new factories for different scenarios. If some attribute or association doesn't apply globally, don't set it on the default factory. 
