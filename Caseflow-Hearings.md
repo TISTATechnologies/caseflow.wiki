@@ -62,13 +62,13 @@ Any user with the ability to `Edit HearSched` or `Build HearSched` can "lock" a 
 
 ### For Hearing Coordinators
 
-Hearing Details
+Hearing Details 
 Current State of Transcription
 
 ### For Judges
 
-VLJ Worksheet
-Editing Issues
+VLJ Worksheet 
+Editing Issues 
 Hearing Prep
 
 ### For VSOs and Representatives
