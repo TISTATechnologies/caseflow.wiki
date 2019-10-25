@@ -54,7 +54,7 @@ Any user with the ability to `Edit HearSched` or `Build HearSched` can "lock" a 
 
 > **More about `HearingDispositionChangeJob`**
 
-> [As mentioned](hearings-task-model), the `AssignHearingDispositionTask` on an appeal is open in the time between when a hearing is scheduled and 24 hours after the hearing date. If a hearing coordinator has not manually completed this task, the `HearingDispositionChangeJob` will find all open tasks where the hearing date was more than a day ago and, based on the [hearing's disposition](#hearing-dispositions)
+> [As mentioned](hearings-task-model), the `AssignHearingDispositionTask` on an appeal is open in the time between when a hearing is scheduled and 24 hours after the hearing date. If a hearing coordinator has not manually completed this task, the `HearingDispositionChangeJob` will find all open tasks where the hearing date was more than a day ago and complete the task. Based on the [hearing's disposition](#hearing-dispositions), will push this appeal along the appeal's process. 
 
 ### AOD Cases
 
