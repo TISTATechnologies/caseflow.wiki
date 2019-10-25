@@ -29,6 +29,8 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 
 ### Hearing Days
 
+Build Hearing Schedule
+
 ### Hearings Task Model
 
 ### Getting a Hearing Task
