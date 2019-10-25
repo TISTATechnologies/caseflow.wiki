@@ -70,7 +70,7 @@ Setup for tests occupies a significant amount of time in Caseflow. If you have a
 
 This:
 
-```
+```ruby
 it { expect(subject.status).to eq 200 }
 it { expect(JSON.parse(subject.body)["veteran"]["email_address"]).to eq "test@test.com" }
 it { expect(JSON.parse(subject.body)["veteran"]["full_name"]).to eq "Test User" }
@@ -78,7 +78,7 @@ it { expect(JSON.parse(subject.body)["veteran"]["full_name"]).to eq "Test User" 
 
 can become:
 
-```
+```ruby
 it "returns expected response", :aggregate_failures do
   expect(subject.status).to eq 200
   expect(JSON.parse(subject.body)["veteran"]["email_address"]).to eq "test@test.com"
