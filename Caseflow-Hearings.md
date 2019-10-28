@@ -71,7 +71,7 @@ The Daily Docket contains a handful of edit options at the top of the page ([`Da
 
 ### Locking a hearing
 
-Any user with the ability to `Edit HearSched` or `Build HearSched` can "lock" a hearing. This prevents any additional hearing from being added to the hearing, as if the hearing day were full ([`HearingDay#hearing_day_full?`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/hearing_day.rb#L95-L97)). In addition, the `HearingDispositionChangeJob` [automatically locks](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearing_disposition_change_job.rb#L13) a Hearing Day 24 hours after the hearing date. 
+Any user with the ability to `Edit HearSched` or `Build HearSched` can "lock" a hearing. This prevents any additional hearing from being added to the hearing day, as if the hearing day were full ([`HearingDay#hearing_day_full?`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/hearing_day.rb#L95-L97)). In addition, the `HearingDispositionChangeJob` [automatically locks](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearing_disposition_change_job.rb#L13) a Hearing Day 24 hours after the hearing date. 
 
 > **More about `HearingDispositionChangeJob`**
 
