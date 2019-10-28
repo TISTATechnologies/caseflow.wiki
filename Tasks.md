@@ -6,6 +6,16 @@ Tasks are how Caseflow records who has responsibility for taking action on an ap
 
 ![image](https://user-images.githubusercontent.com/32683958/60812342-4306e080-a15f-11e9-994b-79d3d594c9ab.png)
 
+* Each appeal is associated with a root task. All required tasks for the appeal will be children of this root task.
+* Actions or task state change can cause new tasks to be associated with the root task or its descendant tasks.
+  * Tasks determine what actions are available to a role.
+  * A task's state is affected by actions taken by a user.
+* Many tasks are first assigned to an `organization`. When the `admin` for the organization (e.g., judge, coordinator) assigns a case to an individual user, a child tasks is created and assigned to a user. The task and child task have the same type but different assigned_to_type.
+  * When the child task is created and assigned, the parent task's state is `on hold`.
+  * When the child task's state is complete, a hook causes the parent task's state to be complete. 
+  * When the child task's state is cancelled, a hook causes the parent task's state to be cancelled. 
+
+
 ### Task timestamps
 Tasks all have 6 timestamps that record when certain events happen
 1. `created_at`: When the `ActiveRecord` was created (done automatically by rails)
