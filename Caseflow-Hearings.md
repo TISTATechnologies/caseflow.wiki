@@ -12,9 +12,9 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 
 ### Legacy Hearings vs. AMA Hearings
 
-### Types of Hearings
-
-### Hearing Dispositions
+Types of Hearings
+Slots
+Dispositions
 
 | Disposition | Description |
 |:---:|:---:|
@@ -24,6 +24,25 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 | No Show | |
 
 **Cancelled Hearing vs. Withdrawn Hearing**
+
+### Page Overview
+
+| name | url |
+|:----:|-----|
+| Hearing Schedule | `/hearings/schedule` |
+| ![](https://user-images.githubusercontent.com/2473869/67690217-e11ef080-f972-11e9-8bd2-fd0d107ce05e.png) | **users:**  `judges`, `attorneys`, `coordinators`, `VSOs`<hr>A list of all upcoming [Hearing Days](#hearing-days). VSOs can only see days where they have veterans they are representing. Judges by default can only see days that they are assigned hearings but can toggle to see the full list by clicking `Switch View` > `Full Hearing Schedule`> `Complete Hearing Schedule`|
+| Daily Docket | `hearings/schedule/docket/:hearing_day_id` |
+| ![](https://user-images.githubusercontent.com/2473869/67690170-d06e7a80-f972-11e9-8250-d25818d21b96.png) |**users:** `judges`, `attorneys`, `coordinators`, `VSOs`<br>**navigation:** click any date link on Hearing Schedule<hr>The complete list of hearings for a Hearing Day. Allows users to edit basic hearing details like disposition and hearing time. Judges and VSOs can only see hearings that are assigned to them.|
+| Hearing Details | `hearings/:hearing_id/details` |
+| ![](https://user-images.githubusercontent.com/2473869/67690126-c0ef3180-f972-11e9-8783-25d34618c555.png)|**users:** `coordinators`, `VSOs`<br>**navigation:** Click `Edit Hearing Details` link on hearing's row in daily docket *or* in hearings section of case details. These links are only visible to coordinators.<hr>Main page that allows coordinator to edit all hearing data. For AMA hearings only, can also edit transcription details |
+| Hearing Worksheet | `hearings/:hearing_id/worksheet` |
+| ![](https://user-images.githubusercontent.com/2473869/67690100-b46ad900-f972-11e9-8f5e-2b70f2cbead2.png)|**users:** `judges`, `(some) attorneys`<br>**navigation:** Click `Edit VLJ Worksheet` link on hearing's row in daily docket *or* in hearings section of case details. These links are only visible to judges.<hr>Judges use the worksheet to take notes during the hearing. For legacy hearings, they can edit issues directly from this page. For AMA cases, they must edit issues from the Case Details page. [See issue](https://github.com/department-of-veterans-affairs/caseflow/issues/10562) |
+| Assign Hearings | `/hearings/schedule/assign?roValue=:ro_key` |
+| ![](https://user-images.githubusercontent.com/2473869/67689959-7d94c300-f972-11e9-8860-42092ac526fa.png) |**users:** `coordinators`<br>**navigation:** from Hearing Schedule, click `Schedule Veteran` button then select an regional office from the dropdown<hr>Grouping of veterans with open Schedule Hearing Tasks for a given RO. The left column lists all future Hearing Days with open slots. The first tab lists all veterans that have already been scheduled. The "Waiting" tabs allow coordinators to navigate to case details page and schedule veterans with the RO and Hearing Date prepopulated |
+| Schedule Veteran| (Case Details modal) |
+| ![](https://user-images.githubusercontent.com/2473869/67689904-68b82f80-f972-11e9-82c7-cfc12926b6c0.png) |**users:** `coordinators`<br>**navigation:** From Assign Hearings click either `Legacy Veterans Waiting` or `AMA Veterans Waiting` tab then click any link to a  veteran's case details page. A `Schedule Veteran` option will be listed under Case Actions<hr>Allows coordinator to schedule a veteran for a given regional office. Hearing Locations show the list of facilities that the hearing can be held in and uses [geomatching](#geomatching) to find distances to each. Coordinators generally pick the closest location, although it is at their discretion |
+| Build Hearing Schedule | `/hearings/schedule/build` |
+| ![](https://user-images.githubusercontent.com/2473869/67689846-53430580-f972-11e9-9451-b1f829e4a5e4.png) |**users:** `coordinators (admin)`<br><br>**navigation:** From Hearing Schedule, click `Build Schedule` button. This button is only visible to hearing coordinator admins<hr>Every 3 - 6 months an admin in the hearings department uploads a spreadsheet that lists what days a regional office and judge are **not** available. We use this data to determine how many hearing days to allocated per RO per day per judge. After the upload is complete the Hearing Schedule will be populated with hearing days for that time frame |
 
 ## The Hearings Implementation
 
