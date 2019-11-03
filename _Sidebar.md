@@ -15,7 +15,7 @@
   * [[BVA Dispatch]]
 * [[Caseflow-Team]]
   * [[Bat Team]]
-  * [Tech Doc][Caseflow Technical Documentation]
+  * [Technical Documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Technical-Documentation)
   * [[Code Quality]]
   * [[Testing Best Practices]]
   * [[FACOLS]]
