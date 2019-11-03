@@ -15,7 +15,7 @@
   * [[BVA Dispatch]]
 * [[Caseflow-Team]]
   * [[Bat Team]]
-  * [[Caseflow Technical Documentation]]
+  * [Tech Doc][Caseflow Technical Documentation]
   * [[Code Quality]]
   * [[Testing Best Practices]]
   * [[FACOLS]]
