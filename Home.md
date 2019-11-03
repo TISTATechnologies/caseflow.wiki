@@ -45,7 +45,7 @@ Caseflow is referred to as a suite of products. The longer we build it, the blur
   - [Organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations)
 - [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) - Document viewer & annotator
 - eFolder Express
-- Caseflow Hearings
+- [[Caseflow Hearings]]
   - Hearing Prep
   - Hearing Schedule
 - [Appeal Status API](https://github.com/department-of-veterans-affairs/caseflow/wiki/Appeal-Status-API) - API to other systems, like VA.gov
