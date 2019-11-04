@@ -12,9 +12,12 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 
 ### Legacy Hearings vs. AMA Hearings
 
-Types of Hearings
-Slots
-Dispositions
+#### Types of Hearings
+ - Central Hearing
+ - Video Hearing
+ - Travel Board
+
+#### Dispositions
 
 | Disposition | Description |
 |:---:|:---:|
@@ -23,9 +26,9 @@ Dispositions
 | Postponed | |
 | No Show | |
 
-**Cancelled Hearing vs. Withdrawn Hearing**
+#### Cancelled Hearing vs. Withdrawn Hearing
 
-### Page Overview
+### Hearings Pages Overview
 
 | name | url |
 |:----:|-----|
@@ -47,6 +50,12 @@ Dispositions
 ## The Hearings Implementation
 
 ### Hearing Days
+
+At 425 I (Eye) St. NW, a judge conducts a hearing in a hearing room. Each room will only hold hearings for a single regional office and--with the exception of St. Petersburg which is assigned 2 rooms--each regional office is only assigned 1 room. 
+
+A `HearingDay` organizes `Hearing`s and `LegacyHearing`s by regional office and hearing room. Generally, a hearing day is also only assigned to one judge, although hearing coordinators have the ability to override the hearing day's judge on the [hearings table](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/db/schema.rb#L628) or [in VACOLS](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/hearing_repository.rb#L177) by editing the [hearing details](#for-hearing-coordinators]
+
+Each room / `HearingDay` has a maximum number of hearings that can be held (slots) that is determined by the [regional office's timezone](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/app/models/hearing_day.rb#L27-L39). If a hearing day's slots are filled, the coordinator will receive a warning when scheduling a Veteran ("You are about to schedule this Veteran on a full docket. Please verify before scheduling") but will still be able to schedule if they so choose. 
 
 Build Hearing Schedule
 
@@ -81,14 +90,17 @@ Any user with the ability to `Edit HearSched` or `Build HearSched` can "lock" a 
 
 ### For Hearing Coordinators
 
-Hearing Details  
-Current State of Transcription
+#### Hearing Details  
+
+#### Current State of Transcription
 
 ### For Judges
 
-VLJ Worksheet  
+#### VLJ Worksheet  
+
 Editing Issues  
-Hearing Prep
+
+#### Hearing Prep
 
 ### For VSOs and Representatives
 
