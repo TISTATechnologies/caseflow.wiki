@@ -1,6 +1,6 @@
-# User authorization
+# User access permissions
 
-About: This document captures the current state of user authorization and access permissions patterns in Caseflow. 
+About: This document captures the current state of access permissions patterns in Caseflow. 
 Last updated: 11/07/2019 by Lauren Peterson
 Intended audience: Caseflow team members
 
@@ -38,39 +38,32 @@ System Admin | Everything
 Download eFolder | eFolder Express
 Establish Claim | Caseflow Dispatch flow
 ManageClaimEstablishme | Caseflow Dispatch flow + manager view + Missing Decisions report
-Certfy Appeal | Caseflow Certification
+Certify Appeal | Caseflow Certification
+? | Hearing schedule
+? | RO view of hearing schedule
 Hearing Prep | Caseflow Hearings - Hearing Prep functionality (Daily docket, Hearing worksheet)
 VSO | VSO/private attorney/agent view of hearing schedule, VSO/private attorney/agent view of queue
 Case Details | Search --> Case Details
 Reader | Reader, Queue, Search, Case Details
-More |
 
 [CSUM functions](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/functions-config.yml)
 
 ## 2. Feature toggles
 Conceptually, feature toggles are meant to be less permanent than roles/functions. However, the team is using these primarily to allow for code to be deployed to production as it's written for multi-ticket features, considering we deploy every day.
 
-Assumption: feature toggles should be used for functionality that is rolled out to all users, or will eventually be removed when another mechanism for user permissions for this functionality has been decided.
-
-We're using some feature toggles for functionality that only some users should get. This is probably an incorrect use of the pattern, because we can't remove the feature toggle and give access to everybody. We could rely on the organization pattern.
-- Example: `withdraw_decision_review` is a feature toggle, when really, only a subset of BVA users should be able to do this. And, all VBA users want the ability to do this.
-- Example: `remove_decision_reviews` is a feature toggle that is currently turned on for everyone, but it should be restricted.
+**Assumption:** feature toggles should be used for functionality that is rolled out to all users, or will eventually be removed when another mechanism for user permissions for this functionality has been decided.
 
 A good example of using feature toggles as many consider they are intended is the Summer 2019 pagination API work `use_task_pages_api`. This refactoring and tech improvement begins behind a feature toggle, but can then be rolled out to everyone, and thus the feature toggle safely removed.
 
 [Feature toggles list](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml
 
-TODO: comb through each and
-- identify which can be removed because all users can have the functionality
-- identify which should be replaced with longer term permissioning
-  - LP's opinion:
-    - `withdraw_decision_review`
-    - `remove_decision_reviews`
+We're using some feature toggles for functionality that only some users should get. This is probably an incorrect use of the pattern, because we can't remove the feature toggle and give access to everybody. We could rely on the organization pattern.
+- Example: `withdraw_decision_review` is a feature toggle, when really, only a subset of BVA users should be able to do this. And, all VBA users want the ability to do this.
+- Example: `remove_decision_reviews` is a feature toggle that is currently turned on for everyone, but it should be restricted.
 
 ## 3. VACOLS
-- The VACOLS staff table is the canonical board list of folks in many roles (Attorney, Judge, Co-located), and it currently is role-based
-  - Jed updates this list
-  - Seems like a headache to try to move that to CSEM and keep it updated — what’s the real lift there?
+- The VACOLS staff table is the canonical Board list of users in many roles (Attorney, Judge, Acting Judge, VLJ Support), and it currently is role-based
+  - Jed Wagner, Board employee who built VACOLS, updates this list
 - The primary roles that provide support tickets and confusion are: Attorney, Judge, and Acting VLJ
 - There are fewer VACOLS roles than there are Caseflow organizations, already
 
@@ -93,6 +86,8 @@ TODO: comb through each and
     - Judges can create AttorneyTasks
     - Admins of generic queues can act on behalf of members in their organization - they are presented with task actions available to the individual who is currently assigned the task (e.g. reassign, complete, place tasks on hold)
 - Individuals are members of organizations, which often map to teams or subteams at the Board who complete certain tasks. For example: individual VLJ Support Staff are members of the VLJ Support Staff organization.
+
+---
 
 ## Potential goals for access permissions
 - Flexible/malleable, since we're still in development, we should make updates as we learn more/as things change
