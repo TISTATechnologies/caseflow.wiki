@@ -1,6 +1,8 @@
-About: This document captures the current state of access permissions patterns in Caseflow. 
-Last updated: 11/07/2019 by Lauren Peterson
-Intended audience: Caseflow team members
+**About:** This document captures the current state of access permissions patterns in Caseflow. 
+
+**Last updated: **11/07/2019 by Lauren Peterson
+
+**Intended audience:** Caseflow team members
 
 # Background
 Caseflow has disparate permissioning sources:
