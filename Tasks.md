@@ -19,6 +19,8 @@ Tasks are how Caseflow records who has responsibility for taking action on an ap
   * Task Types that do not follow the Parent Org - Child User structure are all Judge Tasks, all Attorney Tasks, and the root task. 
     * Judge & Attorney have a similar parent/child structure, but do not mimic the behavior. 
     * This distinction is a historic artifact, rather than a deliberate choice, as those Judge & Attorney task types predate Organizations.
+
+### How do tasks map to the appeals process?
 * For further description, see [this slide deck](https://docs.google.com/presentation/d/1Cc84GH7giWHTNxUe3zixH7O-QT77STlptYfud9X8P1Y).
 
 ### Task timestamps
