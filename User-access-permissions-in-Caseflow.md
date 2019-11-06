@@ -39,8 +39,9 @@ Download eFolder | eFolder Express
 Establish Claim | Caseflow Dispatch flow
 ManageClaimEstablishme | Caseflow Dispatch flow + manager view + Missing Decisions report
 Certify Appeal | Caseflow Certification
-? | Hearing schedule
-? | RO view of hearing schedule
+Edit HearSched | View and edit Hearing Schedule
+Build HearSched | Build Hearing Schedule
+RO ViewHearSched | RO view of Hearing Schedule
 Hearing Prep | Caseflow Hearings - Hearing Prep functionality (Daily docket, Hearing worksheet)
 VSO | VSO/private attorney/agent view of hearing schedule, VSO/private attorney/agent view of queue
 Case Details | Search --> Case Details
@@ -68,33 +69,31 @@ We're using some feature toggles for functionality that only some users should g
 - There are fewer VACOLS roles than there are Caseflow organizations, already
 
 ## 4. Caseflow organizations
-- Caseflow [organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations) are how Caseflow groups members of various BVA (and beyond!) teams. Since members of the same team have similar responsibilities and levels of access, we are able to use organization membership as a form of access control.
-  - Examples:
-    - Members of the `Mail team` can create mail tasks
-    - Members of the `AOD team` can edit AOD data
-    - Members of the `Special Case Movement` organization are allowed to specially move cases
-    - Members of the `VLJ Support Staff` team can work `ColocatedTasks`
-    - Members of the `Hearing Admin` team can work `HearingAdminActionTasks`
-    - Members of the `Hearings Management` team can schedule hearings and complete hearing tasks
-    - Members of the `Case Review` team can work withdrawal of appeal tasks
-  - This pattern is largely:
-    - Organization:Tasks :: Role:Activity
-    - Special case movement is a particular outlier to that pattern
-- Some members of organizations can be made team admins, which have different functionality
-  - Examples: 
-    - All admins can add users to their organizations
-    - Judges can create AttorneyTasks
-    - Admins of generic queues can act on behalf of members in their organization - they are presented with task actions available to the individual who is currently assigned the task (e.g. reassign, complete, place tasks on hold)
+- Caseflow [organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations) are how Caseflow groups members of various BVA (and beyond!) teams. Since members of the same team have similar responsibilities and levels of access, we are able to use organization membership as a form of access control.  - 
 - Individuals are members of organizations, which often map to teams or subteams at the Board who complete certain tasks. For example: individual VLJ Support Staff are members of the VLJ Support Staff organization.
+- This pattern is largely:
+    - Organization:Tasks :: Role:Activity
+- Some organizations represent people at the Board - for example, every judge or acting judge has an organization of their name, with attorneys as members
+- Each VSO - field or national, IHP-writing - has an organization with their name
+- Each private attorney or agent has an organization with their name
+- Organizations can have `team admins`, which have different functionality:
+    - All admins can add users to their organizations
+    - Admins of VLJ Support Staff, each VSO organization, and Board Dispatch can act on behalf of members in their organization - they are presented with task actions available to the individual who is currently assigned the task (e.g. reassign, complete, place tasks on hold)
 
----
-
-## Potential goals for access permissions
-- Flexible/malleable, since we're still in development, we should make updates as we learn more/as things change
-  - Can make quick changes (without lots of email/process)
-- Simplified and logical, so we can give autonomy to our users
-
-## Ideas:
-- On first glance, our designs don’t seem like they fully lend themselves to purely activity-based access control
-- Might we determine CSEM isn't the best option?
-    - We have our own list of Functions overrides, we have our own layer where we can manage them along with CSEM
+Organization | Permissions 
+---|---
+Bva | - Ability to visit `/team management` page in order to create/edit/remove organizations and members
+Case Review | - Ability to withdraw appeals
+Translation | - Ability to act on Translation tasks
+Hearings Management | 
+Hearings Admin | - Ability to work Hearing Admin Action tasks
+VLJ Support Staff | 
+Privacy team |
+Each judge or acting judge | - Ability to request cases from automatic case distribution
+Quality Review |
+Board Dispatch |
+Mail | - Ability to create mail tasks, which include post-decisional motions tasks
+Advance on Docket | - Ability to mark cases AOD
+Litigation Support | 
+Case Movement | - Ability to move cases that are ready for distribution to a judge manually (not relying on auto-case distribution)
+Each VSO, private attorney, or agent organization |
