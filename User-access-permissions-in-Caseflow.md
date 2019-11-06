@@ -1,10 +1,8 @@
-# User access permissions
-
 About: This document captures the current state of access permissions patterns in Caseflow. 
 Last updated: 11/07/2019 by Lauren Peterson
 Intended audience: Caseflow team members
 
-## Background
+# Background
 Caseflow has disparate permissioning sources:
 1. CSEM/CSUM roles and functions
 2. Feature toggles
@@ -20,7 +18,7 @@ Resources:
 - https://github.com/department-of-veterans-affairs/caseflow/issues/5549 - discusses role based and activity based approaches to access permissions
 - department-of-veterans-affairs/appeals-pm#1540 - (2017) Caseflow teamwide discussion about permissions
 
-## 1. CSEM/CSUM
+# 1. CSEM/CSUM
 - CSEM/CSUM is an access permissions application used by VA. 
   - Not all agencies use it. In mid-2019, the Caseflow team learned that VHA applications do not rely on CSEM
 - It has 2 concepts: roles and functions
@@ -49,7 +47,7 @@ Reader | Reader, Queue, Search, Case Details
 
 [CSUM functions](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/functions-config.yml)
 
-## 2. Feature toggles
+# 2. Feature toggles
 Conceptually, feature toggles are meant to be less permanent than roles/functions. However, the team is using these primarily to allow for code to be deployed to production as it's written for multi-ticket features, considering we deploy every day.
 
 **Assumption:** feature toggles should be used for functionality that is rolled out to all users, or will eventually be removed when another mechanism for user permissions for this functionality has been decided.
@@ -62,13 +60,13 @@ We're using some feature toggles for functionality that only some users should g
 - Example: `withdraw_decision_review` is a feature toggle, when really, only a subset of BVA users should be able to do this. And, all VBA users want the ability to do this.
 - Example: `remove_decision_reviews` is a feature toggle that is currently turned on for everyone, but it should be restricted.
 
-## 3. VACOLS
+# 3. VACOLS
 - The VACOLS staff table is the canonical Board list of users in many roles (Attorney, Judge, Acting Judge, VLJ Support), and it currently is role-based
   - Jed Wagner, Board employee who built VACOLS, updates this list
 - The primary roles that provide support tickets and confusion are: Attorney, Judge, and Acting VLJ
 - There are fewer VACOLS roles than there are Caseflow organizations, already
 
-## 4. Caseflow organizations
+# 4. Caseflow organizations
 - Caseflow [organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations) are how Caseflow groups members of various BVA (and beyond!) teams. Since members of the same team have similar responsibilities and levels of access, we are able to use organization membership as a form of access control.  - 
 - Individuals are members of organizations, which often map to teams or subteams at the Board who complete certain tasks. For example: individual VLJ Support Staff are members of the VLJ Support Staff organization.
 - This pattern is largely:
