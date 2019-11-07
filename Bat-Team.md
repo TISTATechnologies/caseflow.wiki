@@ -161,6 +161,28 @@ DistributedCase.find_by(case_id: the_case_id)
     appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
     AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
     ```
+
+If you have missed a bunch overnight, here is a way to batch them all
+```ruby
+vacols_ids = []
+appeals = vacols_ids.map { |vacols_id| LegacyAppeal.find_by(vacols_id: vacols_id) }
+appeals_with_active_tasks = appeals.select do |appeal|
+  appeal.tasks.active.where.not(type: TrackVeteranTask.name).any?
+end.map(&:vacols_id)
+appeals_without_active_tasks = vacols_ids - appeals_with_active_tasks
+# Confirm this by checking out task trees:
+task_trees = appeals.map { |appeal| appeal.structure_render(:status) }
+task_trees.each{ |task_tree| puts task_tree }
+# Fix the appeals without active tasks
+appeals_without_active_tasks.each do |vacols_id|
+  DistributedCase.find_by(case_id: vacols_id).update!(case_id: "#{vacols_id}-attempt1")
+end
+# Fix appeals with active tasks
+appeals_with_active_tasks.each do |vacols_id| 
+ AppealRepository.update_location!(LegacyAppeal.find_by(vacols_id: vacols_id), LegacyAppeal::LOCATION_CODES[:caseflow])
+end
+```
+
 ## Stop Sentry from sending [Alert] on to Slack
 
 sentry to slack alerts are controlled here: https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/ansible/roles/caseflow-jobs/files/sentry-to-slack
