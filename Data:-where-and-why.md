@@ -6,3 +6,5 @@ I've had similar conversations recently about what data Caseflow stores, where a
 3. The only reasons to store upstream data in Caseflow are to improve performance or overall data integrity. Note that duplicating data and data integrity are naturally opposing motivations, so tread carefully.
 4. If you must store the upstream data in Caseflow, prefer caching over long-term storage in Caseflow db.
 5. If you must cache, prefer per-object caching (memoization) over Redis. This is where data integrity and performance should be weighed against one another. Be clear with yourself about what problem it is you are trying to solve.
+
+See background reference discussion: https://github.com/department-of-veterans-affairs/caseflow/issues/5484
