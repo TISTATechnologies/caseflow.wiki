@@ -141,13 +141,13 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 2. If it's an integer, it's a legacy (VACOLS) case.
 3. Review the tasks assigned to the `LegacyAppeal` with that vacols_id.
 
-```
+```ruby
 appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
 puts appeal.structure_render(:id, :status)
 ```
 
 3a. If it does not have any tasks where the `status` is `assigned`, it may need to be re-distributed. In that case, update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value. The judge should then be able to re-run the Distribution job via the "Request more cases" button.
-```
+```ruby
 the_case_id = # case ID value identified above
 DistributedCase.find_by(case_id: the_case_id).update!(case_id: "#{the_case_id}-attempt1")
 # should return true
@@ -157,7 +157,7 @@ DistributedCase.find_by(case_id: the_case_id)
 
 3b. If the `LegacyAppeal` has assigned tasks, the VACOLS location may just need to be updated, which will pull it out of the eligible-for-distribution pool.
 * If the appeal has open hearing tasks, the location should be updated to 'Caseflow'.
-    ```
+    ```ruby
     appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
     AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
     ```
@@ -167,17 +167,29 @@ sentry to slack alerts are controlled here: https://github.com/department-of-vet
 
 ## Uncancel an Appeal accidentally closed by Closing Last Issue
 
-If a user closes an issue trying to replace it, they will trigger cancellation of the case. See [this slack thread](https://dsva.slack.com/archives/CHX8FMP28/p1569254042098800)
+If a user removes the final issue on an appeal, they will trigger cancellation of the case. See [this slack thread](https://dsva.slack.com/archives/CHX8FMP28/p1569254042098800). If an appeal in this state is brought to support/batteam, this state has most likely been caused accidentally by an attorney or intentionally by another person to cancel the appeal.
 
-The process to fix this is to reopen the issue, uncancel the Root, JudgeDecisionReview, and AttorneyTasks, and instruct the User to add the corrected issue before closing the other one.
+To determine whether this was done accidentally (and is in need of fixing) or intentionally (and the user needs to be notified as such) we need to confirm who removed the final request issue. [Relevant Slack conversation](https://dsva.slack.com/archives/CHX8FMP28/p1573157792181300?thread_ts=1573156263.176700&cid=CHX8FMP28).
 
-Example code:
-```
+Example:
+```ruby
 uuid = ""
 appeal = Appeal.find_by(uuid: uuid)
-appeal.eligible_request_issues.count
-appeal.issues[:request_issues].last.update!(closed_at: nil, closed_status: nil)
-appeal.eligible_request_issues.count 
+puts appeal.structure_render(:status, :closed_at)
+# Note the time that the AttorneyTask, JudgeDecisionReviewTask, and RootTask were all cancelled
+pp appeal.request_issues.pluck(:id, :closed_status, :closed_at)
+# Confirm the most recently closed issue has the same timestamp as the cancelled tasks
+remover_id = RequestIssuesUpdate.where(review: appeal, after_request_issue_ids: []).order(updated_at: :desc).first.user_id
+User.find(remover_id)
+```
+If the person who removed the last issue was not the attorney, this was most likely an intentional case cancellation. In this situation, we would instruct the user to confirm with LRP that is case was intentionally cancelled.
+
+In the case that the attorney did this accidentally, the `css_id` of the attorney and the person who removed the last issue would be the same. The process to fix this is to uncancel the Root, JudgeDecisionReview, and AttorneyTask, and instruct the User to add the corrected issue before closing the other one.
+
+Example code:
+```ruby
+uuid = ""
+appeal = Appeal.find_by(uuid: uuid)
 puts appeal.structure_render(:id,:status)
 attorney_task_id = ""
 judge_dr_task_id = ""
@@ -194,25 +206,4 @@ puts appeal.structure_render(:id,:status)
 
 ## Cancel an Attorney Task & Return to Judge Assign Queue
 
-[This will soon be an option for the Judge the JudgeDecisionReview Task is assigned to.](https://github.com/department-of-veterans-affairs/caseflow/issues/12115)
-
-Info needed: Appeal ID, designed assignee for the JudgeAssignTask.
-
-```                                                                                                                     
-uuid = ""
-user_to_assign_id = ""
-appeal = Appeal.find_by(uuid: uuid)
-puts appeal.structure_render(:id, :type, :assigned_to_id, :status)
-attorney_task_id = ""
-judge_dr_task_id = ""       
-completed_judge_assign_task_id = ""
-atty_task = Task.find(attorney_task_id)    
-judge_dr_task = Task.find(judge_dr_task_id)
-completed_judge_assign_task = Task.find(completed_judge_assign_task_id)
-user_to_assign = User.find(user_to_assign_id)             
-ActiveRecord::Base.transaction do
-  atty_task.update!(status: Constants.TASK_STATUSES.cancelled)
-  judge_dr_task.update!(status: Constants.TASK_STATUSES.cancelled)  
-  JudgeAssignTask.create!(appeal: appeal, parent: appeal.root_task, assigned_to: user_to_assign)  
-end
-```
+[This can be complete by users.](https://github.com/department-of-veterans-affairs/caseflow/issues/12115)
