@@ -161,6 +161,7 @@ DistributedCase.find_by(case_id: the_case_id)
     appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
     AppealRepository.update_location!(appeal, LegacyAppeal::LOCATION_CODES[:caseflow])
     ```
+It is always a good idea to keep track of the last vacols case you have handled so we don't miss any.
 
 If you have missed a bunch overnight, here is a way to batch them all
 ```ruby
