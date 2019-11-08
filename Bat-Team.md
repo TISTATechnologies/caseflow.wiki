@@ -230,3 +230,43 @@ puts appeal.structure_render(:id,:status)
 ## Cancel an Attorney Task & Return to Judge Assign Queue
 
 [This can be complete by users.](https://github.com/department-of-veterans-affairs/caseflow/issues/12115)
+
+## Undo removing a request issue
+This may be needed if a user gets an error when removing an issue.  The alert they may submit will be titled "Previous update not yet done processing", and the error class is `VBMS::CannotDeleteContention`.
+
+Here's an example of code to use, please adapt it to your needs.
+
+Find the request issues update:
+```
+uuid_of_review=""
+
+review=HigherLevelReview.find_by(uuid: uuid_of_review)
+
+# Find the request issues update causing the error
+# There should theoretically only be one
+riu=RequestIssuesUpdate.where(review_type: review.class.name, review_id: review.id).processable.first
+
+# Get this from the error message, for example: <VBMS::Responses::Contention id=\"94613799\"
+contention_id_of_failed_removal =
+
+# Find the removed issue causing the problem
+removed_issues=riu.removed_issues
+removed_issue = removed_issues.find{|ri| ri.contention_reference_id == contention_id_of_failed_removal}
+
+# Update the removed issue's to an open status
+removed_issue.update!(closed_status: nil, closed_at: nil)
+
+# Check if there were any other changes on that request issues update
+# If the removed issue was the only change, then cancel the request issues update because the update validation will fail if there are no changes
+if riu.all_updated_issues == [removed_issue]
+  riu.canceled!
+else
+  # Update the request issue update to not remove that issue
+  riu.update!(after_request_issue_ids: riu.after_request_issue_ids.push(ri.id))
+
+  # Un-memoize after_issues so that the request issues update recognizes its new state
+  riu.instance_variable_set(:@after_issues, nil)
+
+  # Re-process the request issues update
+  riu.perform!
+end
