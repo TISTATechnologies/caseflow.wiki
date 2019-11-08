@@ -247,7 +247,11 @@ review=HigherLevelReview.find_by(uuid: uuid_of_review)
 riu=RequestIssuesUpdate.where(review_type: review.class.name, review_id: review.id).processable.first
 
 # Get this from the error message, for example: <VBMS::Responses::Contention id=\"94613799\"
+riu.error
 contention_id_of_failed_removal =
+
+# First try re-processing it, just in case someone resolved the problem in VBMS
+riu.establish!
 
 # Find the removed issue causing the problem
 removed_issues=riu.removed_issues
@@ -258,6 +262,8 @@ removed_issue.update!(closed_status: nil, closed_at: nil)
 
 # Check if there were any other changes on that request issues update
 # If the removed issue was the only change, then cancel the request issues update because the update validation will fail if there are no changes
+# Note: when adding these notes, we had the first case (no other changes), so the case where there were also other changes isn't fully tested
+
 if riu.all_updated_issues == [removed_issue]
   riu.canceled!
 else
@@ -268,5 +274,5 @@ else
   riu.instance_variable_set(:@after_issues, nil)
 
   # Re-process the request issues update
-  riu.perform!
+  riu.establish!
 end
