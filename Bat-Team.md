@@ -262,7 +262,7 @@ removed_issue.update!(closed_status: nil, closed_at: nil)
 
 # Check if there were any other changes on that request issues update
 # If the removed issue was the only change, then cancel the request issues update because the update validation will fail if there are no changes
-# Note: when adding these notes, we had the first case (no other changes), so the case where there were also other changes isn't fully tested
+# Note: when adding these notes, we had the first case (one removed issue, no other changes), so the case where there were also other changes may require additional actions, please double check the code in request_issues_update
 
 if riu.all_updated_issues == [removed_issue]
   riu.canceled!
