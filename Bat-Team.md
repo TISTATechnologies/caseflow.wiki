@@ -254,15 +254,14 @@ contention_id_of_failed_removal =
 riu.establish!
 
 # Find the removed issue causing the problem
-removed_issues=riu.removed_issues
-removed_issue = removed_issues.find{|ri| ri.contention_reference_id == contention_id_of_failed_removal}
+removed_issue = riu.removed_issues.find{|ri| ri.contention_reference_id == contention_id_of_failed_removal}
 
 # Update the removed issue's to an open status
 removed_issue.update!(closed_status: nil, closed_at: nil)
 
 # Check if there were any other changes on that request issues update
 # If the removed issue was the only change, then cancel the request issues update because the update validation will fail if there are no changes
-# Note: when adding these notes, we had the first case (one removed issue, no other changes), so the case where there were also other changes may require additional actions, please double check the code in request_issues_update
+# Note: when adding these notes, we had the first case (one removed issue, no other changes), so the case where there were also other changes may require additional actions.  From what I've checked, I think this should cover it, but it may be good to double check. 
 
 if riu.all_updated_issues == [removed_issue]
   riu.canceled!
