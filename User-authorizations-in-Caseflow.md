@@ -1,5 +1,8 @@
 # User authorization
-This document captures the current state (09/10/2019) of user authorization and access permissions patterns in Caseflow. It can serve as a baseline from where we improve and/or simplify how we authorize and give access to users.
+
+Last updated 11/07/2019 by Lauren Peterson
+
+This document captures the current state of user authorization and access permissions patterns in Caseflow. It can serve as a baseline from where we improve and/or simplify how we authorize and give access to users.
 
 Caseflow has disparate permissioning sources:
 1. CSEM/CSUM roles and functions
