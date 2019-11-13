@@ -17,12 +17,13 @@ What we hit on was an asynchronous pattern that uses both shoryuken to run outsi
 
 https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/asyncable.rb
 
-The `Asyncable` concern requires 5 columns be added to any ActiveRecord model:
+The `Asyncable` concern requires 6 columns be added to any ActiveRecord model:
 
 * submitted_at
 * last_submitted_at
 * attempted_at
 * processed_at
+* canceled_at
 * error
 
 The naming is flexible -- you can override the default column names with class methods in the consuming model.
