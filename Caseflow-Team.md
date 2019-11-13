@@ -1,1 +1,2 @@
-[How We Work](https://github.com/department-of-veterans-affairs/appeals-team/tree/master/caseflow-team/0-how-we-work)
+- [[Documentation Guidelines]]
+- [How We Work (Private Repo)](https://github.com/department-of-veterans-affairs/appeals-team/tree/master/caseflow-team/0-how-we-work)
