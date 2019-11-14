@@ -56,7 +56,7 @@ Conceptually, feature toggles are meant to be less permanent than roles/function
 
 A good example of using feature toggles as many consider they are intended is the Summer 2019 pagination API work `use_task_pages_api`. This refactoring and tech improvement begins behind a feature toggle, but can then be rolled out to everyone, and thus the feature toggle safely removed.
 
-[Feature toggles list](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml
+[Feature toggles list](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml)
 
 We're using some feature toggles for functionality that only some users should get. This is probably an incorrect use of the pattern, because we can't remove the feature toggle and give access to everybody. We could rely on the organization pattern.
 - Example: `withdraw_decision_review` is a feature toggle, when really, only a subset of BVA users should be able to do this. And, all VBA users want the ability to do this.
