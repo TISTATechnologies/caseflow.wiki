@@ -27,6 +27,8 @@ and any blockers they are experiencing. The role of the engineering lead is to r
 
 **Friday retro including members from next week's Bat Team:** The team does a retrospective each Friday to reflect on the week and determine any recommendations for the next team.
 
+**Bat Team Running Notes:** The team tracks Retro notes and any issues requiring further action in the [Bat Team Running Notes doc](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Engineering/Bat-team-running-notes.md), so future Bat Team members have easy access and recurring issues can be tracked long-term.
+
 ## Protocols
 
 ### Pull Requests
