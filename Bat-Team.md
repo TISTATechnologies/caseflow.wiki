@@ -18,15 +18,14 @@ The Bat Team listens in the #appeals-batteam channel. They should be the only en
 in that channel during the week, since the whole goal of the Bat Team is removing distractions from the
 regular sprint team work.
 
-The Bat Team commences Monday morning with a brief planning meeting, to choose which technical debt improvements
+**Monday planning meeting:** The Bat Team commences Monday morning with a brief planning meeting, to choose which technical debt improvements
 will be their focus during the week. Aside from that planning, their work is mostly reactionary according
 to the needs of production support that week.
 
-The team does async Slack standup reports each day, listing what happened yesterday, their plans for today,
+**Daily async standup:** The team does async Slack standup reports each day, listing what happened yesterday, their plans for today,
 and any blockers they are experiencing. The role of the engineering lead is to remove those blockers.
 
-The team does a retrospective each Friday to reflect on the week and determine any recommendations
-for the next team.
+**Friday retro including members from next week's Bat Team:** The team does a retrospective each Friday to reflect on the week and determine any recommendations for the next team.
 
 ## Protocols
 
