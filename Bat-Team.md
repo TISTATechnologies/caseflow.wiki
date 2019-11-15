@@ -147,7 +147,7 @@ appeal = LegacyAppeal.find_by(vacols_id: the_case_id)
 puts appeal.structure_render(:id, :status)
 ```
 
-3a. If it does not have any tasks where the `status` is `assigned`, it may need to be re-distributed. This should now be handled automatically using the string `-redistributed` within the `case_id` -- if not, let Team Echo know. 
+3a. If it does not have any tasks where the `status` is `assigned`, it may need to be re-distributed. This should now be handled automatically using the string `-redistributed` within the `case_id` -- if not, let Team Echo know. Any cases that cannot be automatically distributed will be reported as a `CannotRedistribute` error.
 * a. Update the existing `DistributedCase` with that `case_id` value to append the string `-attempt1` to the value. The judge should then be able to re-run the Distribution job via the "Request more cases" button.
 ```ruby
 the_case_id = # case ID value identified above
