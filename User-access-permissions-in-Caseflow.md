@@ -85,9 +85,9 @@ Organization | Permissions
 Bva | - Ability to visit `/team management` page in order to create/edit/remove organizations and members
 Case Review | - Ability to withdraw appeals
 Translation | - Ability to act on Translation tasks
-Hearings Management | 
+Hearings Management | schedule hearings and complete hearing tasks
 Hearings Admin | - Ability to work Hearing Admin Action tasks
-VLJ Support Staff | 
+VLJ Support Staff | work ColocatedTasks
 Privacy team |
 Each judge or acting judge | - Ability to request cases from automatic case distribution
 Quality Review |
