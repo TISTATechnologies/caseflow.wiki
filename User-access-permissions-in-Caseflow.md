@@ -1,4 +1,4 @@
-**About:** This document captures the current state of access permissions patterns in Caseflow. 
+**About:** This document captures the current state of access permissions patterns (aka user authorizations) in Caseflow. 
 
 **Last updated:** 11/07/2019 by Lauren Peterson
 
