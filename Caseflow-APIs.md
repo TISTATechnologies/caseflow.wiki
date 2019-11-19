@@ -73,7 +73,8 @@ There are several endpoints available in the IDT API.
 Returns a one-time key and token for subsequent requests.
 
 ```bash
-% curl -H 'Authorization: Token your-sekrit-key' https://appeals.cf.ds.va.gov/idt/api/v1/token
+% curl -H 'Authorization: Token your-sekrit-key' \
+    https://appeals.cf.ds.va.gov/idt/api/v1/token
 ```
 
 On success returns a `200` HTTP code and a body like:
