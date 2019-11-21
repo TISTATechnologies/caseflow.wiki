@@ -22,7 +22,10 @@ Set all FeatureFlags to active in dev
 
 `scripts/enable_features_dev.rb`
 
+(*NOTE* this is run automatically as part of `make reset`.)
+
 Individual global features can be adjusted on the [user selection page](http://localhost:3000/test/users) 
+
 ### Getting a FeatureFlag State
 
    `FeatureToggle.details_for(:foo)`
