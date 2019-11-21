@@ -1,0 +1,45 @@
+# FeatureToggle
+
+[FeatureToggle](https://github.com/department-of-veterans-affairs/caseflow-commons/blob/master/app/services/feature_toggle.rb) allows us to hide features behind a flag. Using this we can safely release partial features, hold back new UI until users have been prepared, and selectively activate features for testing with specific users.
+
+## Usage
+
+### Global
+ 
+ `FeatureToggle.enable!(:foo)`
+
+### Regional Office Specific
+ 
+ `FeatureToggle.enable!(:bar, regional_offices: ["RO01", "RO02"])`
+
+### User Specific 
+ 
+ `FeatureToggle.disable!(:bar, users: ["CSS_ID_1", "CSS_ID_2"])`
+
+## Meta
+### Development Environment
+Set all FeatureFlags to active in dev
+
+`scripts/enable_features_dev.rb`
+
+Individual global features can be adjusted on the [user selection page](http://localhost:3000/test/users) 
+### Getting a FeatureFlag State
+
+   `FeatureToggle.details_for(:foo)`
+
+ - You must specify the scope at which you're checking the feature
+   state: if you check `enabled?` without specifying a user, the result
+   will be `false` if the feature is only enabled for specific
+   user/regional office.
+   
+ `FeatureToggle.enabled?(:bar, user: current_user)`
+   
+ **NB:** State checking methods receive `User` objects, not Arrays
+
+### Getting the current FeatureFlags
+ 
+ `FeatureToggle.features`
+ 
+ ```
+ => [:appeals_status, :certification_v2, :reader]
+ ```
