@@ -22,11 +22,11 @@ In order to create an organization that maps directly to a specific Board team a
 
 ### Which organizations currently exist?
 
-* AodTeam
-* BusinessLine
-* Bva
-* BvaDispatch
-* BvaIntake
+* **AodTeam** - Advance on Docket Team. Responsible for marking veterans as AOD. Strong overlap with litigation support.
+* **BusinessLine** - e.g. National Cemetery, Education, Loan Guarantee. 
+* **Bva** - Catch-all organization for Board of Veteran Appeals. Used for Caseflow superadmins and support team - people who can visit the team organization page.
+* BvaDispatch - 
+* BvaIntake - 
 * Colocated 
 * FieldVso
 * HearingAdmin
