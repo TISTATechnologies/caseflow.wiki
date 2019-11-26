@@ -20,28 +20,28 @@ Organizations are how Caseflow groups members of various BVA (and beyond!) teams
 ### How do I create a specific Board team organization?
 In order to create an organization that maps directly to a specific Board team and can be addressed in the application code by calling `MyNewTeam.singleton`, you will need to create a new class for that team [in the models/organizations/ directory](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/organizations) following the pattern laid out by other organizations there.
 
-### Which organizations currently exist?
+### Existing Organizations 
 
 * **AodTeam** - Advance on Docket Team. Responsible for marking veterans as AOD. Strong overlap with litigation support.
 * **BusinessLine** - e.g. National Cemetery, Education, Loan Guarantee. 
 * **Bva** - Catch-all organization for Board of Veteran Appeals. Used for Caseflow superadmins and support team - people who can visit the team organization page.
-* BvaDispatch - 
-* BvaIntake - 
-* Colocated 
-* FieldVso
-* HearingAdmin
-* HearingsManagement
-* JudgeTeam
-* LitigationSupport
-* MailTeam
-* PrivacyTeam
-* PrivateBar
-* PulacCerullo
-* QualityReview
-* SpecialCaseMovementTeam
-* TranscriptionTeam
-* Translation
-* Vso
+* **BvaDispatch** - 
+* **BvaIntake** - Team which oversees intake. 
+* **Colocated** - Veteran Law Judge support staff.
+* **FieldVso** - VSO which does _not_ write IHP.
+* **HearingAdmin** - 
+* **HearingsManagement** - responsible for scheduling hearings
+* **JudgeTeam** - Judge and attorneys.
+* **LitigationSupport** - Responsible for all post-appeal decision motions (e.g. Motion To Vacate). Responsible for representing BVA before CAVC.
+* **MailTeam** - Handles incoming mail.
+* **PrivacyTeam** - Handles FOIA requests.  (Call themselves _Privacy Act Team_ now)
+* **PrivateBar** - Private attorneys representing veterans.
+* **PulacCerullo** - PC is one type of very specific post-decisional motion. One person is usually designated to handle. 
+* **QualityReview** - QR on judge decisions.
+* **SpecialCaseMovementTeam** - For extraordinary cases, requiring advancement on docket. 
+* **TranscriptionTeam** - Transcription of hearings. 
+* **Translation** - Translating documents into English.
+* **Vso** - National Veteran Service Org.  IHP-writing VSO.  
 
-(list created by running `Organization.all.pluck(:type).uniq.sort`)
+(list created with `Organization.all.pluck(:type).uniq.sort`)
 
