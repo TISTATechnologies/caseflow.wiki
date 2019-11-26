@@ -19,3 +19,29 @@ Organizations are how Caseflow groups members of various BVA (and beyond!) teams
 
 ### How do I create a specific Board team organization?
 In order to create an organization that maps directly to a specific Board team and can be addressed in the application code by calling `MyNewTeam.singleton`, you will need to create a new class for that team [in the models/organizations/ directory](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/organizations) following the pattern laid out by other organizations there.
+
+### Which organizations currently exist?
+
+* AodTeam
+* BusinessLine
+* Bva
+* BvaDispatch
+* BvaIntake
+* Colocated 
+* FieldVso
+* HearingAdmin
+* HearingsManagement
+* JudgeTeam
+* LitigationSupport
+* MailTeam
+* PrivacyTeam
+* PrivateBar
+* PulacCerullo
+* QualityReview
+* SpecialCaseMovementTeam
+* TranscriptionTeam
+* Translation
+* Vso
+
+(list created by running `Organization.all.pluck(:type).uniq.sort`)
+
