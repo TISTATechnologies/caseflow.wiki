@@ -1,5 +1,5 @@
 ## What are tasks?
-See all Caseflow tasks [here](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/tasks).
+See all Caseflow tasks' source code [here](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/tasks).
 
 Tasks are how Caseflow records who has responsibility for taking action on an appeal. Tasks contain three essential pieces of information:
 1. **Appeal**. Which appeal requires this action.
