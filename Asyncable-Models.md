@@ -26,7 +26,7 @@ The `Asyncable` concern requires 6 columns be added to any ActiveRecord model:
 * canceled_at
 * error
 
-Your model should also have an association with `job_notes`
+As a side effect of including `Asyncable`, your model will also inherit this association with `job_notes`:
 
 ```
 has_many :job_notes, as: :job
