@@ -48,7 +48,7 @@ Less visual, but more manageable, grep queries!
 * Inherits Task:
   `git grep "< \<Task\>" app/models/tasks`
 * Inherits MailTask:
-  `git grep "< \<Task\>" app/models/tasks`
+  `git grep "< \<MailTask\>" app/models/tasks`
 * Inherits _any_ task type:
   `git grep "< .*Task\>" app/models/tasks`
 
@@ -191,3 +191,4 @@ On team echo we've been collecting [Tasks Frustrations](https://github.com/depar
  - Thank you Hunter for helping me get the outline for this talk out of my head and into words
  - Thank you Kevin for helping in get the final draft done, and then helping me step away from it
  - Thank you to Team Echo for dealing with me fretting about the talk all this week
+ - Thank you Tomas for `structure_render`
