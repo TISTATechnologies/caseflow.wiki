@@ -44,7 +44,7 @@ From examining the Task Inheritance Tree we can discover connections and _discon
 
 Task and LegacyTask are completely unrelated in inheritance. Even in who they inherit from! Task is from ActiveRecord, LegacyTask from ActiveModel.
 
-Following the inheritance tree allows you to find behaviors not implemented directly by task class you're looking at. This is especially true in the case of valication behavior. 
+Following the inheritance tree allows you to find behaviors not implemented directly by task class you're looking at. This is especially true in the case of validation behavior. 
 
 A validation pattern we follow: the [validation](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/task.rb#L30 ) invoked at the class and the [conditional](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/organization.rb#L69) on that validation is defined differently in various children classes!
 
@@ -137,6 +137,7 @@ Did the Caseflow User close the last issue on appeal? Ask for the closed_at valu
 Are we looking at a Legacy Appeal? We only truly keep ColocatedTasks for LegacyAppeals. LegacyJudgeTasks and LegacvyAttorneyTasks are ephemeral and only created in memory to reflect the state in VACOLs. They do not persist once the appeal moves on.  
 This is why LegacyTask and Task do not share an inheritence tree! They are fundamentally distinct objects. 
 
+Why aren't I showing you this on the dev rails console? (the problem with our dev task trees, or lack there of)
 
 Bat team faq, standard commands / shoutcuts/cheatsheets
 
