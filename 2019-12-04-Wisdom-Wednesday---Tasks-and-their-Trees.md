@@ -132,9 +132,9 @@ We're at Judge Assign, but in Colocated
 ```
 irb> appeal.structure_render(:id, :status)
 Appeal 1 [id, status]
-└── RootTask 1, on_hold
-    ├── DistributionTask 2, completed
-    └── JudgeAssignTask 3, on_hold
+└── RootTask 100, on_hold
+    ├── DistributionTask 101, completed
+    └── JudgeAssignTask 150, on_hold
         └── ExtensionColocatedTask 594, on_hold
             └── ExtensionColocatedTask 595, assigned
 ```
@@ -151,11 +151,12 @@ irb> appeal.structure_render(:id, :status)
 Appeal 11 [id, status]
 └── RootTask 31, on_hold
     ├── DistributionTask 32, completed
-    ├── JudgeAssignTask 33, completed
-    ├── JudgeDecisionReviewTask 34, completed
-    │    └── AttorneyTask 35, completed
-    └── BvaDispatchTask 36, on_hold
-         └── JudgeDispatchReturnTask 39, assigned
+    ├── JudgeAssignTask 100, completed
+    ├── JudgeDecisionReviewTask 501, completed
+    │    └── AttorneyTask 502, completed
+    └── BvaDispatchTask 600, on_hold
+        └── BvaDispatchTask 601, on_hold
+            └── JudgeDispatchReturnTask 700, assigned
 ```
 
 ## How would I solve that problem though?
