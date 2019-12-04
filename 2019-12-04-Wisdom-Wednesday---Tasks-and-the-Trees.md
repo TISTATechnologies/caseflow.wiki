@@ -113,9 +113,10 @@ There is not an easy way for a non-technical person to answer this question, cur
 
 # Part 3: Debugging on Bat Team with Task Tree
 
-Bat Team! Oh no, there's a problem where the appeal isn't assigned to anyone. What's going on with it? 
+Bat Team! Support needs your help! The user says the appeal automatically got cancelled. What's going on with it? 
 
-I largely use the Task Tree through structure_render(:id, :status) to determine the what the general step of the process the appeal is at
+## How I interpret the task trees
+I largely use the Task Tree through structure_render(:id, :status) to determine the what the general step of the process the appeal is at. 
 
 We're at initial translation, on a timed hold
 ```
@@ -157,16 +158,18 @@ Appeal 11 [id, status]
          └── JudgeDispatchReturnTask 39, assigned
 ```
 
-Did the Caseflow User close the last issue on appeal? Ask for the closed_at value structure_render(:id, :status, :closed_at) and find the ones that match/are right after the updated_at value on the last updated issue. Those need reopened!
+## How would I solve that problem though?
+Did the Caseflow User close the last issue on appeal? I would ask for the closed_at value `structure_render(:id, :status, :closed_at)` and find the tasks that match/are immediately after the `updated_at` value on the last updated issue. Those need reopened!
 
+## Legacy Appeal Task Trees - A whole other thing
 Are we looking at a Legacy Appeal? We only truly keep ColocatedTasks for LegacyAppeals. LegacyJudgeTasks and LegacvyAttorneyTasks are ephemeral and only created in memory to reflect the state in VACOLs. They do not persist once the appeal moves on.  
 This is why LegacyTask and Task do not share an inheritence tree! They are fundamentally distinct objects. 
 
-Why aren't I showing you this on the dev rails console? (the problem with our dev task trees, or lack there of)
+## Why No Console Here?
+Why aren't I showing you this on the dev rails console? Well, because task trees are only actually created by the appeal moving through the system, we don't actually have realistic task trees in dev. There's some effort underway to teach the Appeal factory to create more realistic task trees, but these are currently limited to early stages (post-intake, at distribution) and are still lacking in correct statuses and realistic creation times.
 
-Bat team faq, standard commands / shoutcuts/cheatsheets
-
-explain how I created them
+## Bat Team FAQ
+We've begun keeping a [Bat Team FAQ](https://github.com/department-of-veterans-affairs/caseflow/wiki/Bat-Team#frequently-asked-questions) for established processes for managing known bugs. But what you see here is a streamlined way to fix a known issue, rather than the actual debugging. I highly suggest riding along with folks on Bat Team (as their time allows!) to see how different folks debug issues.
 
 # Part 4: Interesting Info & Questions raised by the Data Driven Documentation
 
@@ -177,9 +180,14 @@ This is the first time we have the tree structures built _from reality_ as oppos
 I'm also excited to deep dive on any given Task to investigate and validate what good task trees look like. 
 
 For example, let's chat about [AttorneyTask!](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/docs-ES/AttorneyTask_User.md)
-TBD
-dive into one task, and talk through interesting information given and questions raised that can spur off time boxed investigations
 
 # Last Notes
 
-On team echo we've been collecting [Tasks Frustrations](https://github.com/department-of-veterans-affairs/caseflow/issues/12713), so we're no strangers to being confused or frustrated with these objects. Please feel free to add your frustrations to that issue; more insight is welcome!
+## You Can Help!
+On team echo we've been collecting [Tasks Frustrations](https://github.com/department-of-veterans-affairs/caseflow/issues/12713); we're no strangers to being confused or frustrated with these objects. Please feel free to add your frustrations to that issue; more insight is welcome! We're formulating solutions small and large.
+
+## Thanks
+
+ - Thank you Hunter for helping me get the outline for this talk out of my head and into words
+ - Thank you Kevin for helping in get the final draft done, and then helping me step away from it
+ - Thank you to Team Echo for dealing with me fretting about the talk all this week
