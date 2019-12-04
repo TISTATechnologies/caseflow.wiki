@@ -88,7 +88,7 @@ Defined initially in Task with a few overrides.
 * **RootTask**: Overrides Task's definition; always returns true
 * **ColocatedTask**: Overrides Task's definition; returns true if task is open
 * **NoShowHearingTask**: Overrides Task's definition; just calls  actions_allowable?
-### `actions_available_unwrapper(user)` - a helper function for the Task serializer
+### `available_actions_unwrapper(user)` - a helper function for the Task serializer
 
 A good lesson in smaller, focused PRs. The PR adding this (#7484) touched 36 files and wasn't related to the task serializer, so the reasoning is lost.  
 
