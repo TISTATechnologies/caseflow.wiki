@@ -26,13 +26,13 @@ The `Asyncable` concern requires 6 columns be added to any ActiveRecord model:
 * canceled_at
 * error
 
-As a side effect of including `Asyncable`, your model will also inherit this association with `job_notes`:
+The naming is flexible -- you can override the default column names with class methods in the consuming model.
+
+Models with the `Asyncable` concern will also inherit this association with `job_notes`:
 
 ```
 has_many :job_notes, as: :job
 ```
-
-The naming is flexible -- you can override the default column names with class methods in the consuming model.
 
 The `Asyncable` concern adds a variety of class scope methods for querying categories of tasks that run in the background.
 
