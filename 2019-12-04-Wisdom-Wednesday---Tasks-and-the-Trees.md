@@ -1,3 +1,7 @@
+# Part 0: Perspective, Limitations, & Biases
+
+This talk is from my perspective! I am biased towards the backend software, Rails, and team echo's work. Echo Team primarily works on Queue focused tasks and has very little interaction with other types of tasks, such as Hearing Tasks or Intake tasks. There is certainly interesting information to be gleaned from a front end/react view of tasks, and the perspectives of the other teams, both on Queue tasks and on the other task types!
+
 # Part 1: Brief overview of 'Task Tree'
 
 ## What do we mean by Task Tree?
@@ -60,6 +64,9 @@ Documented in the [Data-Driven Documentation of Task Trees](https://github.com/d
 Gives insight into real production task creation order, and can help reveal behavior.
 
 # Part 2: A diversion into Task Actions & Who Can Do What
+
+This section will hopefully become rapidly outdated as we improve the task actions architecture, but for now it would be nice to get us all on the same page, so let's dive in!
+
 ## The Functions
 ### `actions_allowable?(user)` - "Should this user have actions?" _(ish)_
 Defined initially in Task with a few overrides.
@@ -94,19 +101,23 @@ There is not an easy way for a non-technical person to answer this question, cur
 
 # Part 3: Debugging on Bat Team with Task Tree
 
+Bat Team! Oh no, there's a problem where the appeal isn't assigned to anyone. What's going on with it? 
+
 I largely use the Task Tree through structure_render(:id, :status) to determine the what the general step of the process the appeal is at
 
 We're at initial translation, on a timed hold
 ```
+irb> appeal.structure_render(:id, :status)
 Appeal 201 [id, status]
 └── RootTask 596, on_hold
     └── DistributionTask 597, on_hold
-         └── TranslationTask 601, on_hold
-              └── TimedHoldTask 597, assigned
+         └── TranslationTask 598, on_hold
+              └── TimedHoldTask 630, assigned
 ```
 
 We're at Judge Assign, but in Colocated
 ```
+irb> appeal.structure_render(:id, :status)
 Appeal 1 [id, status]
 └── RootTask 1, on_hold
     ├── DistributionTask 2, completed
@@ -116,12 +127,14 @@ Appeal 1 [id, status]
 ```
 We're at the Evidence Window stage
 ```
+irb> appeal.structure_render(:id, :status)
 Appeal 201 [id, status]
 └── RootTask 596, on_hold
     └── EvidenceWindowTask 597, assigned
 ```
 We got to Dispatch, but the case was returned to the Judge for a correction
 ```
+irb> appeal.structure_render(:id, :status)
 Appeal 11 [id, status]
 └── RootTask 31, on_hold
     ├── DistributionTask 32, completed
@@ -129,7 +142,7 @@ Appeal 11 [id, status]
     ├── JudgeDecisionReviewTask 34, completed
     │    └── AttorneyTask 35, completed
     └── BvaDispatchTask 36, on_hold
-         └── JudgeDispatchReturnTask 34, assigned
+         └── JudgeDispatchReturnTask 39, assigned
 ```
 
 Did the Caseflow User close the last issue on appeal? Ask for the closed_at value structure_render(:id, :status, :closed_at) and find the ones that match/are right after the updated_at value on the last updated issue. Those need reopened!
@@ -145,10 +158,16 @@ explain how I created them
 
 # Part 4: Interesting Info & Questions raised by the Data Driven Documentation
 
+The [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/README.md)
+
+This is the first time we have the tree structures built _from reality_ as opposed to from theory of behavior in the code! We can actually see what our trees look like, what weird edge cases are happening, and refer to these docs on bat team to clarify "how odd is this task tree I'm looking at here?"
+
+I'm also excited to deep dive on any given Task to investigate and validate what good task trees look like. 
+
+For example, let's chat about [AttorneyTask!](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/docs-ES/AttorneyTask_User.md)
 TBD
 dive into one task, and talk through interesting information given and questions raised that can spur off time boxed investigations
 
+# Last Notes
 
-# MISC
-link the Tasks Frustrations ticket
-upfront: echo only has expertise and control of Queue focused tasks; but very little insight into other tasks (i.e. Hearing Tasks and Intake tasks)
+On team echo we've been collecting [Tasks Frustrations](https://github.com/department-of-veterans-affairs/caseflow/issues/12713), so we're no strangers to being confused or frustrated with these objects. Please feel free to add your frustrations to that issue; more insight is welcome!
