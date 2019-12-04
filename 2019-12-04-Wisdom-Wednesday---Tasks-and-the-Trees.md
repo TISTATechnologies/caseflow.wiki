@@ -2,32 +2,35 @@
 
 ## What do we mean by Task Tree?
 Three options (currently):
-* Most often: parent-to-child relationship
+* *Most often*: parent-to-child relationship
 * Sometimes: Rails Object Inheritance
 * Sometimes: Created order (more properly, a task graph)
 
 Or sometimes a combination of these! 
 
 ## Parent Child Relationship
-Set via the `parent_id` on a task
-Example - a completed hypothetical ES docket appeal with Colocated and QR tasks 
-Follows some structural norms (most of the time…)
-Organization task with a user task child
-Mostly true within Queue tasks
-Exception: Judge & Attorney tasks - no org
-Exception: QR - sometimes doesn't bother with a user task
-Child tasks block Parent task
-Within Queue, this is now always true, to the best of my knowledge
-All hearing related tasks live under HearingTask
-Except Colocated & Mail subtypes?
-how tasks relate to each other in this tree has changed over time
-previously valid task trees are no longer, but still exist for appeals that were extant before the change, _in some cases_
-Sometimes they were morphed
-Sometimes they were intentionally or unavoidably not changed
-Sometimes we're waiting to change them (e.g. on hold)
+Every appeal has a task tree. It is created over time as the appeal accumulates tasks. Those tasks are related to each other in a [tree structure](https://en.wikipedia.org/wiki/Tree_(graph_theory)#Rooted_tree) via the `parent_id` on a task. A task only has one parent, but can have multiple children.
+
+[Example - a completed hypothetical ES docket appeal with Colocated and QR tasks ](https://edotor.net/#graph%20%7B%0A%20%20%20%20%23%20connections%0A%20%20%20%20root%20--%20%7B%20distribution%20judge_assign%20judge_decision_review%20%22quality%20review%20(org)%22%20%22dispatch%20(org)%22%7D%0A%20%20%20%20distribution%20--%20evidence_window%0A%20%20%20%20%22dispatch%20(org)%22%20--%20%22dispatch%20(user)%22%0A%20%20%20%20judge_decision_review%20--%20attorney%0A%20%20%20%20attorney%20--%20%22colocated_poa_clarification%20(org)%22%0A%20%20%20%20%22colocated_poa_clarification%20(org)%22%20--%20%22colocated_poa_clarification%20(user)%22%20%0A%20%20%20%20judge_decision_review%20--%20attorney_redraft%0A%20%20%20%20%22quality%20review%20(org)%22%20--%20%22quality_review%20(user)%22%0A%20%20%20%20%22quality_review%20(user)%22%20--%20judge_quality_review%0A%20%20%20%20judge_quality_review%20--%20attorney_quality_review%0A%7D%0A)
+
+This tree structure follows some structural norms, but adherence is reliant on all the engineers implementing those norms on each task's behavior. There is no 'tree' behavior configuration, only the sum of the behavior of the tasks.
+* Organization task with a user task child
+  * Mostly true within Queue tasks
+    * Exception: Judge & Attorney tasks - no org
+    * Exception: QR - sometimes doesn't bother with a user task
+  * Child tasks block Parent task
+    * Within Queue this is now always true, to the best of my knowledge
+  * All hearing related tasks live under HearingTask
+    * Except Colocated & Mail subtypes!
+
+How tasks relate to each other as this tree has changed over time! Previously valid task trees are no longer valid for new appeals, but could still exist for appeals that were extant before the change.  
+When we make changes to how the tasks relate to each other, we have to chose what to do with the existing appeals tasks.
+* [Sometimes they were updated to match the new behavior](
+* Sometimes they were intentionally or unavoidably not changed
+* Sometimes we're waiting to change them (e.g. on hold)
 
 ## Rails Object Inheritance
-The whole inheritance chart
+[The whole inheritance chart](https://drive.google.com/file/d/1pAmxAq_3CL214kJJiLmxj_O74ixh7qFZ/view)
 Less visual, but more manageable, grep queries!
 Inherits Task:
 git grep "< \<Task\>" app/models/tasks
@@ -45,12 +48,12 @@ https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/model
 
 what is being invoked upon calling super
 Walkthrough: 
-Visual
+[Visual](https://edotor.net/#digraph%20%7B%20%23%20Click%20on%20the%20lightbulb!%0A%20%20%20%20%23%20connections%0A%20%20%20%20Task%20-%3E%20ColocatedTask%0A%20%20%20%20ColocatedTask%20-%3ETranslationColocatedTask%0A%20%20%20%20Task%20-%3E%20TimedHoldTask%0A%20%20%20%20Task%20-%3E%20JudgeTask%0A%20%20%20%20JudgeTask%20-%3E%20JudgeAssignTask%0A%20%20%20%20ColocatedTask%20-%3E%20ExtensionColocatedTask%20%0A%0A%20%20%20%20a%20%5Blabel%3D%22implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20a%20%5Bcolor%3Dred%5D%0A%20%20%20%20b%20%5Blabel%3D%22not%20implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20b%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20Task%20%5Bcolor%3Dred%5D%0A%20%20%20%20ColocatedTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20TranslationColocatedTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20TimedHoldTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20JudgeTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20JudgeAssignTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20ExtensionColocatedTask%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20%23%20Click%20on%20%22a%22%20to%20get%20some%20refactoring%20options%0A%0A%20%20%20%20%23b%20--%20b%20%5Bcolor%3Dblue%5D%20%23%20Hover%20over%20color%20names%20to%20get%20a%20color%20picker%0A%20%20%20%20%23b%20--%20d%20%5Bcolor%3D%22%23ff0000%22%5D%3B%0A%0A%20%20%20%20%23%20Get%20completion%20when%20assigning%20a%20shape%20or%20color%0A%20%20%20%20%23b%20%5Bshape%3Dbox%2C%20color%3Dyellow%5D%3B%0A%0A%20%20%20%20%23a%3B%20%23%20Click%20on%20%3B%20get%20options%20for%20removing%20%3B%0A%7D%0A)
 https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/task.rb#L112
 
 ## Created Order
 Newest lens! For any given appeal, shows what tasks were created before and after the other
-Documented in the Data-Driven Documentation of Task Trees Deep Dive
+Documented in the [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/README.md) Deep Dive
 Gives insight into real production task creation order, and can help reveal behavior.
 
 # Part 2: A diversion into Task Actions & Who Can Do What  (10m)
