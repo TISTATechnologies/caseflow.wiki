@@ -1,19 +1,26 @@
 # Part 0: Perspective, Limitations, & Biases
 
-This talk is from my perspective! I am biased towards the backend software, Rails, and team echo's work. Echo Team primarily works on Queue focused tasks and has very little interaction with other types of tasks, such as Hearing Tasks or Intake tasks. There is certainly interesting information to be gleaned from a front end/react view of tasks, and the perspectives of the other teams, both on Queue tasks and on the other task types!
+This talk is from my perspective! I am biased towards backend software, Rails, and team echo's work. Echo Team primarily works on Queue focused tasks and has very little interaction with other types of tasks, such as Hearing Tasks or Intake tasks. There is certainly interesting information to be gleaned from a front end/react view of tasks, and the perspectives of the other teams, both on Queue tasks and on the other task types!
+
+While I'm largely following this doc for the presentation, I have a tendency to speak extemporaneously on things I find interesting without planning to, so feel free to take notes and then add them here afterwards! I think better when speaking out loud, so thank you all for [being my rubber ducks](https://en.wikipedia.org/wiki/Rubber_duck_debugging) today.
 
 # Part 1: Brief overview of 'Task Tree'
 
 ## What do we mean by Task Tree?
 Three options (currently):
-* *Most often*: parent-to-child relationship
+* *Most often*: An Appeal's Collection of Tasks - parent/child relationships
 * Sometimes: Rails Object Inheritance
-* Sometimes: Created order (more properly, a task graph)
+* Sometimes: An Appeal's Collection of Tasks - Created order (more properly, this is a appeal task _graph_)
 
 Or sometimes a combination of these! 
 
-## Parent Child Relationship
-Every appeal has a task tree. It is created over time as the appeal accumulates tasks. Those tasks are related to each other in a [tree structure](https://en.wikipedia.org/wiki/Tree_(graph_theory)#Rooted_tree) via the `parent_id` on a task. A task only has one parent, but can have multiple children.
+Is it a problem that we mean multiple things here? No!  
+While we need to make sure we're all on the same page for any given conversation, these different ways of looking at tasks in Caseflow reveal different insights into what is happening either on an appeal or in the code. If anything, I want more ways to visualize the Tasks in Caseflow, both those on a particular appeal and across the system generally.
+
+## An Appeal's Collection of Tasks - parent/child tasks
+Every appeal has a task tree, sort of. It is created over time as the appeal accumulates tasks. Those tasks are related to each other in a [tree structure](https://en.wikipedia.org/wiki/Tree_(graph_theory)#Rooted_tree) via the `parent_id` on a task. A task only has one parent, but can have multiple children.
+
+The task tree of an appeal is not a thing in and of itself. Rather, it is the collection of tasks and how they behave in relation to each other. We cannot simply 'create' an appeal with a task tree beyond the most trivial examples, but rather have to step through how an appeal would create tasks over its journey in Caseflow. Even if we manage to create good exemplar task trees for our development, testing, or demo needs (which I am incredibly in favor of doing!), they would inherently only be a subset of the reality of the possible trees in production.
 
 [Example - a completed hypothetical ES docket appeal with Colocated and QR tasks ](https://edotor.net/#graph%20%7B%0A%20%20%20%20%23%20connections%0A%20%20%20%20root%20--%20%7B%20distribution%20judge_assign%20judge_decision_review%20%22quality%20review%20(org)%22%20%22dispatch%20(org)%22%7D%0A%20%20%20%20distribution%20--%20evidence_window%0A%20%20%20%20%22dispatch%20(org)%22%20--%20%22dispatch%20(user)%22%0A%20%20%20%20judge_decision_review%20--%20attorney%0A%20%20%20%20attorney%20--%20%22colocated_poa_clarification%20(org)%22%0A%20%20%20%20%22colocated_poa_clarification%20(org)%22%20--%20%22colocated_poa_clarification%20(user)%22%20%0A%20%20%20%20judge_decision_review%20--%20attorney_redraft%0A%20%20%20%20%22quality%20review%20(org)%22%20--%20%22quality_review%20(user)%22%0A%20%20%20%20%22quality_review%20(user)%22%20--%20judge_quality_review%0A%20%20%20%20judge_quality_review%20--%20attorney_quality_review%0A%7D%0A)
 
@@ -28,6 +35,7 @@ This tree structure follows some structural norms, but adherence is reliant on a
     * Except Colocated & Mail subtypes!
 
 How tasks relate to each other as this tree has changed over time! Previously valid task trees are no longer valid for new appeals, but could still exist for appeals that were extant before the change.  
+
 When we make changes to how the tasks relate to each other, we have to chose what to do with the existing appeals tasks.
 * Sometimes they were updated to match the new behavior (looking for example)
 * [Sometimes they were intentionally or unavoidably not changed](https://github.com/department-of-veterans-affairs/caseflow/issues/8408)
@@ -58,7 +66,7 @@ Walkthrough:
 [Visual](https://edotor.net/#digraph%20%7B%20%23%20Click%20on%20the%20lightbulb!%0A%20%20%20%20%23%20connections%0A%20%20%20%20Task%20-%3E%20ColocatedTask%0A%20%20%20%20ColocatedTask%20-%3ETranslationColocatedTask%0A%20%20%20%20Task%20-%3E%20TimedHoldTask%0A%20%20%20%20Task%20-%3E%20JudgeTask%0A%20%20%20%20JudgeTask%20-%3E%20JudgeAssignTask%0A%20%20%20%20ColocatedTask%20-%3E%20ExtensionColocatedTask%20%0A%0A%20%20%20%20a%20%5Blabel%3D%22implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20a%20%5Bcolor%3Dred%5D%0A%20%20%20%20b%20%5Blabel%3D%22not%20implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20b%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20Task%20%5Bcolor%3Dred%5D%0A%20%20%20%20ColocatedTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20TranslationColocatedTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20TimedHoldTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20JudgeTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20JudgeAssignTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20ExtensionColocatedTask%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20%23%20Click%20on%20%22a%22%20to%20get%20some%20refactoring%20options%0A%0A%20%20%20%20%23b%20--%20b%20%5Bcolor%3Dblue%5D%20%23%20Hover%20over%20color%20names%20to%20get%20a%20color%20picker%0A%20%20%20%20%23b%20--%20d%20%5Bcolor%3D%22%23ff0000%22%5D%3B%0A%0A%20%20%20%20%23%20Get%20completion%20when%20assigning%20a%20shape%20or%20color%0A%20%20%20%20%23b%20%5Bshape%3Dbox%2C%20color%3Dyellow%5D%3B%0A%0A%20%20%20%20%23a%3B%20%23%20Click%20on%20%3B%20get%20options%20for%20removing%20%3B%0A%7D%0A)
 https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/task.rb#L112
 
-## Created Order
+## An Appeal's Collection of Tasks - Created order (more properly, this is a task graph)
 Newest lens! For any given appeal, shows what tasks were created before and after the other
 Documented in the [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/README.md) Deep Dive
 Gives insight into real production task creation order, and can help reveal behavior.
