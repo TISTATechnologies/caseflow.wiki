@@ -39,7 +39,7 @@ PRs, which typically fix tests or Sentry-alert-related bugs.
 ### Flakey tests
 
 A signficant blocker for sprint teams is flakey tests. Right now we track them on a single
-[GitHub issue](https://github.com/department-of-veterans-affairs/caseflow/issues/10516).
+[GitHub issue](https://github.com/department-of-veterans-affairs/caseflow/issues/10516). See [[Flakey Test Remedies]] for possible pitfalls.
 
 We spend time-boxed effort to fix the tests, and if we can't do it in the 1 or 2 hours we allot ourselves,
 we skip the tests with a reason that refers to the CircleCI URL with the flake and a note about Bat Team efforts.
