@@ -60,36 +60,38 @@ Following the inheritance tree allows you to find behaviors not implemented dire
 
 A validation pattern we follow: the [validation](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/task.rb#L30 ) invoked at the class and the [conditional](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/organization.rb#L69) on that validation is defined differently in various children classes!
 
-what is being invoked upon calling super
-
-Walkthrough: 
-[Visual](https://edotor.net/#digraph%20%7B%20%23%20Click%20on%20the%20lightbulb!%0A%20%20%20%20%23%20connections%0A%20%20%20%20Task%20-%3E%20ColocatedTask%0A%20%20%20%20ColocatedTask%20-%3ETranslationColocatedTask%0A%20%20%20%20Task%20-%3E%20TimedHoldTask%0A%20%20%20%20Task%20-%3E%20JudgeTask%0A%20%20%20%20JudgeTask%20-%3E%20JudgeAssignTask%0A%20%20%20%20ColocatedTask%20-%3E%20ExtensionColocatedTask%20%0A%0A%20%20%20%20a%20%5Blabel%3D%22implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20a%20%5Bcolor%3Dred%5D%0A%20%20%20%20b%20%5Blabel%3D%22not%20implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20b%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20Task%20%5Bcolor%3Dred%5D%0A%20%20%20%20ColocatedTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20TranslationColocatedTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20TimedHoldTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20JudgeTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20JudgeAssignTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20ExtensionColocatedTask%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20%23%20Click%20on%20%22a%22%20to%20get%20some%20refactoring%20options%0A%0A%20%20%20%20%23b%20--%20b%20%5Bcolor%3Dblue%5D%20%23%20Hover%20over%20color%20names%20to%20get%20a%20color%20picker%0A%20%20%20%20%23b%20--%20d%20%5Bcolor%3D%22%23ff0000%22%5D%3B%0A%0A%20%20%20%20%23%20Get%20completion%20when%20assigning%20a%20shape%20or%20color%0A%20%20%20%20%23b%20%5Bshape%3Dbox%2C%20color%3Dyellow%5D%3B%0A%0A%20%20%20%20%23a%3B%20%23%20Click%20on%20%3B%20get%20options%20for%20removing%20%3B%0A%7D%0A)
-https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/task.rb#L112
+Walkthrough:   
+[`self.hide_from_queue_table_view`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/task.rb#L112)
+[Visual](https://edotor.net/#digraph%20%7B%20%23%20Click%20on%20the%20lightbulb!%0A%20%20%20%20%23%20connections%0A%20%20%20%20Task%20-%3E%20ColocatedTask%0A%20%20%20%20ColocatedTask%20-%3ETranslationColocatedTask%0A%20%20%20%20Task%20-%3E%20TimedHoldTask%0A%20%20%20%20Task%20-%3E%20JudgeTask%0A%20%20%20%20JudgeTask%20-%3E%20JudgeAssignTask%0A%20%20%20%20ColocatedTask%20-%3E%20ExtensionColocatedTask%20%0A%0A%20%20%20%20a%20%5Blabel%3D%22implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20a%20%5Bcolor%3Dred%5D%0A%20%20%20%20b%20%5Blabel%3D%22not%20implemented%22%2C%20shape%3Drect%5D%0A%20%20%20%20b%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20Task%20%5Bcolor%3Dred%5D%0A%20%20%20%20ColocatedTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20TranslationColocatedTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20TimedHoldTask%20%5Bcolor%3Dred%5D%0A%20%20%20%20JudgeTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20JudgeAssignTask%20%5Bcolor%3Dgrey%5D%0A%20%20%20%20ExtensionColocatedTask%20%5Bcolor%3Dgrey%5D%0A%0A%20%20%20%20%23%20Click%20on%20%22a%22%20to%20get%20some%20refactoring%20options%0A%0A%20%20%20%20%23b%20--%20b%20%5Bcolor%3Dblue%5D%20%23%20Hover%20over%20color%20names%20to%20get%20a%20color%20picker%0A%20%20%20%20%23b%20--%20d%20%5Bcolor%3D%22%23ff0000%22%5D%3B%0A%0A%20%20%20%20%23%20Get%20completion%20when%20assigning%20a%20shape%20or%20color%0A%20%20%20%20%23b%20%5Bshape%3Dbox%2C%20color%3Dyellow%5D%3B%0A%0A%20%20%20%20%23a%3B%20%23%20Click%20on%20%3B%20get%20options%20for%20removing%20%3B%0A%7D%0A)  
 
 ## An Appeal's Collection of Tasks - Created order (more properly, this is a task graph)
 Newest lens! For any given appeal, shows what tasks were created before and after the other
-Documented in the [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/README.md) Deep Dive
-Gives insight into real production task creation order, and can help reveal behavior.
+Documented in the [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/README.md) Deep Dive.  
+Gives insight into real production task creation order, and can help reveal behavior.  
+More in Part 4! BLUF: team echo is super psyched about this.
 
 # Part 2: A diversion into Task Actions & Who Can Do What
+## Let's be frustrated together!
 
 This section will hopefully become rapidly outdated as we improve the task actions architecture, but for now it would be nice to get us all on the same page, so let's dive in!
 
 ## The Functions
 ### `actions_allowable?(user)` - "Should this user have actions?" _(ish)_
 Defined initially in Task with a few overrides.
-* Task: is the task open and Not an org task with a user child task assigned to this user
-* RootTask: Overrides Task's definition; always returns true
-* HearingAdminActionTask: Extends via super, also checks the user is a Hearings manager or Hearings Admin
-* ChangeHearingDispositionTask: Extends via super, also checks the user is a Hearings Admin
+* **Task**: is the task open and Not an org task with a user child task assigned to this user
+* **RootTask**: Overrides Task's definition; always returns true
+* **HearingAdminActionTask**: Extends via super, also checks the user is a Hearings manager or Hearings Admin
+* **ChangeHearingDispositionTask**: Extends via super, also checks the user is a Hearings Admin
 ### `actions_available?(user)` - A wrapper around actions_allowable that intended to disallow doing actions to on_hold tasks. _(ish)_
 Defined initially in Task with a few overrides.
-* Task: false if on hold (unless timed hold) AND actions_allowable?
-* RootTask: Overrides Task's definition; always returns true
-* ColocatedTask: Overrides Task's definition; returns true if task is open
-* NoShowHearingTask: Overrides Task's definition; just calls  actions_allowable?
+* **Task**: false if on hold (unless timed hold) AND actions_allowable?
+* **RootTask**: Overrides Task's definition; always returns true
+* **ColocatedTask**: Overrides Task's definition; returns true if task is open
+* **NoShowHearingTask**: Overrides Task's definition; just calls  actions_allowable?
 ### `actions_available_unwrapper(user)` - a helper function for the Task serializer
-a good lesson in smaller, focused PRs. #7484 touched 36 files and wasn't related to the task serializer, so the reasoning is lost.  
+
+A good lesson in smaller, focused PRs. The PR adding this (#7484) touched 36 files and wasn't related to the task serializer, so the reasoning is lost.  
+
 We call this method instead of available_actions in a dozen tests. I have done this. It is probably the wrong function, but an understandable mistake!  
 ### `available_actions(user)` - the meat of the logic!
 defined **26 distinct times** in the Inheritance model . Sometimes refers to the `super` function, sometimes does not. 
@@ -101,10 +103,12 @@ actions returned often consider some combo of:
 * is the user is an Admin of the Organization of the assigned to user
 * is the parent task assigned to this user
 * and more
+
 Echo is aware this is a pain to understand, and would love to refactor it!
 
 ### So how do I see what actions a user has on a task?
 Unfortunately, there is no easy answer. You need to interrogate the code for which, if any, of the checks it runs first (`actions_available?` or `actions_allowable?`), confirm that is `true` for your user, and then check `available_actions` returns.  
+
 There is not an easy way for a non-technical person to answer this question, currently, beyond User Impersonation.
 
 # Part 3: Debugging on Bat Team with Task Tree
