@@ -188,7 +188,7 @@ end
 
 ## Stop Sentry from sending [Alert] on to Slack
 
-sentry to slack alerts are controlled here: https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/ansible/roles/caseflow-jobs/files/sentry-to-slack
+You can skip specific exception classes from generating Slack messages via [the lamba](https://github.com/department-of-veterans-affairs/appeals-lambdas/blob/master/sentry-to-slack/handler.js#L10).
 
 ## Uncancel an Appeal accidentally closed by Closing Last Issue
 
