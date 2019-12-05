@@ -6,7 +6,7 @@ and during that week they, along with the engineering lead, form the Bat Team. T
 * triage all product manager and support questions related to production issues
 * respond to production issues as they arise
 * monitor Slack for Sentry alerts
-* improve the code base to reduce technical debt
+* improve the code base to reduce technical debt (if time permits, by picking up issues labeled `tech-improvement` from their team's sprint backlog)
 
 The name "Bat Team" refers to the ["batman" military role](https://en.wikipedia.org/wiki/Batman_(military)).
 It is a [growing software industry practice](https://twitter.com/mipsytipsy/status/1059392900239306755)
@@ -93,7 +93,7 @@ We spend time-boxed effort to fix the tests, and if we can't do it in the 1 or 2
 we skip the tests with a reason that refers to the CircleCI URL with the flake and a note about Bat Team efforts.
 
 If you skip the test, consider adding the reason why to the
-[Engineering Huddle agenda](https://github.com/department-of-veterans-affairs/caseflow/issues/10569)
+[Engineering Huddle agenda](https://docs.google.com/document/d/1rUDHbmxSRxHt6rv0N08XYV5JbY3UO5IlU-L_GXa7-VA)
 if you think it merits wider conversation.
 
 # Frequently Asked Questions
