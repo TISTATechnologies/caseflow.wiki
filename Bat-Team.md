@@ -48,7 +48,13 @@ they might not know as well.
 
 ### Github Issue Creation
 
-If a Github ticket needs to be created to follow up on a support ticket, to address a flakey test or alert (see below), or for anything else that comes up during Bat Team, please create a Github issue in the caseflow repository and include the appropriate labels: *type*: `bug`, `sentry-alert`, `tech-improvement` and *sprint team*: `echo`, `foxtrot`, `tango`, `delta` 
+If a Github ticket needs to be created to follow up on a support ticket, to address a flakey test or alert (see below), or for anything else that comes up during Bat Team, please create a Github issue in the caseflow repository and include the appropriate labels.
+
+- **type (required)**: `bug`, `sentry-alert`, `tech-improvement`
+- **sprint team**: `echo`, `foxtrot`, `tango`, `delta`
+- **product**: `caseflow-queue`, `hearings`, etc.
+
+These tickets will be picked up during the product team's backlog grooming process and be prioritized in sprints accordingly.
 
 ### Sentry and Slack
 
