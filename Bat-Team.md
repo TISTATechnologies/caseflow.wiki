@@ -31,23 +31,6 @@ and any blockers they are experiencing. The role of the engineering lead is to r
 
 ## Protocols
 
-### Pull Requests
-
-Drop links to PRs in the #appeals-batteam channel with the :git-pull-request: emoji. We review each others'
-PRs, which typically fix tests or Sentry-alert-related bugs.
-
-### Flakey tests
-
-A signficant blocker for sprint teams is flakey tests. Right now we track them on a single
-[GitHub issue](https://github.com/department-of-veterans-affairs/caseflow/issues/10516). See [[Flakey Test Remedies]] for possible pitfalls.
-
-We spend time-boxed effort to fix the tests, and if we can't do it in the 1 or 2 hours we allot ourselves,
-we skip the tests with a reason that refers to the CircleCI URL with the flake and a note about Bat Team efforts.
-
-If you skip the test, consider adding the reason why to the
-[Engineering Huddle agenda](https://github.com/department-of-veterans-affairs/caseflow/issues/10569)
-if you think it merits wider conversation.
-
 ### Slack
 
 Join the #appeals-batteam channel. Support and product folks will be in there and will bring issues to our attention.
@@ -63,10 +46,13 @@ add the :white_check_mark: emoji.
 Prioritize pairing during investigations. This gives everyone a chance to learn about parts of Caseflow that
 they might not know as well.
 
+### Github Issue Creation
+
+If a Github ticket needs to be created to follow up on a support ticket, to address a flakey test or alert (see below), or for anything else that comes up during Bat Team, please create a Github issue in the caseflow repository and include the appropriate labels: *type*: `bug`, `sentry-alert`, `tech-improvement` and *sprint team*: `echo`, `foxtrot`, `tango`, `delta` 
+
 ### Sentry and Slack
 
-Each Bat Team member should take responsibility for one or more Slack channels and monitor for Sentry alerts. These
-come from the production Caseflow system.
+Each week, Bat Team members should divide responsibility for monitoring the team's [alert Slack channels](https://github.com/department-of-veterans-affairs/caseflow/wiki/Bat-Team#slack-channels-we-monitor) and monitor for Sentry alerts. These come from the production Caseflow system.
 
 When a new Sentry alert appears in Slack, it should be investigated asap. If you cannot investigate it immediately,
 emoji tag it with the :bat: emoji.
@@ -85,8 +71,24 @@ If it's an immediate production issue, you should escalate to the tech lead for 
 and consult with them about next steps. If it's an outage of some kind, we should convene folks in #appeals-swat.
 The Bat Team should do just enough investigation to determine further action.
 
-Mark the Sentry alert in Slack with the green checkmark emoji when it has been triaged, and you can ignore the alert
-in Sentry for a month.
+Mark the Sentry alert in Slack with the green checkmark emoji when it has been triaged, and you can ignore the alert in Sentry for a month.
+
+### Pull Requests
+
+Drop links to PRs in the #appeals-batteam channel with the :git-pull-request: emoji. We review each others'
+PRs, which typically fix tests or Sentry-alert-related bugs.
+
+### Flakey tests
+
+A signficant blocker for sprint teams is flakey tests. Right now we track them on a single
+[GitHub issue](https://github.com/department-of-veterans-affairs/caseflow/issues/10516). See [[Flakey Test Remedies]] for possible pitfalls.
+
+We spend time-boxed effort to fix the tests, and if we can't do it in the 1 or 2 hours we allot ourselves,
+we skip the tests with a reason that refers to the CircleCI URL with the flake and a note about Bat Team efforts.
+
+If you skip the test, consider adding the reason why to the
+[Engineering Huddle agenda](https://github.com/department-of-veterans-affairs/caseflow/issues/10569)
+if you think it merits wider conversation.
 
 # Frequently Asked Questions
 
