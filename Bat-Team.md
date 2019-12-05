@@ -102,8 +102,8 @@ if you think it merits wider conversation.
 
 To serve on Bat Team you will need to have:
 
-* SSM access to production environment
-* A working CAG or GFE/VPN system
+* [SSM access to production environment](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Utility-Applications#ssm)
+* A working CAG or GFE/VPN system with PIV card
 * A production Caseflow account
 
 ## First responder
