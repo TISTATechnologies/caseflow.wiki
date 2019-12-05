@@ -18,16 +18,9 @@ The Bat Team listens in the #appeals-batteam channel. They should be the only en
 in that channel during the week, since the whole goal of the Bat Team is removing distractions from the
 regular sprint team work.
 
-**Monday planning meeting:** The Bat Team commences Monday morning with a brief planning meeting, to choose which technical debt improvements
-will be their focus during the week. Aside from that planning, their work is mostly reactionary according
-to the needs of production support that week.
+**Daily async standup:** The team does async Slack standup reports each day, listing what happened yesterday, their plans for today, and any blockers they are experiencing. The role of the engineering lead is to remove those blockers.
 
-**Daily async standup:** The team does async Slack standup reports each day, listing what happened yesterday, their plans for today,
-and any blockers they are experiencing. The role of the engineering lead is to remove those blockers.
-
-**Friday retro including members from next week's Bat Team:** The team does a retrospective each Friday to reflect on the week and determine any recommendations for the next team.
-
-**Bat Team Running Notes:** The team tracks Retro notes and any issues requiring further action in the [Bat Team Running Notes doc](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Engineering/Bat-team-running-notes.md), so future Bat Team members have easy access and recurring issues can be tracked long-term.
+**Friday afternoon Bat Team handoff meeting:** Both the current Bat Team and the upcoming Bat Team should attend a handoff meeting on Friday afternoon (check the VA Appeals calendar) in order to reflect on the week and share recommendations and context about any carryover issues. During this time, one member should write down notes in the [Bat Team Running Notes doc](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Engineering/Bat-team-running-notes.md), so future Bat Team members have easy access and trends can be tracked long-term.
 
 ## Protocols
 
