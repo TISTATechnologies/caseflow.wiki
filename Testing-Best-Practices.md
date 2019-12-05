@@ -1,3 +1,5 @@
+Also check out [[Flakey Test Remedies]].
+
 ## High level guidelines
 - Keep tests fast. 
 - Don't use the DB if you don't have to. 
