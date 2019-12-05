@@ -1,4 +1,5 @@
 Remedies for common pitfalls that can cause flakey tests.
+Also check out [[Testing Best Practices]].
 
 ## find vs. find_all
 
