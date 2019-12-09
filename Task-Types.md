@@ -1,3 +1,5 @@
+Remember to update `md` files under [tasktrees/descr](https://github.com/department-of-veterans-affairs/appeals-team/tree/master/Project%20Folders/Tasks/tasktrees/descr) so that the information from this page is available when browsing the generated [Task Tree documentation](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/README.md).
+
 * AddressChangeMailTask
 * AddressVerificationColocatedTask
 * AodMotionMailTask
