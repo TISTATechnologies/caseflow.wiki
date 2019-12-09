@@ -101,7 +101,7 @@ To serve on Bat Team you will need to have:
 * A working CAG or GFE/VPN system with PIV card
 
 With great power comes great responsibility. As the Bat Team focuses on resolving *production issues*, you will also need the below set up. Please be **very careful** whenever accessing production.
-* A [production Caseflow](https://appeals.cf.ds.va.gov) account. You must be using CAG/GFE to access.
+* A [production Caseflow](https://appeals.cf.ds.va.gov) account. You must be using CAG/GFE to access. Slack or email Kate Brown (kbrown@tistatech.com) if you are having trouble.
   * [System Admin access](https://github.com/department-of-veterans-affairs/caseflow/wiki/Admins-in-Caseflow#system-admin) to production Caseflow and [Global Admin access](https://github.com/department-of-veterans-affairs/caseflow/wiki/Admins-in-Caseflow#global-admin)
 
 ## First responder
