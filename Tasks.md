@@ -22,6 +22,7 @@ Tasks are how Caseflow records who has responsibility for taking action on an ap
 
 ### How do tasks map to the appeals process?
 * For further description, see [this slide deck](https://docs.google.com/presentation/d/1Cc84GH7giWHTNxUe3zixH7O-QT77STlptYfud9X8P1Y).
+* Also check out this generated [Task Tree documentation](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/README.md)
 
 ### Task timestamps
 Tasks all have 6 timestamps that record when certain events happen
