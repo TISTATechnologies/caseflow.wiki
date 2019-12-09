@@ -21,10 +21,11 @@ Tasks are how Caseflow records who has responsibility for taking action on an ap
     * This distinction is a historic artifact, rather than a deliberate choice, as those Judge & Attorney task types predate Organizations.
 
 ### Task status
+  * Possible task status values (see `task.rb: enum status`): `assigned`, `in_progress`, `on_hold`, `completed`, `cancelled`. 
   * A task is `closed` if it is `completed` or `cancelled` (see `Task.closed_statuses`). 
   * `task.open?` is implemented as `!self.class.closed_statuses.include?(status)`.
   * A task is `active` (`task.active?`) if it is `assigned` or `in_progress` (see `Task.active_statuses`). 
-  * Note that `Task.open_statuses` is implemented as `active_statuses.concat([Constants.TASK_STATUSES.on_hold])`, which does not correspond with `task.open?`
+  * Note that `Task.open_statuses` is implemented as `active_statuses.concat([Constants.TASK_STATUSES.on_hold])`, which corresponds with `task.open?` as long as no other status values are added.
   * When a status is "active" we expect properties of the task to change. When a task is not "active" we expect that properties of the task will not change.
 
 ### How do tasks map to the appeals process?
