@@ -24,5 +24,5 @@ If any?
 
 | Pattern | Description |
 |---------|-------------|
-| [Test - Controller](./test-controller) | Tests for controllers      |
-| [Form](./form)                         | Handles complex validation |
+| [Test - Controller](./Backend-Pattern-Test-Controller) | Tests for controllers      |
+| [Form](./Backend-Pattern-Form)                         | Handles complex validation |

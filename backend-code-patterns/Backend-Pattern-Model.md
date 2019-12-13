@@ -41,15 +41,13 @@ readability. <sup>[1](#footnote-1)</sup>
 
 | Pattern | Description |
 |---------|-------------|
-| [Concern](./concern)       | Sharing code between models          |
-| [Decorator](./decorator)   | Separating display logic             |
-| [Delegation](./delegation) | Calling code for related objects     |
-| [Factory](./factory)       | Faking models for tests              |
-| [Generator](./generator)   | Faking models for tests              |
-| [Migration](./migration)   | Related database schema change       |
-| [Repository](./repository) | Interactions between multiple models |
-| [Serializer](./serializer) | Formatting data for the frontend     |
-| [Service](./repository)    | Interactions between multiple models |
-| [Service](./workflow)      | Grouping related business logic      |
-| [Workflow](./workflow)     | Grouping related business logic      |
-| [Workflow](./workflow)     | Interactions between multiple models |
+| [Concern](./Backend-Pattern-Concern)       | Sharing code between models          |
+| [Decorator](./Backend-Pattern-Decorator)   | Separating display logic             |
+| [Delegation](./Backend-Pattern-Delegation) | Calling code for related objects     |
+| [Factory](./Backend-Pattern-Factory)       | Faking models for tests              |
+| [Generator](./Backend-Pattern-Generator)   | Faking models for tests              |
+| [Migration](./Backend-Pattern-Migration)   | Related database schema change       |
+| [Repository](./Backend-Pattern-Repository) | Interactions between multiple models |
+| [Serializer](./Backend-Pattern-Serializer) | Formatting data for the frontend     |
+| [Service](./Backend-Pattern-Service)       | Grouping related business logic      |
+| [Workflow](./Backend-Pattern-Workflow)     | Grouping related business logic      |
