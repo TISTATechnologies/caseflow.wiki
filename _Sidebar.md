@@ -16,7 +16,7 @@
 * [[Caseflow-Team]]
   * [[Bat Team]]
   * [Technical Documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Technical-Documentation)
-  * [[Backend Pattern Home]]
+  * [Backend Patterns](./Backend-Pattern--META-Home)
   * [[Code Quality]]
   * [[Testing Best Practices]]
   * [[FACOLS]]
