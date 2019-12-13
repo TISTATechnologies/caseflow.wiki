@@ -1,4 +1,4 @@
-# [Pattern] Concern
+# [Pattern] Decorator
 
 ## Description
 
