@@ -36,3 +36,8 @@ model).
   * https://thoughtbot.com/blog/tidy-views-and-beyond-with-decorators
 
 ### Related Patterns
+
+| Pattern | Description |
+|---------|-------------|
+| [Model](./Backend-Pattern-Model) | Typically used to present a model |
+
