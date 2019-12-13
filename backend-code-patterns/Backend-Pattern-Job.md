@@ -24,4 +24,7 @@ we use this pattern instead?
 
 ### Additional Reading
 
+  * [How to setup a Caseflow Cron Job](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/How-to-Create-a-Caseflow-cron-job)
+  * [Asyncable Models for Tracking Job Status](https://github.com/department-of-veterans-affairs/caseflow/wiki/Asyncable-Models)
+
 ### Related Patterns
