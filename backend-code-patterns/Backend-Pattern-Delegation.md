@@ -10,6 +10,11 @@ Where should it be used?
 
 If any?
 
+## Tradeoffs
+
+Optional -- Are there other patterns we could use instead of this? Which cases should
+we use this pattern instead?
+
 ## Resources
 
 ### Examples in Caseflow
