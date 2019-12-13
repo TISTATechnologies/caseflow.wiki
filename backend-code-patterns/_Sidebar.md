@@ -10,7 +10,7 @@
   * [Helper](./Backend-Pattern-Helper)
   * [Job](./Backend-Pattern-Job)
   * [Mapper](./Backend-Pattern-Mapper)
-  * [Migration](./Backend-Pattern-Mapper)
+  * [Migration](./Backend-Pattern-Migration)
   * [Model](./Backend-Pattern-Model)
   * [Policy](./Backend-Pattern-Policy)
   * [Query](./Backend-Pattern-Query)
