@@ -124,6 +124,8 @@ Consider updating the channel topics with who is watching the channel for the we
 * [ ] #appeals-queue-alerts (many) 
 * [ ] #appeals-reader (many) 
 
+[[Ignored Sentry alerts]]
+
 ### Slack channels we currently don't monitor
 Due to high number of alerts we can't do anything with, we are not actively watching these channels
 * [ ] #appeals-intake-alerts (many) 
