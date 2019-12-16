@@ -24,5 +24,7 @@ The [BGS external API service](https://github.com/department-of-veterans-affairs
 
 ## What parts of Caseflow interact with VBMS
 
+The [VBMS external API service](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/external_api/vbms_service.rb) is most specific.
+
 * Efolder (document artifacts for Veteran cases)
-* Establishing claims (Intake)
+* Establishing claims (End Products, Contentions, etc for Intake)
