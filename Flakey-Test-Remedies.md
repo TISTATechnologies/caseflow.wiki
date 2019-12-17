@@ -39,3 +39,4 @@ end
 +   privacy_tasks + translation_tasks
 + end
 ```
+More details described in [this StackOverflow answer](https://stackoverflow.com/questions/5974360/rspec-what-is-the-difference-between-let-and-a-before-block) and [this article](https://dzone.com/articles/rspec-let-vs-before).
