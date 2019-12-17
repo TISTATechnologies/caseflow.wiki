@@ -11,3 +11,31 @@ In `spec/feature/queue/colocated_task_queue_spec.rb`:
 ```
 
 `find_all` will not fail if it finds no matching element. If it finds no matching element, it has nothing to click to open. So, if the page does not load right away, we won't actually open the task instructions, which is the reason we were seeing a flake. By changing this to `find`, we wait until the "View instructions" element is loaded, then click it.
+
+## let vs. build
+
+Prefer using `let` fixture to setup test data to build since build is always run.
+
+```diff
+before do
+  organization.add_user(organization_user)
+  User.authenticate!(user: organization_user)
+-   create_list(:privacy_act_task, unassigned_count, :in_progress, assigned_to: organization)
+-   create_list(:privacy_act_task, assigned_count, :on_hold, assigned_to: organization)
+end
+
++ let!(:unassigned_tasks) do
++   privacy_tasks = create_list(
++     :privacy_act_task, unassigned_count / 2,
++     :in_progress,
++     assigned_to: organization
++   )
++   translation_tasks = create_list(
++     :translation_task,
++     translation_task_count,
++     :in_progress,
++     assigned_to: organization
++   )
++   privacy_tasks + translation_tasks
++ end
+```
