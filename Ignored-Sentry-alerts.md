@@ -18,4 +18,4 @@ Examples
 Error message: `Caseflow::Error::DuplicateOrgTask: Appeal XXXXX already has an open task of type ______Task assigned to ____. No action necessary`
 
 Not actionable, so ignoring.
-There's a ticket for this: #13018
+There's a ticket for this: [#13018](https://github.com/department-of-veterans-affairs/caseflow/issues/13018)
