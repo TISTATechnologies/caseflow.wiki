@@ -8,3 +8,13 @@ Not actionable.
 
 Examples
 * https://sentry.ds.va.gov/department-of-veterans-affairs/caseflow/issues/7538/
+
+## DuplicateOrgTask: app/models/task.rb in verify_org_task_unique
+
+Examples
+* https://sentry.ds.va.gov/department-of-veterans-affairs/caseflow/issues/7390/
+* https://sentry.ds.va.gov/department-of-veterans-affairs/caseflow/issues/6856/
+
+Error message: `Caseflow::Error::DuplicateOrgTask: Appeal XXXXX already has an open task of type ______Task assigned to ____. No action necessary`
+
+Not actionable, so ignoring.
