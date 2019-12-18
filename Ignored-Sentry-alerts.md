@@ -19,3 +19,9 @@ Error message: `Caseflow::Error::DuplicateOrgTask: Appeal XXXXX already has an o
 
 Not actionable, so ignoring.
 There's a ticket for this: [#13018](https://github.com/department-of-veterans-affairs/caseflow/issues/13018)
+
+# RedistributedCase::CannotRedistribute: DistributedCase already exists
+Consider adding code to prevent causing a Sentry alert if last VACOLS location is correct.
+https://github.com/department-of-veterans-affairs/caseflow/wiki/Bat-Team#redistributedcasecannotredistribute-sentry-alert
+
+
