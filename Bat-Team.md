@@ -3,7 +3,7 @@
 The Bat Team focuses on removing obstacles for regular sprint work. Each week two engineers are on-call
 and during that week they, along with the engineering lead, form the Bat Team. Their mission is to:
 
-* triage all product manager and support questions related to production issues
+* triage all product manager and support questions related to production issues (primarily through resolving support requests in the #appeals-batteam channel)
 * respond to production issues as they arise
 * monitor Slack for Sentry alerts
 * improve the code base to reduce technical debt (if time permits, by picking up issues labeled `tech-improvement` from their team's sprint backlog)
@@ -26,7 +26,7 @@ regular sprint team work.
 
 ### Slack
 
-Join the #appeals-batteam channel. Support and product folks will be in there and will bring issues to our attention.
+Join the #appeals-batteam channel. Support and product folks will be in there and will bring issues to our attention. The Bat Team is expected to respond and facilitate resolution to all requests from Support on this channel. This does not mean the Bat Team must be the only ones to fix issues, but they should be the first responders and loop in others only as necessary. 
 
 If you want to acknowledge a slack message but don't have time to look at it immediately, use the :bat:
 emoji response.
@@ -36,8 +36,10 @@ If you are actively looking into a slack message, add the :eyes: emoji response.
 When a slack message has been adequately addressed (question answered, or GitHub issue created, etc),
 add the :white_check_mark: emoji.
 
-Prioritize pairing during investigations. This gives everyone a chance to learn about parts of Caseflow that
-they might not know as well.
+Prioritize pairing during investigations and starting a Slack call in the #appeals-batteam channel. This gives everyone a chance to learn about parts of Caseflow that they might not know as well.
+
+If a Support ticket cannot be resolved within 7 days, a Github issue must be created to track long-term engineering resolution following the guidelines below.
+
 
 ### Github Issue Creation
 
