@@ -225,14 +225,14 @@ Example code:
 ```ruby
 uuid = ""
 appeal = Appeal.find_by(uuid: uuid)
-puts appeal.structure_render(:id,:status)
+puts appeal.structure_render(:id,:status,:closed_at)
 attorney_task_id = ""
 judge_dr_task_id = ""
 root_task_id= ""
-Task.find(root_task_id).update!(status: Constants.TASK_STATUSES.on_hold)
-Task.find(judge_dr_task_id).update!(status: Constants.TASK_STATUSES.on_hold)
-Task.find(attorney_task_id).update!(status: Constants.TASK_STATUSES.assigned)
-puts appeal.structure_render(:id,:status)
+Task.find(root_task_id).update!(status: Constants.TASK_STATUSES.on_hold, closed_at: nil)
+Task.find(judge_dr_task_id).update!(status: Constants.TASK_STATUSES.on_hold, closed_at: nil)
+Task.find(attorney_task_id).update!(status: Constants.TASK_STATUSES.assigned, closed_at: nil)
+puts appeal.structure_render(:id,:status,:closed_at)
 ```
 
 ## Creating a new Job Alert for Slack
