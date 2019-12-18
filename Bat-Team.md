@@ -146,6 +146,18 @@ Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GU
 1. Choose the appropriate state for the task by referencing the `aasm` machine in `Dispatch::Task` model and update the task manually using production console.
 1. Example of a similar problem can be found [here](https://dsva.slack.com/archives/CHX8FMP28/p1561996067122700).
 
+## RedistributedCase::CannotRedistribute Sentry alert
+
+For Sentry alerts about RedistributedCase::CannotRedistribute, check to see if it is currently in the correct VACOLS location (i.e., not 81 "case storage"):
+```
+vacols_id=<paste the id from the sentry alert page>
+pp VACOLS::Priorloc.where(lockey: vacols_id).order(:locdout).pluck(:locdout, :locstto, :locstrcv)
+```
+* locdout: date location was changed
+* locstto: location code it was changed to
+* locstrcv: css_id for user that changed location. If it was Caseflow, I think the value will be DSUSER
+
+If the last location entry is assigned to a user, then no action is needed. It's typically assigned to a judge and the judge should see it in their "Cases to assign" queue.
 
 ## If an Automatic Case Distribution job fails to run and errors with ActiveRecord::RecordNotUnique how do I fix it?
 1. Look for the Sentry error and identify the `case_id` (or `vacols_id`) value.
