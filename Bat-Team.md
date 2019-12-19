@@ -299,6 +299,7 @@ else
   # Re-process the request issues update
   riu.establish!
 end
+```
 
 ## Merge user accounts
 
