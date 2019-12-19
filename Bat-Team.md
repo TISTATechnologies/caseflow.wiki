@@ -103,18 +103,18 @@ if you think it merits wider conversation.
 
 ## Preparations
 
-To serve on Bat Team you will need to have:
+To serve on Bat Team you will need to:
 
+* [ ] Read through this wiki fully, as updates may have been made since you last read it
+* [ ] Read the [First Responder Manual](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/First-Responder-Manual)
+
+Make sure you also have:
 * [SSM access to production environment](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Utility-Applications#ssm)
 * A working CAG or GFE/VPN system with PIV card
 
 With great power comes great responsibility. As the Bat Team focuses on resolving *production issues*, you will also need the below set up. Please be **very careful** whenever accessing production.
 * A [production Caseflow](https://appeals.cf.ds.va.gov) account. You must be using CAG/GFE to access. Slack or email Kate Brown (kbrown@tistatech.com) if you are having trouble.
   * [System Admin access](https://github.com/department-of-veterans-affairs/caseflow/wiki/Admins-in-Caseflow#system-admin) to production Caseflow and [Global Admin access](https://github.com/department-of-veterans-affairs/caseflow/wiki/Admins-in-Caseflow#global-admin). Create a PR to add yourself (certification prod should be sufficient). Example: https://github.com/department-of-veterans-affairs/appeals-deployment/pull/2351
-
-## First responder
-
-[Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/First-Responder-Manual)
 
 ## Slack channels we monitor
 Both Bat Team members should be active on the following channels:
