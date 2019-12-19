@@ -3,11 +3,10 @@
 The Bat Team focuses on removing obstacles for regular sprint work. Each week two engineers are on-call
 and during that week they, along with the engineering lead, form the Bat Team. Their mission is to:
 
-* triage all product manager and support questions related to production issues (primarily through resolving support requests in the #appeals-batteam channel)
-* respond to production issues as they arise
-* if needed, update the [Caseflow Status page](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md)
-* monitor Slack for Sentry alerts
-* improve the code base to reduce technical debt (if time permits, by picking up issues labeled `tech-improvement` from their team's sprint backlog)
+1. **Respond to production issues** and update the team and [users as necessary](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md)
+2. **Triage product manager and support requests** related to production issues (primarily through resolving support requests in the #appeals-batteam channel)
+3. **Monitor Slack for Sentry alerts**
+4. **Improve the code base** to reduce technical debt (if time permits, by picking up issues labeled `tech-improvement` from their team's sprint backlog)
 
 The name "Bat Team" refers to the ["batman" military role](https://en.wikipedia.org/wiki/Batman_(military)).
 It is a [growing software industry practice](https://twitter.com/mipsytipsy/status/1059392900239306755)
@@ -21,11 +20,18 @@ regular sprint team work.
 
 **Daily async standup:** The team does async Slack standup reports each day, listing what happened yesterday, their plans for today, and any blockers they are experiencing. The role of the engineering lead is to remove those blockers.
 
-**Friday afternoon Bat Team handoff meeting:** Both the current Bat Team and the upcoming Bat Team should attend a handoff meeting on Friday afternoon (check the VA Appeals calendar) in order to reflect on the week and share recommendations and context about any carryover issues. During this time, one member should write down notes in the [Bat Team Running Notes doc](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Bat-Team-handoffs), so future Bat Team members have easy access and trends can be tracked long-term.
+**Friday afternoon Bat Team handoff meeting:** Both the current Bat Team and the upcoming Bat Team should attend a handoff meeting on Friday afternoon (check the VA Appeals calendar) in order to reflect on the week and share recommendations and context about any carryover issues. During this time, one member should write down notes in the [Bat Team Running Notes doc](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Bat-Team-handoffs), so future Bat Team members have easy access and trends can be tracked long-term. When you start your Bat Shift, you should read over the Handoffs doc since your last shift for important updates.
 
 ## Protocols
 
-### Slack
+### 1. Respond to Production Issues
+The most important priority for Bat Team members is to respond and facilitate resolution of production Caseflow issues as they arise. These will most likely be detected as Datadog or PagerDuty alerts on #appeals-app-alerts, by a Support team member responding to a user request, or by users themselves on Slack or email.
+
+If a production issue has been identified, the [Caseflow Status Page](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md) must be updated by either a Bat Team member or the engineering lead. The person who identified the production incident should post in #appeals-support and tag the current Bat Team members and the engineering lead and receive acknowledgement before updating.
+
+After a production issue has occurred, the engineering lead will schedule a postmortem meeting for the engineering team and will document the incident in [the post-mortems folder in the appeals-deployment repository](https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/docs/post-mortems).
+
+### 2. Triage Requests from the Support and Product Management teams in Slack
 
 Join the #appeals-batteam channel. Support and product folks will be in there and will bring issues to our attention. The Bat Team is expected to respond and facilitate resolution to all requests from Support on this channel. This does not mean the Bat Team must be the only ones to fix issues, but they should be the first responders and loop in others only as necessary. 
 
@@ -41,8 +47,7 @@ Prioritize pairing during investigations and starting a Slack call in the #appea
 
 If a Support ticket cannot be resolved within 7 days, a Github issue must be created to track long-term engineering resolution following the guidelines below.
 
-
-### Github Issue Creation
+#### Github Issue Creation
 
 If a Github ticket needs to be created to follow up on a support ticket, to address a flakey test or alert (see below), or for anything else that comes up during Bat Team, please create a Github issue in the caseflow repository and include the appropriate labels as well as relevant links (to Slack conversations, test results, Sentry, etc.).
 
@@ -54,12 +59,11 @@ If a Github ticket needs to be created to follow up on a support ticket, to addr
 
 These tickets will be picked up during the product team's backlog grooming process and be prioritized in sprints accordingly.
 
-### Sentry and Slack
+### 3. Monitor Slack for Sentry Alerts
 
 Each week, Bat Team members should divide responsibility for monitoring the team's [alert Slack channels](https://github.com/department-of-veterans-affairs/caseflow/wiki/Bat-Team#slack-channels-we-monitor) and monitor for Sentry alerts. These come from the production Caseflow system.
 
-When a new Sentry alert appears in Slack, it should be investigated asap. If you cannot investigate it immediately,
-emoji tag it with the :bat: emoji.
+When a new Sentry alert appears in Slack, it should be investigated asap. If you cannot investigate it immediately, emoji tag it with the :bat: emoji.
 
 Prioritize pairing during investigations. This gives everyone a chance to learn about parts of Caseflow that
 they might not know as well.
@@ -77,12 +81,13 @@ The Bat Team should do just enough investigation to determine further action.
 
 Mark the Sentry alert in Slack with the green checkmark emoji when it has been triaged, and you can ignore the alert in Sentry for a month.
 
-### Pull Requests
+### 4. Improve the codebase
+#### Pull Requests
 
 Drop links to PRs in the #appeals-batteam channel with the :git-pull-request: emoji. We review each others'
 PRs, which typically fix tests or Sentry-alert-related bugs.
 
-### Flakey tests
+#### Flakey tests
 
 A signficant blocker for sprint teams is flakey tests. Right now we track them on a single
 [GitHub issue](https://github.com/department-of-veterans-affairs/caseflow/issues/10516). See [[Flakey Test Remedies]] for possible pitfalls.
@@ -112,9 +117,12 @@ With great power comes great responsibility. As the Bat Team focuses on resolvin
 [Read the docs](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/First-Responder-Manual)
 
 ## Slack channels we monitor
-Channels & general volume (updated 2019/09/23).
+Both Bat Team members should be active on the following channels:
+* [ ] #appeals-batteam (requests from Support)
+* [ ] #appeals-app-alerts (many alerts, pay particularly close attention to production alerting from Datadog/PagerDuty)
+* [ ] #appeals-support (low volume, discussion channel with Support team. Also gets StatusPage alerts)
 
-Consider updating the channel topics with who is watching the channel for the week
+The following Slack channels will receive automated alerts. Bat Team should divide the following list amongst themselves based on volume level (updated 2019/12/19) and share the list with #appeals-batteam.
 
 * [ ] #appeals-app-alerts (many) 
 * [ ] #appeals-certification (v. quiet)
@@ -123,16 +131,16 @@ Consider updating the channel topics with who is watching the channel for the we
 * [ ] #appeals-efolder  (1-5/day)
 * [ ] #appeals-hearings (1-5/day)
 * [ ] #appeals-idt (1-5/day)
-* [ ] #appeals-job-alerts (many) 
 * [ ] #appeals-queue-alerts (many) 
-* [ ] #appeals-reader (many) 
-* [ ] #appeals-support
+* [ ] #appeals-reader (many)
 
 [[Ignored Sentry alerts]]
 
 ### Slack channels we currently don't monitor
 Due to high number of alerts we can't do anything with, we are not actively watching these channels
 * [ ] #appeals-intake-alerts (many) 
+
+As of 12/19/19, the Caseflow Delta team will take over monitoring of #appeals-job-alerts (many).
 
 ## If VBMS API is throwing an error, whom do I contact?
 Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GUID. Example can be found [here](https://dsva.slack.com/archives/CK466V65V/p1561997500004300)
