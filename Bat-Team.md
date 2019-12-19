@@ -255,6 +255,50 @@ puts appeal.structure_render(:id,:status,:closed_at)
 
 [This can be complete by users.](https://github.com/department-of-veterans-affairs/caseflow/issues/12115)
 
+
+## Merge user accounts
+
+[Read all about it](Merging-User-Accounts)
+
+# Intake
+
+## Making a "stuck" issue available from a manually cleared claim
+### How to detect this
+- A user is trying to add a request issue on an intake, but it is ineligible because it is already in active review
+- That same request issue is on another review, whose end product has been cleared
+- The review doesn't have any decision issues, even though it got cleared a while ago
+
+### Why it's happening
+Users may want to cancel a claim for various reasons, for example if the veteran submitted a Supplemental Claim, but didn't submit any additional evidence.  The proper way to do this is to remove the review, by going to the edit screen and removing the issues.  However, instead users were manually clearing these claims in VBMS or Share.  This may be because they do not get credit for canceled claims.  We have heard that this behavior is now prevented in VBMS, I'm not sure about Share.
+
+Whether a user cancels a claim in Caseflow or in VBMS/Share, that's okay and we detect that behavior and close the request issues.  However, if a claim gets cleared, we interpret that as meaning it was fully processed and should be getting a new award generated to reflect the decision.  So we start pinging VBMS and BGS for the decision.  Once we get the disposition from VBMS, and if it was a rating issue, the new rating issue from BGS, we create a Caseflow decision issue.
+
+If it was manually cleared, but should have been canceled, then we never get a decision issue. So it appears to us that the issue is still active, preventing users from adding it to a new intake, but it will also never get a decision.
+
+### Investigation and resolution
+```
+# First, find the cleared claim
+v=Veteran.find(1234) # find the veteran
+scs=SupplementalClaim.where(veteran_file_number: v.file_number)
+scs.first.end_product_establishments
+
+# Let's say the first SC has one end product establishment, and it has a synced_status of "CLR".  Then it may be what I'm looking for. I may want to check the support ticket for the specific issue, or check out other reviews too.
+sc=scs.first
+epe=sc.end_product_establishments.first
+
+# Double check that there are no decision issues. If there are decision issues, this is not the right review.
+sc.decision_issues.empty?
+
+# Double check that the request issues don't have a contention, because sometimes decision issue syncing fails due to lack of a new rating issue.
+epe.request_issues.first.contention_disposition.nil?
+
+# Check if it got cleared a while ago (more than a month).
+epe.last_synced_at
+
+# If all of the above is true, there's a good chance it was manually cleared. Then you can close the issues with "no_decision", indicating we never expect to get a decision for them.
+epe.request_issues.each{|ri| RequestIssueClosure.new(ri).with_no_decision!}
+```
+
 ## Undo removing a request issue
 This may be needed if a user gets an error when removing an issue.  The alert they may submit will be titled "Previous update not yet done processing", and the error class is `VBMS::CannotDeleteContention`.
 
@@ -300,7 +344,3 @@ else
   riu.establish!
 end
 ```
-
-## Merge user accounts
-
-[Read all about it](Merging-User-Accounts)
