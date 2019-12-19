@@ -5,6 +5,7 @@ and during that week they, along with the engineering lead, form the Bat Team. T
 
 * triage all product manager and support questions related to production issues (primarily through resolving support requests in the #appeals-batteam channel)
 * respond to production issues as they arise
+* if needed, update the [Caseflow Status page](https://github.com/department-of-veterans-affairs/appeals-pm/blob/master/how-we-work/updating_our_statuspage.md)
 * monitor Slack for Sentry alerts
 * improve the code base to reduce technical debt (if time permits, by picking up issues labeled `tech-improvement` from their team's sprint backlog)
 
