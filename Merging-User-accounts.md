@@ -1,5 +1,3 @@
-# Merging Caseflow User Accounts
-
 Occasionally we must merge `User` accounts. Examples include if a user has a name change and their CSS ID changes, the next time they log in to Caseflow it will create a new `User` record with no association to their old `User` record. (Ideally they would tell us ahead of time and we could just change the CSS ID on the existing `User` record before they log in with the new CSS ID, but ideals have a way of falling short sometimes.)
 
 ## Steps
