@@ -126,6 +126,7 @@ Consider updating the channel topics with who is watching the channel for the we
 * [ ] #appeals-job-alerts (many) 
 * [ ] #appeals-queue-alerts (many) 
 * [ ] #appeals-reader (many) 
+* [ ] #appeals-support
 
 [[Ignored Sentry alerts]]
 
