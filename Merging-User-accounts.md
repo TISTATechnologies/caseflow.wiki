@@ -6,7 +6,7 @@ Occasionally we must merge `User` accounts. Examples include if a user has a nam
 
 ### Identify the `new_user` and `old_user` records
 
-In this example we are going to merge all the `new_user` associated records to the `old_user`, rename the `old_user` CSS ID, and then delete the `new_user`.
+In this example we are going to merge all the `new_user` associated records to the `old_user`, delete the `new_user`, and rename the `old_user` CSS ID.
 
 ### Run the UserReporter on the record to delete
 
@@ -40,4 +40,12 @@ end
 
 ```
 > new_user.destroy
+```
+
+### Rename the old_user
+
+Use the new CSS ID
+
+```
+> old_user.update!(css_id: new_user.css_id)
 ```
