@@ -117,14 +117,13 @@ With great power comes great responsibility. As the Bat Team focuses on resolvin
   * [System Admin access](https://github.com/department-of-veterans-affairs/caseflow/wiki/Admins-in-Caseflow#system-admin) to production Caseflow and [Global Admin access](https://github.com/department-of-veterans-affairs/caseflow/wiki/Admins-in-Caseflow#global-admin). Create a PR to add yourself (certification prod should be sufficient). Example: https://github.com/department-of-veterans-affairs/appeals-deployment/pull/2351
 
 ## Slack channels we monitor
-Both Bat Team members should be active on the following channels:
+Both Bat Team members should be active on & monitoring the following channels:
 * [ ] #appeals-batteam (requests from Support)
 * [ ] #appeals-app-alerts (many alerts, pay particularly close attention to production alerting from Datadog/PagerDuty)
 * [ ] #appeals-support (low volume, discussion channel with Support team. Also gets StatusPage alerts)
 
 The following Slack channels will receive automated alerts. Bat Team should divide the following list amongst themselves based on volume level (updated 2019/12/19) and share the list with #appeals-batteam.
 
-* [ ] #appeals-app-alerts (many) 
 * [ ] #appeals-certification (v. quiet)
 * [ ] #appeals-demo (v. quiet)
 * [ ] #appeals-dispatch (1-5/day)
@@ -138,9 +137,9 @@ The following Slack channels will receive automated alerts. Bat Team should divi
 
 ### Slack channels we currently don't monitor
 Due to high number of alerts we can't do anything with, we are not actively watching these channels
-* [ ] #appeals-intake-alerts (many) 
+* #appeals-intake-alerts
 
-As of 12/19/19, the Caseflow Delta team will take over monitoring of #appeals-job-alerts (many).
+As of 12/19/19, the Caseflow Delta team will take over monitoring of #appeals-job-alerts.
 
 ## If VBMS API is throwing an error, whom do I contact?
 Use `#caseflow-vbms-dev` channel to post the error in question. Provide error GUID. Example can be found [here](https://dsva.slack.com/archives/CK466V65V/p1561997500004300)
