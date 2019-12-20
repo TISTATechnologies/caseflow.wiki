@@ -133,6 +133,8 @@ The following Slack channels will receive automated alerts. Bat Team should divi
 * [ ] #appeals-queue-alerts (15-20/day) 
 * [ ] #appeals-efolder  (15-20/day)
 
+See more recent [Slack stats per channel](https://dsva.slack.com/stats#channels)
+
 [[Ignored Sentry alerts]]
 
 ### Slack channels we currently don't monitor
