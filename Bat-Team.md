@@ -122,16 +122,16 @@ Both Bat Team members should be active on & monitoring the following channels:
 * [ ] #appeals-app-alerts (many alerts, pay particularly close attention to production alerting from Datadog/PagerDuty)
 * [ ] #appeals-support (low volume, discussion channel with Support team. Also gets StatusPage alerts)
 
-The following Slack channels will receive automated alerts. Bat Team should divide the following list amongst themselves based on volume level (updated 2019/12/19) and share the list with #appeals-batteam.
+The following Slack channels will receive automated alerts. Bat Team should divide the following list amongst themselves based on volume level (updated 2019/12/20 based on [Messages Posted stats](https://dsva.slack.com/stats#channels)) and share the list with #appeals-batteam.
 
 * [ ] #appeals-certification (v. quiet)
 * [ ] #appeals-demo (v. quiet)
-* [ ] #appeals-dispatch (1-5/day)
-* [ ] #appeals-efolder  (1-5/day)
-* [ ] #appeals-hearings (1-5/day)
-* [ ] #appeals-idt (1-5/day)
-* [ ] #appeals-queue-alerts (many) 
-* [ ] #appeals-reader (many)
+* [ ] #appeals-dispatch (v. quiet)
+* [ ] #appeals-reader (1-10/day)
+* [ ] #appeals-hearings (1-10/day)
+* [ ] #appeals-idt (1-10/day)
+* [ ] #appeals-queue-alerts (15-20/day) 
+* [ ] #appeals-efolder  (15-20/day)
 
 [[Ignored Sentry alerts]]
 
