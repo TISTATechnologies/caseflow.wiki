@@ -272,6 +272,44 @@ puts appeal.structure_render(:id,:status,:closed_at)
 [Read all about it](Merging-User-Accounts)
 
 # Intake
+## Claim not established
+If a claim fails to establish in VBMS, we can see the error:
+```
+review=SupplementalClaim.find_by(uuid: "abcd") # this is just an example to find a review
+review.establishment_error
+```
+The user can see this themselves at the job detail page
+`https://appeals.cf.ds.va.gov/asyncable_jobs/[review.class.name]/jobs/[review.id]`
+For example:
+https://appeals.cf.ds.va.gov/asyncable_jobs/HigherLevelReview/jobs/7
+
+If it is failing after 24 hours, it is most likely due to a known upstream error. We are adding notes to the job details page for these issues.  You can look at the job details page at the URL above, or do it in the console with:
+`JobNote.find_by(job_type: review.class.name, job_id: review.id)`
+
+The JobNote will likely have information about the GitHub issue associated to the upstream error.
+
+There is no additional action required from the user at this time. However, these usually take a long time to resolve, so the claim will be stuck until it is.
+
+## Unidentified or missing issues
+Unidentified issues are what claims assistants add if they don't see the issue the veteran is requesting out of the available options (which come from rating issues from BGS, or prior Caseflow decision issues), and the issue is not a new non-rating issue.
+
+Users are instructed to return to Caseflow to edit these. This means removing the unidentified issue, and adding the correct issue.  This should be the first step for the user.  They might confuse this with being able to edit the contention text, which is not currently available for unidentified issues.  Allowing this is planned in current/upcoming work.
+
+Sometimes they can't find the correct issue.  If the user is a VSR, they can try backfilling the rating issue, and trying again.  They should use a descriptive "decision_text" when backfilling the issue so that they can find it in Caseflow.
+
+If an issue is still missing, this is often due to the issues being old, but there are other reasons an issue could be missing as well.  We are working on implementing a new BGS service that should resolve these. Also, we have proposed to AMO to allow users to intake unidentified issues without connecting them to a rating issue, and work for that is underway.
+
+We expect in February for both of these efforts to be completed, and hopefully approved by AMO. However, right now, if they can't find an issue, they may not be able to proceed processing that issue.
+
+When investigating these, I usually check the veteran's ratings to see if the user just missed the correct issue:
+
+```
+v=review.veteran
+rs=v.ratings
+rs.first.issues
+```
+
+Occasionally, the issue is present, but not showing up because it was promulgated after the receipt date of the form.  These are not currently available to be selected, but we are considering allowing them, pending some answers and approval from AMO.
 
 ## Making a "stuck" issue available from a manually cleared claim
 ### How to detect this
