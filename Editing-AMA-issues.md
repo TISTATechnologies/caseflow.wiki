@@ -59,3 +59,17 @@ Below is the current modal design, or the mechanism by which attorneys can log t
 To learn more about definitions, different user flows, scenarios we outlined when we first started this work in June, see this [Mural](https://app.mural.co/t/workqueue2001/m/workqueue2001/1530197104426/ad25f0911c9e16551dbef41615fbd70c96c91f27)
 
 To view the progression of our research, usability testing synthesis, and design, see this [Mural room](https://app.mural.co/t/workqueue2001/r/1538145329940).
+
+## Adding request issues
+Adding request issues to a decision review is a multi-step process that makes a number of connections on the back end.
+The user's process for adding an issue includes:
+- Selecting a contestable issue
+- If the issue is not listed, adding either a new nonrating issue or unidentified issue
+- If the issue is not timely, entering whether there was an exemption
+- Connecting the request issue to a matching VACOLs issue if it exists
+
+During this process, Caseflow also:
+- Connects the request issue to the contestable issue (a rating issue, or a prior Caseflow decision)
+- Validates the issue
+- Closes the legacy issues and legacy appeal if they were opted into AMA
+- Creates a contention in VBMS, which special issues if needed. These contentions get associated to rating issues.
