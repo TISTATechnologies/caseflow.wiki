@@ -39,6 +39,7 @@ Appeal 3 (evidence_submission) ──────────── │ ID │ S
     └── TrackVeteranTask                    │ 10 │ in_progress │ Organization     │ CSS_ID19    │ Vso         │ 2019-12-17 23:38:15 UTC │ 2019-12-17 23:38:15 UTC │
                                             └─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
+Note that the values under the `ASGN_BY` and `ASGN_TO` columns are derived using predefined lambdas -- see the "Attribute Transforms" section below for more description.
 
 Choose columns as usual:
 ```ruby
@@ -104,7 +105,7 @@ Appeal 3 (evidence_submission)               #  Status      AssignToType P_ID AS
     └── TrackVeteranTask                     10 in_progress Organization 8    Vso     2019-12-17 23:38:15 UTC
 ```
 
-## Attribute Transforms
+## Attribute Transforms (using Lambdas)
 A more flexible alternative to attribute dereferencing is to use a Ruby lambda to derive values for a column.
 In the example below, a new column with column heading `ASGN_TO.TYPE` will be included
 when the column is specified when calling `tree`.
@@ -124,6 +125,8 @@ Appeal 3 (evidence_submission) ──────────── │ ID │ S
     └── TrackVeteranTask                    │ 10 │ in_progress │ Organization     │ Vso          │ CSS_ID19    │ Vso         │
                                             └────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+To see the set of attribute transforms, run `TaskTreeRender.treeconfig[:value_funcs_hash]`.
 
 ## `treeconfig`
 
