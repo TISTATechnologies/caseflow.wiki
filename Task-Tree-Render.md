@@ -177,6 +177,40 @@ LegacyAppeal 10, ────────────── │ ID  │ STATUS  
                                 └────────────────┘
 ```
 
+### Column Headings Transforms
+If named parameter `col_labels` is not specified when calling `tree`, a column heading transform is used to create column labels. To see predefined heading transforms, run `TaskTreeRender.treeconfig[:heading_transform_funcs_hash]`.
+For example, run the following to use the `clipped_upcase_headings` transform:
+```ruby
+> TaskTreeRender.treeconfig[:heading_transform] = :clipped_upcase_headings;
+> puts Appeal.find(3).tree
+```
+```
+                                            ┌─────────────────────────────────────────────────────────────────────────┐
+Appeal 3 (evidence_submission) . . . . . .  │ ID │ STATUS      │ UPDATED_AT              │ ASSIGNED_TO_ │ ASGN_TO     │
+└── RootTask                                │ 8  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization │ Bva         │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization │ Vso         │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ 2019-12-17 23:38:15 UTC │ User         │ MICHAEL_VSO │
+    └── TrackVeteranTask                    │ 10 │ in_progress │ 2019-12-17 23:38:15 UTC │ Organization │ Vso         │
+                                            └─────────────────────────────────────────────────────────────────────────┘
+```
+Note the `ASSIGNED_TO_` column heading has been clipped to the max length of the strings under that column.
+
+Add your own heading transform like this:
+```
+> TaskTreeRender.treeconfig[:heading_transform_funcs_hash][:downcase_headings] = ->(key, _col_obj) { key.downcase };
+> TaskTreeRender.treeconfig[:heading_transform] = :downcase_headings
+> puts Appeal.find(3).tree
+```
+```
+                                            ┌─────────────────────────────────────────────────────────────────────────────┐
+Appeal 3 (evidence_submission) . . . . . .  │ id │ status      │ updated_at              │ assigned_to_type │ asgn_to     │
+└── RootTask                                │ 8  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization     │ Bva         │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization     │ Vso         │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ 2019-12-17 23:38:15 UTC │ User             │ MICHAEL_VSO │
+    └── TrackVeteranTask                    │ 10 │ in_progress │ 2019-12-17 23:38:15 UTC │ Organization     │ Vso         │
+                                            └─────────────────────────────────────────────────────────────────────────────┘
+```
+
 ## Customize `treeconfig` in .pryrc
 
 You can customize settings contained in the `TaskTreeRender.treeconfig` hash in your `.pryrc`
