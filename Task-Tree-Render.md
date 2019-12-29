@@ -242,6 +242,27 @@ Appeal 3 (evidence_submission) . . . . . .  │ id │ status      │ updated_a
                                             └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+### Customize Drawing Characters
+
+To column separators, internal margins, and customize borders other `treeconfig` keys can be modified. 
+* Change the column separator by setting `:col_sep`.
+* Adjust internal margins by setting `:cell_margin_char` to `""` (empty string) or `"  "` (a longer string).
+* Exclude top and bottom borders by setting `:include_border` to false. 
+* The `:top_chars` and `:bottom_chars` settings are used for the top and bottom borders respectively. 
+  * The first and fourth characters are used for the corners.
+  * The second character is used to draw horizontal lines.
+  * The third character is used at the column separator locations.
+  * (See `TaskTreeRender.write_divider` for details).
+
+```ruby
+TaskTreeRender.treeconfig[:col_sep] = "/"
+TaskTreeRender.treeconfig[:cell_margin_char] = ""
+TaskTreeRender.treeconfig[:include_border] = false
+TaskTreeRender.treeconfig[:top_chars] = "+--+"
+TaskTreeRender.treeconfig[:bottom_chars] = "+--+"
+```
+See the `TaskTreeRender.ansi` and `TaskTreeRender.ascii` function for reference.
+
 ## Customize `treeconfig` in .pryrc
 
 You can customize settings contained in the `TaskTreeRender.treeconfig` hash in your `.pryrc`
