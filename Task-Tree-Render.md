@@ -257,9 +257,9 @@ To column separators, internal margins, and customize borders other `treeconfig`
 ```ruby
 TaskTreeRender.treeconfig[:col_sep] = "/"
 TaskTreeRender.treeconfig[:cell_margin_char] = ""
-TaskTreeRender.treeconfig[:include_border] = false
-TaskTreeRender.treeconfig[:top_chars] = "+--+"
-TaskTreeRender.treeconfig[:bottom_chars] = "+--+"
+TaskTreeRender.treeconfig[:include_border] = true
+TaskTreeRender.treeconfig[:top_chars] = "+-++"
+TaskTreeRender.treeconfig[:bottom_chars] = "+-++"
 ```
 See the `TaskTreeRender.ansi` and `TaskTreeRender.ascii` function for reference.
 
