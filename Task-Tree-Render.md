@@ -128,6 +128,37 @@ Appeal 3 (evidence_submission) ──────────── │ ID │ S
 
 To see the set of attribute transforms, run `TaskTreeRender.treeconfig[:value_funcs_hash]`.
 
+## Highlight Specific Task
+To highlight a specific task with an asterisk `*`, add the `" "` attribute as follows:
+
+```ruby
+> puts Task.find(8).tree(" ", :id, :status)
+```
+```
+                                        ┌──────────────────────┐
+Appeal 3 (evidence_submission) ──────── │   │ ID │ STATUS      │
+RootTask                                │ * │ 8  │ on_hold     │
+├── InformalHearingPresentationTask     │   │ 9  │ on_hold     │
+│   └── InformalHearingPresentationTask │   │ 11 │ assigned    │
+└── TrackVeteranTask                    │   │ 10 │ in_progress │
+                                        └──────────────────────┘
+```
+Be default, the calling task is highlighted -- in this case, the task with id 8.
+
+To highlight a different task, set the named parameter `highlight` with the task id like so:
+```ruby
+> puts Appeal.find(3).tree(" ", :id, :status, highlight: 11)
+```
+```
+                                            ┌──────────────────────┐
+Appeal 3 (evidence_submission) ──────────── │   │ ID │ STATUS      │
+└── RootTask                                │   │ 8  │ on_hold     │
+    ├── InformalHearingPresentationTask     │   │ 9  │ on_hold     │
+    │   └── InformalHearingPresentationTask │ * │ 11 │ assigned    │
+    └── TrackVeteranTask                    │   │ 10 │ in_progress │
+                                            └──────────────────────┘
+```
+
 ## `treeconfig`
 
 ### `:heading_fill_char`
