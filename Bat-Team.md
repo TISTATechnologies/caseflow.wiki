@@ -266,6 +266,15 @@ puts appeal.structure_render(:id,:status,:closed_at)
 
 [This can be complete by users.](https://github.com/department-of-veterans-affairs/caseflow/issues/12115)
 
+## VACOLS case deleted, Legacy Appeal record dangling
+
+We are working on a way to better keep Caseflow in sync when VACOLS cases are deleted. Until then, you can identify them per user with:
+
+```ruby
+empties = user.tasks.open.where(appeal_type: "LegacyAppeal").select { |t| t.appeal.case_record.nil? }
+```
+
+and then cancel the assigned tasks on each so that they disappear from the user's queue.
 
 ## Merge user accounts
 
