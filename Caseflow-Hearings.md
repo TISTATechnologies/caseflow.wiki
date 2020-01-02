@@ -135,13 +135,13 @@ Appeals with schedule hearing tasks are shown on the assign hearings page ([see 
 - Is a contested claimant
 - Has submitted a FOIA privacy request
 
-In addition, a hearing coordinator can [withdraw the appeal](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/schedule_hearing_task.rb#L90-L106) from the hearing dock. For AMA cases this means no hearing needs to be held and we move to the evidence submission period (see step 4.). For legacy cases, the case is placed in case storage.
+In addition, a hearing coordinator can [withdraw the hearing](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/schedule_hearing_task.rb#L90-L106) . For AMA cases this means no hearing needs to be held and we move to the evidence submission period (see step 4.). For legacy cases, the case is placed in case storage.
  
-After scheduling, [we create an `AssignHearingDispositionTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L19) and a new hearing. That hearing is associated with `HearingTask` with an `HearingTaskAssociation`.
+After scheduling, [we create an `AssignHearingDispositionTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L19) and a new hearing. That hearing is associated to the `HearingTask` with an `HearingTaskAssociation`.
 
 #### 3. Assign a Disposition
 
-In the period between when the hearing is scheduled and the hearing date, a hearing coordinator can postpone a hearing. Postponing [cancels the current hearing task and recreates the initial hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/assign_hearing_disposition_task.rb#L157). The coordinator can choose to either reschedule immediately or schedule later which returns the appeal to step 2.
+In the period between when the hearing is scheduled and the hearing date, a hearing coordinator can postpone a hearing. Postponing [cancels the current hearing task and recreates the initial hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/assign_hearing_disposition_task.rb#L157). The coordinator can choose to either reschedule immediately or schedule later which would return the appeal to step 2.
 
 > ℹ️
 > Hearing coordinator often use "postpone" hearing to correct clerical errors in scheduling. Strictly speaking, postponement are only changes to a hearing dates that the veteran requested.
