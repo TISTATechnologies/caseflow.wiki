@@ -117,7 +117,7 @@ A hearing admin can create individual hearing days from the daily docket list. H
 ```                                                                                                
 #### 1. Initial Hearing Task Tree
 
-All appeals on the hearing docket are first given an initial tasks of a `HearingTask` and a `ScheduleHearingTask`.
+All appeals on the hearing docket are given initial tasks of a `HearingTask` with a child `ScheduleHearingTask`.
 For AMA cases, the [initial hearing tasks are created](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/workflows/initial_tasks_factory.rb#L31-L32) as a children of the `DistributionTask` after intake. For legacy cases, the [geomatching job](#geomatching) is responsible for finding all appeals in VACOLS ready to be scheduled and [creating a hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/repositories/appeal_repository.rb#L331) as a child of the `RootTask`. 
 
 > ℹ️
