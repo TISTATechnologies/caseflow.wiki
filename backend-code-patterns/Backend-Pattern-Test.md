@@ -20,7 +20,7 @@ Caseflow includes three kinds of tests that are subdivided into folders.
   * Don't use the DB if you don't have to.
   * Prefer the FactoryBot `build_stubbed` method.
   * [Don't write a feature spec if you're not testing user-facing changes.](./Backend-Pattern-Test-Feature#consider-whether-you-need-a-feature-test)
-  * [Don't write a feature spec for every scenario.](./Backend-Pattern-Test-Feature#don-t-write-a-separate-feature-spec-for-each-scenario)
+  * [Don't write a feature spec for every scenario.](./Backend-Pattern-Test-Feature#dont-write-a-separate-feature-spec-for-each-scenario)
   * [Don't rely on order in tests.](#ordering-in-tests)
   * Don't create more entries in the DB than necessary.
   * Avoid `allow_any_instance_of` and `expect_any_instance_of` <sup>[1](#footnote-1)</sup>
