@@ -102,7 +102,7 @@ A hearing admin can create individual hearing days from the daily docket list. H
                                 |                           |                            |                                                   
                                 |                           |                            |                                                   
              +------------------+                           +--------------+-------------+                                                   
-             +--------------------------------+----------------------------+------------------------------+                                  
+             |+-------------------------------+----------------------------|------------------------------+                                  
              |                                |                            |                              |                                  
 +------------------------+       +-------------------------++------------------------------++--------------------------+                     
 |    HearingAdminTask    |       |    TranscriptionTask    || EvidenceSubmissionWindowTask ||     NoShowHearingTask    |                     
@@ -110,12 +110,12 @@ A hearing admin can create individual hearing days from the daily docket list. H
 |------------------------|       |------------------------ ||------------------------------|| ------------------------ |                     
 |                        |       |                         ||                              ||                          |                     
 |                        |       | - Reschedule Hearing    || - (Timeable Task             ||  - Reschedule Hearing    |                     
-+------------------------+       | - Change Dispostion     || expires after 90 days)       ||  - Create                |                     
-                                 |                         ||                              ||  ChangeDispositionTask   |                     
-                                 |                         ||                              ||  - Cancel Hearing        |                     
++------------------------+       | - Toggle timed hod      || expires after 90 days)       ||  - Create                |                     
+                                 | - Create                ||                              ||  ChangeDispositionTask   |                     
+                                 | ChangeDispostionTask    ||                              ||  - Cancel Hearing        |                     
                                  |                         ||                              ||  (complete no show task) |                     
                                  |                         ||                              ||                          |                     
-                                 +-------------------------++------------------------------++--------------------------+                     
+                                 +-------------------------++------------------------------++--------------------------+                                                                                                                                                                                
 ```                                                                                                
 #### 1. Initial Hearing Task Tree
 
