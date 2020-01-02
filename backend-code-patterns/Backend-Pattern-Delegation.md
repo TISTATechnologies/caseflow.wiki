@@ -2,7 +2,7 @@
 
 ## Description
 
-Delegation is a pattern that reduces code repitition by allowing an object to pass calls for
+Delegation is a pattern that reduces code repetition by allowing an object to pass calls for
 a method to another object, the *delegate*.
 
 ## Best Practices
