@@ -2,23 +2,53 @@
 
 ## Description
 
-What is a it?
-When should it be used?
-Where should it be used?
+Delegation is a pattern that reduces code repitition by allowing an object to pass calls for
+a method to another object, the *delegate*.
 
 ## Best Practices
 
-If any?
+There are a few common ways to delegate method calls that we use in Caseflow:
+
+### The `delegate` method
+
+Rails provides a `delegate` method that allows you to delegate methods to a related object. This pattern
+is commonly used in our [Models](./Backend-Pattern-Model) to call methods on related objects and avoid
+declaring redundant methods.
+
+```
+class Hearing < ApplicationRecord
+  ...
+  delegate :available_hearing_locations, :closest_regional_office, :advanced_on_docket?, to: :appeal
+  delegate :external_id, to: :appeal, prefix: true
+  ...
+end
+```
+
+The `prefix`<sup>[1](#footnote-1)</sup> parameter can be used to prefix the new method name to avoid
+method naming collisions.
+
+### The `SimpleDelegator` class
+
+The `SimpleDelegator` class is an easy way to delegate all methods of an object to a second object. Using
+`SimpleDelegator` is a good way to add additional functionality onto a class without adding to the class itself.
 
 ## Tradeoffs
 
-Optional -- Are there other patterns we could use instead of this? Which cases should
-we use this pattern instead?
+`delegate` is preferred to `SimpleDelegator` when you only need to delegate a subset of methods to the second object.
 
 ## Resources
 
 ### Examples in Caseflow
 
+  * [PR to use SimpleDelegator for RequestIssueClosure class](https://github.com/department-of-veterans-affairs/caseflow/pull/12842)
+
 ### Additional Reading
 
+  * <a name="footnote-1">1</a>: https://apidock.com/rails/Module/delegate
+  * https://ruby-doc.org/stdlib-2.5.1/libdoc/delegate/rdoc/Delegator.html
+  * https://ruby-doc.org/stdlib-2.5.1/libdoc/delegate/rdoc/SimpleDelegator.html
+
 ### Related Patterns
+
+| Pattern | Description |
+|---------|-------------|
