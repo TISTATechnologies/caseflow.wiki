@@ -16,7 +16,7 @@ There are a few common ways to delegate method calls that we use in Caseflow:
 ### The `delegate` method
 
 Rails provides a `delegate` method that allows you to delegate methods to a related object. This pattern
-is commonly used in our [Models](./Backend-Pattern-Model) to call methods on related objects and avoid
+is commonly used in our [models](./Backend-Pattern-Model) to call methods on related objects and avoid
 declaring redundant methods.
 
 ```
@@ -28,8 +28,8 @@ class Hearing < ApplicationRecord
 end
 ```
 
-The `prefix`<sup>[1](#footnote-1)</sup> parameter can be used to prefix the new method name to avoid
-method naming collisions.
+The `prefix` parameter can be used to prefix the new method name to avoid
+method naming collisions. <sup>[1](#footnote-1)</sup>
 
 ### The `SimpleDelegator` class
 
