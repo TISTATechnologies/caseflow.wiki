@@ -2,21 +2,21 @@
 
 ## Description
 
-What is a it?
-When should it be used?
+Tests a controller.
 
 ### Location
 
-  * Where in Caseflow?
+  * `spec/controllers`
 
 ## Best Practices
 
-If any?
+To avoid creating a new user, most controller specs that only require a user to be authenticated, but isn’t specifically testing authentication, we should be using:
 
-## Tradeoffs
+```ruby
+allow(controller).to receive(:verify_authentication).and_return(true)
+```
 
-Optional -- Are there other patterns we could use instead of this? Which cases should
-we use this pattern instead?
+as opposed to `User.authenticate!`.
 
 ## Resources
 
@@ -25,3 +25,6 @@ we use this pattern instead?
 ### Additional Reading
 
 ### Related Patterns
+
+| Pattern | Description |
+|---------|-------------|

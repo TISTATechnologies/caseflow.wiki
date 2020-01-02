@@ -2,21 +2,16 @@
 
 ## Description
 
-What is a it?
-When should it be used?
+Unit tests.
 
 ### Location
 
-  * Where in Caseflow?
+  * `spec/`
 
 ## Best Practices
 
 If any?
 
-## Tradeoffs
-
-Optional -- Are there other patterns we could use instead of this? Which cases should
-we use this pattern instead?
 
 ## Resources
 
@@ -25,3 +20,6 @@ we use this pattern instead?
 ### Additional Reading
 
 ### Related Patterns
+
+| Pattern | Description |
+|---------|-------------|
