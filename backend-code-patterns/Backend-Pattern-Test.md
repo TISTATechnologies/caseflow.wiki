@@ -24,7 +24,7 @@ Caseflow includes three kinds of tests that are subdivided into folders.
   * [Don't rely on order in tests.](#ordering-in-tests)
   * Don't create more entries in the DB than necessary.
   * Avoid `allow_any_instance_of` and `expect_any_instance_of` <sup>[1](#footnote-1)</sup>
-  * [Group tests that require the same setup with `aggregate_failures` metadata](#use-aggregate-failures-metadata)
+  * [Group tests that require the same setup with `aggregate_failures` metadata](#use-aggregate_failures-metadata)
 
 ### Ordering in Tests
 
@@ -54,7 +54,7 @@ Examples:
 
 ### Use `aggregate_failures` metadata
 
-Setup for tests occupies a significant amount of time in Caseflow. If you have a group of tests for a particular `subject`, you can use [`aggregate_failures`](https://relishapp.com/rspec/rspec-core/docs/expectation-framework-integration/aggregating-failures) to avoid the cost of redundant setup time:
+Setup for tests occupies a significant amount of time in Caseflow. If you have a group of tests for a particular `subject`, you can use `aggregate_failures` to avoid the cost of redundant setup time: <sup>[2](#footnote-2)</sup>
 
 This:
 
@@ -81,4 +81,5 @@ The `test-prof` gem also has a [RuboCop that can automatically apply this patter
 ### Additional Reading
 
   * <a name="footnote-1">1</a>: https://relishapp.com/rspec/rspec-mocks/docs/working-with-legacy-code/any-instance
+  * <a name="footnote-2">2</a>: https://relishapp.com/rspec/rspec-core/docs/expectation-framework-integration/aggregating-failures
   * [[Flakey Test Remedies]]
