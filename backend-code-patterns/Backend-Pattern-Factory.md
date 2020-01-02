@@ -4,6 +4,8 @@
 
 Factories are used to generate fake data for testing.
 
+Caseflow uses [Factory Bot](https://github.com/thoughtbot/factory_bot) to implement our factory classes.
+
 ### Location
 
   * `spec/factories/`
