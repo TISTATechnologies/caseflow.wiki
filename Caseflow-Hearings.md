@@ -21,7 +21,7 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 #### Dispositions
 
 | Disposition | Description |
-|:---:|:---:|
+|:---:|----|
 | Held | Veteran attends hearing |
 | Cancelled | Veteran cancel hearings and no hearing will be held |
 | Postponed | Veteran postpones hearing to a later date|
