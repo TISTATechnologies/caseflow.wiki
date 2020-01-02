@@ -19,6 +19,8 @@ creating multiple objects and validations for those objects.
 The Form pattern is only really appropriate if your controller route is responsible for manging multiple models,
 or there is some complex business logic that shouldn't live in the controller or the model.
 
+Most people seem to suggest using the Form pattern in places you would otherwise use `accepts_nested_attributes_for`. <sup>[1](#footnote-1)</sup> They argue that `accepts_nested_attributes_for` makes your model too concerned with how your view/controller collects data, and increases the size of your model.
+
 ## Resources
 
 ### Examples in Caseflow
@@ -27,8 +29,8 @@ or there is some complex business logic that shouldn't live in the controller or
 
 ### Additional Reading
 
+  * <a name="footnote-1">1</a>: https://forum.upcase.com/t/form-objects/2267
   * https://thoughtbot.com/blog/activemodel-form-objects
-  * https://forum.upcase.com/t/form-objects/2267
 
 ### Related Patterns
 
