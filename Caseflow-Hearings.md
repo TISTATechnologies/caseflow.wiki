@@ -121,11 +121,12 @@ All appeals on the hearing docket are given initial tasks of a `HearingTask` wit
 For AMA cases, the [initial hearing tasks are created](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/workflows/initial_tasks_factory.rb#L31-L32) as a children of the `DistributionTask` after intake. For legacy cases, the [geomatching job](#geomatching) is responsible for finding all appeals in VACOLS ready to be scheduled and [creating a hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/repositories/appeal_repository.rb#L331) as a child of the `RootTask`. 
 
 > ℹ️
-> In VACOLS, appeals that were ready to be scheduled were placed in location `57`. The geomatching job looks for all cases in location 57 and creates a the initial hearing tasks. If there was a user error that resulted in the hearing task tree getting the wrong state, hearing coordinators have on occasion manually placed appeals in `57` to recreate the initial hearing task tree.
+> In VACOLS, appeals that were ready to be scheduled were placed in location `57`. The geomatching job looks for all cases in location 57 and creates the initial hearing tasks. If there was a user error that resulted in the hearing task tree getting to a wrong state, hearing coordinators have on occasion manually placed appeals in `57` to recreate the initial hearing task tree.
 
 #### 2. Schedule Veteran
 
-Appeals with schedule hearing tasks are shown on the assign hearings page ([see pages overview](#hearings-pages-overview)). Here, coordinators navigate to the case details page and schedule veterans. If the veteran:
+Appeals with schedule hearing tasks are shown on the assign hearings page ([see pages overview](#hearings-pages-overview)). Here, coordinators navigate to the case details page and schedule veterans. A coordinator can block scheduling by adding a `HearingAdminActionTask` if any of the following are true about the veteran:
+
 - Does not have a valid address
 - Lives outside the United States
 - Is incarcerated
@@ -133,15 +134,14 @@ Appeals with schedule hearing tasks are shown on the assign hearings page ([see 
 - Does not have an assigned representative or power of attorney
 - Is a contested claimant
 - Has submitted a FOIA privacy request
-A coordinator can add the corresponding `HearingAdminActionTask` which will block scheduling until the issue is resolved.
 
 In addition, a hearing coordinator can [withdraw the appeal](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/schedule_hearing_task.rb#L90-L106) from the hearing dock. For AMA cases this means no hearing needs to be held and we move to the evidence submission period (see step 4.). For legacy cases, the case is placed in case storage.
  
-After scheduling, [we create an `AssignHearingDispositionTask` and a new hearing that is associated with the `HearingTask` through a `HearingTaskAssociation`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L19)
+After scheduling, [we create an `AssignHearingDispositionTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L19) and a new hearing. That hearing is associated with `HearingTask` with an `HearingTaskAssociation`.
 
 #### 3. Assign a Disposition
 
-In the period between when the hearing is scheduled and the hearing date, a hearing coordinator can postpone a hearing. Postponing [cancels the current hearing task and creates a new initial hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/assign_hearing_disposition_task.rb#L157). The coordinator can choose to either reschedule immediately or schedule later which returns the appeal to step 2.
+In the period between when the hearing is scheduled and the hearing date, a hearing coordinator can postpone a hearing. Postponing [cancels the current hearing task and recreates the initial hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/assign_hearing_disposition_task.rb#L157). The coordinator can choose to either reschedule immediately or schedule later which returns the appeal to step 2.
 
 > ℹ️
 > Hearing coordinator often use "postpone" hearing to correct clerical errors in scheduling. Strictly speaking, postponement are only changes to a hearing dates that the veteran requested.
@@ -151,11 +151,11 @@ A coordinator or judge can change the hearing's disposition on the daily docket 
 A held or canceled hearings moves on to the next step. Postponed hearings are given fresh initial hearing tasks (same as if a coordinator postponed manually), and no show hearings are given a `NoShowHearingTask`. No show veterans are given 25 days to request a new hearing date through the mail. Otherwise, the hearing is considered canceled. 
 
 > ℹ️
-> Note that if `NoShowHearingTask` or `TranscriptionTask` are created in error, a coordinator can create a `ChangeHearingDispositionTask`. A Hearing Admin can then update the hearings disposition from the case details pages. (see [update_from_params](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L57-L58)) 
+> Note that if `NoShowHearingTask` or `TranscriptionTask` are created in error, a coordinator can create a `ChangeHearingDispositionTask`. A Hearing Admin can then update the hearings disposition by completing this task on the case details pages. (see [update_from_params](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L57-L58)) 
 
 #### 4. Transcription / Evidence Submission
 
-After a disposition is assigned a, AMA appeals complete a `TranscriptionTask` and an `EvidenceSubmissionWindowTask`. The evidence task gives the veteran an additional 90 days to submit evidence before the case is distributed.
+After a disposition is assigned, AMA appeals must complete a `TranscriptionTask` and an `EvidenceSubmissionWindowTask`. The evidence task gives the veteran an additional 90 days to submit evidence before the case is distributed.
 
 #### 5. Case Distribution
 
@@ -163,18 +163,17 @@ When all above hearing tasks are completed, a case is ready for distribution to 
 
 ### Geomatching
 
-A video hearing can be held at a regional office or any VA facility with video equipment. Each regional office has a [list of facilities](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/REGIONAL_OFFICE_INFORMATION.json) that they are able schedule hearings with that we call "alternate hearing locations."
-All veterans with an open schedule hearing task are assigned to the regional office with the closest hearing location. This can be the regional office itself or one of its alternate locations.
+A video hearing can be held at a regional office or any VA facility with video equipment. Each regional office has a [list of facilities](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/REGIONAL_OFFICE_INFORMATION.json) ("alternate hearing locations") that they are able to send veterans to for hearings. All veterans with an open `ScheduleHearingTask` are assigned to the regional office with the closest hearing location. This can be the regional office itself or one of its alternate locations.
 
-Geomatching finds the veteran's [distance to every VA facility](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator.rb#L128-L132) and picks the closest one. If that facility is a regional office, the veteran is assigned that regional office. If that facility is an alternate location, then the veteran is assigned to the closest regional office that has partnered with that location (see [`ClosestRegionalOfficeFinder`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator/closest_regional_office_finder.rb).
+Geomatching finds the veteran's [distance to every VA facility](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator.rb#L128-L132) and picks the closest one. If that facility is a regional office, the veteran is assigned that regional office. If that facility is an alternate location, then the veteran is assigned to the closest regional office that associated with that location (see [`ClosestRegionalOfficeFinder`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator/closest_regional_office_finder.rb).
 
-The [`FindHearingLocationsForVeteransJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/fetch_hearing_locations_for_veterans_job.rb) is scheduled hourly and uses 2 [external services](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/external_api/va_dot_gov_service.rb): Vet360 for geocoding the veterans address and VA Facility API for find distance to facilities. If we are unable to geocode a veterans address, the schedule hearing task is automatically given either a `ForeignVeteran` for `VerifyAddress` [HearingAdminActionTask](#2-schedule-veteran). Distances to the veterans assigned regional office and its alternate locations are stored in the `available_hearing_locations` table and is used to populate the hearing locations dropdown. If available hearing locations are not stored prior to a coordinator attempting to schedule a veteran, the veteran is [geomatched real time](https://github.com/department-of-veterans-affairs/caseflow/blob/dc23a997793fa0989480b884429857755498c165/app/controllers/hearings_controller.rb#L45-L58).
+The [`FindHearingLocationsForVeteransJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/fetch_hearing_locations_for_veterans_job.rb) is scheduled hourly and uses 2 [external services](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/external_api/va_dot_gov_service.rb): **Vet360** for geocoding the veterans address and **VA Facilities API** to find distance to facilities. If we are unable to geocode a veterans address, the schedule hearing task is automatically given either a `ForeignVeteran` for `VerifyAddress` [HearingAdminActionTask](#2-schedule-veteran). Distances to the veterans assigned regional office and its alternate locations are stored in the `available_hearing_locations` table which is used to populate the hearing locations dropdown. If available hearing locations are not stored prior to a coordinator attempting to schedule a veteran, the veteran is [geomatched inreal time](https://github.com/department-of-veterans-affairs/caseflow/blob/dc23a997793fa0989480b884429857755498c165/app/controllers/hearings_controller.rb#L45-L58).
 
 > ℹ️
 > Prior to AMA, a veteran would be assigned to whatever regional office they initially filed their paperwork with. This is the `bfregoff` column on a `VACOLS::Case`
 
 > ℹ️
-> There have been a lot of questions around whether geomatching should only happen within the veteran's state or regardless of this. The current implementation finds the closest regional office regardless of state
+> There have been a lot of questions around whether geomatching should only happen within the veteran's state or regardless of state. The current implementation finds the closest regional office regardless of state
 
 ### The Hearing Schedule and The Daily Docket
 
