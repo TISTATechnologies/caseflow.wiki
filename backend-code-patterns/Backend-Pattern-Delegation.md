@@ -5,6 +5,10 @@
 Delegation is a pattern that reduces code repetition by allowing an object to pass calls for
 a method to another object, the *delegate*.
 
+### Location
+
+N/A
+
 ## Best Practices
 
 There are a few common ways to delegate method calls that we use in Caseflow:
