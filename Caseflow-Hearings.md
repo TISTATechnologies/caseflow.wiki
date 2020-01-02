@@ -21,12 +21,12 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 | Disposition | Description |
 |:---:|----|
 | Held | Veteran attends hearing |
-| Cancelled | Veteran cancel hearings and no hearing will be held |
+| Cancelled | Veteran cancels hearing and no hearing will be held |
 | Postponed | Veteran postpones hearing to a later date|
 | No Show | Veteran does not show up for hearing and could reschedule or cancel |
 
 > ℹ️
-> A hearing can be "withdrawn" before it is scheduled. From an engineering perspective, "withdrawing" and "canceling" a hearing are the same thing. Coordinator may, however, consider them different actions. 
+> A hearing can be "withdrawn" before it is scheduled. From an engineering perspective, "withdrawing" and "canceling" a hearing are the same. A coordinator may, however, consider them different actions. 
 
 ### Hearings Pages Overview
 
