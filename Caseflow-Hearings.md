@@ -150,11 +150,14 @@ In the period between when the hearing is scheduled and the hearing date, a hear
 
 A coordinator or judge can change the hearing's disposition on the daily docket up until 24 hours after the hearing date (see [locking a hearing](#locking-a-hearing)). At that point, the [`HearingDispositionChangeJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearing_disposition_change_job.rb) finds all appeals with hearings in the last 24 hours and an open `AssignHearingDispositionTask` and completes the task based on the disposition. 
 
-A held or canceled hearings moves on to the next step. Postponed hearings are given fresh initial hearing tasks (same as if a coordinator postponed manually), and no show hearings a given a `NoShowHearingTask`. No show veterans are given 25 days to request a new hearing date through the mail. Otherwise, the hearing is considered canceled. 
+A held or canceled hearings moves on to the next step. Postponed hearings are given fresh initial hearing tasks (same as if a coordinator postponed manually), and no show hearings are given a `NoShowHearingTask`. No show veterans are given 25 days to request a new hearing date through the mail. Otherwise, the hearing is considered canceled. 
+
+> ℹ️
+> Note that if `NoShowHearingTask` or `TranscriptionTask` are created in error, a coordinator can create a `ChangeHearingDispositionTask`. A Hearing Admin can then update the hearings disposition from the case details pages. (see [update_from_params](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L57-L58)) 
 
 #### 4. Transcription / Evidence Submission
 
-AMA hearings have an additional transcription task and are given a `EvidenceSubmissionWindowTask` that gives the veteran an additional 90 days to submit evidence before the case is distributed.
+After a disposition is assigned a, AMA appeals complete a `TranscriptionTask` and an `EvidenceSubmissionWindowTask`. The evidence task gives the veteran an additional 90 days to submit evidence before the case is distributed.
 
 #### 5. Case Distribution
 
