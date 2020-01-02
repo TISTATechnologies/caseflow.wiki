@@ -12,9 +12,9 @@ In `spec/feature/queue/colocated_task_queue_spec.rb`:
 
 `find_all` will not fail if it finds no matching element. If it finds no matching element, it has nothing to click to open. So, if the page does not load right away, we won't actually open the task instructions, which is the reason we were seeing a flake. By changing this to `find`, we wait until the "View instructions" element is loaded, then click it.
 
-## let vs. build
+## let vs. before
 
-Prefer using `let` fixture to setup test data to build since build is always run.
+Prefer using `let` fixture to setup test data to `before` since `before` is always run.
 
 ```diff
 before do
