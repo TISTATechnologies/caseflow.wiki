@@ -13,20 +13,19 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 ### Legacy Hearings vs. AMA Hearings
 
 #### Types of Hearings
- - Central Hearing
- - Video Hearing
- - Travel Board
+ - **Central Hearing:** An in person hearing at BVA's central office (425 I st.)
+ - **Video Hearing:** A hearing over video conference conducted between a regional office or alternate hearing location and central office 
+ - **Virtual Hearing:** a hearing over video conference conducted between any location (usually the representative's office) and central office
+ - **Travel Board:** An in person hearing where judge travels to regional office. These are not currently supported by Caseflow and are handled in VACOLS.
 
 #### Dispositions
 
 | Disposition | Description |
 |:---:|:---:|
-| Held | |
-| Cancelled | |
-| Postponed | |
-| No Show | |
-
-#### Cancelled Hearing vs. Withdrawn Hearing
+| Held | Veteran attends hearing |
+| Cancelled | Veteran cancel hearings and no hearing will be held |
+| Postponed | Veteran postpones hearing to a later date|
+| No Show | Veteran does not show up for hearing and could reschedule or cancel |
 
 ### Hearings Pages Overview
 
@@ -51,59 +50,136 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 
 ### Hearing Days
 
-At 425 I (Eye) St. NW, a judge conducts a hearing in a hearing room. Each room will only hold hearings for a single regional office and--with the exception of St. Petersburg which is assigned 2 rooms--each regional office is only assigned 1 room. 
+Video hearings are held at 425 I (Eye) St. from hearing rooms equipped with a camera, a large monitor for the judge the view the veteran, and a desktop that the judge sits behind. A coordinator is responsible for setting up the equipment before hearings begin and also troubleshoots any technical issues. Each room will only hold hearings for a single regional office. And each regional office is assigned 1 room with the exception of St. Petersburg which is assigned 2 rooms. Central hearings are also held in 1 room.
 
 A `HearingDay` organizes `Hearing`s and `LegacyHearing`s by regional office and hearing room. Generally, a hearing day is also only assigned to one judge, although hearing coordinators have the ability to override the hearing day's judge on the [hearings table](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/db/schema.rb#L628) or [in VACOLS](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/hearing_repository.rb#L177) by editing the [hearing details](#for-hearing-coordinators)
 
 Each room / `HearingDay` has a maximum number of hearings that can be held (slots) that is determined by the [regional office's timezone](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/app/models/hearing_day.rb#L27-L39). If a hearing day's slots are filled, the coordinator will receive a warning when scheduling a Veteran ("You are about to schedule this Veteran on a full docket. Please verify before scheduling") but will still be able to schedule if they so choose. 
 
-Build Hearing Schedule
+### Build Hearing Schedule
+
+A hearing admin can create individual hearing days from the daily docket list. However, most hearing days are generated through the build hearing schedule interface. There, a coordinator uploads a spreadsheet containing all the days each judge is **not** available and all the days a regional office will **not** be holding hearings and creates `HearingDays` over that period with room, regional office, and judge assignments.
 
 ### Hearings Task Model
+```
+                                              +-------------------------------+                                                              
+                                              |                               |                                                              
+                                              |      DistributionTask /       |                                                              
+                                              |       RootTask(Legacy)        |                                                              
+                                              |                               |                                                              
+                                              +-------------------------------+                                                              
+                                                              |                                                                              
+                                                              |                                                                              
+                                              +-------------------------------+                                                              
+                                              |                               |                                                              
+                                              |          HearingTask          |                                                              
+                                              |       BVA Organization        |                                                              
+                                              |                               |                                                              
+                                              +-------------------------------+                                                              
+                                                              |                                                                              
+                                +-----------------------------|-------------------------+                                                    
+                                |                             |                         |                                                    
+                                |                             |                         |                                                    
+                                |                             |                         |                                                    
+                   +-------------------------+ +-------------------------+ +-------------------------+                                       
+                   |   ScheduleHearingTask   | |  AssignDispositionTask  | |  ChangeDispositionTask  |                                       
+                   |    Hearing Management   | |    BVA Organization     | |      Hearing Admin      |                                       
+                   |-------------------------| |-------------------------| |-------------------------|                                       
+                   |                         | |                         | |                         |                                       
+                   | - Schedule hearing      | | - Postpone Hearing      | | - Change Hearing        |                                       
+                   | - Withdraw Hearing      | | - Add Admin Action      | | Disposition             |                                       
+                   | Request                 | |                         | | - Assign to Hearing     |                                       
+                   | - Add Admin Action      | |                         | | Admin Member            |                                       
+                   |                         | |                         | | - Toggle time hold      |                                       
+                   |                         | |                         | | - Add Admin Action      |                                       
+                   |                         | |                         | |                         |                                       
+                   |                         | |                         | |                         |                                       
+                   |                         | |                         | |                         |                                       
+                   +-------------------------+ +-------------------------+ +-------------------------+                                       
+                                |                           |                            |                                                   
+                                |                           |                            |                                                   
+             +------------------+                           +--------------+-------------+                                                   
+             +--------------------------------+----------------------------+------------------------------+                                  
+             |                                |                            |                              |                                  
++------------------------+       +-------------------------++------------------------------++--------------------------+                     
+|    HearingAdminTask    |       |    TranscriptionTask    || EvidenceSubmissionWindowTask ||     NoShowHearingTask    |                     
+|      Hearing Admin     |       |   Transcription Team    ||           Mail Team          ||       Hearing Admin      |                     
+|------------------------|       |------------------------ ||------------------------------|| ------------------------ |                     
+|                        |       |                         ||                              ||                          |                     
+|                        |       | - Reschedule Hearing    || - (Timeable Task             ||  - Reschedule Hearing    |                     
++------------------------+       | - Change Dispostion     || expires after 90 days)       ||  - Create                |                     
+                                 |                         ||                              ||  ChangeDispositionTask   |                     
+                                 |                         ||                              ||  - Cancel Hearing        |                     
+                                 |                         ||                              ||  (complete no show task) |                     
+                                 |                         ||                              ||                          |                     
+                                 +-------------------------++------------------------------++--------------------------+                     
+```                                                                                                
+#### 1. Initial Hearing Task Tree
 
-### Getting a Hearing Task
+All appeals on the hearing docket are first given an initial tasks of a `HearingTask` and a `ScheduleHearingTask`.
+For AMA cases, the [initial hearing tasks are created](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/workflows/initial_tasks_factory.rb#L31-L32) as a children of the `DistributionTask` after intake. For legacy cases, the [geomatching job](#geomatching) is responsible for finding all appeals in VACOLS ready to be scheduled and [creating a hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/repositories/appeal_repository.rb#L331) as a child of the `RootTask`. 
 
-### Veterans Waiting to Be Scheduled
+> ℹ️
+> In VACOLS, appeals that were ready to be scheduled were placed in location `57`. The geomatching job looks for all cases in location 57 and creates a the initial hearing tasks. If there was a user error that resulted in the hearing task tree getting the wrong state, hearing coordinators have on occasion manually placed appeals in `57` to recreate the initial hearing task tree.
 
-Geomatching
+#### 2. Schedule Veteran
 
-### Scheduling Veterans
+Appeals with schedule hearing tasks are shown on the assign hearings page ([see pages overview](#hearings-pages-overview)). Here, coordinators navigate to the case details page and schedule veterans. If the veteran:
+- Does not have a valid address
+- Lives outside the United States
+- Is incarcerated
+- Is missing forms
+- Does not have an assigned representative or power of attorney
+- Is a contested claimant
+- Has submitted a FOIA privacy request
+A coordinator can add the corresponding `HearingAdminActionTask` which will block scheduling until the issue is resolved.
 
-Full hearing days
-Assign Hearing Form
+In addition, a hearing coordinator can [withdraw the appeal](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/schedule_hearing_task.rb#L90-L106) from the hearing dock. For AMA cases this means no hearing needs to be held and we move to the evidence submission period (see step 4.). For legacy cases, the case is placed in case storage.
+ 
+After scheduling, [we create an `AssignHearingDispositionTask` and a new hearing that is associated with the `HearingTask` through a `HearingTaskAssociation`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L19)
+
+#### 3. Assign a Disposition
+
+In the period between when the hearing is scheduled and the hearing date, a hearing coordinator can postpone a hearing. Postponing [cancels the current hearing task and creates a new initial hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/assign_hearing_disposition_task.rb#L157). The coordinator can choose to either reschedule immediately or schedule later which returns the appeal to step 2.
+
+> ℹ️
+> Hearing coordinator often use "postpone" hearing to correct clerical errors in scheduling. Strictly speaking, postponement are only changes to a hearing dates that the veteran requested.
+
+A coordinator or judge can change the hearing's disposition on the daily docket up until 24 hours after the hearing date (see [locking a hearing](#locking-a-hearing)). At that point, the [`HearingDispositionChangeJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearing_disposition_change_job.rb) finds all appeals with hearings in the last 24 hours and an open `AssignHearingDispositionTask` and completes the task based on the disposition. 
+
+A held or canceled hearings moves on to the next step. Postponed hearings are given fresh initial hearing tasks (same as if a coordinator postponed manually), and no show hearings a given a `NoShowHearingTask`. No show veterans are given 25 days to request a new hearing date through the mail. Otherwise, the hearing is considered canceled. 
+
+#### 4. Transcription / Evidence Submission
+
+AMA hearings have an additional transcription task and are given a `EvidenceSubmissionWindowTask` that gives the veteran an additional 90 days to submit evidence before the case is distributed.
+
+#### 5. Case Distribution
+
+When all above hearing tasks are completed, a case is ready for distribution to judge because its `DistributionTask` is moved from `on_hold` to `assigned` (AMA cases) or the case is in case storage location `81` (legacy cases). See also [automatic case distribution](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution). 
+
+### Geomatching
+
+A video hearing can be held at a regional office or any VA facility with video equipment. Each regional office has a [list of facilities](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/REGIONAL_OFFICE_INFORMATION.json) that they are able schedule hearings with that we call "alternate hearing locations."
+All veterans with an open hearing task are assigned to the regional office with the closest hearing location. This can be the regional office itself or one of its alternate locations. 
+
+Geomatching finds the veteran's [distance to every VA facility](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator.rb#L128-L132) and picks the closest one. If that facility is a regional office, the veteran is assigned that regional office. If that facility is an alternate location, then the veteran is assigned to the closest regional office has partnered with that facility (see [`ClosestRegionalOfficeFinder`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator/closest_regional_office_finder.rb).
+
+In order to do this, we need to first geocode the veteran's address and then locate the nearest 
+
+> ℹ️
+> Prior to AMA, a veteran would be assigned to whatever regional office they initially filed their paperwork with. This is the `bfregoff` column on a `VACOLS::Case`
+
+> ℹ️
+> There have been a lot of questions around whether geomatching should only happen within the veteran's state or regardless of this. The current implementation finds the closest regional office regardless of state
 
 ### The Hearing Schedule and The Daily Docket
 
-The hearing schedule can be considered the front page of the hearings app. It organizes [Hearing Days](#hearing-days) by regional office and date and is the entry point into each Hearing Day's Daily Docket. A Daily Docket is a list of all the hearings for that day at a given regional office. A subset of hearings data ([`DailyDocketRowInputs.jsx`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/app/hearings/components/dailyDocket/DailyDocketRowInputs.jsx)) is available to edit on this page. For Judges, this is primarily used to update the hearing's disposition or mark the case Advance on Docket (AOD). Hearing coordinators may update disposition but will more often use it to update the hearing's time.
+The hearing schedule organizes [Hearing Days](#hearing-days) by regional office and date and is the entry point into each Hearing Day's Daily Docket. A Daily Docket is a list of all the hearings for that day at a given regional office. A subset of hearings data ([`DailyDocketRowInputs.jsx`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/app/hearings/components/dailyDocket/DailyDocketRowInputs.jsx)) is available to edit on this page. For Judges, this is primarily used to update the hearing's disposition or mark the case Advance on Docket (AOD). Hearing coordinators may update disposition but will more often use it to update the hearing's time.
 
 The Daily Docket contains a handful of edit options at the top of the page ([`DailyDocketEditLinks.jsx`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/app/hearings/components/dailyDocket/DailyDocketEditLinks.jsx)) that allows admins to edit the hearing day's judge or assigned coordinator, delete the hearing day altogether (if there are no hearings associated), or lock the hearing.
 
-### Locking a hearing
+#### Locking a hearing
 
 Any user with the ability to `Edit HearSched` or `Build HearSched` can "lock" a hearing. This prevents any additional hearing from being added to the hearing day, as if the hearing day were full ([`HearingDay#hearing_day_full?`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/hearing_day.rb#L95-L97)). In addition, the `HearingDispositionChangeJob` [automatically locks](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearing_disposition_change_job.rb#L13) a Hearing Day 24 hours after the hearing date. 
 
-> **More about `HearingDispositionChangeJob`**
-
-> [As mentioned](#hearings-task-model), the `AssignHearingDispositionTask` on an appeal is open in the time between when a hearing is scheduled and 24 hours after the hearing date. If a hearing coordinator has not manually completed this task, the `HearingDispositionChangeJob` will find all open tasks where the hearing date was more than a day ago and complete the task. Based on the [hearing's disposition](#hearing-dispositions), will push this appeal along the appeal's process. 
-
-### AOD Cases
-
-### For Hearing Coordinators
-
-#### Hearing Details  
-
-#### Current State of Transcription
-
-### For Judges
-
-#### VLJ Worksheet  
-
-Editing Issues  
-
-#### Hearing Prep
-
-### For VSOs and Representatives
-
 ### Virtual Hearings
-
-### What Happens After Hearings?
