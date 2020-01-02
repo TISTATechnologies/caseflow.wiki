@@ -2,21 +2,24 @@
 
 ## Description
 
-What is a it?
-When should it be used?
+Query objects store complex SQL queries, data aggregation, and filtering methods. <sup>[1](#footnote-1)</sup>
 
 ### Location
 
-  * Where in Caseflow?
+  * `app/queries`
 
 ## Best Practices
 
-If any?
+  * The Query object should take a relation as it's argument, that should enable the caller to control the scope
+    of the query.
+  * Query objects should be composable.
+  * Should return an `ActiveRecord::Relation`.
+
+Note: In practice, it's difficult to achieve some of these desired qualities because Caseflow's data spans multiple databases.
 
 ## Tradeoffs
 
-Optional -- Are there other patterns we could use instead of this? Which cases should
-we use this pattern instead?
+Use the [Service](./Backend-Pattern-Service) pattern if you are encapsulating complex logic that requires a read.
 
 ## Resources
 
@@ -24,4 +27,10 @@ we use this pattern instead?
 
 ### Additional Reading
 
+  * <a name="footnote-1">1</a>: https://github.com/infinum/rails-handbook/blob/master/Design%20Patterns/Query%20Objects.md
+
 ### Related Patterns
+
+| Pattern | Description |
+|---------|-------------|
+| [Service](./Backend-Pattern-Service) | Alternative for database logic that requires writes |
