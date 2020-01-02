@@ -1,6 +1,6 @@
 **About:** This document captures the current state of access permissions patterns (aka user authorizations) in Caseflow. 
 
-**Last updated:** 11/07/2019 by Lauren Peterson
+**Last updated:** 1/2/2020 by Alisa Nguyen
 
 **Intended audience:** Caseflow team members
 
@@ -50,15 +50,19 @@ Reader | Reader, Queue, Search, Case Details
 [CSUM functions](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/functions-config.yml)
 
 # 2. Feature toggles
-Conceptually, feature toggles are meant to be less permanent than roles/functions. However, the team is using these primarily to allow for code to be deployed to production as it's written for multi-ticket features, considering we deploy every day.
+Feature toggles are used to control access to a new feature while it is still in development, allowing engineers to continue to deploy code to production for multi-ticket features daily without inadvertently giving users access to incomplete functionality.
 
 **Assumption:** feature toggles should be used for functionality that is rolled out to all users, or will eventually be removed when another mechanism for user permissions for this functionality has been decided.
 
-A good example of using feature toggles as many consider they are intended is the Summer 2019 pagination API work `use_task_pages_api`. This refactoring and tech improvement begins behind a feature toggle, but can then be rolled out to everyone, and thus the feature toggle safely removed.
+A good example of using feature toggles as many consider they are intended is the Summer 2019 pagination API work `use_task_pages_api`. This refactoring and tech improvement begins behind a feature toggle, but can then be rolled out to everyone, and thus the feature toggle safely removed. PRs: [#11213](https://github.com/department-of-veterans-affairs/caseflow/pull/11213), [#12744](https://github.com/department-of-veterans-affairs/caseflow/pull/12744)
 
-[Feature toggles list](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml)
+### How to use a feature toggle:
+1. Add a new feature toggle to the list of [feature toggles](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml) in appeals-deployment enabling access for the appropriate user groups. Example PRs: [#2298](https://github.com/department-of-veterans-affairs/appeals-deployment/pull/2298), [#2239](https://github.com/department-of-veterans-affairs/appeals-deployment/pull/2239)
+2. At the top-level entrypoint into your feature in caseflow, check whether the feature toggle is enabled for a given user. Example PRs: [#11213](https://github.com/department-of-veterans-affairs/caseflow/pull/11213/files), [#1164](https://github.com/department-of-veterans-affairs/caseflow-efolder/pull/1164/files)
 
-We're using some feature toggles for functionality that only some users should get. This is probably an incorrect use of the pattern, because we can't remove the feature toggle and give access to everybody. We could rely on the organization pattern.
+The technical implementation of [FeatureToggle](https://github.com/department-of-veterans-affairs/caseflow-commons/blob/master/app/services/feature_toggle.rb) lives in caseflow-commons.
+
+We should not be using feature toggles for functionality that only some users should get because we will then need to maintain the feature toggle indefinitely. The organization user access pattern or another option should be considered. However, some feature toggles that break the pattern are:
 - Example: `withdraw_decision_review` is a feature toggle, when really, only a subset of BVA users should be able to do this. And, all VBA users want the ability to do this.
 - Example: `remove_decision_reviews` is a feature toggle that is currently turned on for everyone, but it should be restricted.
 
