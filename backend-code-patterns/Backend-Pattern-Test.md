@@ -25,6 +25,7 @@ Caseflow includes three kinds of tests that are subdivided into folders.
   * Don't create more entries in the DB than necessary.
   * Avoid `allow_any_instance_of` and `expect_any_instance_of` <sup>[1](#footnote-1)</sup>
   * [Group tests that require the same setup with `aggregate_failures` metadata](#use-aggregate_failures-metadata)
+  * [Prefer using `let` vs `before`](./Flakey-Test-Remedies#let-vs-before)
 
 ### Ordering in Tests
 

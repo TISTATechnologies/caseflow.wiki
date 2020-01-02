@@ -22,6 +22,10 @@ If we're testing that errors are being sent to the frontend and displayed, we on
 
 Similarly, if we're testing a dropdown that gets populated with different values in different scenarios, we only need one feature test to make sure the dropdown appears. The logic for the other scenarios should be tested at the unit level.
 
+### `find` vs `find_all`
+
+[Flakey Test Remedies](./Flakey-Test-Remedies#find-vs-find_all)
+
 ### Patterns to avoid
 
   * Avoid using sleep in tests
