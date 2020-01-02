@@ -1,6 +1,6 @@
 [See an archive of hearing planning/research docs here](https://github.com/department-of-veterans-affairs/appeals-team/tree/master/Project%20Folders/Caseflow%20Projects/Hearings)
 
-### Objective
+## Objective
 
 This document is intended to guide engineers through hearings-related code. It details the overall business logic of the hearings app, explanation of data and terms that are unique to hearings, and the rationale behind some engineering decisions. While this document is not intended for product managers and designers, the information *is* intended to be relatively high-level and and may be of some use to them.
 
@@ -9,8 +9,6 @@ This document is intended to guide engineers through hearings-related code. It d
 Hearings are one of the largest backlogs in the Appeal process due to the number of requests and the logistics of conducting them. There are three types of hearings conducted by the Board of Veteran Affairs (travel, in person, and video hearings). The common recommendation outside of an office one one from the VA is for video hearings.
 
 At these hearings, a VLJ meets with a veteran or representative to go over the case. It is **not** a defense but a chance for a Veteran to provide additional details. After a hearing is conducted, the recordings are sent to the transcription office, and then entered into VBMS.
-
-### Legacy Hearings vs. AMA Hearings
 
 #### Types of Hearings
  - **Central Hearing:** An in person hearing at BVA's central office (425 I st.)
