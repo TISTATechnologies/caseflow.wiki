@@ -101,7 +101,7 @@ A hearing admin can create individual hearing days from the hearing schedule pag
                                 |                           |                            |                                                   
              +------------------+                           +--------------+-------------+                                                   
              |+-------------------------------+----------------------------|------------------------------+                                  
-             |                                |                            |                              |                                  
+             ||                               |                            |                              |                                  
 +------------------------+       +-------------------------++------------------------------++--------------------------+                     
 |    HearingAdminTask    |       |    TranscriptionTask    || EvidenceSubmissionWindowTask ||     NoShowHearingTask    |                     
 |      Hearing Admin     |       |   Transcription Team    ||           Mail Team          ||       Hearing Admin      |                     
