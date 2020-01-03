@@ -1,0 +1,204 @@
+# Intake Data Model
+
+This is a brief tour of the commonly seen models within Intake. Each model has a short description of what it represents, how it relates to other models, and a few of its most useful methods.
+
+While there is ample room for improvement, this page is by design an incomplete documentation of the data model. There are too many methods, and in this form, staying in sync with the codebase is infeasible. However, the intention is that it can still be a useful overview of Intake.
+
+The page is divided into thematic groupings:
+1. [Humans of Intake](#humans-of-intake)
+2. [Intakes and Reviews](#intakes-and-reviews)
+3. [Ratings and Request Issues](#ratings-and-request-issues)
+4. [VBMS and End Products](#vbms-and-end-products)
+5. [Decisions](#decisions)
+
+## Humans of Intake
+
+The Person, Veteran, and Claimant models represent various ways in which veterans, and people acting on behalf of veterans, participate in the AMA process. These objects are stored as records in the Caseflow DB and correspond to records in BGS and VBMS via the participant_id value. A participant is intended to represent one human.
+
+### Person
+- participant_id - a unique key in BGS/CorpDB
+- [claimants](#claimant) - list of Claimants with this person's participant_id
+- date_of_birth
+- name
+- first_name
+- last_name
+
+### Veteran
+A Veteran object represents the fact that a Person was previously in the military and is entitled to VA benefits and support. Nearly all data models in the Caseflow process are associated with a veteran, although initially the actual Veteran record may not have been persisted to Caseflow DB from BGS yet.
+- participant_id
+- [end_products](#endproduct) - fetch EndProducts from BGS by veteran file number
+- file_number - a unique identifier in Caseflow DB and BGS. It's possible that occasionally two file numbers refer to the same human in reality, and get merged in BGS -- we don't handle this very well yet.
+- [person](#person) - the Person backing this veteran
+- [ratings](#rating) - fetch every Rating for this veteran from BGS
+
+### Claimant
+A Claimant is an instance of a person's being listed as a claimant on a DecisionReview, and may or may not be the same person as the veteran. A person can be a claimant on multiple decision reviews, in which case they would have a Claimant record for each review.
+- [decision_review](#decisionreview)
+- participant_id
+- payee_code - required when the review is processed in VBMS
+- [person](#person) - the Person object backing this claimant
+- delegated to person: date_of_birth, name, first_name, last_name
+
+### User
+A user of the Caseflow app. In the context of Caseflow Intake, often a Claims Assistant (CA) performing mail intake.
+- css_id - a unique key
+
+
+## Intakes and Reviews
+
+### Intake
+An Intake is the processing of a form sent in by (or on behalf of) a veteran, to kick off the entire AMA process. In order to prevent the risk of duplicate work, multiple users cannot perform intake for the same type of form, although intakes expire after 24 hours.
+
+There are two types of intake:
+1. AMA Decision Reviews. The AMA process specifies three decision review lanes: Supplemental Claims, Higher Level Reviews, and Board Appeals. The intake flows for the three lanes are very similar.
+2. RAMP (Rapid Appeals Modernization Program) Reviews. RAMP was an early pilot of the AMA process that allowed a veteran to convert their legacy appeal into a ClaimReview.
+
+- detail - a [DecisionReview](#decisionreview) ([Appeal](#appeal), HigherLevelReview, or SupplementalClaim) or a [RampReview](#rampreview) (RampElection or RampRefiling)
+- [user](#user)
+- veteran_file_number
+- [veteran](#veteran)
+
+### RampReview
+Abstract superclass of RampElection and RampRefiling.
+- [intake](#intake)
+- [veteran](#veteran)
+
+### DecisionReview
+Abstract superclass of [ClaimReview](#claimreview) (either a SupplementalClaim or a HigherLevelReview) and [Appeal](#appeal). During the intake process, a DecisionReview must get at least one [RequestIssue](#requestissue) added to it.
+- [decision_issues](#decisionissue)
+- [intake](#intake)
+- processed_in_caseflow? - Appeals, and ClaimReviews for compensation or pension, are processed in Caseflow.
+- processed_in_vbms? - All other ClaimReviews are processed in VBMS
+- receipt_date - Date the form was received. Determines which issues are eligible to be contested. Note that SupplementalClaims don't have the same timeliness restriction as Appeals and HLRs.
+- [request_issues](#requestissue)
+- [request_issues_updates](#requestissueupdate)
+- [veteran](#veteran)
+
+### ClaimReview
+Abstract superclass of SupplementalClaim and HigherLevelReview, subclass of [DecisionReview](#decisionreview). A claim review is not sent to the Board of Appeals. The benefit type (i.e. line of business) is specified on the form and determines whether the review is processed in Caseflow (compensation and pension) or not.
+- benefit_type - The line of business specified on the form. Current allowed values: compensation, pension, fiduciary, insurance, education, voc_rehab, loan_guaranty, vha, nca.
+- [end_product_establishments](#endproductestablishment)
+- inherited from [DecisionReview](#decisionreview): intake, receipt_date, request_issues, request_issues_updates, processed_in_caseflow?, processed_in_vbms?, veteran
+
+### Appeal
+Subclass of [DecisionReview](#decisionreview), representing an AMA review sent to the Board of Appeals. All AMA appeals are processed in Caseflow.
+- [decision_documents](#decisiondocument) - only one per Appeal, until post decision motions are supported
+- inherited from [DecisionReview](#decisionreview): intake, receipt_date, request_issues, request_issues_updates, processed_in_caseflow?, processed_in_vbms?, veteran
+
+### LegacyAppeal
+- issues
+- vacols_id
+
+
+## Ratings and Request Issues
+
+### Rating
+A rating is a structured representation of a prior VA decision -- in a sense, a legal document with an effective date. A rating contains one or more rating issues, and a veteran's current rating profile is the cumulative total of all their ratings.
+- [associated_end_products](#endproduct) - applicable to ClaimReviews processed in VBMS
+- decisions - A list of RatingDecisions, if there are any disability issues on this rating. The feature toggle contestable_rating_decisions must be on, or this will return [].
+- [issues](#ratingissue)
+- [participant_id](#humans-of-caseflow-intake)
+- profile_date - the datetime
+- promulgation_date - the date this rating legally went into effect
+
+### RatingIssue
+A specific assertion on a veteran's rating profile, which they may disagree with. A rating issue will often supercede another on the same issue, from an older rating. The most common kinds are disability issues, e.g. "Service Connection for Lower Back disability is granted at 70%".
+
+When intaking a form for compensation or pension benefits, the intake user will see all rating issues for the veteran, and attempt to identify which ones match what the form is contesting. Other business lines don't use rating issues, so any rating issues on the form would have to be added as an unidentified issue.
+
+- reference_id - primary key in BGS
+- benefit_type - either compensation or pension
+
+### RequestIssue
+An atomic unit of disagreement with a prior VA decision. The original issue may be a rating issue, a non-rating issue, or an unidentified issue. All three types of RequestIssues are stored in the same table, but behave differently depending on the fields that determine the type.
+1. Rating RequestIssues correspond to RatingIssues, described [above](#ratingissue).
+2. Non-rating RequestIssues are more unstructured; we store just the category, decision date, and a description.
+3. Unidentified RequestIssues are request issues where we're currently not sure what's being contested. They should be resolved downstream (by a user clicking "Edit in Caseflow") before a decision is made, or else will be considered ineligible.
+
+A RequestIssue can also match a legacy VACOLS issue, but is only eligible if the veteran checks a box to withdraw it from the legacy appeals process and opt-in to AMA.
+
+Note that some of the methods on RequestIssue are only applicable in certain situations, e.g. contention-related methods for reviews processed in VBMS.
+- benefit_type
+- contention_disposition - the disposition of this issue's contention if it has one yet
+- contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created.
+- [decision_review](#decisionreview)
+- [end_product_establishments](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS
+- is_unidentified[?] - whether this is an unidentified request issue
+- legacy_issue_opted_in?
+- nonrating? - whether this is a non-rating request issue
+- nonrating_issue_category
+- rating? - whether this is a rating request issue
+- vacols_id
+- vacols_sequence_id
+- [veteran_participant_id](#humans-of-caseflow-intake)
+- delegated to decision_review: [veteran](#veteran)
+
+### RequestIssuesUpdate
+A RequestIssuesUpdate represents a change to a decision review, consisting of additions, removals, edits, withdrawals, and corrections of [RequestIssues](#requestissue).
+- before_issues
+- after_issues
+- removed_issues - collection of issues that appear in the before list but not in the after list
+- withdrawn_issues
+- removed_or_withdrawn_issues
+- corrected_issues
+
+
+## VBMS and End Products
+
+### EndProduct
+When completing an intake for a [ClaimReview](#claimreview) processed in VBMS, or outcoding [DecisionIssues](#decisionissue) for non-VBMS reviews, Caseflow creates one or more end products (EPs) in VBMS. Because EP creation is asynchronous and complex, Caseflow stores and deals with [EndProductEstablishments](#endproductestablishment) (EPEs).
+
+EndProduct is an ephemeral model used when interacting with VBMS, and end_product.rb is the canonical document for understanding the specifics of this interaction.
+- claim_id - a unique identifier in VBMS, which is stored as the EPE's reference_id
+- claim_type_code - the main source of information about what this EP is, stored as the EPE's code
+
+### EndProductEstablishment
+An EPE is a Caseflow model and abstraction layer over the fact that we need to work with or reason about an EP that may not actually exist in VBMS yet (conceptually: a Promise, with many other capabilities). When an EP is "cleared" (completed), we load its new rating issues and dispositions, and use these to create DecisionIssues.
+- associated_rating - a Rating associated with the established EP, fetched from BGS and cached
+- [claimant_participant_id](#humans-of-caseflow-intake)
+- code - EP code, containing lots of information about the EP being established
+- end_product - alias for result
+- established_at
+- reference_id - the VBMS identifier (claim_id) of the established EP
+- [request_issues](#requestissue)
+- [result](#endproduct) - the established EP, fetched from BGS and cached, or nil if reference_id isn't set yet
+- source - a [ClaimReview](#claimreview) or a [DecisionDocument](#decisiondocument)
+- synced_status - non-comprehensive list of values: CAN (canceled), CLR (cleared), PEND (pending), PW (ready to work)
+- [user](#user)
+- [veteran](#veteran)
+- veteran_file_number
+
+### Contention
+A contention is a VBMS entity corresponding to a [RequestIssue](#requestissue), attached to an [EP](#endproduct).
+
+### RequestIssueContention
+An ephemeral class for managing the work between a [RequestIssue](#requestissue) and its [Contention](#contention).
+
+
+## Decisions
+
+### DecisionDocument
+A document created by the Board when it has made a decision on an appeal. Attorneys create DecisionIssues, which in turn create [EPs](#endproduct) (via EPEs) in order to notify relevant people and systems at the original branch.
+- appeal - an [Appeal](#appeal) or a [LegacyAppeal](#legacyappeal)
+- [effectuations](#boardgranteffectuation) - list of BoardGrantEffectuations triggered by this decision
+- [end_product_establishments](#endproductestablishment)
+
+### DecisionIssue
+A specific VA decision on an AMA DecisionReview. DecisionIssues have a many-to-many relationship to RequestIssues.
+For Board Appeals, decision issues are created by Board attorneys.
+- appeal?
+- benefit_type
+- [decision_review](#decisionreview)
+- disposition
+- [effectuation](#boardgranteffectuation) - the BoardGrantEffectuation if this was granted by the Board
+- end_product_last_action_date
+- [participant_id](#humans-of-caseflow-intake)
+- rating? - If any associated RequestIssue is a non-rating, the entire DecisionIssue is too.
+- [request_issues](#requestissue)
+
+### BoardGrantEffectuation
+Represents the work item of updating records for a granted DecisionIssue on a Board appeal.
+- [appeal](#appeal)
+- [decision_document](#decisiondocument) - the decision document that triggered this
+- [end_product_establishment](#endproductestablishment)
+- [granted_decision_issue](#decisionissue)
