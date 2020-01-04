@@ -17,7 +17,7 @@ The Person, Veteran, and Claimant models represent various ways in which veteran
 
 ### Person
 - participant_id - a unique key in BGS/CorpDB
-- [claimants](#claimant) - list of Claimants with this person's participant_id
+- [claimants](#claimant) - list of reviews this person is a claimant on
 - date_of_birth
 - name
 - first_name
@@ -67,8 +67,8 @@ Abstract superclass of RampElection and RampRefiling.
 Abstract superclass of [ClaimReview](#claimreview) (either a SupplementalClaim or a HigherLevelReview) and [Appeal](#appeal). During the intake process, a DecisionReview must get at least one [RequestIssue](#requestissue) added to it.
 - [decision_issues](#decisionissue)
 - [intake](#intake)
-- processed_in_caseflow? - Appeals, and ClaimReviews for compensation or pension, are processed in Caseflow.
-- processed_in_vbms? - All other ClaimReviews are processed in VBMS
+- processed_in_caseflow? - All Appeals, and ClaimReviews that are not compensation or pension are processed in Caseflow.
+- processed_in_vbms? - All compensation and pension ClaimReviews are processed in VBMS
 - receipt_date - Date the form was received. Determines which issues are eligible to be contested. Note that SupplementalClaims don't have the same timeliness restriction as Appeals and HLRs.
 - [request_issues](#requestissue)
 - [request_issues_updates](#requestissueupdate)
