@@ -143,7 +143,7 @@ RootTask                                │ * │ 8  │ on_hold     │
 └── TrackVeteranTask                    │   │ 10 │ in_progress │
                                         └──────────────────────┘
 ```
-Be default, the calling task is highlighted -- in this case, the task with id 8.
+By default, the calling task is highlighted -- in this case, the task with id 8.
 
 To highlight a different task, set the named parameter `highlight` with the task id like so:
 ```ruby
