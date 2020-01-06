@@ -79,12 +79,23 @@ Abstract superclass of [ClaimReview](#claimreview) (either a SupplementalClaim o
 Abstract superclass of SupplementalClaim and HigherLevelReview, subclass of [DecisionReview](#decisionreview). A claim review is not sent to the Board of Appeals. The benefit type (i.e. line of business) is specified on the form and determines whether the review is processed in Caseflow (compensation and pension) or not.
 - benefit_type - The line of business specified on the form. Current allowed values: compensation, pension, fiduciary, insurance, education, voc_rehab, loan_guaranty, vha, nca.
 - [end_product_establishments](#endproductestablishment)
-- inherited from [DecisionReview](#decisionreview): intake, receipt_date, request_issues, request_issues_updates, processed_in_caseflow?, processed_in_vbms?, veteran
+- inherited from [DecisionReview](#decisionreview): intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
+
+### HigherLevelReview
+Subclass of [ClaimReview](#claimreview). A non-appeal AMA review filed to receive a re-examination of existing evidence by a higher-level adjudicator.
+- [remand_supplemental_claims](#supplementalclaim) - list of any supplemental claims auto-created from this review being remanded
+- inherited from [ClaimReview](#claimreview): benefit_type, end_product_establishments, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
+
+### SupplementalClaim
+Subclass of [ClaimReview](#claimreview). A non-appeal AMA review filed with new evidence relevant to the veteran's case. Supplemental reviews may be automatically generated from a remand decision on a higher level review or an appeal.
+- decision_review_remanded - If this SupplementalClaim was generated from a remand, the original [Appeal](#appeal) or [HigherLevelReview](#higherlevelreview) that was remanded.
+- inherited from [ClaimReview](#claimreview): benefit_type, end_product_establishments, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
 
 ### Appeal
 Subclass of [DecisionReview](#decisionreview), representing an AMA review sent to the Board of Appeals. All AMA appeals are processed in Caseflow.
 - [decision_documents](#decisiondocument) - only one per Appeal, until post decision motions are supported
-- inherited from [DecisionReview](#decisionreview): intake, receipt_date, request_issues, request_issues_updates, processed_in_caseflow?, processed_in_vbms?, veteran
+- [remand_supplemental_claims](#supplementalclaim) - list of any supplemental claims auto-created from this review being remanded
+- inherited from [DecisionReview](#decisionreview): intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
 
 ### LegacyAppeal
 - issues
@@ -113,7 +124,7 @@ When intaking a form for compensation or pension benefits, the intake user will 
 
 ### RequestIssue
 An atomic unit of disagreement with a prior VA decision. The original issue may be a rating issue, a non-rating issue, or an unidentified issue. All three types of RequestIssues are stored in the same table, but behave differently depending on the fields that determine the type.
-1. Rating RequestIssues correspond to RatingIssues, described [above](#ratingissue).
+1. Rating RequestIssues correspond to [RatingIssues](#ratingissue).
 2. Non-rating RequestIssues are more unstructured; we store just the category, decision date, and a description.
 3. Unidentified RequestIssues are request issues where we're currently not sure what's being contested. They should be resolved downstream (by a user clicking "Edit in Caseflow") before a decision is made, or else will be considered ineligible.
 
@@ -123,8 +134,10 @@ Note that some of the methods on RequestIssue are only applicable in certain sit
 - benefit_type
 - contention_disposition - the disposition of this issue's contention if it has one yet
 - contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created.
+- [contested_decision_issue](#decisionissue) - a DecisionIssue, if contesting one
+- [contested_rating_issue_reference_id](#ratingissue) - a RatingIssue reference ID, if contesting a rating issue
 - [decision_review](#decisionreview)
-- [end_product_establishments](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS
+- [end_product_establishment](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS
 - is_unidentified[?] - whether this is an unidentified request issue
 - legacy_issue_opted_in?
 - nonrating? - whether this is a non-rating request issue
@@ -148,22 +161,26 @@ A RequestIssuesUpdate represents a change to a decision review, consisting of ad
 ## VBMS and End Products
 
 ### EndProduct
-When completing an intake for a [ClaimReview](#claimreview) processed in VBMS, or outcoding [DecisionIssues](#decisionissue) for non-VBMS reviews, Caseflow creates one or more end products (EPs) in VBMS. Because EP creation is asynchronous and complex, Caseflow stores and deals with [EndProductEstablishments](#endproductestablishment) (EPEs).
+When completing an intake for a [ClaimReview](#claimreview) processed in VBMS, or finalizing [DecisionIssues](#decisionissue), Caseflow creates one or more end products (EPs) in VBMS. Because EP creation is asynchronous and complex, Caseflow stores and deals with [EndProductEstablishments](#endproductestablishment) (EPEs).
 
 EndProduct is an ephemeral model used when interacting with VBMS, and end_product.rb is the canonical document for understanding the specifics of this interaction.
 - claim_id - a unique identifier in VBMS, which is stored as the EPE's reference_id
 - claim_type_code - the main source of information about what this EP is, stored as the EPE's code
 
 ### EndProductEstablishment
-An EPE is a Caseflow model and abstraction layer over the fact that we need to work with or reason about an EP that may not actually exist in VBMS yet (conceptually: a Promise, with many other capabilities). When an EP is "cleared" (completed), we load its new rating issues and dispositions, and use these to create [DecisionIssues](#decisionissue).
+An EPE is a Caseflow model and abstraction layer over the fact that we need to work with or reason about an EP that may not actually exist in VBMS yet (conceptually: a Promise, with many other capabilities).
+
+For VBMS-processed reviews, when an EP is "cleared" (completed) we load its new rating issues and dispositions, and use these to create [DecisionIssues](#decisionissue).
+
+The process of syncing decision issues may trigger further EPs, e.g. in the case of duty-to-assist (DTA) errors, the remand automatically generates a [SupplementalClaim](#supplementalclaim) with an EP 040.
 - [associated_rating](#rating) - A new Rating that provides a decision on the rating RequestIssues associated with this EPE (if applicable). Fetched from BGS.
 - [claimant_participant_id](#humans-of-caseflow-intake)
 - code - EP code, containing lots of information about the EP being established
 - end_product - alias for result
 - established_at
-- reference_id - the VBMS identifier (claim_id) of the established EP
+- [reference_id](#endproduct) - the VBMS identifier (claim_id) of the established EP
 - [request_issues](#requestissue)
-- [result](#endproduct) - the established EP, fetched from BGS and cached, or nil if reference_id isn't set yet
+- [result](#endproduct) - the established EP, fetched from BGS, or nil if reference_id isn't set yet
 - source - a [ClaimReview](#claimreview) or a [DecisionDocument](#decisiondocument)
 - synced_status - non-comprehensive list of values: CAN (canceled), CLR (cleared), PEND (pending), PW (ready to work)
 - [user](#user)
@@ -171,7 +188,7 @@ An EPE is a Caseflow model and abstraction layer over the fact that we need to w
 - veteran_file_number
 
 ### Contention
-A contention is a VBMS entity corresponding to a [RequestIssue](#requestissue), attached to an [EP](#endproduct).
+A contention is a VBMS entity corresponding to a [RequestIssue](#requestissue), attached to an [EP](#endproduct). Contentions eventually get dispositions in VBMS, which are loaded by the EPE and accessible via the original RequestIssue or a newly created [DecisionIssues](#decisionissue).
 
 ### RequestIssueContention
 An ephemeral class for managing the work between a [RequestIssue](#requestissue) and its [Contention](#contention).
@@ -180,7 +197,7 @@ An ephemeral class for managing the work between a [RequestIssue](#requestissue)
 ## Decisions
 
 ### DecisionDocument
-A document created by the Board when it has made a decision on an appeal. Attorneys create DecisionIssues, which in turn create [EPs](#endproduct) (via EPEs) in order to notify relevant people and systems at the original branch.
+A document created by the Board when it has made a decision on an appeal. Attorneys create DecisionIssues, which in turn create [EPs](#endproduct) to notify relevant people and systems at the original branch (only for lines of business that use VBMS).
 - appeal - an [Appeal](#appeal) or a [LegacyAppeal](#legacyappeal)
 - [effectuations](#boardgranteffectuation) - list of BoardGrantEffectuations triggered by this decision
 - [end_product_establishments](#endproductestablishment)
@@ -188,11 +205,12 @@ A document created by the Board when it has made a decision on an appeal. Attorn
 ### DecisionIssue
 A specific VA decision on an AMA DecisionReview. DecisionIssues have a many-to-many relationship to RequestIssues.
 
-A rating-associated decision issue will always map to a single rating issue. However, multiple request issues may be decided by the same rating issue; in this case, multiple decision issues are created only when the request issues have different contention dispositions.
+A rating-associated decision issue will always map to a single rating issue. However, multiple request issues may be decided by the same rating issue; in this case, multiple decision issues are created only when the request issues have different dispositions.
 
 For Board Appeals, decision issues are created by Board attorneys.
 - appeal?
 - benefit_type
+- [contesting_request_issues](#requestissue) - list of RequestIssues contesting this decision
 - [decision_review](#decisionreview)
 - disposition
 - [effectuation](#boardgranteffectuation) - the BoardGrantEffectuation if this was granted by the Board
@@ -200,6 +218,7 @@ For Board Appeals, decision issues are created by Board attorneys.
 - [participant_id](#humans-of-caseflow-intake)
 - rating? - True if associated with only rating RequestIssues; non-rating issues require specialization to process.
 - [rating_issue_reference_id](#ratingissue) - applicable to rating-associated DecisionIssues
+- remanded? - whether this issue has a remand disposition, which triggers the creation of a new [SupplementalClaim](#supplementalclaim)
 - [request_issues](#requestissue)
 
 ### BoardGrantEffectuation
