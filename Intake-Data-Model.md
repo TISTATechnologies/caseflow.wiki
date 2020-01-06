@@ -65,6 +65,7 @@ Abstract superclass of RampElection and RampRefiling.
 
 ### DecisionReview
 Abstract superclass of [ClaimReview](#claimreview) (either a SupplementalClaim or a HigherLevelReview) and [Appeal](#appeal). During the intake process, a DecisionReview must get at least one [RequestIssue](#requestissue) added to it.
+- [claimants](#claimant)
 - [decision_issues](#decisionissue)
 - [intake](#intake)
 - processed_in_caseflow? - All Appeals, and ClaimReviews that are not compensation or pension are processed in Caseflow.
@@ -93,7 +94,7 @@ Subclass of [DecisionReview](#decisionreview), representing an AMA review sent t
 ## Ratings and Request Issues
 
 ### Rating
-A rating is a structured representation of a prior VA decision -- in a sense, a legal document with an effective date. A rating contains one or more rating issues, and a veteran's current rating profile is the cumulative total of all their ratings.
+A rating is a structured representation of a VA decision -- in a sense, a legal document with an effective date. A rating contains one or more rating issues, and a veteran's current rating profile is the cumulative total of all their ratings. Prior rating issues are often what veterans contest, and a decision in the review process may come in the form of a new rating.
 - [associated_end_products](#endproduct) - applicable to ClaimReviews processed in VBMS
 - decisions - A list of RatingDecisions, if there are any disability issues on this rating. The feature toggle contestable_rating_decisions must be on, or this will return [].
 - [issues](#ratingissue)
@@ -108,6 +109,7 @@ When intaking a form for compensation or pension benefits, the intake user will 
 
 - reference_id - primary key in BGS
 - benefit_type - either compensation or pension
+- decision_text
 
 ### RequestIssue
 An atomic unit of disagreement with a prior VA decision. The original issue may be a rating issue, a non-rating issue, or an unidentified issue. All three types of RequestIssues are stored in the same table, but behave differently depending on the fields that determine the type.
@@ -153,8 +155,8 @@ EndProduct is an ephemeral model used when interacting with VBMS, and end_produc
 - claim_type_code - the main source of information about what this EP is, stored as the EPE's code
 
 ### EndProductEstablishment
-An EPE is a Caseflow model and abstraction layer over the fact that we need to work with or reason about an EP that may not actually exist in VBMS yet (conceptually: a Promise, with many other capabilities). When an EP is "cleared" (completed), we load its new rating issues and dispositions, and use these to create DecisionIssues.
-- associated_rating - a Rating associated with the established EP, fetched from BGS and cached
+An EPE is a Caseflow model and abstraction layer over the fact that we need to work with or reason about an EP that may not actually exist in VBMS yet (conceptually: a Promise, with many other capabilities). When an EP is "cleared" (completed), we load its new rating issues and dispositions, and use these to create [DecisionIssues](#decisionissue).
+- [associated_rating](#rating) - A new Rating that provides a decision on the rating RequestIssues associated with this EPE (if applicable). Fetched from BGS.
 - [claimant_participant_id](#humans-of-caseflow-intake)
 - code - EP code, containing lots of information about the EP being established
 - end_product - alias for result
@@ -185,6 +187,9 @@ A document created by the Board when it has made a decision on an appeal. Attorn
 
 ### DecisionIssue
 A specific VA decision on an AMA DecisionReview. DecisionIssues have a many-to-many relationship to RequestIssues.
+
+A rating-associated decision issue will always map to a single rating issue. However, multiple request issues may be decided by the same rating issue; in this case, multiple decision issues are created only when the request issues have different contention dispositions.
+
 For Board Appeals, decision issues are created by Board attorneys.
 - appeal?
 - benefit_type
@@ -193,7 +198,8 @@ For Board Appeals, decision issues are created by Board attorneys.
 - [effectuation](#boardgranteffectuation) - the BoardGrantEffectuation if this was granted by the Board
 - end_product_last_action_date
 - [participant_id](#humans-of-caseflow-intake)
-- rating? - If any associated RequestIssue is a non-rating, the entire DecisionIssue is too.
+- rating? - True if associated with only rating RequestIssues; non-rating issues require specialization to process.
+- [rating_issue_reference_id](#ratingissue) - applicable to rating-associated DecisionIssues
 - [request_issues](#requestissue)
 
 ### BoardGrantEffectuation
