@@ -2,7 +2,7 @@
 
 This is a brief tour of the commonly seen models within Intake. Each model has a short description of what it represents, how it relates to other models, and a few of its most useful methods.
 
-While there is ample room for improvement, this page is by design an incomplete documentation of the data model. There are too many methods, and in this form, staying in sync with the codebase is infeasible. However, the intention is that it can still be a useful overview of Intake.
+While there is ample room for improvement, this page is by design an incomplete documentation of the data model. There are far too many models and methods to list exhaustively, and in this format, staying in sync with the codebase is infeasible. However, the intention is that by mentioning the most frequently employed ones, this document can still be a useful overview of Intake.
 
 The page is divided into thematic groupings:
 1. [Humans of Intake](#humans-of-intake)
@@ -53,30 +53,27 @@ There are two types of intake:
 1. AMA Decision Reviews. The AMA process specifies three decision review lanes: Supplemental Claims, Higher Level Reviews, and Board Appeals. The intake flows for the three lanes are very similar.
 2. RAMP (Rapid Appeals Modernization Program) Reviews. RAMP was an early pilot of the AMA process that allowed a veteran to convert their legacy appeal into a ClaimReview.
 
-- detail - a [DecisionReview](#decisionreview) ([Appeal](#appeal), HigherLevelReview, or SupplementalClaim) or a [RampReview](#rampreview) (RampElection or RampRefiling)
+- detail - a [DecisionReview](#decisionreview) ([Appeal](#appeal), [HigherLevelReview](#higherlevelreview), or [SupplementalClaim](#supplementalclaim)) or a [RampReview](#rampreview) (RampElection or RampRefiling)
 - [user](#user)
 - veteran_file_number
 - [veteran](#veteran)
 
-### RampReview
-Abstract superclass of RampElection and RampRefiling.
-- [intake](#intake)
-- [veteran](#veteran)
-
 ### DecisionReview
-Abstract superclass of [ClaimReview](#claimreview) (either a SupplementalClaim or a HigherLevelReview) and [Appeal](#appeal). During the intake process, a DecisionReview must get at least one [RequestIssue](#requestissue) added to it.
+Abstract superclass of [ClaimReview](#claimreview) (either a [SupplementalClaim](#supplementalclaim) or a [HigherLevelReview](#higherlevelreview)) and [Appeal](#appeal). Each of the three concrete subclasses corresponds to one "lane" of the AMA process. One other aspect with significant ramifications on the flow of logic is whether or not the review is processed in Caseflow; for non-Appeals, certain lines of business depend extensively on [VBMS](#vbms-and-end-products).
+
+During the intake process, a DecisionReview must get at least one [RequestIssue](#requestissue) added to it.
 - [claimants](#claimant)
 - [decision_issues](#decisionissue)
 - [intake](#intake)
 - processed_in_caseflow? - All Appeals, and ClaimReviews that are not compensation or pension are processed in Caseflow.
-- processed_in_vbms? - All compensation and pension ClaimReviews are processed in VBMS
-- receipt_date - Date the form was received. Determines which issues are eligible to be contested. Note that SupplementalClaims don't have the same timeliness restriction as Appeals and HLRs.
+- processed_in_vbms? - All compensation and pension ClaimReviews are processed in VBMS.
+- receipt_date - Date the form was received. Determines which issues are eligible to be contested. Note that SupplementalClaims don't have the same timeliness restriction as Appeals and HigherLevelReviews.
 - [request_issues](#requestissue)
 - [request_issues_updates](#requestissueupdate)
 - [veteran](#veteran)
 
 ### ClaimReview
-Abstract superclass of SupplementalClaim and HigherLevelReview, subclass of [DecisionReview](#decisionreview). A claim review is not sent to the Board of Appeals. The benefit type (i.e. line of business) is specified on the form and determines whether the review is processed in Caseflow (compensation and pension) or not.
+Abstract superclass of [SupplementalClaim](#supplementalclaim) and [HigherLevelReview](#higherlevelreview), subclass of [DecisionReview](#decisionreview). A claim review is not sent to the Board of Appeals. The benefit type (i.e. line of business) is specified on the form and determines whether the review is processed in Caseflow (compensation and pension) or not.
 - benefit_type - The line of business specified on the form. Current allowed values: compensation, pension, fiduciary, insurance, education, voc_rehab, loan_guaranty, vha, nca.
 - [end_product_establishments](#endproductestablishment)
 - inherited from [DecisionReview](#decisionreview): intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
@@ -101,6 +98,11 @@ Subclass of [DecisionReview](#decisionreview), representing an AMA review sent t
 - issues
 - vacols_id
 
+### RampReview
+Abstract superclass of RampElection and RampRefiling.
+- [intake](#intake)
+- [veteran](#veteran)
+
 
 ## Ratings and Request Issues
 
@@ -110,7 +112,7 @@ A rating is a structured representation of a VA decision -- in a sense, a legal 
 - decisions - A list of RatingDecisions, if there are any disability issues on this rating. The feature toggle contestable_rating_decisions must be on, or this will return [].
 - [issues](#ratingissue)
 - [participant_id](#humans-of-caseflow-intake)
-- profile_date - the datetime
+- profile_date - the datetime this rating was decided
 - promulgation_date - the date this rating legally went into effect
 
 ### RatingIssue
@@ -130,7 +132,7 @@ An atomic unit of disagreement with a prior VA decision. The original issue may 
 
 A RequestIssue can also match a legacy VACOLS issue, but is only eligible if the veteran checks a box to withdraw it from the legacy appeals process and opt-in to AMA.
 
-Note that some of the methods on RequestIssue are only applicable in certain situations, e.g. contention-related methods for reviews processed in VBMS.
+Note that some of the methods on RequestIssue are only applicable in certain situations, e.g. [Contention](#contention)-related methods for reviews processed in VBMS.
 - benefit_type
 - contention_disposition - the disposition of this issue's contention if it has one yet
 - contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created.
