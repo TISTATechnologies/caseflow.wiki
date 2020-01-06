@@ -40,3 +40,29 @@ end
 + end
 ```
 More details described in [this StackOverflow answer](https://stackoverflow.com/questions/5974360/rspec-what-is-the-difference-between-let-and-a-before-block) and [this article](https://dzone.com/articles/rspec-let-vs-before).
+
+### Using `let!` outside context
+
+We should be wary of `let!(:foo)` outside of any context scoping, particularly at the start of a file. That means the factory will _always_ be instantiated.
+
+In this case, we need to define the before block before anything else, so that the time is frozen before any factories are called.
+
+The bug was the order in which we declared let! vs before at the top of a file. The before was executing after the let!.
+https://github.com/department-of-veterans-affairs/caseflow/pull/13085/files#diff-7de594cd05a73f5334aad3c44048c1f0R3-R14
+
+```diff
+describe Appeal, :all_dbs do
+  include IntakeHelpers
+
+-  let!(:appeal) { create(:appeal) }
+
+  before do
+    Timecop.freeze(Time.utc(2019, 1, 1, 12, 0, 0))
+  end
+
++  let!(:appeal) { create(:appeal) } # must be *after* Timecop.freeze
+
+  context "includes PrintsTaskTree concern" do
+    context "#structure" do
+      let!(:root_task) { create(:root_task, appeal: appeal) }
+```
