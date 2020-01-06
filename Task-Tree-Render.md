@@ -14,6 +14,7 @@ which is included in `app/models/concerns/prints_task_tree.rb`.
 ## Usage is like `structure_render`
 Use `tree` like `structure_render` on a `Task`:
 ```ruby
+> task = Task.find(9)
 > puts task.tree
 ```
 ```
@@ -43,6 +44,7 @@ Note that the values under the `ASGN_BY` and `ASGN_TO` columns are derived using
 
 Choose columns as usual:
 ```ruby
+> appeal = Appeal.find(3);
 > puts appeal.tree(:id, :status)
 ```
 ```
@@ -227,7 +229,7 @@ Appeal 3 (evidence_submission) . . . . . .  │ ID │ STATUS      │ UPDATED_A
 Note the `ASSIGNED_TO_` column heading has been clipped to the max length of the strings under that column.
 
 Add your own heading transform like this:
-```
+```ruby
 > TaskTreeRender.treeconfig[:heading_transform_funcs_hash][:downcase_headings] = ->(key, _col_obj) { key.downcase };
 > TaskTreeRender.treeconfig[:heading_transform] = :downcase_headings
 > puts Appeal.find(3).tree
