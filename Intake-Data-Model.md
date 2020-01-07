@@ -2,7 +2,7 @@
 
 This is a brief tour of the commonly seen models within Intake. Each model has a short description of what it represents, how it relates to other models, and a few of its most useful methods.
 
-While there is ample room for improvement, this page is by design an incomplete documentation of the data model. There are far too many models and methods to list exhaustively, and in this format, staying in sync with the codebase is infeasible. However, the intention is that by mentioning the most frequently employed ones, this document can still be a useful overview of Intake.
+While there is ample room for improvement, this page is by design an incomplete documentation of the data model. There are far too many models and methods to list exhaustively, and in this format, staying in sync with the codebase is infeasible. However, the intention is that by mentioning the most frequently employed ones, this document can still be a useful introduction to Intake and a cheatsheet when working with the models.
 
 The page is divided into thematic groupings:
 1. [Humans of Intake](#humans-of-intake)
@@ -107,18 +107,22 @@ Abstract superclass of RampElection and RampRefiling.
 ## Ratings and Request Issues
 
 ### Rating
-A rating is a structured representation of a VA decision -- in a sense, a legal document with an effective date. A rating contains one or more rating issues, and a veteran's current rating profile is the cumulative total of all their ratings. Prior rating issues are often what veterans contest, and a decision in the review process may come in the form of a new rating.
-- [associated_end_products](#endproduct) - applicable to ClaimReviews processed in VBMS
+A rating is a structured representation of a VA decision -- in a sense, a legal document with an effective date, containing one or more rating issues. The rating profile of a veteran is the cumulative total of their ratings, which can be thought of as point-in-time diffs.
+
+The Rating model encapsulates a veteran's rating profile as well as the most recent rating and its updated issues. Rating issues are often what veterans contest, and a decision in the review process may come in the form of a new rating and rating profile.
+- [participant_id](#humans-of-caseflow-intake)
+- profile_date - The datetime (not date!) this rating was decided; participant_id and profile_date form a compound primary key in BGS.
+- [associated_end_products](#endproduct) - Applicable to reviews processed in VBMS. Only includes EPs that have actually been created.
 - decisions - A list of RatingDecisions, if there are any disability issues on this rating. The feature toggle contestable_rating_decisions must be on, or this will return [].
 - [issues](#ratingissue)
-- [participant_id](#humans-of-caseflow-intake)
-- profile_date - the datetime this rating was decided
 - promulgation_date - the date this rating legally went into effect
 
 ### RatingIssue
 A specific assertion on a veteran's rating profile, which they may disagree with. A rating issue will often supercede another on the same issue, from an older rating. The most common kinds are disability issues, e.g. "Service Connection for Lower Back disability is granted at 70%".
 
-When intaking a form for compensation or pension benefits, the intake user will see all rating issues for the veteran, and attempt to identify which ones match what the form is contesting. Other business lines don't use rating issues, so any rating issues on the form would have to be added as an unidentified issue.
+When intaking a form for compensation or pension benefits, the intake user will see all rating issues for the veteran, and try to match them with issues written on the form. Once identified, a rating [RequestIssue](#requestissue) gets created and added to the review.
+
+Business lines other than compensation and pension don't use rating issues, so any rating issues on the form would have to be added as an unidentified issue.
 
 - reference_id - primary key in BGS
 - benefit_type - either compensation or pension
@@ -127,10 +131,10 @@ When intaking a form for compensation or pension benefits, the intake user will 
 ### RequestIssue
 An atomic unit of disagreement with a prior VA decision. The original issue may be a rating issue, a non-rating issue, or an unidentified issue. All three types of RequestIssues are stored in the same table, but behave differently depending on the fields that determine the type.
 1. Rating RequestIssues correspond to [RatingIssues](#ratingissue).
-2. Non-rating RequestIssues are more unstructured; we store just the category, decision date, and a description.
-3. Unidentified RequestIssues are request issues where we're currently not sure what's being contested. They should be resolved downstream (by a user clicking "Edit in Caseflow") before a decision is made, or else will be considered ineligible.
+2. Non-rating RequestIssues are more unstructured; we store just the category, decision date, and a description. The set of valid categories depends on the benefit type (line of business).
+3. Unidentified RequestIssues are issues where the intake user isn't sure which rating issue is being contested. Each should be resolved downstream (by a user clicking "Edit in Caseflow") and replaced with a rating RequestIssue, or else will be considered ineligible to be decided on. Currently, these occur often because older rating issues are missing from the upstream database.
 
-A RequestIssue can also match a legacy VACOLS issue, but is only eligible if the veteran checks a box to withdraw it from the legacy appeals process and opt-in to AMA.
+A RequestIssue can match a legacy VACOLS issue, but is only eligible if the veteran checks a box to withdraw it from the legacy appeals process and opt-in to AMA.
 
 Note that some of the methods on RequestIssue are only applicable in certain situations, e.g. [Contention](#contention)-related methods for reviews processed in VBMS.
 - benefit_type
@@ -138,6 +142,7 @@ Note that some of the methods on RequestIssue are only applicable in certain sit
 - contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created.
 - [contested_decision_issue](#decisionissue) - a DecisionIssue, if contesting one
 - [contested_rating_issue_reference_id](#ratingissue) - a RatingIssue reference ID, if contesting a rating issue
+- [decision_issues](#decisionissue) - list of DecisionIssues providing resolution to this request issue (many-to-many relation)
 - [decision_review](#decisionreview)
 - [end_product_establishment](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS
 - is_unidentified[?] - whether this is an unidentified request issue
@@ -157,7 +162,7 @@ A RequestIssuesUpdate represents a change to a decision review, consisting of ad
 - removed_issues - collection of issues that appear in the before list but not in the after list
 - withdrawn_issues
 - removed_or_withdrawn_issues
-- corrected_issues
+- corrected_issues - issues that need updating after the corresponding EP has already cleared
 
 
 ## VBMS and End Products
