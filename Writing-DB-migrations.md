@@ -6,7 +6,7 @@ Because we turn transactions off for migrations that contain indexes, due to how
 
 In addition, we must set the `statement_timeout` to a long value.
 
-Good example:
+Good example (but see below for simpler version):
 
 ```ruby
 class ReferenceLegacyIssueInLegacyIssueOptins < ActiveRecord::Migration[5.1]
