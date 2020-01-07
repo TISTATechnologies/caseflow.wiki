@@ -23,3 +23,13 @@ class ReferenceLegacyIssueInLegacyIssueOptins < ActiveRecord::Migration[5.1]
   end
 end
 ```
+
+To make this simple, use the [Caseflow::Migration](https://github.com/department-of-veterans-affairs/caseflow/pull/13082) class which handles all the timeouts for you:
+
+```ruby
+class ReferenceLegacyIssueInLegacyIssueOptins < Caseflow::Migration
+  def change
+    add_safe_index :legacy_issue_optins, :legacy_issue_id
+  end
+end
+```
