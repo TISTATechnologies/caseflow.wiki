@@ -1,5 +1,5 @@
 
-In Caseflow, internal Functions/Roles are handled through a file (appeals-deployment/ansible/vars/functions-config.yml) that contains a list of users for each environment and each application. For instance:
+In Caseflow, internal Functions/Roles are handled through a [file](https://github.com/department-of-veterans-affairs/appeals-deployment/ansible/vars/functions-config.yml) that contains a list of users for each environment and each application. For instance:
 
 ```ruby
 certification: {
