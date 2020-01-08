@@ -3,10 +3,17 @@
 The Bat Team focuses on removing obstacles for regular sprint work. Each week two engineers are on-call
 and during that week they, along with the engineering lead, form the Bat Team. Their mission is to:
 
-1. **Respond to production issues** and update the team and [users as necessary](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md)
+1. **Respond to production incidents** and update the team and [users as necessary](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md)
 2. **Triage product manager and support requests** related to production issues (primarily through resolving support requests in the #appeals-batteam channel)
 3. **Monitor Slack for Sentry alerts**
 4. **Improve the code base** to reduce technical debt (if time permits, by picking up issues labeled `tech-improvement` from their team's sprint backlog)
+
+When an issue arises, the Bat Team assumes initial ownership. It is their responsibility to evaluate the **importance** of the issue relative to the other active issues at that point in time and commit to the appropriate level of support or clearly transfer ownership to someone else (engineer on the relevant sprint team, Engineering Lead, PM, etc). 
+> For example, a PagerDuty alert that Caseflow is down takes priority over a support ticket to remedy a data error.
+
+> For example, a work stoppage support ticket (an employee can't do any work) may take priority over a support ticket about fixing a contention on an appeal
+
+As you serve on Bat Team, you will improve at making these judgment calls. If there is any ambiguity, reach out to the Engineering Lead.
 
 The name "Bat Team" refers to the ["batman" military role](https://en.wikipedia.org/wiki/Batman_(military)).
 It is a [growing software industry practice](https://twitter.com/mipsytipsy/status/1059392900239306755)
@@ -20,20 +27,32 @@ regular sprint team work.
 
 **Daily async standup:** The team does async Slack standup reports each day, listing what happened yesterday, their plans for today, and any blockers they are experiencing. The role of the engineering lead is to remove those blockers.
 
-**Friday afternoon Bat Team handoff meeting:** Both the current Bat Team and the upcoming Bat Team should attend a handoff meeting on Friday afternoon (check the VA Appeals calendar) in order to reflect on the week and share recommendations and context about any carryover issues. During this time, one member should write down notes in the [Bat Team Running Notes doc](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Bat-Team-handoffs), so future Bat Team members have easy access and trends can be tracked long-term. When you start your Bat Shift, you should read over the Handoffs doc since your last shift for important updates.
+**Friday afternoon Bat Team handoff meeting:** Both the current Bat Team and the upcoming Bat Team should attend a handoff meeting on Friday afternoon (check the VA Appeals calendar) in order to reflect on the week and share recommendations and context about any carryover issues. During this time, one member should write down notes in the [Bat Team Running Handoffs Doc](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Bat-Team-handoffs), so future Bat Team members have easy access and trends can be tracked long-term. When you start your Bat Shift, you should read over the Handoffs doc since your last shift for important updates.
 
 ## Protocols
 
-### 1. Respond to Production Issues
-The most important priority for Bat Team members is to respond and facilitate resolution of production Caseflow issues as they arise. These will most likely be detected as Datadog or PagerDuty alerts on #appeals-app-alerts, by a Support team member responding to a user request, or by users themselves on Slack or email.
+### 1. Respond to Production Incidents
+The most important priority for Bat Team members is to respond and facilitate resolution of production Caseflow incidents as they arise. A [production incident](https://en.wikipedia.org/wiki/Incident_management_(ITSM)#Definition) is any unplanned interruption to Caseflow or a reduction in quality or a failure of a dependency that impacts Caseflow. These will most likely be detected as Datadog or PagerDuty alerts on #appeals-app-alerts, by a Support team member responding to a user request, or by users themselves on Slack or email.
 
-If a production issue has been identified, the [Caseflow Status Page](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md) must be updated by either a Bat Team member or the engineering lead. The person who identified the production incident should post in #appeals-support and tag the current Bat Team members and the engineering lead and receive acknowledgement before updating.
+If a production incident has been identified:
+- Assign a severity level to the production incident (low, high or critical) based on the [postmortem guidelines](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/post-mortems/template.md#summary).
+  - If the incident is **low**: the Bat Team should triage to the appropriate sprint team and hand-off the accountability and responsibility of resolving the issue to an engineer on the sprint team. Reach out to the Engineering Lead if there are questions.
+  - If the incident is **high** or **critical**: the Bat Team must immediately notify the Engineering Lead, who will become accountable for the resolution of the issue. The Bat Team is expected to spend a minimum amount of time (~1 hour depending on capacity) investigating the issue, and after that should hand-off to the Engineering Lead, who will then assemble a SWAT team in #appeals-swat to resolve the issue.
+- the [Caseflow Status Page](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md) must be updated by either a Bat Team member or the engineering lead. The person who identified the production incident should post in #appeals-support and tag the current Bat Team members and the engineering lead and receive acknowledgement before updating.
+
+#### [RACI chart](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix) for the team roles involved in a production incident
+*Note: this is provided as a guide and may not apply uniformly*
+
+| Severity | Responsible | Accountable | Consulted | Informed |
+|-----|----|----|----|----|
+| Low | Sprint team engineers | Sprint team engineer | PM, Caseflow Eng Team | Caseflow Support Team |
+| High, Critical | SWAT Team | Engineering Lead | Caseflow Team | Caseflow Support Team |
 
 After a production issue has occurred, the engineering lead will schedule a postmortem meeting for the engineering team and will document the incident in [the post-mortems folder in the appeals-deployment repository](https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/docs/post-mortems).
 
 ### 2. Triage Requests from the Support and Product Management teams in Slack
 
-Join the #appeals-batteam channel. Support and product folks will be in there and will bring issues to our attention. The Bat Team is expected to respond and facilitate resolution to all requests from Support on this channel. This does not mean the Bat Team must be the only ones to fix issues, but they should be the first responders and loop in others only as necessary. 
+Join the #appeals-batteam channel. Support and product folks will be in there and will bring issues to our attention. The Bat Team is expected to respond and facilitate resolution to all requests from Support on this channel. This does not mean the Bat Team must be the only ones to fix issues, but they should be the first responders and loop in others only as necessary.
 
 If you want to acknowledge a slack message but don't have time to look at it immediately, use the :bat:
 emoji response.
@@ -130,7 +149,7 @@ The following Slack channels will receive automated alerts. Bat Team should divi
 * [ ] #appeals-reader (1-10/day)
 * [ ] #appeals-hearings (1-10/day)
 * [ ] #appeals-idt (1-10/day)
-* [ ] #appeals-queue-alerts (15-20/day) 
+* [ ] #appeals-queue-alerts (15-20/day)
 * [ ] #appeals-efolder  (15-20/day)
 
 See more recent [Slack stats per channel](https://dsva.slack.com/stats#channels)
@@ -214,7 +233,7 @@ appeals_without_active_tasks.each do |vacols_id|
   DistributedCase.find_by(case_id: vacols_id).update!(case_id: "#{vacols_id}-attempt1")
 end
 # Fix appeals with active tasks
-appeals_with_active_tasks.each do |vacols_id| 
+appeals_with_active_tasks.each do |vacols_id|
  AppealRepository.update_location!(LegacyAppeal.find_by(vacols_id: vacols_id), LegacyAppeal::LOCATION_CODES[:caseflow])
 end
 ```
@@ -387,7 +406,7 @@ removed_issue.update!(closed_status: nil, closed_at: nil)
 
 # Check if there were any other changes on that request issues update
 # If the removed issue was the only change, then cancel the request issues update because the update validation will fail if there are no changes
-# Note: when adding these notes, we had the first case (one removed issue, no other changes), so the case where there were also other changes may require additional actions.  From what I've checked, I think this should cover it, but it may be good to double check. 
+# Note: when adding these notes, we had the first case (one removed issue, no other changes), so the case where there were also other changes may require additional actions.  From what I've checked, I think this should cover it, but it may be good to double check.
 
 if riu.all_updated_issues == [removed_issue]
   riu.canceled!
