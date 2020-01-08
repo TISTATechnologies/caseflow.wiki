@@ -1,7 +1,7 @@
 ## Definition
 
 The Bat Team focuses on removing obstacles for regular sprint work. Each week two engineers are on-call
-and during that week they, along with the engineering lead, form the Bat Team. Their mission is to:
+and during that week they, along with the [engineering lead](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/roles-and-responsibilities/engineering-lead.md), form the Bat Team. Their mission is to:
 
 1. **Respond to production incidents** and update the team and [users as necessary](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md)
 2. **Triage product manager and support requests** related to production issues (primarily through resolving support requests in the #appeals-batteam channel)
