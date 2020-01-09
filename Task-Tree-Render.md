@@ -150,6 +150,8 @@ By default, the calling task is highlighted -- in this case, the task with id 8.
 To highlight a different task, set the named parameter `highlight` with the task id like so:
 ```ruby
 > puts Appeal.find(3).tree(" ", :id, :status, highlight: 11)
+# Or leave off the " " argument
+> puts Appeal.find(3).tree(:id, :status, highlight: 11)
 ```
 ```
                                             ┌──────────────────────┐
