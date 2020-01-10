@@ -163,24 +163,9 @@ Appeal 3 (evidence_submission) ──────────── │   │ ID
                                             └──────────────────────┘
 ```
 
+Change the default highlight character ("*") by setting `TaskTreeRender.treeconfig[:highlight_char]`.
+
 ## `treeconfig`
-
-### `:heading_fill_char`
-
-```ruby
-> TaskTreeRender.treeconfig[:heading_fill_char] = "."
-> puts appeal.tree(:id, :status)
-```
-```
-                                            ┌──────────────────┐
-Appeal 3 (evidence_submission) ............ │ ID │ STATUS      │
-└── RootTask                                │ 8  │ on_hold     │
-    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │
-    │   └── InformalHearingPresentationTask │ 11 │ assigned    │
-    └── TrackVeteranTask                    │ 10 │ in_progress │
-                                            └──────────────────┘
-
-```
 
 ### `:appeal_label_template`
 
@@ -246,9 +231,29 @@ Appeal 3 (evidence_submission) . . . . . .  │ id │ status      │ updated_a
                                             └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+### `:heading_fill_str`
+
+A `heading_fill_str` is used in the top line between the appeal label and the column headings. 
+Change it by setting `TaskTreeRender.treeconfig[:heading_fill_str]` like so:
+
+```ruby
+> TaskTreeRender.treeconfig[:heading_fill_str] = ". "
+> puts appeal.tree(:id, :status)
+```
+```
+                                            ┌──────────────────┐
+Appeal 3 (evidence_submission) . . . . . . .│ ID │ STATUS      │
+└── RootTask                                │ 8  │ on_hold     │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │
+    └── TrackVeteranTask                    │ 10 │ in_progress │
+                                            └──────────────────┘
+
+```
+
 ### Customize Drawing Characters
 
-To column separators, internal margins, and customize borders other `treeconfig` keys can be modified. 
+To customize column separators, internal margins, and customize borders modify other `treeconfig` keys. 
 * Change the column separator by setting `:col_sep`.
 * Adjust internal margins by setting `:cell_margin_char` to `""` (empty string) or `"  "` (a longer string).
 * Exclude top and bottom borders by setting `:include_border` to false. 
@@ -257,6 +262,7 @@ To column separators, internal margins, and customize borders other `treeconfig`
   * The second character is used to draw horizontal lines.
   * The third character is used at the column separator locations.
   * (See `TaskTreeRender.write_divider` for details).
+* Change the highlight character by setting `:highlight_char`.
 
 ```ruby
 TaskTreeRender.treeconfig[:col_sep] = "/"
@@ -264,8 +270,9 @@ TaskTreeRender.treeconfig[:cell_margin_char] = ""
 TaskTreeRender.treeconfig[:include_border] = true
 TaskTreeRender.treeconfig[:top_chars] = "+-++"
 TaskTreeRender.treeconfig[:bottom_chars] = "+-++"
+TaskTreeRender.treeconfig[:highlight_char] = "#"
 ```
-See the `TaskTreeRender.ansi` and `TaskTreeRender.ascii` function for reference.
+See the `TaskTreeRender.ansi` and `TaskTreeRender.ascii` functions for reference.
 
 ## Customize `treeconfig` in .pryrc
 
@@ -274,7 +281,7 @@ so that it is loaded each time the Rails console is run.
 For example, if your `.pryrc` file in the Caseflow top-level directory contains the following:
 ```ruby
 TaskTreeRender.treeconfig[:default_atts] = [:id, :status, :updated_at, :assigned_to_type, :ASGN_TO]
-TaskTreeRender.treeconfig[:heading_fill_char] = ". "
+TaskTreeRender.treeconfig[:heading_fill_str] = ". "
 puts "TaskTreeRender customized"
 ```
 
