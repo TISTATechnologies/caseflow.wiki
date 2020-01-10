@@ -24,3 +24,35 @@ In either case, stories should generally be in the form of `ComponentName.storie
 While most stories should be written in the same folder as the component being documented, we use the `client/stories` folder for a few special cases where that would not make sense:
 - documenting components from outside the main repo (such as those from `caseflow-frontend-toolkit`)
 - pure documentation or stories that don't line up with a particular existing component (things like our introduction text, typography, colors, etc)
+
+### Addons
+Addons allow Storybook's functionality to be extended and customized in various ways. We are currently using these addons:
+- [Accessibility](https://github.com/storybookjs/storybook/tree/master/addons/a11y)
+- [Actions](https://github.com/storybookjs/storybook/tree/master/addons/actions)
+- [Docs](https://github.com/storybookjs/storybook/tree/master/addons/docs)
+- [Knobs](https://github.com/storybookjs/storybook/tree/master/addons/knobs)
+
+### Documenting components
+Storybook automates much of the process of documenting a component. It does so by analyzing various hints present in the component's code, which makes following best practices all the more important as we build components. 
+
+The props table (`<Props of={ComponentName} />` in MDX format) is populated by a combination of the `propTypes` and `defaultProps` properties of a component. If those are incomplete, so too will be our documentation.
+
+For MDX stories, the author has full control over the descriptions of a component by writing in Markdown. In CSF format, Storybook will generate various bits of documentation from [`react-docgen`](http://reactcommunity.org/react-docgen/) comments. This means that you can automatically generate docs for a component by simply adding a few comments to your code:
+```js
+import React from 'react';
+import PropTypes from 'prop-types';
+
+/**
+ * MyComponent doesn't do much, but this demonstrates description!
+ */
+export const MyComponent = ({title}) => <h1>{title}</h1>;
+MyComponent.propTypes = {
+  /**
+   * Description of the "title" prop. This will show up in the props table.
+   */
+  title: PropTypes.string
+}
+MyComponent.defaultProps = {
+  title: 'Default title that will also be indicated in props table'
+}
+```
