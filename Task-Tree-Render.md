@@ -30,6 +30,8 @@ Customize the appeal label by changing `treeconfig[:appeal_label_template]`.
 Run `tree` on an `Appeal`:
 ```ruby
 > puts task.appeal.tree
+# OR
+> task.appeal.treee  # <-- when you're too lazy to prepend `puts`
 ```
 ```
                                             ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
