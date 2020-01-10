@@ -163,7 +163,7 @@ Appeal 3 (evidence_submission) ──────────── │   │ ID
                                             └──────────────────────┘
 ```
 
-Change the default highlight character ("*") by setting `TaskTreeRender.treeconfig[:highlight_char]`.
+Change the default highlight character (`*`) by setting `TaskTreeRender.treeconfig[:highlight_char]`.
 
 ## `treeconfig`
 
