@@ -25,7 +25,7 @@ InformalHearingPresentationTask     │ 9  │ on_hold     │ Organization     
                                     └─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 The appeal associated with the task is printed on the header line: `appeal_id` followed with either `docket_type` or `docket_name` whichever exists first.
-Customize the appeal label by changing `treeconfig[:appeal_label_template]`.
+Customize the appeal label by changing `config.appeal_label_template` -- see instructions below.
 
 Run `tree` on an `Appeal`:
 ```ruby
@@ -111,26 +111,29 @@ Appeal 3 (evidence_submission)               #  Status      AssignToType P_ID AS
 
 ## Attribute Transforms (using Lambdas)
 A more flexible alternative to attribute dereferencing is to use a Ruby lambda to derive values for a column.
-In the example below, a new column with column heading `ASGN_TO.TYPE` will be included
-when the column is specified when calling `tree`.
+In the example below, new columns with column headings `ASGN_TO.TYPE` and `ASGN_TO_CSSID` will be included
+when the columns are specified as parameters to `tree`.
+Note that a string or symbol can be used for the new column.
+
+`:ASGN_TO` is a built-in lambda defined in `task_tree_renderer.rb`. Others are defined in `task_tree_render_module.rb`.
+Call `appeal.global_renderer.config.value_funcs_hash` to show a list of available attribute transforms.
+
 For each task in the tree, the specified lambda is called to populate the values under the column.
 
 ```ruby
-> TaskTreeRender.treeconfig[:value_funcs_hash]["ASGN_TO.TYPE"] = ->(task) {
-     TaskTreeRender.send_chain(task, [:assigned_to, :type])&.to_s || "" }
-> puts appeal.tree(:id, :status, :assigned_to_type, "ASGN_TO.TYPE", :ASGN_BY, :ASGN_TO)
+> appeal.global_renderer.config.value_funcs_hash["ASGN_TO.TYPE"] = ->(task){ task.assigned_to.type }
+> appeal.global_renderer.config.value_funcs_hash[:ASGN_TO_CSSID] = ->(task){ task.assigned_to.css_id }
+> puts appeal.tree(:assigned_to_type, "ASGN_TO.TYPE", :ASGN_TO_CSSID, :ASGN_TO)
 ```
 ```
-                                            ┌────────────────────────────────────────────────────────────────────────────────┐
-Appeal 3 (evidence_submission) ──────────── │ ID │ STATUS      │ ASSIGNED_TO_TYPE │ ASGN_TO.TYPE │ ASGN_BY     │ ASGN_TO     │
-└── RootTask                                │ 8  │ on_hold     │ Organization     │ Bva          │             │ Bva         │
-    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ Organization     │ Vso          │             │ Vso         │
-    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ User             │              │ MICHAEL_VSO │ MICHAEL_VSO │
-    └── TrackVeteranTask                    │ 10 │ in_progress │ Organization     │ Vso          │ CSS_ID19    │ Vso         │
-                                            └────────────────────────────────────────────────────────────────────────────────┘
+                                            ┌───────────────────────────────────────────────────────────────┐
+Appeal 3 (evidence_submission) ──────────── │ ASSIGNED_TO_TYPE │ ASGN_TO.TYPE │ ASGN_TO_CSSID │ ASGN_TO     │
+└── RootTask                                │ Organization     │ Bva          │ -             │ Bva         │
+    ├── InformalHearingPresentationTask     │ Organization     │ Vso          │ -             │ Vso         │
+    │   └── InformalHearingPresentationTask │ User             │ -            │ MICHAEL_VSO   │ MICHAEL_VSO │
+    └── TrackVeteranTask                    │ Organization     │ Vso          │ -             │ Vso         │
+                                            └───────────────────────────────────────────────────────────────┘
 ```
-
-To see the set of attribute transforms, run `TaskTreeRender.treeconfig[:value_funcs_hash]`.
 
 ## Highlight Specific Task
 To highlight a specific task with an asterisk `*`, add the `" "` attribute as follows:
@@ -151,9 +154,10 @@ By default, the calling task is highlighted -- in this case, the task with id 8.
 
 To highlight a different task, set the named parameter `highlight` with the task id like so:
 ```ruby
-> puts Appeal.find(3).tree(" ", :id, :status, highlight: 11)
-# Or leave off the " " argument
-> puts Appeal.find(3).tree(:id, :status, highlight: 11)
+> appeal = Appeal.find(3)
+> puts appeal.tree(" ", :id, :status, highlight: 11)
+# Or leave off the " " argument like so:
+> puts appeal.tree(:id, :status, highlight: 11)
 ```
 ```
                                             ┌──────────────────────┐
@@ -165,9 +169,13 @@ Appeal 3 (evidence_submission) ──────────── │   │ ID
                                             └──────────────────────┘
 ```
 
-Change the default highlight character (`*`) by setting `TaskTreeRender.treeconfig[:highlight_char]`.
+Change the default highlight character (`*`) by setting `appeal.global_renderer.config.highlight_char`.
 
-## `treeconfig`
+## `TaskTreeRenderer.config`
+
+In the code snippets below, `aort` is any instance of an appeal or task.
+Calling `aort.global_renderer` or `TaskTreeRenderModule.default_renderer` returns the default TaskTreeRenderer,
+a singleton which is used when the `renderer:` parameter is not provided.
 
 ### `:appeal_label_template`
 
@@ -175,7 +183,7 @@ The `appeal_label_template` is evaluated with `self` being an `Appeal` or `Legac
 Remember to use single quotes so that string interpolation is not immediately performed.
 
 ```ruby
-> TaskTreeRender.treeconfig[:appeal_label_template] = '#{self.class.name} #{id}, #{created_at}'
+> aort.global_renderer.config.appeal_label_template = '#{self.class.name} #{id}, #{created_at}'
 > puts Appeal.find(3).tree(:id, :status)
 ```
 ```
@@ -200,10 +208,10 @@ LegacyAppeal 10, ────────────── │ ID  │ STATUS  
 ```
 
 ### Column Headings Transforms
-If named parameter `col_labels` is not specified when calling `tree`, a column heading transform is used to create column labels. To see predefined heading transforms, run `TaskTreeRender.treeconfig[:heading_transform_funcs_hash]`.
+If named parameter `col_labels` is not specified when calling `tree`, a column heading transform is used to create column labels. To see predefined heading transforms, run `aort.global_renderer.config.heading_transform_funcs_hash`.
 For example, run the following to use the `clipped_upcase_headings` transform:
 ```ruby
-> TaskTreeRender.treeconfig[:heading_transform] = :clipped_upcase_headings;
+> aort.global_renderer.config.heading_transform = :clipped_upcase_headings;
 > puts Appeal.find(3).tree
 ```
 ```
@@ -217,10 +225,12 @@ Appeal 3 (evidence_submission) . . . . . .  │ ID │ STATUS      │ UPDATED_A
 ```
 Note the `ASSIGNED_TO_` column heading has been clipped to the max length of the strings under that column.
 
+Available heading transforms are in `aort.global_renderer.config.heading_transform_funcs_hash`.
+
 Add your own heading transform like this:
 ```ruby
-> TaskTreeRender.treeconfig[:heading_transform_funcs_hash][:downcase_headings] = ->(key, _col_obj) { key.downcase };
-> TaskTreeRender.treeconfig[:heading_transform] = :downcase_headings
+> aort.global_renderer.config.heading_transform_funcs_hash[:downcase_headings] = ->(key, _col_obj) { key.downcase };
+> aort.global_renderer.config.heading_transform = :downcase_headings
 > puts Appeal.find(3).tree
 ```
 ```
@@ -235,11 +245,11 @@ Appeal 3 (evidence_submission) . . . . . .  │ id │ status      │ updated_a
 
 ### `:heading_fill_str`
 
-A `heading_fill_str` is used in the top line between the appeal label and the column headings. 
-Change it by setting `TaskTreeRender.treeconfig[:heading_fill_str]` like so:
+A `heading_fill_str` is used in the top line between the appeal label and the column headings.
+Change it by setting `aort.global_renderer.config.heading_fill_str` like so:
 
 ```ruby
-> TaskTreeRender.treeconfig[:heading_fill_str] = ". "
+> aort.global_renderer.config.heading_fill_str = ". "
 > puts appeal.tree(:id, :status)
 ```
 ```
@@ -255,11 +265,11 @@ Appeal 3 (evidence_submission) . . . . . . .│ ID │ STATUS      │
 
 ### Customize Drawing Characters
 
-To customize column separators, internal margins, and customize borders modify other `treeconfig` keys. 
+To customize column separators, internal margins, and customize borders modify other `config` keys.
 * Change the column separator by setting `:col_sep`.
 * Adjust internal margins by setting `:cell_margin_char` to `""` (empty string) or `"  "` (a longer string).
-* Exclude top and bottom borders by setting `:include_border` to false. 
-* The `:top_chars` and `:bottom_chars` settings are used for the top and bottom borders respectively. 
+* Exclude top and bottom borders by setting `:include_border` to false.
+* The `:top_chars` and `:bottom_chars` settings are used for the top and bottom borders respectively.
   * The first and fourth characters are used for the corners.
   * The second character is used to draw horizontal lines.
   * The third character is used at the column separator locations.
@@ -267,23 +277,27 @@ To customize column separators, internal margins, and customize borders modify o
 * Change the highlight character by setting `:highlight_char`.
 
 ```ruby
-TaskTreeRender.treeconfig[:col_sep] = "/"
-TaskTreeRender.treeconfig[:cell_margin_char] = ""
-TaskTreeRender.treeconfig[:include_border] = true
-TaskTreeRender.treeconfig[:top_chars] = "+-++"
-TaskTreeRender.treeconfig[:bottom_chars] = "+-++"
-TaskTreeRender.treeconfig[:highlight_char] = "#"
+TaskTreeRenderModule.default_renderer.config.tap do |conf|
+  conf.col_sep = " "
+  conf.cell_margin_char = ""
+  conf.include_border = true
+  conf.top_chars = "+-++"
+  conf.bottom_chars = "+-++"
+  conf.highlight_char = "#"
+end
 ```
 See the `TaskTreeRender.ansi` and `TaskTreeRender.ascii` functions for reference.
 
-## Customize `treeconfig` in .pryrc
+## Customize default renderer in .pryrc
 
-You can customize settings contained in the `TaskTreeRender.treeconfig` hash in your `.pryrc`
+You can customize settings by modifying `TaskTreeRenderModule.default_renderer.config` in your `.pryrc`
 so that it is loaded each time the Rails console is run.
 For example, if your `.pryrc` file in the Caseflow top-level directory contains the following:
 ```ruby
-TaskTreeRender.treeconfig[:default_atts] = [:id, :status, :updated_at, :assigned_to_type, :ASGN_TO]
-TaskTreeRender.treeconfig[:heading_fill_str] = ". "
+TaskTreeRenderModule.default_renderer.config.tap do |conf|
+  conf.default_atts = [:id, :status, :updated_at, :assigned_to_type, :ASGN_TO]
+  conf.heading_fill_str = ". "
+end
 puts "TaskTreeRender customized"
 ```
 
@@ -301,4 +315,57 @@ Appeal 3 (evidence_submission) . . . . . .  │ ID │ STATUS      │ UPDATED_A
                                             └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-For `byebug`, run `load ".pryrc"` to load the customizations into the current `byebug` environment.
+## Create your own TaskTreeRenderer
+
+You can define your own functions in `.pryrc` that use customized TaskTreeRenderers.
+
+The `tree1` method creates a TaskTreeRenderer instance, customizes it, and
+pass it as part of `kwargs` to the `treee` function.
+
+The `tree2` method creates a TaskTreeRenderer instance, customizes it, and
+*uses it directly* to call the `tree_str` function.
+
+```ruby
+def tree1(obj, *atts, **kwargs)
+  kwargs[:renderer] ||= TaskTreeRenderModule.new_renderer
+  kwargs[:renderer].tap do |r|
+    r.compact
+    r.config.default_atts = [:id, :status, :ASGN_TO, :UPD_DATE]
+  end
+  obj.treee(*atts, **kwargs)
+end
+
+def tree2(obj, *atts, **kwargs)
+  kwargs.delete(:renderer) && fail("Use other approach to allow 'renderer' named parameter!")
+  renderer = TaskTreeRenderModule.new_renderer.tap do |r|
+    r.compact
+    r.config.default_atts = [:id, :status, :ASGN_TO, :UPD_DATE]
+  end
+  puts renderer.tree_str(obj, *atts, **kwargs)
+end
+```
+Then use it like so:
+```ruby
+> tree1 Task.find(8)
+```
+```
+Appeal 3 (evidence_submission)           ID STATUS      ASGN_TO     UPD_DATE
+RootTask                                 8  on_hold     Bva         2020-01-09
+├── InformalHearingPresentationTask      9  on_hold     Vso         2020-01-09
+│   └── InformalHearingPresentationTask  11 assigned    MICHAEL_VSO 2020-01-09
+└── TrackVeteranTask                     10 in_progress Vso         2020-01-09
+```
+```ruby
+> tree2 Appeal.find(3), :id, :status, :UPD_TIME, highlight: 9
+```
+```
+Appeal 3 (evidence_submission)                 ID STATUS      UPD_TIME
+└── RootTask                                   8  on_hold     19-00-00
+    ├── InformalHearingPresentationTask      * 9  on_hold     19-00-00
+    │   └── InformalHearingPresentationTask    11 assigned    19-00-00
+    └── TrackVeteranTask                       10 in_progress 19-00-00
+```
+
+## Byebug
+
+Within `byebug`, run `load ".pryrc"` to load the customizations into the current `byebug` environment.
