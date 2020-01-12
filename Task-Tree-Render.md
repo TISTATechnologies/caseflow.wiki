@@ -63,7 +63,7 @@ Appeal 3 (evidence_submission) ──────────── │ ID │ S
 The default output is ANSI, which is more visually appealing.
 For compatibility with text editors and other tools, change output to use ASCII characters:
 ```ruby
-> TaskTreeRender.ascii;
+> appeal.global_renderer.ascii;
 > puts appeal.tree(:id, :status, :assigned_to_id)
 ```
 ```
@@ -78,7 +78,7 @@ Appeal 3 (evidence_submission) ------------ | ID | STATUS      | ASSIGNED_TO_ID 
 
 For more compact output without vertical lines and borders:
 ```ruby
-> TaskTreeRender.compact;
+> appeal.global_renderer.compact;
 > puts appeal.tree
 ```
 ```
@@ -89,7 +89,7 @@ Appeal 3 (evidence_submission)               ID STATUS      ASSIGNED_TO_TYPE ASG
     └── TrackVeteranTask                     10 in_progress Organization     CSS_ID19    Vso         2019-12-17 23:38:15 UTC 2019-12-17 23:38:15 UTC
 ```
 
-Restore ANSI outlines by calling `TaskTreeRender.ansi`.
+Restore ANSI outlines by calling `appeal.global_renderer.ansi`.
 
 ## Attribute Dereferencing and Custom Column Headers
 Task attributes can be dereferenced by using an array representing a chain of methods to call.
@@ -273,7 +273,7 @@ To customize column separators, internal margins, and customize borders modify o
   * The first and fourth characters are used for the corners.
   * The second character is used to draw horizontal lines.
   * The third character is used at the column separator locations.
-  * (See `TaskTreeRender.write_divider` for details).
+  * (See `TaskTreeRenderer.write_divider` for details).
 * Change the highlight character by setting `:highlight_char`.
 
 ```ruby
@@ -286,7 +286,8 @@ TaskTreeRenderModule.default_renderer.config.tap do |conf|
   conf.highlight_char = "#"
 end
 ```
-See the `TaskTreeRender.ansi` and `TaskTreeRender.ascii` functions for reference.
+
+See the `TaskTreeRenderer.ansi` and `TaskTreeRenderer.ascii` functions for reference.
 
 ## Customize default renderer in .pryrc
 
@@ -298,7 +299,7 @@ TaskTreeRenderModule.default_renderer.config.tap do |conf|
   conf.default_atts = [:id, :status, :updated_at, :assigned_to_type, :ASGN_TO]
   conf.heading_fill_str = ". "
 end
-puts "TaskTreeRender customized"
+puts "TaskTreeRenderer customized"
 ```
 
 Then in a Rails console, running the following will use your customizations.
