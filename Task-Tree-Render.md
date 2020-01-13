@@ -31,7 +31,7 @@ Run `tree` on an `Appeal`:
 ```ruby
 > puts task.appeal.tree
 # OR
-> task.appeal.treee  # <-- when you're too lazy to prepend `puts`
+> task.appeal.treee  # <-- avoids having to prepend `puts`
 ```
 ```
                                             ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
