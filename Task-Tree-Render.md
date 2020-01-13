@@ -174,7 +174,7 @@ Change the default highlight character (`*`) by setting `appeal.global_renderer.
 ## `TaskTreeRenderer.config`
 
 In the code snippets below, `aort` is any instance of an appeal or task.
-Calling `aort.global_renderer` or `TaskTreeRenderModule.default_renderer` returns the default TaskTreeRenderer,
+Calling `aort.global_renderer` or `TaskTreeRenderModule.global_renderer` returns the default TaskTreeRenderer,
 a singleton which is used when the `renderer:` parameter is not provided.
 
 ### `:appeal_label_template`
@@ -277,7 +277,7 @@ To customize column separators, internal margins, and customize borders modify o
 * Change the highlight character by setting `:highlight_char`.
 
 ```ruby
-TaskTreeRenderModule.default_renderer.config.tap do |conf|
+TaskTreeRenderModule.global_renderer.config.tap do |conf|
   conf.col_sep = " "
   conf.cell_margin_char = ""
   conf.include_border = true
@@ -291,11 +291,11 @@ See the `TaskTreeRenderer.ansi` and `TaskTreeRenderer.ascii` functions for refer
 
 ## Customize default renderer in .pryrc
 
-You can customize settings by modifying `TaskTreeRenderModule.default_renderer.config` in your `.pryrc`
+You can customize settings by modifying `TaskTreeRenderModule.global_renderer.config` in your `.pryrc`
 so that it is loaded each time the Rails console is run.
 For example, if your `.pryrc` file in the Caseflow top-level directory contains the following:
 ```ruby
-TaskTreeRenderModule.default_renderer.config.tap do |conf|
+TaskTreeRenderModule.global_renderer.config.tap do |conf|
   conf.default_atts = [:id, :status, :updated_at, :assigned_to_type, :ASGN_TO]
   conf.heading_fill_str = ". "
 end
