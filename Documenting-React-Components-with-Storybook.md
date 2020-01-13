@@ -56,3 +56,6 @@ MyComponent.defaultProps = {
   title: 'Default title that will also be indicated in props table'
 }
 ```
+
+### Known issues
+- When writing MDX stories, be sure to not have empty lines in your actual JSX component code — it can break the MDX parser. Empty lines in the markdown portions are fine, however.
