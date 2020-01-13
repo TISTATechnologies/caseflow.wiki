@@ -35,9 +35,9 @@ regular sprint team work.
 The most important priority for Bat Team members is to respond and facilitate resolution of production Caseflow incidents as they arise. A [production incident](https://en.wikipedia.org/wiki/Incident_management_(ITSM)#Definition) is any unplanned interruption to Caseflow or a reduction in quality or a failure of a dependency that impacts Caseflow. These will most likely be detected as Datadog or PagerDuty alerts on #appeals-app-alerts, by a Support team member responding to a user request, or by users themselves on Slack or email.
 
 If a production incident has been identified:
-- Assign a severity level to the production incident (low, high or critical) based on the [postmortem guidelines](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/post-mortems/template.md#summary).
+- Assign a severity level to the production incident (low, high or extreme) based on the [postmortem guidelines](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/docs/post-mortems/template.md#summary).
   - If the incident is **low**: the Bat Team should triage to the appropriate sprint team and hand-off the accountability and responsibility of resolving the issue to an engineer on the sprint team. Reach out to the Engineering Lead if there are questions.
-  - If the incident is **high** or **critical**: the Bat Team must immediately notify the Engineering Lead, who will become accountable for the resolution of the issue. The Bat Team is expected to spend a minimum amount of time (~1 hour depending on capacity) investigating the issue, and after that should hand-off to the Engineering Lead, who will then assemble a SWAT team in #appeals-swat to resolve the issue.
+  - If the incident is **high** or **extreme**: the Bat Team must immediately notify the Engineering Lead, who will become accountable for the resolution of the issue. The Bat Team is expected to spend a minimum amount of time (~1 hour depending on capacity) investigating the issue, and after that should hand-off to the Engineering Lead, who will then assemble a SWAT team in #appeals-swat to resolve the issue.
 - the [Caseflow Status Page](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/updating-statuspage.md) must be updated by either a Bat Team member or the engineering lead. The person who identified the production incident should post in #appeals-support and tag the current Bat Team members and the engineering lead and receive acknowledgement before updating.
 
 #### [RACI chart](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix) for the team roles involved in a production incident
@@ -46,7 +46,7 @@ If a production incident has been identified:
 | Severity | Responsible | Accountable | Consulted | Informed |
 |-----|----|----|----|----|
 | Low | Sprint team engineers | Sprint team engineer | PM, Caseflow Eng Team | Caseflow Support Team |
-| High, Critical | SWAT Team | Engineering Lead | Caseflow Team | Caseflow Support Team |
+| High, Extreme | SWAT Team | Engineering Lead | Caseflow Team | Caseflow Support Team |
 
 After a production issue has occurred, the engineering lead will schedule a postmortem meeting for the engineering team and will document the incident in [the post-mortems folder in the appeals-deployment repository](https://github.com/department-of-veterans-affairs/appeals-deployment/tree/master/docs/post-mortems).
 
