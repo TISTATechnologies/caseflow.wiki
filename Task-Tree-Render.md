@@ -134,6 +134,8 @@ Appeal 3 (evidence_submission) ──────────── │ ASSIGNED
     └── TrackVeteranTask                    │ Organization     │ Vso          │ -             │ Vso         │
                                             └───────────────────────────────────────────────────────────────┘
 ```
+Note the `-` character is used to denote an error occurred when calling the lambda (because `type` or `css_id` are undefined). Set `appeal.global_renderer.config.func_error_char` to change that character.
+To prevent the error, the first lambda can be changed to `->(task){  TaskTreeRenderer.send_chain(task, [:assigned_to, :type]) }` or `->(task){ task.assigned_to.respond_to?(:type) ?  task.assigned_to.type : "" }`.
 
 ## Highlight Specific Task
 To highlight a specific task with an asterisk `*`, add the `" "` attribute as follows:
@@ -183,7 +185,7 @@ The `appeal_label_template` is evaluated with `self` being an `Appeal` or `Legac
 Remember to use single quotes so that string interpolation is not immediately performed.
 
 ```ruby
-> aort.global_renderer.config.appeal_label_template = '#{self.class.name} #{id}, #{created_at}'
+> aort.global_renderer.config.appeal_label_template = ->(appeal){ "#{appeal.class.name} #{appeal.id}, #{appeal.created_at}" }
 > puts Appeal.find(3).tree(:id, :status)
 ```
 ```
@@ -224,8 +226,6 @@ Appeal 3 (evidence_submission) . . . . . .  │ ID │ STATUS      │ UPDATED_A
                                             └─────────────────────────────────────────────────────────────────────────┘
 ```
 Note the `ASSIGNED_TO_` column heading has been clipped to the max length of the strings under that column.
-
-Available heading transforms are in `aort.global_renderer.config.heading_transform_funcs_hash`.
 
 Add your own heading transform like this:
 ```ruby
