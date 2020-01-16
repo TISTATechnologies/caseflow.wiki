@@ -1,4 +1,4 @@
-[pic]
+![Caseflow Data Architecture](caseflow-data-arch-100kft.png)
 
 ## Definitions
 
