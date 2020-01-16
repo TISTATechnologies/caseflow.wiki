@@ -89,7 +89,7 @@ Appeal 3 (evidence_submission)               ID STATUS      ASSIGNED_TO_TYPE ASG
     └── TrackVeteranTask                     10 in_progress Organization     CSS_ID19    Vso         2019-12-17 23:38:15 UTC 2019-12-17 23:38:15 UTC
 ```
 
-Restore ANSI outlines by calling `appeal.global_renderer.ansi`.
+Restore ANSI outlines by calling `appeal.global_renderer.ansi_mode`.
 
 ## Attribute Dereferencing and Custom Column Headers
 Task attributes can be dereferenced by using an array representing a chain of methods to call.
