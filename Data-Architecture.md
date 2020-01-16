@@ -43,7 +43,7 @@ Some Transform examples can illustrate. These examples look at common reporting 
 Transactional:
 
 ```sql
-select people.date_of_birth 
+select people.date_of_birth as claimant_dob
 from people,claimants,appeals 
 where claimants.participant_id=people.participant_id 
   and claimants.decision_review_id=appeals.id 
