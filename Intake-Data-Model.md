@@ -142,6 +142,7 @@ Note that some of the methods on RequestIssue are only applicable in certain sit
 - contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created.
 - [contested_decision_issue](#decisionissue) - a DecisionIssue, if contesting one
 - [contested_rating_issue_reference_id](#ratingissue) - a RatingIssue reference ID, if contesting a rating issue
+- decision_date - Date of the RatingIssue or DecisionIssue being contested, or a date entered by the user. Even if this is an unidentified issue, the date may help determine which issue it should be matched to.
 - [decision_issues](#decisionissue) - list of DecisionIssues providing resolution to this request issue (many-to-many relation)
 - [decision_review](#decisionreview)
 - [end_product_establishment](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS
