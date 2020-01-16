@@ -63,7 +63,7 @@ Appeal 3 (evidence_submission) ──────────── │ ID │ S
 The default output is ANSI, which is more visually appealing.
 For compatibility with text editors and other tools, change output to use ASCII characters:
 ```ruby
-> appeal.global_renderer.ascii;
+> appeal.global_renderer.ascii_mode;
 > puts appeal.tree(:id, :status, :assigned_to_id)
 ```
 ```
@@ -78,7 +78,7 @@ Appeal 3 (evidence_submission) ------------ | ID | STATUS      | ASSIGNED_TO_ID 
 
 For more compact output without vertical lines and borders:
 ```ruby
-> appeal.global_renderer.compact;
+> appeal.global_renderer.compact_mode;
 > puts appeal.tree
 ```
 ```
@@ -287,7 +287,7 @@ TaskTreeRenderModule.global_renderer.config.tap do |conf|
 end
 ```
 
-See the `TaskTreeRenderer.ansi` and `TaskTreeRenderer.ascii` functions for reference.
+See the `TaskTreeRenderer.ansi_mode` and `TaskTreeRenderer.ascii_mode` functions for reference.
 
 ## Customize default renderer in .pryrc
 
@@ -330,7 +330,7 @@ The `tree2` method creates a TaskTreeRenderer instance, customizes it, and
 def tree1(obj, *atts, **kwargs)
   kwargs[:renderer] ||= TaskTreeRenderModule.new_renderer
   kwargs[:renderer].tap do |r|
-    r.compact
+    r.compact_mode
     r.config.default_atts = [:id, :status, :ASGN_TO, :UPD_DATE]
   end
   obj.treee(*atts, **kwargs)
@@ -339,7 +339,7 @@ end
 def tree2(obj, *atts, **kwargs)
   kwargs.delete(:renderer) && fail("Use other approach to allow 'renderer' named parameter!")
   renderer = TaskTreeRenderModule.new_renderer.tap do |r|
-    r.compact
+    r.compact_mode
     r.config.default_atts = [:id, :status, :ASGN_TO, :UPD_DATE]
   end
   puts renderer.tree_str(obj, *atts, **kwargs)
