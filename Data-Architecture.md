@@ -59,6 +59,26 @@ from ods.appeals
 where ods.appeals.appeal_id=123
 ```
 
+#### Determine the VACOLS user name for the person assigned a Task
+
+Transactional:
+
+```sql
+select cached_user_attributes.sattyid, cached_user_attributes.slogid
+from cached_user_attributes, users, tasks
+where cached_user_attributes.sdomainid=users.css_id 
+  and users.id=tasks.assigned_to_id 
+  and tasks.id=123
+```
+
+ODS:
+
+```sql
+select assigned_to_user_sattyid
+from tasks
+where tasks.task_id=123
+```
+
 #### Count the number of Appeals for each possible decision status
 
 BVA has defined a series of status categories. We derive these from the tasks associated with an Appeal.
