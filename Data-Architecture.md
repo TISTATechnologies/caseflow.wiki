@@ -64,7 +64,7 @@ where ods.appeals.appeal_id=123
 Transactional:
 
 ```sql
-select cached_user_attributes.sattyid, cached_user_attributes.slogid
+select cached_user_attributes.sattyid
 from cached_user_attributes, users, tasks
 where cached_user_attributes.sdomainid=users.css_id 
   and users.id=tasks.assigned_to_id 
