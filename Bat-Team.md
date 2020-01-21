@@ -225,9 +225,9 @@ appeals_with_active_tasks = appeals.select do |appeal|
   appeal.tasks.active.where.not(type: TrackVeteranTask.name).any?
 end.map(&:vacols_id)
 appeals_without_active_tasks = vacols_ids - appeals_with_active_tasks
-# Confirm this by checking out task trees:
-task_trees = appeals.map { |appeal| appeal.structure_render(:status) }
-task_trees.each{ |task_tree| puts task_tree }
+# Confirm this by checking out task trees and location codes:
+puts appeals.map { |appeal| appeal.structure_render(:status) }
+appeals_with_active_tasks.map { |vacols_id| LegacyAppeal.find_by(vacols_id: vacols_id).location_code }
 # Fix the appeals without active tasks
 appeals_without_active_tasks.each do |vacols_id|
   DistributedCase.find_by(case_id: vacols_id).update!(case_id: "#{vacols_id}-attempt1")
