@@ -4,11 +4,11 @@
 
 ### Caseflow transactional DB
 
-The data store of record for Caseflow. Highly normalized (lots of tables, few columns).
+The data store of record for Caseflow. [Normalized schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb) (lots of tables, few columns, store values once).
 
 ### Caseflow ODS DB
 
-Caseflow Operational Data Store (ODS) is for reporting. Denormalized schema (few tables, lots of columns). See the [ETL section](#ETL) for details on how ODS is populated. ODS is an [industry term](https://en.wikipedia.org/wiki/Operational_data_store).
+Caseflow Operational Data Store (ODS) is for reporting. [Denormalized schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/etl/schema.rb) (few tables, lots of columns, store values multiple times). See the [ETL section](#ETL) for details on how ODS is populated. ODS is an [industry term](https://en.wikipedia.org/wiki/Operational_data_store).
 
 > An ODS is a database designed to integrate data from multiple sources for 
 > additional operations on the data, for reporting, controls and operational decision 
@@ -214,4 +214,12 @@ order by decision_status_sort_key
 
 ## Scheduling
 
+Redshift is updated once a day, at 6pm ET. All schema tables are dropped and re-imported. This allows for schema changes in the transactional and ODS data stores to be reflected in Redshift.
+
+The Caseflow ODS updates every 6 hours, at midnight, 6am, noon, 6pm, ET.
+
 ## Schemas
+
+The [Caseflow transactional schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb).
+
+The [Caseflow ODS schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/etl/schema.rb).
