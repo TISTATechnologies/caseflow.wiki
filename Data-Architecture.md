@@ -75,8 +75,8 @@ ODS:
 
 ```sql
 select assigned_to_user_sattyid
-from tasks
-where tasks.task_id=123
+from ods.tasks
+where ods.tasks.task_id=123
 ```
 
 #### Count the number of Appeals for each possible decision status
@@ -207,7 +207,7 @@ ODS:
 
 ```sql
 select status, count(*) 
-from appeals 
+from ods.appeals 
 group by status, decision_status_sort_key 
 order by decision_status_sort_key
 ```
