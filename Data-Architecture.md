@@ -1,5 +1,7 @@
 ![Caseflow Data Architecture](images/caseflow-data-arch-2020-01-22.png)
 
+(arrows indicate the flow of data)
+
 ## Definitions
 
 ### Caseflow transactional DB
