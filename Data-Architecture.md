@@ -38,6 +38,8 @@ The [Extract, Transform, Load](https://en.wikipedia.org/wiki/Extract,_transform,
 
 Some Transform examples can illustrate. These examples look at common reporting needs and show the transactional SQL vs the ODS SQL.
 
+**Note** the ODS schema `ods.` prefix in these examples is specific to Redshift. If you run the SQL in the Caseflow ODS PostgreSQL db, it uses the `public.` (default) schema prefix.
+
 #### Determine the Claimant DOB for an Appeal
 
 Transactional:
