@@ -22,11 +22,13 @@ Oracle data store for legacy appeals. Hosted in VA data center.
 
 ### VACOLS copy DB
 
-A replica of the production Oracle DB, hosted in AWS GovCloud. Our copy is synced via AWS DMS. Our copy is for reporting only.
+A replica of the production Oracle DB, hosted in AWS GovCloud. Our copy is synced via [AWS DMS](https://aws.amazon.com/dms/). Our copy is for reporting only.
 
 ### Redshift
 
 A single instance of [AWS Redshift](https://aws.amazon.com/redshift/), with schemas for each of Caseflow, VACOLS, and ODS. The Redshift product is a NoSQL architecture for column-oriented "big data" reporting. Our Redshift instance is sometimes referred to colloquially as a "data warehouse" but strictly speaking it does not follow the [data warehouse architecture pattern](https://dzone.com/articles/data-warehouse-characteristics-and-benefits).
+
+Data is synced via [AWS DMS](https://aws.amazon.com/dms/).
 
 ### Tableau
 
