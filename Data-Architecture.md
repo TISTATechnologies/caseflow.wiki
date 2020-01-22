@@ -1,4 +1,4 @@
-![Caseflow Data Architecture](images/caseflow-data-arch-100kft.png)
+![Caseflow Data Architecture](images/caseflow-data-arch-2020-01-22.png)
 
 ## Definitions
 
