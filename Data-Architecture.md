@@ -44,7 +44,7 @@ The [Tableau](https://www.tableau.com/) product provides visualizations and repo
 
 Web application for running ad hoc queries against one or more data stores. Our instance is currently in development. When ready, it will provide access to Redshift, Caseflow transactional replica, and Caseflow ODS.
 
-### ETL
+## ETL
 
 The [Extract, Transform, Load](https://en.wikipedia.org/wiki/Extract,_transform,_load) (ETL) process in Caseflow is used to prepare transactional data for reporting. Currently we use an ETL process to populate the [ODS](#Caseflow-ODS-DB) data store. We Extract from the Caseflow transactional DB, Transform the data, and Load into the ODS schema. The Transform step allows for pre-calculating some algorithmically complex values and reducing the number of SQL JOINs required by denormalizing how the data is stored. The Transform step makes the Tableau reporting SQL used to retrieve those complex values easier to maintain and perform faster.
 
