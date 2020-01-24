@@ -62,7 +62,7 @@ There are two types of intake:
 Abstract superclass of [ClaimReview](#claimreview) (either a [SupplementalClaim](#supplementalclaim) or a [HigherLevelReview](#higherlevelreview)) and [Appeal](#appeal). Each of the three concrete subclasses corresponds to one "lane" of the AMA process. One other aspect with significant ramifications on the flow of logic is whether or not the review is processed in Caseflow; for non-Appeals, certain lines of business depend extensively on [VBMS](#vbms-and-end-products).
 
 During the intake process, a DecisionReview must get at least one [RequestIssue](#requestissue) added to it.
-- [claimants](#claimant)
+- [claimants](#claimant) - Currently AMA only supports one claimant per decision review.
 - [decision_issues](#decisionissue)
 - [intake](#intake)
 - processed_in_caseflow? - All Appeals, and ClaimReviews that are not compensation or pension are processed in Caseflow.
@@ -76,23 +76,25 @@ During the intake process, a DecisionReview must get at least one [RequestIssue]
 Abstract superclass of [SupplementalClaim](#supplementalclaim) and [HigherLevelReview](#higherlevelreview), subclass of [DecisionReview](#decisionreview). A claim review is not sent to the Board of Appeals. The benefit type (i.e. line of business) is specified on the form and determines whether the review is processed in Caseflow (compensation and pension) or not.
 - benefit_type - The line of business specified on the form. Current allowed values: compensation, pension, fiduciary, insurance, education, voc_rehab, loan_guaranty, vha, nca.
 - [end_product_establishments](#endproductestablishment)
-- inherited from [DecisionReview](#decisionreview): intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
+- inherited from [DecisionReview](#decisionreview): claimants, decision_issues, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
 
 ### HigherLevelReview
 Subclass of [ClaimReview](#claimreview). A non-appeal AMA review filed to receive a re-examination of existing evidence by a higher-level adjudicator.
 - [remand_supplemental_claims](#supplementalclaim) - list of any supplemental claims auto-created from this review being remanded
-- inherited from [ClaimReview](#claimreview): benefit_type, end_product_establishments, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
+- inherited from [ClaimReview](#claimreview): benefit_type, end_product_establishments
+- inherited from [DecisionReview](#decisionreview): claimants, decision_issues, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
 
 ### SupplementalClaim
 Subclass of [ClaimReview](#claimreview). A non-appeal AMA review filed with new evidence relevant to the veteran's case. Supplemental reviews may be automatically generated from a remand decision on a higher level review or an appeal.
 - decision_review_remanded - If this SupplementalClaim was generated from a remand, the original [Appeal](#appeal) or [HigherLevelReview](#higherlevelreview) that was remanded.
-- inherited from [ClaimReview](#claimreview): benefit_type, end_product_establishments, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
+- inherited from [ClaimReview](#claimreview): benefit_type, end_product_establishments
+- inherited from [DecisionReview](#decisionreview): claimants, decision_issues, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
 
 ### Appeal
 Subclass of [DecisionReview](#decisionreview), representing an AMA review sent to the Board of Appeals. All AMA appeals are processed in Caseflow.
 - [decision_documents](#decisiondocument) - only one per Appeal, until post decision motions are supported
 - [remand_supplemental_claims](#supplementalclaim) - list of any supplemental claims auto-created from this review being remanded
-- inherited from [DecisionReview](#decisionreview): intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
+- inherited from [DecisionReview](#decisionreview): claimants, decision_issues, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
 
 ### LegacyAppeal
 - issues
