@@ -1,7 +1,7 @@
-### Build Concise, Readable Components that are Function-Specific
+## Build Concise, Readable Components that are Function-Specific
 Always aim to make it readily obvious as to the purpose and functionality of a particular component. Components should have descriptive names (always capitalize component names and their respective file names), and should be as short as possible to perform a given piece of work. If a particular component gets too large or complex to readily grasp its functioning, it should likely be split into multiple smaller components.
 
-### Separate Data-Related Logic from Presentation Logic
+## Separate Data-Related Logic from Presentation Logic
 When tasked with creating new functionality, consider the division of concerns between data management and the elements that will be shown on screen. Rather than having a single large component that handles everything, we want to write two different types of components:
 1. Stateful "container" components that handle data loading and management
 2. Stateless presentational components that render output based solely upon their props
@@ -21,12 +21,12 @@ const MyPresentationalComponent = ({foo, bar}) => {
 }
 ```
 
-### Aim to Maximize Reusability
+## Aim to Maximize Reusability
 As always, aim to follow DRY (Don't Repeat Yourself) principles. Whenever building new components, consider how they might be used in multiple contexts, and how you might build them to be modular and reusable. For instance, instead of building separate components for every form field on every form, we might build a `TextField` component that handles the presentation/styling that is common for all <input> and <label> combos for our particular design system. 
 
 However, it's [possible to go too far](https://www.youtube.com/watch?v=TqfbAXCCVwE) in abstraction, resulting in a mix of internal dependencies that make it difficult to change one section of the application without possibly negatively affecting another. DRY is a principle, not a dogma.
 
-### Directory Structure
+## Directory Structure
 Some principles to follow:
 - Every component gets its own file(s)  
 Except in very limited cases, a given file shouldn't contain more than one component
@@ -67,3 +67,55 @@ A flat file structure (e.g. putting everything into a single ```/components``` f
     ├── utils
     └── constants
 ```
+
+## Functional/Hook-Based vs Class-Based Components
+In general, we should favor function-based components that use [React Hooks](https://reactjs.org/docs/hooks-intro.html) as needed rather than traditional class-based components. While there is nothing inherently wrong with class-based components (and there are no plans to do away with them), functional components tend to be more concise and help lead us to smaller, function-specific files. 
+
+In the past, one had to choose class-based components if one needed to maintain state, perform side effects, or access shared context. Those restrictions no longer apply with the introduction of React Hooks.
+
+Instead of:
+```jsx
+import React from 'react';
+
+class Example extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      count: 0
+    };
+  }
+
+  render() {
+    return (
+      <div>
+        <p>You clicked {this.state.count} times</p>
+        <button onClick={() => this.setState({ count: this.state.count + 1 })}>
+          Click me
+        </button>
+      </div>
+    );
+  }
+}
+
+```
+
+We can write the same as a more concise functional component using the `useState` hook:
+```jsx
+import React, { useState } from 'react';
+
+function Example() {
+  // Declare a new state variable, which we'll call "count"
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+    </div>
+  );
+}
+```
+
+In addition to the [useState](https://reactjs.org/docs/hooks-state.html) hook, you can utilize the [useEffect](https://reactjs.org/docs/hooks-effect.html) hook to perform side effects (such as performing API requests, etc). The `useEffect` hook in large part performs the roles of the `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount` lifecycle methods of class components. 
