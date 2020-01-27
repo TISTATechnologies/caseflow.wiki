@@ -135,3 +135,22 @@ It should be noted that React Redux also now [supports the use of hooks](https:/
 The [Context API](https://reactjs.org/docs/context.html) is primarily useful when one needs to access a particular set of data from multiple components at different levels within a single hierarchy. Essentially one can establish a state using [React.createContext](https://reactjs.org/docs/context.html#reactcreatecontext) at a particular level (designated by a [Context.Provider](https://reactjs.org/docs/context.html#contextprovider) of the component tree. This shared state can then be accessed by any component nested anywhere below that in the component tree. This is done via use of a [Context.Consumer](https://reactjs.org/docs/context.html#contextconsumer) component, or the [useContext](https://reactjs.org/docs/hooks-reference.html#usecontext) hook.
 
 This is a good way to share state between multiple components that exist more than one layer apart in the component tree, or between sibling components (which can not pass props to each other). Choose this over using Redux if the stateful data you need to use is not needed at a global/application scale.
+
+## Other Conventions
+#### Avoid using Higher Order Components (HOCs)
+Higher order components obscure application logic and data and can make components harder to reason about. Consider refactoring components to take additional props rather than wrapping components to add new props / functionality.
+
+#### Avoid Defining Components via Class Methods
+```jsx
+// do this
+const StatelessComponent = () => (
+  <div></div>
+);
+
+// not this
+class StatefulComponent extends React.Component {
+  getStatelessComponent = () => (
+    <div></div>
+  )
+}
+```
