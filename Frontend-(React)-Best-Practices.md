@@ -136,6 +136,43 @@ The [Context API](https://reactjs.org/docs/context.html) is primarily useful whe
 
 This is a good way to share state between multiple components that exist more than one layer apart in the component tree, or between sibling components (which can not pass props to each other). Choose this over using Redux if the stateful data you need to use is not needed at a global/application scale.
 
+## Styling
+Styles can be applied two ways:
+- Globally
+- Component-Specific
+
+Global styles are necessary for certain things that our out of our direct control. This is how we apply styles from the [US Web Design System](https://v1.designsystem.digital.gov/components/).
+
+In general, we should prefer to apply component-specific styles in order to:
+- avoid collisions in class names
+- bring greater clarity to which styles apply to which components
+
+#### Example of component-specific styling
+```scss
+// path/to/MyComponent/MyComponent.scss
+.my-component { text-align: center; }
+.title { color: red; }
+.subhead { color: purple; }
+```
+```jsx
+// path/to/MyComponent/MyComponent.jsx
+
+import React from 'react';
+import PropTypes from 'prop-types';
+import styles from './MyComponent.scss';
+
+export const MyComponent = ({title, subhead}) => (
+  <div className={styles.myComponent}>
+    <h1 className={styles.title}>{title}</h1>
+    <h3 className={styles.subhead}>{subhead}</h3>
+  </div>
+);
+MyComponent.propTypes = {
+  title: PropTypes.string,
+  subhead: PropTypes.string
+}
+```
+
 ## Other Conventions
 #### Avoid using Higher Order Components (HOCs)
 Higher order components obscure application logic and data and can make components harder to reason about. Consider refactoring components to take additional props rather than wrapping components to add new props / functionality.
