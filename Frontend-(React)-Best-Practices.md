@@ -120,6 +120,8 @@ function Example() {
 
 In addition to the [useState](https://reactjs.org/docs/hooks-state.html) hook, you can utilize the [useEffect](https://reactjs.org/docs/hooks-effect.html) hook to perform side effects (such as performing API requests, etc). The `useEffect` hook in large part performs the roles of the `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount` lifecycle methods of class components. 
 
+Hooks can also be used for both [React Router](https://reacttraining.com/react-router/web/api/Hooks) and [React Redux](https://react-redux.js.org/api/hooks).
+
 ## Application State & Component Communication
 There are multiple ways that components can store & access state and the data that they need to perform their functions. While it's tempting to think that there might be a one-size-fits-all approach, each has their own strengths and weaknesses.
 
