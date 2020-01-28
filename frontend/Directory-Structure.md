@@ -28,6 +28,7 @@ A flat file structure (e.g. putting everything into a single ```/components``` f
     │           └── moduleSpecificRoutes.js
     │           └── page1
     │               ├── Page1ContainerComponent.js
+    │               ├── routes.js
     │               ├── reducers.js
     │               ├── actions.js
     │               ├── constants.js
