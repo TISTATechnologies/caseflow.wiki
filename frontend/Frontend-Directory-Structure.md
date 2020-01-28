@@ -23,7 +23,7 @@ A flat file structure (e.g. putting everything into a single ```/components``` f
     │       │       ├── Component2.js
     │       │       ├── Component2.stories.js
     │       │       ├── Component2.test.js
-    │       │       └── Component2.scss
+    │       │       └── Component2.module.scss
     │       └── module1
     │           └── moduleSpecificRoutes.js
     │           └── page1
@@ -34,7 +34,7 @@ A flat file structure (e.g. putting everything into a single ```/components``` f
     │               ├── constants.js
     │               └── Page1SpecificPresentationComponent1
     │                   └── Page1SpecificPresentationComponent1.js
-    │                   └── Page1SpecificPresentationComponent1.scss
+    │                   └── Page1SpecificPresentationComponent1.module.scss
     ├── components
     ├── utils
     └── constants
