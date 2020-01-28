@@ -1,4 +1,4 @@
-# Functional/Hook-Based vs Class-Based Components
+## Functional/Hook-Based vs Class-Based Components
 In general, we should favor function-based components that use [React Hooks](https://reactjs.org/docs/hooks-intro.html) as needed rather than traditional class-based components. While there is nothing inherently wrong with class-based components (and there are no plans to do away with them), functional components tend to be more concise and help lead us to smaller, function-specific files. 
 
 In the past, one had to choose class-based components if one needed to maintain state, perform side effects, or access shared context. Those restrictions no longer apply with the introduction of React Hooks.

@@ -1,5 +1,4 @@
-# Directory Structure
-Some principles to follow:
+### File Structure Principles
 - Every component gets its own file(s)  
 Except in very limited cases, a given file shouldn't contain more than one component
 - All files related to a given component go in a single folder  

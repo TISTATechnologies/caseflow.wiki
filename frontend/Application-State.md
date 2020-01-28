@@ -1,4 +1,4 @@
-# Application State & Component Communication
+## Application State & Component Communication
 There are multiple ways that components can store & access state and the data that they need to perform their functions. While it's tempting to think that there might be a one-size-fits-all approach, each has their own strengths and weaknesses.
 
 ### Stateful Container Passes Props to Presentational Component

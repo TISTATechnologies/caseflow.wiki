@@ -1,4 +1,4 @@
-# Styling
+## Styling Component
 Styles can be applied two ways:
 - Globally
 - Component-Specific
