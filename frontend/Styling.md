@@ -9,6 +9,7 @@ In general, we should prefer to apply component-specific styles in order to:
 - avoid collisions in class names
 - bring greater clarity to which styles apply to which components
 
+### CSS Modules
 For component-specific styling, it is preferred to use [CSS modules](https://github.com/css-modules/css-modules). Caseflow's Webpack config is set up so that all one needs to do to use them is to put `.module` in the filename and import the file into your component.
 
 #### Example of component-specific styling
