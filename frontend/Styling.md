@@ -24,7 +24,7 @@ For component-specific styling, it is preferred to use [CSS modules](https://git
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import styles from './MyComponent.scss';
+import styles from './MyComponent.module.scss';
 
 export const MyComponent = ({title, subhead}) => (
   <div className={styles.myComponent}>
