@@ -17,7 +17,7 @@ When we get a support issue in the #appeals-batteam Slack channel, we typically 
   * Given a docket number for an AMA appeal, it is in the format `#{receipt_date.strftime('%y%m%d')}-#{id}` 
 (see `def docket_number` in `appeal.rb`), so just use the `id` number after the hyphen to grab the appeal: `Appeal.find(id)`
 * Retrieve a Legacy appeal
-  * Given VACOLS id: `LegacyAppeal.find_by(vacols_id: vacols_id)`
+  * Given VACOLS id: `LegacyAppeal.find_by(vacols_id: 2717083)`
   * Given docket number:
 ```ruby
 docket_number = "1853273A"
