@@ -24,6 +24,11 @@ docket_number = "1853273A"
 vacols_id = VACOLS::Folder.find_by(tinum: docket_number).ticknum
 appeal = LegacyAppeal.find_by(vacols_id: vacols_id)
 ```
+* Print the task tree for an appeal 
+```ruby
+puts appeal.structure_render(:id, :status, :updated_at)
+```
+To find similar real task trees, check out [Task Tree docs](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/README.md#how-to-use-and-interpret-this-documentation)
 
 ### Search for existing solutions
 Search on:
