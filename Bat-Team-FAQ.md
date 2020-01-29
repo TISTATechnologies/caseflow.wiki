@@ -1,6 +1,15 @@
 ## Support Issue Workflow
 
-### Locate the appeal
+When we get a support issue in the #appeals-batteam Slack channel, we typically go through the following.
+
+### Replicate in Caseflow 
+* Log into [Citrix Access Gateway (CAG)](https://citrixaccess.va.gov/vpn/index_citrix_splash.html) to access Caseflow in production: https://appeals.cf.ds.va.gov
+* Impersonate as the user using their CSS_ID at https://appeals.cf.ds.va.gov/test/users
+* Browse to the URL relevant to the problem provided by the Support Team
+
+### Locate the appeal in Rails console 
+* [ssm](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/SSM-and-Proxy) into a production machine: `ssm certification prod auto`
+  * `sudo su -c "source /opt/caseflow-certification/caseflow-certification_env.sh; cd /opt/caseflow-certification/src; bin/rails c"`
 * Get the appeal/case id from the URL if possible 
   * URL format for queue is `https://appeals.cf.ds.va.gov/queue/appeals/<vacols_id or appeal_uuid>`
 * Retrieve an AMA appeal
@@ -31,9 +40,17 @@ Search on:
 
 ## Sentry Alert Workflow
 
+When we investigate a Sentry alert, we typically do the following.
+
+### Inspect the Sentry alert
+* Remember to enable [socks proxy](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Configure-socks-proxy) `sockson <mfa_pin>`. See [utility scripts](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/New-Hires#configure-the-appeals-utility-scripts) and 
+* Click on the alert link in Slack which loads `https://sentry.ds.va.gov/department-of-veterans-affairs/caseflow/issues/...` in a browser
+* Click the Comments tab to check for any previous work or ticket reference
+* Click the Events tab to check for frequency and/or patterns
+
 ### Search for existing solutions
 * Use the top search bar to look for existing [GitHub issues](https://github.com/department-of-veterans-affairs/caseflow/issues)
-* See "Search for existing solutions" above.
+* See the other "Search for existing solutions" section above
 
 ### Creating a GitHub issue/ticket
 * See [[Bat Team#github-issue-creation]] wiki page
