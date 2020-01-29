@@ -54,7 +54,7 @@ When we investigate a Sentry alert, we typically do the following.
 * Click the Events tab to check for frequency and/or patterns
 
 ### Search for existing solutions
-* Use the top search bar to look for existing [GitHub issues](https://github.com/department-of-veterans-affairs/caseflow/issues)
+* Use the search bars to look for existing [GitHub issues](https://github.com/department-of-veterans-affairs/caseflow/issues)
 * See the other "Search for existing solutions" section above
 
 ### Creating a GitHub issue/ticket
