@@ -1,4 +1,4 @@
-## Production Incident Workflow
+## Production Incidents
 
 When we get a production incident from PagerDuty or DataDog alert, we typically go through the following.
 
@@ -7,7 +7,7 @@ When we get a production incident from PagerDuty or DataDog alert, we typically 
 * https://monitor.cf.ds.va.gov/
 * https://app.datadoghq.com
 
-## Support Issue Workflow
+## Support Issues
 
 When we get a support issue in the #appeals-batteam Slack channel, we typically go through the following.
 
@@ -52,7 +52,7 @@ Search on:
   * Tango (Hearings): Ferris
 * Ask Engineering Lead: Alisa
 
-## Sentry Alert Workflow
+## Sentry Alerts
 
 When we investigate a Sentry alert, we typically do the following.
 
