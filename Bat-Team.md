@@ -126,6 +126,7 @@ To serve on Bat Team you will need to:
 
 * [ ] Read through this wiki fully, as updates may have been made since you last read it
 * [ ] Read the [First Responder Manual](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/First-Responder-Manual)
+* [ ] Review [[Bat Team Tips]]
 
 Make sure you also have:
 * [SSM access to production environment](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Utility-Applications#ssm)
