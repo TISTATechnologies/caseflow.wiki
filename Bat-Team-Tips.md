@@ -6,6 +6,8 @@ When we get a production incident from PagerDuty or DataDog alert, we typically 
 * See notes and links in the DataDog alert
 * https://monitor.cf.ds.va.gov/
 * https://app.datadoghq.com
+* Follow [[Bat-Team#1-respond-to-production-incidents]]
+* If needed, refer to [First Responder Manual](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/First-Responder-Manual)
 
 ## Support Issues
 
