@@ -1,3 +1,12 @@
+## Production Incident Workflow
+
+When we get a production incident from PagerDuty or DataDog alert, we typically go through the following.
+
+### Check Logs and Monitors
+* See notes and links in the DataDog alert
+* https://monitor.cf.ds.va.gov/
+* https://app.datadoghq.com
+
 ## Support Issue Workflow
 
 When we get a support issue in the #appeals-batteam Slack channel, we typically go through the following.
@@ -59,4 +68,7 @@ When we investigate a Sentry alert, we typically do the following.
 
 ### Creating a GitHub issue/ticket
 * See [[Bat Team#github-issue-creation]] wiki page
+
+
+
 
