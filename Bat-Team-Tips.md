@@ -67,11 +67,13 @@ When we investigate a Sentry alert, we typically do the following.
 * Click the Events tab to check for frequency and/or patterns
 
 ### Search for existing solutions
+* Scroll up in Slack for comments and reactions to similar alerts
 * Use the search bars to look for existing [GitHub issues](https://github.com/department-of-veterans-affairs/caseflow/issues)
 * See the other "Search for existing solutions" section above
 
 ### Creating a GitHub issue/ticket
 * See [[Bat Team#github-issue-creation]] wiki page
+* Post ticket in Sentry alert's Comment tab and in a Slack thread for the alert.
 
 
 
