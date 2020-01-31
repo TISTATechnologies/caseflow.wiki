@@ -190,7 +190,7 @@ pp VACOLS::Priorloc.where(lockey: vacols_id).order(:locdout).pluck(:locdout, :lo
 
 If the last location entry is assigned to a user, then no action is needed. It's typically assigned to a judge and the judge should see it in their "Cases to assign" queue.
 
-Also see [Hunter's fix](https://dsva.slack.com/archives/CLRTL92TW/p1579705630012900?thread_ts=1579698493.012600&cid=CLRTL92TW)
+Also see [Hunter's fix](https://dsva.slack.com/archives/CLRTL92TW/p1579705630012900?thread_ts=1579698493.012600&cid=CLRTL92TW) prescribed in 3b below.
 
 ## If an Automatic Case Distribution job fails to run and errors with ActiveRecord::RecordNotUnique how do I fix it?
 1. Look for the Sentry error and identify the `case_id` (or `vacols_id`) value.
