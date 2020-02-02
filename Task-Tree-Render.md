@@ -12,7 +12,7 @@ The code is located in `app/models/concerns/task_tree_render.rb`,
 which is included in `app/models/concerns/prints_task_tree.rb`.
 
 ## Usage is like `structure_render`
-Use `tree` like `structure_render` on a `Task`:
+Use `tree` like [`structure_render`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Investigating-and-diagnosing-issues) on a `Task`:
 ```ruby
 > task = Task.find(9)
 > puts task.tree
