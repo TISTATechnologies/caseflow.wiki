@@ -63,8 +63,9 @@ A hearing admin can create individual hearing days from the hearing schedule pag
 
 <details>
 <summary>
-_Generated using svgbob with the below source code_
+<i>Generated using svgbob with the below source code</i>
 </summary>
+
 ```
                                               +-------------------------------+                                                              
                                               |                               |                                                              
