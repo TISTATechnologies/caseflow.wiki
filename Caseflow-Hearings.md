@@ -2,12 +2,12 @@
 
 ## What is a Hearing?
 
-Hearings are one of the largest backlogs in the Appeal process due to the number of requests and the logistics of conducting them. There are three types of hearings conducted by the Board of Veteran Affairs (travel, in person, and video hearings). The common recommendation outside of an office one one from the VA is for video hearings.
+Hearings are one of the largest backlogs in the Appeal process due to the number of requests and the logistics of conducting them. There are four types of hearings conducted by the Board of Veteran Affairs (travel, in person, video hearings, and virtual hearings). The common recommendation outside of a central office one-on-one from the VA is for video hearings.
 
 At these hearings, a VLJ meets with a veteran or representative to go over the case. It is **not** a defense but a chance for a Veteran to provide additional details. After a hearing is conducted, the recordings are sent to the transcription office, and then entered into VBMS.
 
 #### Types of Hearings
- - **Central Hearing:** An in person hearing at BVA's central office (425 I st.)
+ - **Central Hearing:** An in-person hearing at BVA's central office (425 I st.)
  - **Video Hearing:** A hearing over video conference conducted between a regional office or alternate hearing location and central office 
  - **Virtual Hearing:** a hearing over video conference conducted between any location (usually the representative's office) and central office
  - **Travel Board:** An in person hearing where judge travels to regional office. These are not currently supported by Caseflow and are handled in VACOLS.
@@ -29,43 +29,35 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 | name | url |
 |:----:|-----|
 | Hearing Schedule | `/hearings/schedule` |
-| ![](https://user-images.githubusercontent.com/2473869/67690217-e11ef080-f972-11e9-8bd2-fd0d107ce05e.png) | **users:**  `judges`, `attorneys`, `coordinators`, `VSOs`<hr>A list of all upcoming [Hearing Days](#hearing-days). VSOs can only see days where they have veterans they are representing. Judges by default can only see days that they are assigned hearings but can toggle to see the full list by clicking `Switch View` > `Full Hearing Schedule`> `Complete Hearing Schedule`<br>|
+| ![](https://user-images.githubusercontent.com/2473869/67690217-e11ef080-f972-11e9-8bd2-fd0d107ce05e.png) | **users:**  `judges`, `attorneys`, `coordinators`, `VSOs`<hr>A list of all upcoming [Hearing Days](#hearing-days). VSOs can only see days where they have veterans they are representing. Judges, by default, can only see days that they are assigned hearings but can toggle to see the full list by clicking `Switch View` > `Full Hearing Schedule`> `Complete Hearing Schedule`<br>|
 | Daily Docket | `hearings/schedule/docket/:hearing_day_id` |
 | ![](https://user-images.githubusercontent.com/2473869/67690170-d06e7a80-f972-11e9-8250-d25818d21b96.png) |**users:** `judges`, `attorneys`, `coordinators`, `VSOs`<br>**navigation:** click any date link on Hearing Schedule<hr>The complete list of hearings for a Hearing Day. Allows users to edit basic hearing details like disposition and hearing time. Judges and VSOs can only see hearings that are assigned to them.<br>|
 | Hearing Details | `hearings/:hearing_id/details` |
-| ![](https://user-images.githubusercontent.com/2473869/67690126-c0ef3180-f972-11e9-8783-25d34618c555.png)|**users:** `coordinators`, `VSOs`<br>**navigation:** Click `Edit Hearing Details` link on hearing's row in daily docket *or* in hearings section of case details. These links are only visible to coordinators.<hr>Main page that allows coordinator to edit all hearing data. For AMA hearings only, can also edit transcription details<br>|
+| ![](https://user-images.githubusercontent.com/2473869/67690126-c0ef3180-f972-11e9-8783-25d34618c555.png)|**users:** `coordinators`, `VSOs`<br>**navigation:** Click `Edit Hearing Details` link on hearing's row in daily docket *or* in hearings section of case details. These links are only visible to coordinators.<hr>Main page that allows coordinator to edit all hearing data. For AMA hearings only, they can also edit transcription details.<br>|
 | Hearing Worksheet | `hearings/:hearing_id/worksheet` |
 | ![](https://user-images.githubusercontent.com/2473869/67690100-b46ad900-f972-11e9-8f5e-2b70f2cbead2.png)|**users:** `judges`, `(some) attorneys`<br>**navigation:** Click `Edit VLJ Worksheet` link on hearing's row in daily docket *or* in hearings section of case details. These links are only visible to judges.<hr>Judges use the worksheet to take notes during the hearing. For legacy hearings, they can edit issues directly from this page. For AMA cases, they must edit issues from the Case Details page. [See issue](https://github.com/department-of-veterans-affairs/caseflow/issues/10562) |
 | Assign Hearings | `/hearings/schedule/assign?roValue=:ro_key` |
-| ![](https://user-images.githubusercontent.com/2473869/67689959-7d94c300-f972-11e9-8860-42092ac526fa.png) |**users:** `coordinators`<br>**navigation:** from Hearing Schedule, click `Schedule Veteran` button then select an regional office from the dropdown<hr>Grouping of veterans with open Schedule Hearing Tasks for a given RO. The left column lists all future Hearing Days with open slots. The first tab lists all veterans that have already been scheduled for that date. The "Waiting" tabs provides links for coordinators to navigate to case details page and schedule veterans with the RO and Hearing Date pre-populated <br>|
+| ![](https://user-images.githubusercontent.com/2473869/67689959-7d94c300-f972-11e9-8860-42092ac526fa.png) |**users:** `coordinators`<br>**navigation:** from Hearing Schedule, click `Schedule Veteran` button then select an regional office from the dropdown<hr>Grouping of veterans with open Schedule Hearing Tasks for a given RO. The left column lists all future Hearing Days with open slots. The first tab lists all veterans that have already been scheduled for that date. The "Waiting" tabs provides links for coordinators to navigate to case details page and schedule veterans with the RO and Hearing Date pre-populated.<br>|
 | Schedule Veteran| (Case Details modal) |
-| ![](https://user-images.githubusercontent.com/2473869/67689904-68b82f80-f972-11e9-82c7-cfc12926b6c0.png) |**users:** `coordinators`<br>**navigation:** From Assign Hearings click either `Legacy Veterans Waiting` or `AMA Veterans Waiting` tab then click any link to a  veteran's case details page. A `Schedule Veteran` option will be listed under Case Actions<hr>Allows coordinator to schedule a veteran for a given regional office. Hearing Locations show the list of facilities that the hearing can be held in and uses [geomatching](#geomatching) to find distances to each. Coordinators generally pick the closest location, although it is at their discretion<br>|
+| ![](https://user-images.githubusercontent.com/2473869/67689904-68b82f80-f972-11e9-82c7-cfc12926b6c0.png) |**users:** `coordinators`<br>**navigation:** From Assign Hearings click either `Legacy Veterans Waiting` or `AMA Veterans Waiting` tab then click any link to a  veteran's case details page. A `Schedule Veteran` option will be listed under Case Actions<hr>Allows coordinator to schedule a veteran for a given regional office. Hearing Locations show the list of facilities that the hearing can be held in and uses [geomatching](#geomatching) to find distances from the veteran to the regional office. Coordinators generally pick the closest location, although it is at their discretion.<br>|
 | Build Hearing Schedule | `/hearings/schedule/build` |
-| ![](https://user-images.githubusercontent.com/2473869/67689846-53430580-f972-11e9-9451-b1f829e4a5e4.png) |**users:** `coordinators (admin)`<br>**navigation:** From Hearing Schedule, click `Build Schedule` button. This button is only visible to hearing coordinator admins<hr>Every 3 - 6 months an admin in the hearings department uploads a spreadsheet that lists what days a regional office and judge are **not** available. We use this data to determine how many hearing days to allocated per RO per day per judge. After the upload is complete the Hearing Schedule will be populated with hearing days for that time frame<br>|
+| ![](https://user-images.githubusercontent.com/2473869/67689846-53430580-f972-11e9-9451-b1f829e4a5e4.png) |**users:** `coordinators (admin)`<br>**navigation:** From Hearing Schedule, click `Build Schedule` button. This button is only visible to hearing coordinator admins<hr>Every 3 - 6 months an admin in the hearings department uploads a spreadsheet that lists what days a regional office and judge are **not** available. We use this data to determine how many hearing days to allocate per RO per day per judge. After the upload is complete the Hearing Schedule will be populated with hearing days for that time frame.<br>|
 
 ## The Hearings Implementation
 
 ### Hearing Days
 
-Video hearings are held at 425 I (Eye) St. from hearing rooms equipped with a camera, a large monitor for the judge the view the veteran, and a desktop that the judge sits behind. A coordinator is responsible for setting up the equipment before hearings begin and also troubleshoots any technical issues. Each room will only hold hearings for a single regional office. And each regional office is assigned 1 room with the exception of St. Petersburg which is assigned 2 rooms. Central hearings are also held in 1 room.
+Video hearings are held at 425 I (Eye) St. from hearing rooms equipped with a camera, a large monitor for the judge to view the veteran, and a desktop that the judge sits behind. A coordinator is responsible for setting up the equipment before hearings begin and also troubleshoots any technical issues. Each room will only hold hearings for a single regional office. Each regional office is assigned 1 room with the exception of St. Petersburg, FL which is assigned 2 rooms. Central office hearings are also held in 1 room.
 
-A `HearingDay` organizes `Hearing`s and `LegacyHearing`s by regional office and hearing room. Generally, a hearing day is also only assigned to one judge, although hearing coordinators have the ability to override the hearing day's judge on the [hearings table](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/db/schema.rb#L628) or [in VACOLS](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/hearing_repository.rb#L177) by editing the [hearing details](#for-hearing-coordinators)
+A `HearingDay` organizes `Hearing`s and `LegacyHearing`s by regional office and hearing room. Generally, a hearing day is also only assigned to one judge, although hearing coordinators have the ability to override the hearing day's judge on the [hearings table](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/db/schema.rb#L628) or [in VACOLS](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/hearing_repository.rb#L177) by editing the [hearing details](#for-hearing-coordinators).
 
-Each room / `HearingDay` has a maximum number of hearings that can be held (slots) that is determined by the [regional office's timezone](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/app/models/hearing_day.rb#L27-L39). If a hearing day's slots are filled, the coordinator will receive a warning when scheduling a Veteran ("You are about to schedule this Veteran on a full docket. Please verify before scheduling") but will still be able to schedule if they so choose. 
+Each room / `HearingDay` has a maximum number of hearings that can be held (slots) that are determined by the [regional office's timezone](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/app/models/hearing_day.rb#L27-L39). If a hearing day's slots are filled, the coordinator will receive a warning when scheduling a Veteran ("You are about to schedule this Veteran on a full docket. Please verify before scheduling") but will still be able to schedule if they so choose. 
 
 ### Build Hearing Schedule
 
-A hearing admin can create individual hearing days from the hearing schedule page. However, most hearing days are generated through the build hearing schedule interface. There, a coordinator uploads a spreadsheet containing all the days each judge is **not** available and all the days a regional office will **not** be holding hearings and creates `HearingDays` over that period with room, regional office, and judge assignments.
+A hearing admin can create individual hearing days from the hearing schedule page. However, most hearing days are generated through the "build hearing schedule" interface. There, a coordinator uploads a spreadsheet containing all the days each judge is **not** available and all the days a regional office will **not** be holding hearings and creates `HearingDays` over that period with room, regional office, and judge assignments.
 
 ### Hearings Task Model
-
-![Hearing Task Tree](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/images/HearingTaskTree.svg)
-
-<details>
-<summary>
-<i>Generated using svgbob with the below source code</i>
-</summary>
-
 ```
                                               +-------------------------------+                                                              
                                               |                               |                                                              
@@ -112,15 +104,13 @@ A hearing admin can create individual hearing days from the hearing schedule pag
 |------------------------|       |------------------------ ||------------------------------|| ------------------------ |                     
 |                        |       |                         ||                              ||                          |                     
 |                        |       | - Reschedule Hearing    || - (Timeable Task             ||  - Reschedule Hearing    |                     
-+------------------------+       | - Toggle timed hold     || expires after 90 days)       ||  - Create                |                     
++------------------------+       | - Toggle timed hod      || expires after 90 days)       ||  - Create                |                     
                                  | - Create                ||                              ||  ChangeDispositionTask   |                     
                                  | ChangeDispostionTask    ||                              ||  - Cancel Hearing        |                     
                                  |                         ||                              ||  (complete no show task) |                     
                                  |                         ||                              ||                          |                     
                                  +-------------------------++------------------------------++--------------------------+                                                                                                                                                                                
-```                
-</details>
-                                                                                
+```                                                                                                
 #### 1. Initial Hearing Task Tree
 
 All appeals on the hearing docket are given initial tasks of a `HearingTask` with a child `ScheduleHearingTask`.
@@ -141,20 +131,20 @@ Appeals with schedule hearing tasks are shown on the assign hearings page ([see 
 - Is a contested claimant
 - Has submitted a FOIA privacy request
 
-In addition, a hearing coordinator can [withdraw the hearing](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/schedule_hearing_task.rb#L90-L106) . For AMA cases this means no hearing needs to be held and we move to the evidence submission period (see step 4.). For legacy cases, the case is placed in case storage.
+In addition, a hearing coordinator can [withdraw the hearing](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/schedule_hearing_task.rb#L90-L106). For AMA cases this means no hearing needs to be held and is moved to the evidence submission period (see step 4.). For legacy cases, the case is placed in case storage.
  
 After scheduling, [we create an `AssignHearingDispositionTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L19) and a new hearing. That hearing is associated to the `HearingTask` with an `HearingTaskAssociation`.
 
 #### 3. Assign a Disposition
 
-In the period between when the hearing is scheduled and the hearing date, a hearing coordinator can postpone a hearing. Postponing [cancels the current hearing task and recreates the initial hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/assign_hearing_disposition_task.rb#L157). The coordinator can choose to either reschedule immediately or schedule later which would return the appeal to step 2.
+In the period between when the hearing is scheduled and the hearing date, a hearing coordinator can postpone a hearing. Postponing [cancels the current hearing task and recreates the initial hearing task tree](https://github.com/department-of-veterans-affairs/caseflow/blob/5223dbdcfbf0d3143cab9902a877a5d75a17795c/app/models/tasks/assign_hearing_disposition_task.rb#L157). The coordinator can choose to either reschedule immediately or schedule later, which would return the appeal to step 2.
 
 > ℹ️
-> Hearing coordinator often use "postpone" hearing to correct clerical errors in scheduling. Strictly speaking, postponement are only changes to a hearing dates that the veteran requested.
+> Hearing coordinators often use "postpone" hearing to correct clerical errors in scheduling. Strictly speaking, postponements are only changes to a hearing date that the veteran requested.
 
 A coordinator or judge can change the hearing's disposition on the daily docket up until 24 hours after the hearing date (see [locking a hearing](#locking-a-hearing)). At that point, the [`HearingDispositionChangeJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearing_disposition_change_job.rb) finds all appeals with hearings in the last 24 hours and an open `AssignHearingDispositionTask` and completes the task based on the disposition. 
 
-A held or canceled hearings moves on to the next step. Postponed hearings are given fresh initial hearing tasks (same as if a coordinator postponed manually), and no show hearings are given a `NoShowHearingTask`. No show veterans are given 25 days to request a new hearing date through the mail. Otherwise, the hearing is considered canceled. 
+A held or canceled hearing moves on to the next step. Postponed hearings are given fresh initial hearing tasks (same as if a coordinator postponed manually), and no-show hearings are given a `NoShowHearingTask`. No-show veterans are given 25 days to request a new hearing date through the mail. Otherwise, the hearing is considered canceled. 
 
 > ℹ️
 > Note that if `NoShowHearingTask` or `TranscriptionTask` are created in error, a coordinator can create a `ChangeHearingDispositionTask`. A Hearing Admin can then update the hearings disposition by completing this task on the case details pages. (see [update_from_params](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/assign_hearing_disposition_task.rb#L57-L58)) 
@@ -173,7 +163,7 @@ A video hearing can be held at a regional office or any VA facility with video e
 
 Geomatching finds the veteran's [distance to every VA facility](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator.rb#L128-L132) and picks the closest one. If that facility is a regional office, the veteran is assigned that regional office. If that facility is an alternate location, then the veteran is assigned that location's corresponding regional office. If the location has 2+ corresponding regional offices, we pick the closer one. (see [`ClosestRegionalOfficeFinder`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator/closest_regional_office_finder.rb)).
 
-The [`FindHearingLocationsForVeteransJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/fetch_hearing_locations_for_veterans_job.rb) is scheduled hourly and uses 2 [external services](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/external_api/va_dot_gov_service.rb): **Vet360** for geocoding the veterans address and **VA Facilities API** to find distance to facilities. If we are unable to geocode a veterans address, the schedule hearing task is automatically given either a `ForeignVeteran` for `VerifyAddress` [HearingAdminActionTask](#2-schedule-veteran). Distances to the veterans assigned regional office and its alternate locations are stored in the `available_hearing_locations` table which is used to populate the hearing locations dropdown. If available hearing locations are not stored prior to a coordinator attempting to schedule a veteran, the veteran is [geomatched in real time](https://github.com/department-of-veterans-affairs/caseflow/blob/dc23a997793fa0989480b884429857755498c165/app/controllers/hearings_controller.rb#L45-L58).
+The [`FindHearingLocationsForVeteransJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/fetch_hearing_locations_for_veterans_job.rb) is scheduled hourly and uses 2 [external services](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/external_api/va_dot_gov_service.rb): **Vet360** for geocoding the veteran's address and **VA Facilities API** to find distance to facilities. If we are unable to geocode a veteran's address, the schedule hearing task is automatically given either a `ForeignVeteran` for `VerifyAddress` [HearingAdminActionTask](#2-schedule-veteran). Distances to the veteran's assigned regional office and its alternate locations are stored in the `available_hearing_locations` table which is used to populate the hearing locations dropdown. If available hearing locations are not stored prior to a coordinator attempting to schedule a veteran, the veteran is [geomatched in real time](https://github.com/department-of-veterans-affairs/caseflow/blob/dc23a997793fa0989480b884429857755498c165/app/controllers/hearings_controller.rb#L45-L58).
 
 > ℹ️
 > Prior to AMA, a veteran would be assigned to whatever regional office they initially filed their paperwork with. This is the `bfregoff` column on a `VACOLS::Case`
