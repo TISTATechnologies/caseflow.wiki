@@ -59,13 +59,12 @@ A hearing admin can create individual hearing days from the hearing schedule pag
 
 ### Hearings Task Model
 
+![Hearing Task Tree](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/images/HearingTaskTree.svg)
+
 <details>
 <summary>
-<img src="https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/images/HearingTaskTree.svg" alt="Hearing Task Tree" />
-</summary>
-
 _Generated using svgbob with the below source code_
-
+</summary>
 ```
                                               +-------------------------------+                                                              
                                               |                               |                                                              
