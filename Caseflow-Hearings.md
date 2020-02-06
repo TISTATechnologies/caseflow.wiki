@@ -59,7 +59,12 @@ A hearing admin can create individual hearing days from the hearing schedule pag
 
 ### Hearings Task Model
 
-![Hearing Task Tree](https://github.com/department-of-veterans-affairs/caseflow/wiki/images/Hearing%20Task%20Tree.svg)
+![Hearing Task Tree](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/images/HearingTaskTree.svg)
+
+<details>
+<summary>
+Image was generated with svgbob with the below source code.
+</summary>
 
 ```
                                               +-------------------------------+                                                              
@@ -113,7 +118,9 @@ A hearing admin can create individual hearing days from the hearing schedule pag
                                  |                         ||                              ||  (complete no show task) |                     
                                  |                         ||                              ||                          |                     
                                  +-------------------------++------------------------------++--------------------------+                                                                                                                                                                                
-```                                                                                                
+```
+</details>
+                                                                                                
 #### 1. Initial Hearing Task Tree
 
 All appeals on the hearing docket are given initial tasks of a `HearingTask` with a child `ScheduleHearingTask`.
