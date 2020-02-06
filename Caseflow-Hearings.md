@@ -58,6 +58,9 @@ Each room / `HearingDay` has a maximum number of hearings that can be held (slot
 A hearing admin can create individual hearing days from the hearing schedule page. However, most hearing days are generated through the "build hearing schedule" interface. There, a coordinator uploads a spreadsheet containing all the days each judge is **not** available and all the days a regional office will **not** be holding hearings and creates `HearingDays` over that period with room, regional office, and judge assignments.
 
 ### Hearings Task Model
+
+![Hearing Task Tree](https://github.com/department-of-veterans-affairs/caseflow/wiki/images/Hearing%20Task%20Tree.svg)
+
 ```
                                               +-------------------------------+                                                              
                                               |                               |                                                              
