@@ -58,6 +58,14 @@ Each room / `HearingDay` has a maximum number of hearings that can be held (slot
 A hearing admin can create individual hearing days from the hearing schedule page. However, most hearing days are generated through the build hearing schedule interface. There, a coordinator uploads a spreadsheet containing all the days each judge is **not** available and all the days a regional office will **not** be holding hearings and creates `HearingDays` over that period with room, regional office, and judge assignments.
 
 ### Hearings Task Model
+
+<details>
+<summary>
+<img src="https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/images/HearingTaskTree.svg" alt="Hearing Task Tree" />
+</summary>
+
+_Generated using svgbob with the below source code_
+
 ```
                                               +-------------------------------+                                                              
                                               |                               |                                                              
@@ -110,7 +118,9 @@ A hearing admin can create individual hearing days from the hearing schedule pag
                                  |                         ||                              ||  (complete no show task) |                     
                                  |                         ||                              ||                          |                     
                                  +-------------------------++------------------------------++--------------------------+                                                                                                                                                                                
-```                                                                                                
+```                
+</details>
+                                                                                
 #### 1. Initial Hearing Task Tree
 
 All appeals on the hearing docket are given initial tasks of a `HearingTask` with a child `ScheduleHearingTask`.
