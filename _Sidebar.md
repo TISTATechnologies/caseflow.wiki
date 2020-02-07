@@ -20,7 +20,7 @@
   * [Backend Patterns](./Backend-Pattern--META-Home)
   * [[Code Quality]]
   * [[Testing Best Practices]]
-  * [[FACOLS]]
+  * [[FACOLS]], [[VACOLS DB Schema]]
   * [[Asyncable Models]]
   * [[Data: where and why]]
   * [User Access Permissions](https://github.com/department-of-veterans-affairs/caseflow/wiki/User-access-permissions-in-Caseflow)
