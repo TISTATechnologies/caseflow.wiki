@@ -3,6 +3,10 @@ This page documents the VACOLS DB and its schema.
 * [VACOLS Data Dictionary spreadsheet](https://docs.google.com/spreadsheets/d/1I8vb7PWeDSJBQhwUFAkvywlwNXJW0KnzQQtb_rxz7j4/edit#gid=88522292) copied from VACOLS.Database.tables.pdf (Last Updated: July 12, 2016). Ask for permission to edit via Google.
 
 
+[Caseflow's VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols)
+* [legacy_appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/legacy_appeal.rb)
+* [vacols_helper.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/5239ba26d810386a2873b6042038459bee4b61ee/app/helpers/vacols_helper.rb)
+
 ### Tables
 
 Main tables:
@@ -11,18 +15,23 @@ Main tables:
 * BRIEFF	(Briefface table): 3.5+ million legacy appeals
   * Appeal Status:	BFMPRO,	3 chars
     * [Stats for Legacy Appeal status](https://github.com/department-of-veterans-affairs/caseflow/issues/13254#issuecomment-581648391)
+  * From Caseflow: [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb)
 * CORRES	(Veteran/Appellant table)
-* CORRTYPS	Primary key
+* CORRTYPS	 
 * COVA	
 * FOLDER	
+  * From Caseflow: [folder.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/folder.rb)
 * HEARSCHED	
-* ISSREF	
-* ISSUES	
+  * From Caseflow: [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case_hearing.rb)
+* ISSREF	(issue reference)
+* ISSUES	(case issues)
+  * From Caseflow: [issue.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/issue.rb)
 * MAIL	
-* PRIORLOC	
+* PRIORLOC	 (prior locations)
 * OTHDOCS	
 * RMDREA	
-* REP	
+* REP	(representatives of veterans/claimants)
+  * [representative.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/representative.rb)
 * STAFF	
   * `VACOLS::Staff.count => 4072`
   * Active/Inactive Flag:	SACTIVE,	1 char,	A= Active; I= Inactive
@@ -32,6 +41,8 @@ Main tables:
   * VLJ (A or J):	SVLJ, 1 char
     * `VACOLS::Staff.select(:svlj).distinct.pluck(:svlj) => [nil, "I", "A", "J"]`
   * [Stats for Attorneys, Judges, Acting Judges](https://github.com/department-of-veterans-affairs/caseflow/pull/13366#issuecomment-583189359)
+  * Uses from Caseflow: [attorney_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/attorney_repository.rb), [judge_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/judge_repository.rb), [user_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/user_repository.rb)
+
 * VFTYPES
 
 Additional tables:
