@@ -26,15 +26,15 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
 * Load the relevant web page.
 * Open Developer Tools in the browser
   * Open the "Redux" tab. A hierarchy of React components should be shown. 
-	* Open the "Network" tab. You may have to reload the web page.
+	* Open the "Network" tab. You may have to reload the web page or reopen Developer Tools.
 	  * Click on rows to see the "Request URL" on the right side of the tab. These requests are handled by Rails controllers (see other section).
-* Redux explanation with example for Queue:
-	* `client/app/queue/reducers.js`: Redux [*reducers*](https://redux.js.org/basics/reducers/) defines Redux [*actions*](https://redux.js.org/basics/actions) with names that will be seen in the "Redux" tab. These actions modify the state of the [Redux store](https://redux.js.org/api/store/).
-	* `client/app/queue/QueueActions.js` defines functions that use `ApiUtil` to submit a request to the backend and maps the response to a JavaScript object, which has a `type` that corresponds to the Redux action name.
-	  * React components call these functions to get data from the backend and update the Redux store.
-  	* The `type` triggers the Redux store to be updated. How are reducers triggered by the `type`?
-* Given an updated Redux store, any React component can retrieve store data by updating the `jsx` file as follows:
+* Redux explanation with example from Queue:
+	* React components *dispatch* Redux [*actions*](https://redux.js.org/basics/actions), which get processed by Redux [*reducers*](https://redux.js.org/basics/reducers/) based on the action `type`.  All reducers are contained in a single agglomerate reducer, which returns a JavaScript object used to update the [Redux store](https://redux.js.org/api/store/).
+	* `client/app/queue/reducers.js`: defines reducers associated with names that will be seen in the "Redux" developer tool tab. The result of these reducers are used to modify the state of the store.
+	* `client/app/queue/QueueActions.js` defines functions that use `ApiUtil` to submit a request to the backend and maps the response to an `action` object, which has a `type` that is used to select a reducer and by convention corresponds to names in the "Redux" developer tool tab. The `action` object also has a `payload` that holds response data received from the backend.
+* Given an updated Redux store, any React component can retrieve store data. To do this, update the `jsx` file as follows:
 	* Update the `mapStateToProps` function to extract specific data from the Redux state and return an object that is used as the `props` for React components.
+	* TODO: describe `mapDispatchToProps`
 	* Update `propTypes` to define the shape of the data.
 	* Use the `props` within the React component.
 
