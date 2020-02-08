@@ -122,7 +122,7 @@ In the example below, new columns with column headings `ASGN_TO.TYPE` and `ASGN_
 when the columns are specified as parameters to `tree`.
 Note that a string or symbol can be used for the new column.
 
-`:ASGN_TO` is a built-in lambda defined in `task_tree_renderer.rb`. Others are defined in [`task_tree_render_module.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/e3470e3b71e4a2e2ed24845cb7ec330600a91efc/app/models/concerns/task_tree_render_module.rb#L19).
+`:ASGN_TO` is a built-in lambda defined in `task_tree_renderer.rb`. Others are defined in [`task_tree_render_module.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/task_tree_render_module.rb#L19).
 Call `appeal.global_renderer.config.value_funcs_hash` to show a list of available attribute transforms.
 
 For each task in the tree, the specified lambda is called to populate the values under the column.
