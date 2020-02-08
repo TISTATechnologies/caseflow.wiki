@@ -6,6 +6,7 @@ When we get a production incident from PagerDuty or DataDog alert, we typically 
 * See notes and links in the DataDog alert
 * https://monitor.cf.ds.va.gov/
 * https://app.datadoghq.com
+* [Cloudwatch logs](https://caseflow-kibana.va.gov/)
 
 ### Take action
 * Follow [[Bat-Team#1-respond-to-production-incidents]]
