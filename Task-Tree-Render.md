@@ -18,11 +18,11 @@ Use `tree` like [`structure_render`](https://github.com/department-of-veterans-a
 > puts task.tree
 ```
 ```
-                                    ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-Appeal 3 (evidence_submission) ──── │ ID │ STATUS      │ ASSIGNED_TO_TYPE │ ASGN_BY     │ ASGN_TO     │ CREATED_AT              │ UPDATED_AT              │
-InformalHearingPresentationTask     │ 9  │ on_hold     │ Organization     │             │ Vso         │ 2019-12-17 23:38:15 UTC │ 2019-12-17 23:38:15 UTC │
-└── InformalHearingPresentationTask │ 11 │ assigned    │ User             │ MICHAEL_VSO │ MICHAEL_VSO │ 2019-12-17 23:38:15 UTC │ 2019-12-17 23:38:15 UTC │
-                                    └─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                    ┌────────────────────────────────────────────────────────────────────────┐
+Appeal 3 (evidence_submission) ──── │ ID │ STATUS      │ ASGN_BY     │ ASGN_TO     │ UPDATED_AT              │
+InformalHearingPresentationTask     │ 9  │ on_hold     │             │ Vso         │ 2020-01-30 14:19:33 UTC │
+└── InformalHearingPresentationTask │ 11 │ assigned    │ MICHAEL_VSO │ MICHAEL_VSO │ 2020-01-30 14:19:33 UTC │
+                                    └────────────────────────────────────────────────────────────────────────┘
 ```
 The appeal associated with the task is printed on the header line: `appeal_id` followed with either `docket_type` or `docket_name` whichever exists first.
 Customize the appeal label by changing `config.appeal_label_template` -- see instructions below.
@@ -34,20 +34,20 @@ Run `tree` on an `Appeal`:
 > task.appeal.treee  # <-- avoids having to prepend `puts`
 ```
 ```
-                                            ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-Appeal 3 (evidence_submission) ──────────── │ ID │ STATUS      │ ASSIGNED_TO_TYPE │ ASGN_BY     │ ASGN_TO     │ CREATED_AT              │ UPDATED_AT              │
-└── RootTask                                │ 8  │ on_hold     │ Organization     │             │ Bva         │ 2019-12-17 23:38:15 UTC │ 2019-12-17 23:38:15 UTC │
-    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ Organization     │             │ Vso         │ 2019-12-17 23:38:15 UTC │ 2019-12-17 23:38:15 UTC │
-    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ User             │ MICHAEL_VSO │ MICHAEL_VSO │ 2019-12-17 23:38:15 UTC │ 2019-12-17 23:38:15 UTC │
-    └── TrackVeteranTask                    │ 10 │ in_progress │ Organization     │ CSS_ID19    │ Vso         │ 2019-12-17 23:38:15 UTC │ 2019-12-17 23:38:15 UTC │
-                                            └─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                            ┌────────────────────────────────────────────────────────────────────────┐
+Appeal 3 (evidence_submission) ──────────── │ ID │ STATUS      │ ASGN_BY     │ ASGN_TO     │ UPDATED_AT              │
+└── RootTask                                │ 8  │ on_hold     │             │ Bva         │ 2020-01-30 14:19:33 UTC │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │             │ Vso         │ 2020-01-30 14:19:33 UTC │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ MICHAEL_VSO │ MICHAEL_VSO │ 2020-01-30 14:19:33 UTC │
+    └── TrackVeteranTask                    │ 10 │ in_progress │ CSS_ID19    │ Vso         │ 2020-01-30 14:19:33 UTC │
+                                            └────────────────────────────────────────────────────────────────────────┘
 ```
 Note that the values under the `ASGN_BY` and `ASGN_TO` columns are derived using predefined lambdas -- see the "Attribute Transforms" section below for more description.
 
 Choose columns as usual:
 ```ruby
 > appeal = Appeal.find(3);
-> puts appeal.tree(:id, :status)
+> appeal.treee(:id, :status)
 ```
 ```
                                             ┌──────────────────┐
@@ -64,7 +64,7 @@ The default output is ANSI, which is more visually appealing.
 For compatibility with text editors and other tools, change output to use ASCII characters:
 ```ruby
 > appeal.global_renderer.ascii_mode;
-> puts appeal.tree(:id, :status, :assigned_to_id)
+> appeal.treee(:id, :status, :assigned_to_id)
 ```
 ```
                                             +-----------------------------------+
@@ -79,14 +79,14 @@ Appeal 3 (evidence_submission) ------------ | ID | STATUS      | ASSIGNED_TO_ID 
 For more compact output without vertical lines and borders:
 ```ruby
 > appeal.global_renderer.compact_mode;
-> puts appeal.tree
+> appeal.treee
 ```
 ```
-Appeal 3 (evidence_submission)               ID STATUS      ASSIGNED_TO_TYPE ASGN_BY     ASGN_TO     CREATED_AT              UPDATED_AT
-└── RootTask                                 8  on_hold     Organization                 Bva         2019-12-17 23:38:15 UTC 2019-12-17 23:38:15 UTC
-    ├── InformalHearingPresentationTask      9  on_hold     Organization                 Vso         2019-12-17 23:38:15 UTC 2019-12-17 23:38:15 UTC
-    │   └── InformalHearingPresentationTask  11 assigned    User             MICHAEL_VSO MICHAEL_VSO 2019-12-17 23:38:15 UTC 2019-12-17 23:38:15 UTC
-    └── TrackVeteranTask                     10 in_progress Organization     CSS_ID19    Vso         2019-12-17 23:38:15 UTC 2019-12-17 23:38:15 UTC
+Appeal 3 (evidence_submission)               ID STATUS      ASGN_BY     ASGN_TO     UPDATED_AT
+└── RootTask                                 8  on_hold                 Bva         2020-01-30 14:19:33 UTC
+    ├── InformalHearingPresentationTask      9  on_hold                 Vso         2020-01-30 14:19:33 UTC
+    │   └── InformalHearingPresentationTask  11 assigned    MICHAEL_VSO MICHAEL_VSO 2020-01-30 14:19:33 UTC
+    └── TrackVeteranTask                     10 in_progress CSS_ID19    Vso         2020-01-30 14:19:33 UTC
 ```
 
 Restore ANSI outlines by calling `appeal.global_renderer.ansi_mode`.
@@ -99,14 +99,14 @@ To manually set the column headings, use the `col_labels` named parameter as fol
 ```ruby
 > atts = [:id, :status, :assigned_to_type, :parent_id, [:assigned_to, :type], :created_at]
 > col_labels = ["\#", "Status", "AssignToType", "P_ID", "ASGN_TO", "Created"]
-> puts appeal.tree(*atts, col_labels: col_labels)
+> appeal.treee(*atts, col_labels: col_labels)
 ```
 ```
 Appeal 3 (evidence_submission)               #  Status      AssignToType P_ID ASGN_TO Created
-└── RootTask                                 8  on_hold     Organization      Bva     2019-12-17 23:38:15 UTC
-    ├── InformalHearingPresentationTask      9  on_hold     Organization 8    Vso     2019-12-17 23:38:15 UTC
-    │   └── InformalHearingPresentationTask  11 assigned    User         9            2019-12-17 23:38:15 UTC
-    └── TrackVeteranTask                     10 in_progress Organization 8    Vso     2019-12-17 23:38:15 UTC
+└── RootTask                                 8  on_hold     Organization      Bva     2020-01-30 14:19:33 UTC
+    ├── InformalHearingPresentationTask      9  on_hold     Organization 8    Vso     2020-01-30 14:19:33 UTC
+    │   └── InformalHearingPresentationTask  11 assigned    User         9            2020-01-30 14:19:33 UTC
+    └── TrackVeteranTask                     10 in_progress Organization 8    Vso     2020-01-30 14:19:33 UTC
 ```
 
 ## Attribute Transforms (using Lambdas)
@@ -123,7 +123,8 @@ For each task in the tree, the specified lambda is called to populate the values
 ```ruby
 > appeal.global_renderer.config.value_funcs_hash["ASGN_TO.TYPE"] = ->(task){ task.assigned_to.type }
 > appeal.global_renderer.config.value_funcs_hash[:ASGN_TO_CSSID] = ->(task){ task.assigned_to.css_id }
-> puts appeal.tree(:assigned_to_type, "ASGN_TO.TYPE", :ASGN_TO_CSSID, :ASGN_TO)
+> appeal.global_renderer.ansi_mode
+> appeal.treee(:assigned_to_type, "ASGN_TO.TYPE", :ASGN_TO_CSSID, :ASGN_TO)
 ```
 ```
                                             ┌───────────────────────────────────────────────────────────────┐
@@ -141,7 +142,7 @@ To prevent the error, the first lambda can be changed to `->(task){  TaskTreeRen
 To highlight a specific task with an asterisk `*`, add the `" "` attribute as follows:
 
 ```ruby
-> puts Task.find(8).tree(" ", :id, :status)
+> Task.find(8).treee(" ", :id, :status)
 ```
 ```
                                         ┌──────────────────────┐
@@ -157,9 +158,9 @@ By default, the calling task is highlighted -- in this case, the task with id 8.
 To highlight a different task, set the named parameter `highlight` with the task id like so:
 ```ruby
 > appeal = Appeal.find(3)
-> puts appeal.tree(" ", :id, :status, highlight: 11)
+> appeal.treee(" ", :id, :status, highlight: 11)
 # Or leave off the " " argument like so:
-> puts appeal.tree(:id, :status, highlight: 11)
+> appeal.treee(:id, :status, highlight: 11)
 ```
 ```
                                             ┌──────────────────────┐
@@ -185,8 +186,8 @@ The `appeal_label_template` is evaluated with `self` being an `Appeal` or `Legac
 Remember to use single quotes so that string interpolation is not immediately performed.
 
 ```ruby
-> aort.global_renderer.config.appeal_label_template = ->(appeal){ "#{appeal.class.name} #{appeal.id}, #{appeal.created_at}" }
-> puts Appeal.find(3).tree(:id, :status)
+> aort.global_renderer.config.heading_label_template = ->(appeal){ "#{appeal.class.name} #{appeal.id}, #{appeal.created_at}" }
+> Appeal.find(3).treee(:id, :status)
 ```
 ```
                                             ┌──────────────────┐
@@ -198,7 +199,7 @@ Appeal 3, 2019-12-17 23:38:15 UTC────────── │ ID │ STATU
                                             └──────────────────┘
 ```
 ```ruby
-> puts LegacyAppeal.find(10).tree(:id, :status)
+> LegacyAppeal.find(10).treee(:id, :status)
 ```
 ```
                                 ┌────────────────┐
@@ -214,16 +215,16 @@ If named parameter `col_labels` is not specified when calling `tree`, a column h
 For example, run the following to use the `clipped_upcase_headings` transform:
 ```ruby
 > aort.global_renderer.config.heading_transform = :clipped_upcase_headings;
-> puts Appeal.find(3).tree
+> Appeal.find(3).treee
 ```
 ```
-                                            ┌─────────────────────────────────────────────────────────────────────────┐
-Appeal 3 (evidence_submission) . . . . . .  │ ID │ STATUS      │ UPDATED_AT              │ ASSIGNED_TO_ │ ASGN_TO     │
-└── RootTask                                │ 8  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization │ Bva         │
-    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization │ Vso         │
-    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ 2019-12-17 23:38:15 UTC │ User         │ MICHAEL_VSO │
-    └── TrackVeteranTask                    │ 10 │ in_progress │ 2019-12-17 23:38:15 UTC │ Organization │ Vso         │
-                                            └─────────────────────────────────────────────────────────────────────────┘
+                                            ┌────────────────────────────────────────────────────────────────────────┐
+Appeal 3, 2020-01-30 14:19:33 UTC────────── │ ID │ STATUS      │ ASGN_BY     │ ASGN_TO     │ UPDATED_AT              │
+└── RootTask                                │ 8  │ on_hold     │             │ Bva         │ 2020-01-30 14:19:33 UTC │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │             │ Vso         │ 2020-01-30 14:19:33 UTC │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ MICHAEL_VSO │ MICHAEL_VSO │ 2020-01-30 14:19:33 UTC │
+    └── TrackVeteranTask                    │ 10 │ in_progress │ CSS_ID19    │ Vso         │ 2020-01-30 14:19:33 UTC │
+                                            └────────────────────────────────────────────────────────────────────────┘
 ```
 Note the `ASSIGNED_TO_` column heading has been clipped to the max length of the strings under that column.
 
@@ -231,16 +232,16 @@ Add your own heading transform like this:
 ```ruby
 > aort.global_renderer.config.heading_transform_funcs_hash[:downcase_headings] = ->(key, _col_obj) { key.downcase };
 > aort.global_renderer.config.heading_transform = :downcase_headings
-> puts Appeal.find(3).tree
+> Appeal.find(3).treee
 ```
 ```
-                                            ┌─────────────────────────────────────────────────────────────────────────────┐
-Appeal 3 (evidence_submission) . . . . . .  │ id │ status      │ updated_at              │ assigned_to_type │ asgn_to     │
-└── RootTask                                │ 8  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization     │ Bva         │
-    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization     │ Vso         │
-    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ 2019-12-17 23:38:15 UTC │ User             │ MICHAEL_VSO │
-    └── TrackVeteranTask                    │ 10 │ in_progress │ 2019-12-17 23:38:15 UTC │ Organization     │ Vso         │
-                                            └─────────────────────────────────────────────────────────────────────────────┘
+                                            ┌────────────────────────────────────────────────────────────────────────┐
+Appeal 3, 2020-01-30 14:19:33 UTC────────── │ id │ status      │ asgn_by     │ asgn_to     │ updated_at              │
+└── RootTask                                │ 8  │ on_hold     │             │ Bva         │ 2020-01-30 14:19:33 UTC │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │             │ Vso         │ 2020-01-30 14:19:33 UTC │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ MICHAEL_VSO │ MICHAEL_VSO │ 2020-01-30 14:19:33 UTC │
+    └── TrackVeteranTask                    │ 10 │ in_progress │ CSS_ID19    │ Vso         │ 2020-01-30 14:19:33 UTC │
+                                            └────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### `:heading_fill_str`
@@ -250,7 +251,7 @@ Change it by setting `aort.global_renderer.config.heading_fill_str` like so:
 
 ```ruby
 > aort.global_renderer.config.heading_fill_str = ". "
-> puts appeal.tree(:id, :status)
+> appeal.treee(:id, :status)
 ```
 ```
                                             ┌──────────────────┐
@@ -304,15 +305,15 @@ puts "TaskTreeRenderer customized"
 
 Then in a Rails console, running the following will use your customizations.
 ```ruby
-> puts Appeal.find(3).tree
+> Appeal.find(3).treee
 ```
 ```
                                             ┌─────────────────────────────────────────────────────────────────────────────┐
 Appeal 3 (evidence_submission) . . . . . .  │ ID │ STATUS      │ UPDATED_AT              │ ASSIGNED_TO_TYPE │ ASGN_TO     │
-└── RootTask                                │ 8  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization     │ Bva         │
-    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ 2019-12-17 23:38:15 UTC │ Organization     │ Vso         │
-    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ 2019-12-17 23:38:15 UTC │ User             │ MICHAEL_VSO │
-    └── TrackVeteranTask                    │ 10 │ in_progress │ 2019-12-17 23:38:15 UTC │ Organization     │ Vso         │
+└── RootTask                                │ 8  │ on_hold     │ 2020-01-30 14:19:33 UTC │ Organization     │ Bva         │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ 2020-01-30 14:19:33 UTC │ Organization     │ Vso         │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ 2020-01-30 14:19:33 UTC │ User             │ MICHAEL_VSO │
+    └── TrackVeteranTask                    │ 10 │ in_progress │ 2020-01-30 14:19:33 UTC │ Organization     │ Vso         │
                                             └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -328,6 +329,7 @@ The `tree2` method creates a TaskTreeRenderer instance, customizes it, and
 
 ```ruby
 def tree1(obj, *atts, **kwargs)
+  kwargs[:highlight_row] = Task.find(kwargs.delete(:highlight)) if kwargs[:highlight]
   kwargs[:renderer] ||= TaskTreeRenderModule.new_renderer
   kwargs[:renderer].tap do |r|
     r.compact_mode
@@ -337,7 +339,8 @@ def tree1(obj, *atts, **kwargs)
 end
 
 def tree2(obj, *atts, **kwargs)
-  kwargs.delete(:renderer) && fail("Use other approach to allow 'renderer' named parameter!")
+  kwargs.delete(:renderer) && fail("Use tree1 to allow 'renderer' named parameter!")
+  kwargs[:highlight_row] = Task.find(kwargs.delete(:highlight)) if kwargs[:highlight]
   renderer = TaskTreeRenderModule.new_renderer.tap do |r|
     r.compact_mode
     r.config.default_atts = [:id, :status, :ASGN_TO, :UPD_DATE]
