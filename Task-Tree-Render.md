@@ -8,11 +8,12 @@ Motivations:
 * customizable column headings,
 * and more visually appealing.
 
-The code is located in `app/models/concerns/task_tree_render.rb`,
-which is included in `app/models/concerns/prints_task_tree.rb`.
+The code is located in [`app/models/concerns/task_tree_render_module.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/task_tree_render_module.rb),
+which is included in [`app/models/concerns/prints_task_tree.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/prints_task_tree.rb).
+This code uses the [console-tree-renderer gem](https://github.com/department-of-veterans-affairs/console-tree-renderer).
 
 ## Usage is like `structure_render`
-Use `tree` like [`structure_render`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Investigating-and-diagnosing-issues) on a `Task`:
+Use `tree` like [`structure_render`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Investigating-and-diagnosing-issues) on a `Task` object like so:
 ```ruby
 > task = Task.find(9)
 > puts task.tree
@@ -25,9 +26,12 @@ InformalHearingPresentationTask     │ 9  │ on_hold     │             │ V
                                     └────────────────────────────────────────────────────────────────────────┘
 ```
 The appeal associated with the task is printed on the header line: `appeal_id` followed with either `docket_type` or `docket_name` whichever exists first.
-Customize the appeal label by changing `config.appeal_label_template` -- see instructions below.
+Customize the appeal label by changing `config.heading_label_template` -- search for instructions below.
 
-Run `tree` on an `Appeal`:
+Default attributes are shown as columns. 
+Customize the default attributes by changing `config.default_atts` -- search for instructions below.
+
+Run `tree` on an `Appeal` like so:
 ```ruby
 > puts task.appeal.tree
 # OR
@@ -42,12 +46,15 @@ Appeal 3 (evidence_submission) ──────────── │ ID │ S
     └── TrackVeteranTask                    │ 10 │ in_progress │ CSS_ID19    │ Vso         │ 2020-01-30 14:19:33 UTC │
                                             └────────────────────────────────────────────────────────────────────────┘
 ```
+
 Note that the values under the `ASGN_BY` and `ASGN_TO` columns are derived using predefined lambdas -- see the "Attribute Transforms" section below for more description.
 
-Choose columns as usual:
+Specify columns as usual:
 ```ruby
 > appeal = Appeal.find(3);
 > appeal.treee(:id, :status)
+# OR
+> appeal.treee :id, :status
 ```
 ```
                                             ┌──────────────────┐
@@ -64,7 +71,7 @@ The default output is ANSI, which is more visually appealing.
 For compatibility with text editors and other tools, change output to use ASCII characters:
 ```ruby
 > appeal.global_renderer.ascii_mode;
-> appeal.treee(:id, :status, :assigned_to_id)
+> appeal.treee :id, :status, :assigned_to_id
 ```
 ```
                                             +-----------------------------------+
@@ -99,7 +106,7 @@ To manually set the column headings, use the `col_labels` named parameter as fol
 ```ruby
 > atts = [:id, :status, :assigned_to_type, :parent_id, [:assigned_to, :type], :created_at]
 > col_labels = ["\#", "Status", "AssignToType", "P_ID", "ASGN_TO", "Created"]
-> appeal.treee(*atts, col_labels: col_labels)
+> appeal.treee *atts, col_labels: col_labels
 ```
 ```
 Appeal 3 (evidence_submission)               #  Status      AssignToType P_ID ASGN_TO Created
@@ -115,7 +122,7 @@ In the example below, new columns with column headings `ASGN_TO.TYPE` and `ASGN_
 when the columns are specified as parameters to `tree`.
 Note that a string or symbol can be used for the new column.
 
-`:ASGN_TO` is a built-in lambda defined in `task_tree_renderer.rb`. Others are defined in `task_tree_render_module.rb`.
+`:ASGN_TO` is a built-in lambda defined in `task_tree_renderer.rb`. Others are defined in [`task_tree_render_module.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/e3470e3b71e4a2e2ed24845cb7ec330600a91efc/app/models/concerns/task_tree_render_module.rb#L19).
 Call `appeal.global_renderer.config.value_funcs_hash` to show a list of available attribute transforms.
 
 For each task in the tree, the specified lambda is called to populate the values under the column.
@@ -142,7 +149,7 @@ To prevent the error, the first lambda can be changed to `->(task){  TaskTreeRen
 To highlight a specific task with an asterisk `*`, add the `" "` attribute as follows:
 
 ```ruby
-> Task.find(8).treee(" ", :id, :status)
+> Task.find(8).treee " ", :id, :status
 ```
 ```
                                         ┌──────────────────────┐
@@ -158,9 +165,9 @@ By default, the calling task is highlighted -- in this case, the task with id 8.
 To highlight a different task, set the named parameter `highlight` with the task id like so:
 ```ruby
 > appeal = Appeal.find(3)
-> appeal.treee(" ", :id, :status, highlight: 11)
-# Or leave off the " " argument like so:
-> appeal.treee(:id, :status, highlight: 11)
+> appeal.treee " ", :id, :status, highlight: 11
+# Or leave off the " " argument since it is implied when the highlight parameter is specified:
+> appeal.treee :id, :status, highlight: 11
 ```
 ```
                                             ┌──────────────────────┐
@@ -174,20 +181,20 @@ Appeal 3 (evidence_submission) ──────────── │   │ ID
 
 Change the default highlight character (`*`) by setting `appeal.global_renderer.config.highlight_char`.
 
-## `TaskTreeRenderer.config`
+## `global_renderer.config`
 
 In the code snippets below, `aort` is any instance of an appeal or task.
 Calling `aort.global_renderer` or `TaskTreeRenderModule.global_renderer` returns the default TaskTreeRenderer,
 a singleton which is used when the `renderer:` parameter is not provided.
 
-### `:appeal_label_template`
+### `:heading_label_template`
 
-The `appeal_label_template` is evaluated with `self` being an `Appeal` or `LegacyAppeal` object.
-Remember to use single quotes so that string interpolation is not immediately performed.
+The `heading_label_template` is a lambda that generates the heading line.
+The `heading_label_template` is evaluated with `self` being the associated `Appeal` or `LegacyAppeal` object.
 
 ```ruby
 > aort.global_renderer.config.heading_label_template = ->(appeal){ "#{appeal.class.name} #{appeal.id}, #{appeal.created_at}" }
-> Appeal.find(3).treee(:id, :status)
+> Appeal.find(3).treee :id, :status
 ```
 ```
                                             ┌──────────────────┐
@@ -198,8 +205,10 @@ Appeal 3, 2019-12-17 23:38:15 UTC────────── │ ID │ STATU
     └── TrackVeteranTask                    │ 10 │ in_progress │
                                             └──────────────────┘
 ```
+
+When used on a LegacyAppeal, `LegacyAppeal.find(10).created_at` returns `nil` and hence the date does not appear on the header line.
 ```ruby
-> LegacyAppeal.find(10).treee(:id, :status)
+> LegacyAppeal.find(10).treee :id, :status
 ```
 ```
                                 ┌────────────────┐
@@ -214,24 +223,24 @@ LegacyAppeal 10, ────────────── │ ID  │ STATUS  
 If named parameter `col_labels` is not specified when calling `tree`, a column heading transform is used to create column labels. To see predefined heading transforms, run `aort.global_renderer.config.heading_transform_funcs_hash`.
 For example, run the following to use the `clipped_upcase_headings` transform:
 ```ruby
-> aort.global_renderer.config.heading_transform = :clipped_upcase_headings;
-> Appeal.find(3).treee
+> Appeal.find(3).global_renderer.config.heading_transform = :clipped_upcase_headings;
+> Appeal.find(3).treee :id, :status, :assigned_to_type
 ```
 ```
-                                            ┌────────────────────────────────────────────────────────────────────────┐
-Appeal 3, 2020-01-30 14:19:33 UTC────────── │ ID │ STATUS      │ ASGN_BY     │ ASGN_TO     │ UPDATED_AT              │
-└── RootTask                                │ 8  │ on_hold     │             │ Bva         │ 2020-01-30 14:19:33 UTC │
-    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │             │ Vso         │ 2020-01-30 14:19:33 UTC │
-    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ MICHAEL_VSO │ MICHAEL_VSO │ 2020-01-30 14:19:33 UTC │
-    └── TrackVeteranTask                    │ 10 │ in_progress │ CSS_ID19    │ Vso         │ 2020-01-30 14:19:33 UTC │
-                                            └────────────────────────────────────────────────────────────────────────┘
+                                            ┌─────────────────────────────────┐
+Appeal 3 (evidence_submission) ──────────── │ ID │ STATUS      │ ASSIGNED_TO_ │
+└── RootTask                                │ 8  │ on_hold     │ Organization │
+    ├── InformalHearingPresentationTask     │ 9  │ on_hold     │ Organization │
+    │   └── InformalHearingPresentationTask │ 11 │ assigned    │ User         │
+    └── TrackVeteranTask                    │ 10 │ in_progress │ Organization │
+                                            └─────────────────────────────────┘
 ```
 Note the `ASSIGNED_TO_` column heading has been clipped to the max length of the strings under that column.
 
 Add your own heading transform like this:
 ```ruby
-> aort.global_renderer.config.heading_transform_funcs_hash[:downcase_headings] = ->(key, _col_obj) { key.downcase };
-> aort.global_renderer.config.heading_transform = :downcase_headings
+> Appeal.find(3).global_renderer.config.heading_transform_funcs_hash[:downcase_headings] = ->(key, _col_obj) { key.downcase };
+> Appeal.find(3).global_renderer.config.heading_transform = :downcase_headings
 > Appeal.find(3).treee
 ```
 ```
@@ -250,8 +259,8 @@ A `heading_fill_str` is used in the top line between the appeal label and the co
 Change it by setting `aort.global_renderer.config.heading_fill_str` like so:
 
 ```ruby
-> aort.global_renderer.config.heading_fill_str = ". "
-> appeal.treee(:id, :status)
+> appeal.global_renderer.config.heading_fill_str = ". "
+> appeal.treee :id, :status
 ```
 ```
                                             ┌──────────────────┐
