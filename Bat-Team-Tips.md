@@ -5,7 +5,10 @@ When we get a production incident from PagerDuty or DataDog alert, we typically 
 ### Check Logs and Monitors
 * See notes and links in the DataDog alert
 * https://monitor.cf.ds.va.gov/
-* https://app.datadoghq.com
+* https://app.datadoghq.com/dashboard/lists
+  * [triggered monitors](https://app.datadoghq.com/monitors/triggered)
+  * Be aware of [scheduled downtime](https://app.datadoghq.com/monitors#/downtime)
+  * List of [production machines](https://app.datadoghq.com/infrastructure) and [AWS zones](https://app.datadoghq.com/infrastructure/map?fillby=avg%3Acpuutilization&sizeby=avg%3Anometric&groupby=availability-zone&nameby=name&nometrichosts=false&tvMode=false&nogrouphosts=true&palette=green_to_orange&paletteflip=false&node_type=host)
 * [Cloudwatch logs](https://caseflow-kibana.va.gov/)
 
 ### Take action
