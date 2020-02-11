@@ -1,6 +1,6 @@
 This page documents the VACOLS DB and its schema.
 * VACOLS is the source of truth for Legacy Appeals.
-* [VACOLS Data Dictionary spreadsheet](https://docs.google.com/spreadsheets/d/1I8vb7PWeDSJBQhwUFAkvywlwNXJW0KnzQQtb_rxz7j4/edit#gid=88522292) copied from VACOLS.Database.tables.pdf (Last Updated: July 12, 2016). Ask for permission to edit via Google.
+* [VACOLS Data Dictionary spreadsheet](https://docs.google.com/spreadsheets/d/1I8vb7PWeDSJBQhwUFAkvywlwNXJW0KnzQQtb_rxz7j4/edit?usp=sharing) copied from VACOLS.Database.tables.pdf (Last Updated: July 12, 2016). Ask for permission to edit via Google.
 
 
 [Caseflow's VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols)
