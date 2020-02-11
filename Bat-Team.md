@@ -298,7 +298,20 @@ We are working on a way to better keep Caseflow in sync when VACOLS cases are de
 empties = user.tasks.open.where(appeal_type: "LegacyAppeal").select { |t| t.appeal.case_record.nil? }
 ```
 
-and then cancel the assigned tasks on each so that they disappear from the user's queue.
+and then cancel the assigned tasks on each so that they disappear from the user's queue. We should also cancel all tasks associated with that deleted case ([Slack thread](https://dsva.slack.com/archives/CLRTL92TW/p1579639068009100?thread_ts=1579617186.004600&cid=CLRTL92TW)):
+```ruby
+vacols_ids = empties.map(&:appeal).map(&:vacols_id)
+appeals = LegacyAppeal.where(vacols_id: vacols_ids)
+appeals.count
+
+# Double-check that these appeals aren't able to be linked to VACOLS cases
+appeals.map { |appeal| appeal.case_record }
+=> [nil, nil, nil, nil, nil, nil, nil]
+
+# Cancel all open tasks for these appeals
+tasks = Task.open.where(appeal: appeals)
+tasks.update_all(status: Constants.TASK_STATUSES.cancelled, closed_at: Time.zone.now)
+```
 
 ## Merge user accounts
 
