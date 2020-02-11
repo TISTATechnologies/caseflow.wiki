@@ -38,3 +38,9 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
 	* Update `propTypes` to define the shape of the data.
 	* Use the `props` within the React component.
 
+## How do you find a hearing?
+* **Hearing**
+  * Find using the `appeal_id`: `Hearing.find_by(appeal_id:864)`
+  * Find using the `uuid`: `Hearing.find_hearing_by_uuid_or_vacols_id("25184d31-36c8-4bb0-864f-af3541de46fe")` 
+* **Legacy Hearing**
+  * Find using the `vacols_id`: `Hearing.find_hearing_by_uuid_or_vacols_id("707133")`
