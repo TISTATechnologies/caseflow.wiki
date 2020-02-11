@@ -275,8 +275,8 @@ ODS:
 ```sql
 SELECT *, 
        COALESCE (CASE 
-                   WHEN aod_due_to_dob = true THEN true 
-                   WHEN aod_granted = true THEN true 
+                   WHEN aod_due_to_dob = 'true' THEN true 
+                   WHEN aod_granted = 'true' THEN true 
                    ELSE false 
                  END) AS is_advanced_on_docket 
 FROM ods.appeals
