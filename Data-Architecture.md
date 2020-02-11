@@ -240,18 +240,19 @@ SELECT appeals.*,
 FROM   appeals 
        left join (WITH people_with_age 
                        AS (SELECT *, 
-                                  Extract (year FROM Age (current_date 
-                                                     , people.date_of_birth)) AS 
+                                  datediff ('years', current_date 
+                                                     , people.date_of_birth) AS 
                                      "veteran.age" 
                            FROM   people) 
                   SELECT appeals.id                        AS "appeals.id", 
                          advance_on_docket_motions.granted AS "granted", 
                          advance_on_docket_motions.reason  AS "reason", 
                          "people_with_age"."veteran.age"   AS "veteran.age", 
-                         Coalesce (CASE "veteran.age" >= 75 
-                                     WHEN TRUE THEN TRUE 
-                                     ELSE advance_on_docket_motions.granted 
-                                   END, FALSE)             AS 
+                         Coalesce (CASE 
+                                     WHEN "veteran.age" >= 75 THEN TRUE
+                                     WHEN advance_on_docket_motions.granted = 'true' THEN TRUE
+                                     ELSE false
+                                   END)             AS 
                          "is_advanced_on_docket" 
                    FROM   people_with_age 
                           left join public.claimants AS claimants 
