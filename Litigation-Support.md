@@ -25,3 +25,6 @@ Some of the Lit Support team members that we spoke with in 2017 have moved on to
 
 ## User stories
 Our users stories shift and evolve as we understand what our MVP is. For the latest user stories and phases of work, see [#8547](https://github.com/department-of-veterans-affairs/caseflow/issues/8547).
+
+## Timeline
+- In June of 2019, designer Geronimo picked up Litigation Support work focused around motions. Along the journey, ticket #8547 was broken up into 3 separate epics based on priority by the Board. 1) Motion to Vacate 2) Motion for Reconsideration 3) Clear and Unmistakeable error. 
