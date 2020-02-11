@@ -220,11 +220,69 @@ ORDER BY decision_status
 ODS:
 
 ```sql
-select status, count(*) 
-from ods.appeals 
-group by status, decision_status_sort_key 
-order by decision_status_sort_key
+SELECT status, count(*) 
+FROM ods.appeals 
+GROUP BY status, decision_status_sort_key 
+ORDER BY decision_status_sort_key
 ```
+
+#### Determine the AOD (Advanced on Docket) status of an Appeal
+
+Transactional:
+
+```sql
+SELECT appeals.*, 
+       "AOD Details"."appeals.id"            AS "aod_appeals.id", 
+       "AOD Details"."granted"               AS "aod_granted", 
+       "AOD Details"."reason"                AS "aod_reason", 
+       "AOD Details"."veteran.age"           AS "aod_veteran.age", 
+       "AOD Details"."is_advanced_on_docket" AS "aod_is_advanced_on_docket" 
+FROM   appeals 
+       left join (WITH people_with_age 
+                       AS (SELECT *, 
+                                  Extract (year FROM Age (current_date 
+                                                     , people.date_of_birth)) AS 
+                                     "veteran.age" 
+                           FROM   people) 
+                  SELECT appeals.id                        AS "appeals.id", 
+                         advance_on_docket_motions.granted AS "granted", 
+                         advance_on_docket_motions.reason  AS "reason", 
+                         "people_with_age"."veteran.age"   AS "veteran.age", 
+                         Coalesce (CASE "veteran.age" >= 75 
+                                     WHEN TRUE THEN TRUE 
+                                     ELSE advance_on_docket_motions.granted 
+                                   END, FALSE)             AS 
+                         "is_advanced_on_docket" 
+                   FROM   people_with_age 
+                          left join public.claimants AS claimants 
+                                 ON people_with_age.participant_id = 
+                                    claimants.participant_id 
+                          left join public.advance_on_docket_motions AS 
+                                    advance_on_docket_motions 
+                                 ON people_with_age.id = 
+                                    advance_on_docket_motions.person_id 
+                          left join public.appeals AS appeals 
+                                 ON claimants.decision_review_id = appeals.id 
+                                    AND claimants.decision_review_type = 
+                                        'Appeal') 
+                                 "AOD Details" 
+              ON ( "appeals"."id" = "AOD Details"."appeals.id" ) 
+WHERE  appeals.id = 123
+```
+
+ODS:
+
+```sql
+SELECT *, 
+       COALESCE (CASE 
+                   WHEN aod_due_to_dob = true THEN true 
+                   WHEN aod_granted = true THEN true 
+                   ELSE false 
+                 END) AS is_advanced_on_docket 
+FROM ods.appeals
+WHERE ods.appeals.appeal_id = 123
+```
+
 
 ## Scheduling
 
