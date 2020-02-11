@@ -61,6 +61,82 @@ In git you `push` things to other servers. But that's a bit rude to do if you do
 
 # What does this have to do with me, a Designer/Researcher?
 ## Git
-You really only need to work with Git through GitHub, unless you are actively interested in doing otherwise. 
+You really only need to work with Git through GitHub, unless you are actively interested in doing otherwise. I'll show you what it looks like on the command line at the end, if we have time!
 
-Here's what working with Git on the command line looks like:
+If you're really interested in Git on the command line, here is [an introduction](https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners) and here is literally [the whole book on it](https://git-scm.com/book/en/v2)
+
+## Markdown
+
+Markdown is how GitHub formats its wiki pages and how developers _tend_ to take notes, so it's useful to know. You might even end up liking it enough to use it on your own! 
+
+Markdown exists outside of and beyond GitHub. It is a formatting syntax akin to `HTML` or `LaTeX`. A favorite markdown editor of mine is [StackEdit](https://stackedit.io/app#), which lets you edit and view a document side-by-side, giving hte best of both worlds for portability and WYSIWYG.
+
+Let's walk through [Markdown as it exists in GitHub](https://guides.github.com/features/mastering-markdown/)
+
+## GitHub
+
+The main thing GitHub does for designers on Caseflow is allow you to version control and review your research documents, much like the developers do with code!
+
+### Create a Pull Request
+
+The process looks (something) like:
+
+ - create or edit an existing file in the design repo, using markdown format.
+   - you can even do this outside GitHub and paste your changed text back in! Markdown! :tada: 
+ - scroll on down to the bottom and add a short commit message
+   - the extended description is optional, but always add a message!
+ - Select the option `
+   > Create a new branch for this commit and start a pull request.
+ - optionally, give the branch a memorable name. developers tend to follow `name/issueNum_short_desc`
+ - Click `Propose file change`
+
+Your changes have been saved to that branch and you are now dropped into creating a `pull request`! It can be a little intimidating, but worry not, it's only a few steps.
+
+  - Your commit message from the last screen pre-populates into the title. Feel free to make it clearer & more verbose, as needed.
+  - Add a longer message about what the change is for in the body.
+    - For engineering changes we tend to describe what the issue was, what we did, how it affects end users and other developers, etc. 
+    - I suspect for design purposes you'll focus much more on the the research ask being answered.
+  - Over on the right you should assign the pull request to yourself, and then tag anyone you want to take a look at the work as a Reviewer. 
+    - these steps can also be done after creation, but I tend to forget, personally, if I don't do it here
+  - Hit `Create Pull Request`
+
+That's it, you have a pull request! On engineering we tend to share the URL and tag our reviewers in slack, as well.
+
+### Review a Pull Request
+If you get asked to review a pull request, go to the PR and look it over! 
+
+You'll find four tabs on a pull request, `Conversation`, `Commits`, `Checks`, `Files changed`. You only care about the first and last one.
+
+#### Conversation
+
+The description the author wrote up and any comments folks make show up here. Start here to get some bearings and context for what you're reviewing.
+
+#### Files changed
+
+This is the actual content that will go into the repository. 
+
+For Markdown files, you can choose to see them either as `source diff` (the exact text with markdown) or as a `rich diff` (how GitHub will display it after converting the markdown). 
+
+You can leave comments in `source diff` mode on any line by clicking on the blue plus on the line and typing in the text box. If you hit `add single comment` it posts immediately. If you hit `Start a review` if collects them all until you submit the review (keep reading!).
+
+#### Submitting the Review
+
+To submit a review you hit the green `Review Changes` button in the upper right on the `Files changed` tab. You can add a high-level message here as well. I like celebratory emoji. :tada: :nail_care: :cool: 
+
+You can submit a review with three different states: `Comment` - just leaves all your comments, `Approved` - posts any comments and marks the whole thing as approved, and `Request Changes` - posts any comments and explicitly asks for more work to be done. 
+
+These states can either be just for you all, or GitHub can do special things with them. For example, on the main Caseflow repo a PR cannot be merged without at least one `Approved` review.
+
+A final note: Be extra kind and considerate on reviews. It can be very hard to receive feedback under any circumstance, and doubly so when text based. Taking the extra time to add thoughtful wording or extra emoji can make a huge difference in how that feedback feeds.
+
+### Merging a Pull Request
+
+After you've gotten all the feedback wanted or needed on a PR, you need to merge it into the master branch! Head to the `Conversation` tab and scroll to the bottom.
+
+#### Getting your branch up to date
+
+If you see the message `This branch is out-of-date with the base branch` and a button labelled `Update branch`, that means other folks have changed the master branch since you split off from it. Go ahead and hit that button. If you get any result other than that alert disappearing, ask a developer for help! Most likely you'll just need to resolve you and another designer changing the same file.
+
+#### Merge!
+
+Everyone on board and your branch up to date? Hurray! Hit the `Merge pull request` button. Add a short, informative message here and hit the final button. You're done! The pull request will mark itself as merged. You can delete your branch as prompted (as the changes are now in master) and close out any related issue.
