@@ -80,6 +80,8 @@ You can spot it in the CI page, it's the red colored numbered box.
 
 ### Download the rspec_testfiles.txt
 
+Click on the "Artifacts" link. Locate the list of files for your failing node, and locate `rspec_testfiles.txt`.
+
 This is the list of specific test files that were run on the failing node, in the order they were run.
 
 Download this file to your local Caseflow directory.
