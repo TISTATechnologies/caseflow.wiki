@@ -293,6 +293,16 @@ The Caseflow ODS updates every 6 hours, at midnight, 6am, noon, 6pm, ET.
 
 ## Schemas
 
+All the Caseflow schemas (i.e. not including VACOLS) follow the [Active Record naming conventions](https://guides.rubyonrails.org/active_record_basics.html#naming-conventions). For example, the column `appeal_id` on any table should be interpreted as a foreign key referring to the `appeals.id` column.
+
+In addition, many tables follow the [Polymorphic Association pattern](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations) which allows for a single table to contain foreign key references to different tables.
+
+The polymorphic naming convention is to pair `*_type` and `*_id` suffixes on two columns that refer to the foreign model name and the foreign key value, respectively. Because the model name is read by the Active Record code, it is used to correspond with the table name.
+
+For example, the `end_product_establishments` table has `source_id` and `source_type` columns. The `source_type` value might be (among others) "HigherLevelReview" or "SupplementalClaim". These model names correspond to the "higher_level_reviews" and "supplemental_claims" tables, respectively. So if you found a `end_product_establishments` record with `source_id` of "101" and a `source_type` of "SupplementalClaim" you would expect to find an associated `supplemental_claims` record with `id` of "101".
+
+Do not confuse the `*_type` polymorphic pattern with the [Single Table Inheritance](https://api.rubyonrails.org/classes/ActiveRecord/Inheritance.html) (STI) pattern. They both use the word "type" in the column name, but STI lacks the corresponding `*_id` column.
+
 The [Caseflow transactional schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb).
 
 The [Caseflow ODS schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/etl/schema.rb).
