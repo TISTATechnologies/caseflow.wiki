@@ -76,11 +76,15 @@ Often we see flakey tests on CircleCI that are hard to duplicate locally. I have
 
 You can spot it in the CI page, it's the red colored numbered box.
 
+![CircleCI node error](images/circleci-failure-artifacts.png)
+
 ### Download the rspec_testfiles.txt
 
 This is the list of specific test files that were run on the failing node, in the order they were run.
 
 Download this file to your local Caseflow directory.
+
+![CircleCI testfiles artifact](images/circleci-rspec-testfiles-link.png)
 
 ### Run the testfiles locally
 
