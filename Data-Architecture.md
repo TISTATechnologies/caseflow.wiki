@@ -287,9 +287,13 @@ WHERE ods.appeals.appeal_id = 123
 
 ## Scheduling
 
-Redshift is updated once a day, at 6pm ET. All schema tables are dropped and re-imported. This allows for schema changes in the transactional and ODS data stores to be reflected in Redshift.
+Redshift is updated once a day, beginning at 8pm ET. All schema tables are dropped and re-imported. This allows for schema changes in the transactional and ODS data stores to be reflected in Redshift. The schedule is:
 
-The Caseflow ODS updates every 6 hours, at midnight, 6am, noon, 6pm, ET.
+* `public` (transactional schema) 8pm ET
+* `ods` 9pm ET
+* `vacols` 10pm ET
+
+The Caseflow ODS (RDS) updates every 6 hours, at midnight, 6am, noon, 6pm, ET.
 
 ## Schemas
 
