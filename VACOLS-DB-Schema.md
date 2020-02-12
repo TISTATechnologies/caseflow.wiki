@@ -40,6 +40,9 @@ Main tables:
     * `VACOLS::Staff.select(:sattyid).distinct.size => 2047`
   * VLJ (A or J):	SVLJ, 1 char
     * `VACOLS::Staff.select(:svlj).distinct.pluck(:svlj) => [nil, "I", "A", "J"]`
+      * `svlj = "J"` : Judge
+      * `svlj = "A"` : Acting Judge
+      * `svlj = nil` : Attorney
   * [Stats for Attorneys, Judges, Acting Judges](https://github.com/department-of-veterans-affairs/caseflow/pull/13366#issuecomment-583189359)
   * Uses from Caseflow: [attorney_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/attorney_repository.rb), [judge_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/judge_repository.rb), [user_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/user_repository.rb)
 
