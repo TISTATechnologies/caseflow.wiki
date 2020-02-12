@@ -66,3 +66,63 @@ describe Appeal, :all_dbs do
     context "#structure" do
       let!(:root_task) { create(:root_task, appeal: appeal) }
 ```
+
+
+## Debugging flakey tests
+
+Often we see flakey tests on CircleCI that are hard to duplicate locally. I have developed my own approach to debugging. I'll describe it here:
+
+### Identify the failing CI node
+
+You can spot it in the CI page, it's the red colored numbered box.
+
+### Download the rspec_testfiles.txt
+
+This is the list of specific test files that were run on the failing node, in the order they were run.
+
+Download this file to your local Caseflow directory.
+
+### Run the testfiles locally
+
+```
+CI=true bundle exec rspec `cat rspec_testfiles.txt`
+```
+
+### Failures? Good!
+
+Hopefully, you can get the same failures. If you can't reproduce using the same specs in the same order, then your life got harder. This means it is something specific to the CI environment (timing, OS, ghosts in the machine).
+
+### Binary search your way to victory
+
+Assuming you can duplicate the errors, the fun starts.
+You want to apply a [binary search](https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/binary-search) pattern.
+
+Protip: I have the perl commands below aliased in my `.bashrc` as `splitspace` and `joinspace` so my commands are shorter.
+
+#### Identify the first failing spec file
+
+Look at the rspec output from the previous run.
+
+#### Create a newline-separated list from `rspec_testfiles.txt`
+
+```
+perl -n -e 's/\ /\n/g; print' < rspec_testfiles.txt > rspec_testfiles.txt-newline
+```
+
+#### Comment out half the spec file lines prior to the failure
+
+Prepend each line with `#`. Most text editors make this a quick search/replace.
+
+#### Re-run the test using the new filelist
+
+```
+CI=true bundle exec rspec `perl -n -e 's/\n/ /; next if /#/; print' < rspec_testfiles.txt-newline`
+```
+
+#### Each time you get a failure, repeat the process
+
+The binary search pattern means you keep commenting out half the active lines in the file till the tests all pass. When they all pass, you've narrowed it down to the combination of tests, in the correct order, that trigger the failure. When they pass, whatever change you made last to the filelist is the one that matters.
+
+### When you've identified the culprit, debug and repeat
+
+Now you know the file(s) that caused the flake. You'll have to inspect each one to try and see what might trigger the bug. Often it's databases not being cleaned up, or global variables being set (things like `FeatureToggle` or `RequestStore` are often culprits).
