@@ -24,6 +24,7 @@
   * [[Asyncable Models]]
   * [[Data: where and why]]
   * [User Access Permissions](https://github.com/department-of-veterans-affairs/caseflow/wiki/User-access-permissions-in-Caseflow)
+* [[Frontend Best Practices]]
 * How-To
   * [[Debugging Tips]]
   * [[Adding a Feature Flag with FeatureToggle]]
