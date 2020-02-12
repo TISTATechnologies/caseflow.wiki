@@ -20,6 +20,10 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
 * Click on the square-with-arrow icon on the upper left (but within the tab), then select the web element on the web page. 
 * On the right side of the tab, scroll down to the "rendered by" section to see relevant React components.
 
+## Given a SomeComponentView.jsx, how do I navigate to it?
+* Trial and error
+* More experience with the Caseflow UI and how it is used by users. See [training material](https://github.com/department-of-veterans-affairs/appeals-training).
+
 ## How is a web element populated?
 
 * Install **Redux DevTools** browser extension
