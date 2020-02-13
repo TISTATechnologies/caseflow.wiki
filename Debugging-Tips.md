@@ -23,6 +23,7 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
 ## Given a SomeComponentView.jsx, how do I navigate to it?
 * Trial and error
 * More experience with the Caseflow UI and how it is used by users. See [training material](https://github.com/department-of-veterans-affairs/appeals-training).
+* Find RSpecs that use the view to get an idea when it is used.
 
 ## How is a web element populated?
 
