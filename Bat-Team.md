@@ -27,7 +27,7 @@ regular sprint team work.
 
 **Daily async standup:** The team does async Slack standup reports each day, listing what happened yesterday, their plans for today, and any blockers they are experiencing. The role of the engineering lead is to remove those blockers.
 
-**Friday afternoon Bat Team handoff meeting:** Both the current Bat Team and the upcoming Bat Team should attend a handoff meeting on Friday afternoon (check the VA Appeals calendar) in order to reflect on the week and share recommendations and context about any carryover issues. During this time, one member should write down notes in the [Bat Team Running Handoffs Doc](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Bat-Team-handoffs), so future Bat Team members have easy access and trends can be tracked long-term. When you start your Bat Shift, you should read over the Handoffs doc since your last shift for important updates.
+**Friday afternoon Bat Team handoff meeting:** Both the current Bat Team and the upcoming Bat Team should attend a handoff meeting on Friday afternoon (check the VA Appeals calendar) in order to reflect on the week and share recommendations and context about any carryover issues. During this time, one member should write down notes in the [Bat Team Running Handoffs Doc](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Bat-Team-handoffs), so future Bat Team members have easy access and trends can be tracked long-term. When you start your Bat Shift, you should read over the Handoffs doc since your last shift for important updates. The Bat Team schedules can be found on PagerDuty under the Configuration dropdown.
 
 ## Protocols
 
