@@ -41,6 +41,16 @@ end
 ```
 More details described in [this StackOverflow answer](https://stackoverflow.com/questions/5974360/rspec-what-is-the-difference-between-let-and-a-before-block) and [this article](https://dzone.com/articles/rspec-let-vs-before).
 
+### Use `before(:each)` instead of `before(:all)`
+
+> An important detail of before :all is that it's not DB transactional. I.e, anything within the before :all persists to the DB and you must manually tear down in the after :all method.
+>
+> Implications mean that after test suites have completed, changes are not reverted ready for later tests. This can result in complicated bugs and issues with cross contamination of data. I.e, If an exception is thrown the after :all callback is not called.
+>
+> However, before: each is DB transaction.
+
+More [here](https://stackoverflow.com/questions/16617052/rails-rspec-before-all-vs-before-each/16617391#16617391)
+
 ### Using `let!` outside context
 
 We should be wary of `let!(:foo)` outside of any context scoping, particularly at the start of a file. That means the factory will _always_ be instantiated.
