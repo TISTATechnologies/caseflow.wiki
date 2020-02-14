@@ -41,7 +41,7 @@ end
 ```
 More details described in [this StackOverflow answer](https://stackoverflow.com/questions/5974360/rspec-what-is-the-difference-between-let-and-a-before-block) and [this article](https://dzone.com/articles/rspec-let-vs-before).
 
-### Use `before(:each)` instead of `before(:all)`
+## Use `before(:each)` instead of `before(:all)`
 
 > An important detail of before :all is that it's not DB transactional. I.e, anything within the before :all persists to the DB and you must manually tear down in the after :all method.
 >
@@ -51,7 +51,7 @@ More details described in [this StackOverflow answer](https://stackoverflow.com/
 
 More [here](https://stackoverflow.com/questions/16617052/rails-rspec-before-all-vs-before-each/16617391#16617391)
 
-### Using `let!` outside context
+## Using `let!` outside context
 
 We should be wary of `let!(:foo)` outside of any context scoping, particularly at the start of a file. That means the factory will _always_ be instantiated.
 
@@ -142,3 +142,8 @@ The binary search pattern means you keep commenting out half the active lines in
 ### When you've identified the culprit, debug and repeat
 
 Now you know the file(s) that caused the flake. You'll have to inspect each one to try and see what might trigger the bug. Often it's databases not being cleaned up, or global variables being set (things like `FeatureToggle` or `RequestStore` are often culprits).
+
+## OS-dependencies
+
+* Use round to avoid precision differences: `let(:time) { 1.day.ago.round }`
+  * Why? Timestamp truncation: https://www.toptal.com/ruby-on-rails/timestamp-truncation-rails-activerecord-tale
