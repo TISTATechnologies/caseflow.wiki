@@ -3,6 +3,20 @@
 This page provides an introduction to debugging in Caseflow.
 Post your questions and ask someone to answer it on this page.
 
+## ActiveRecord vs ActiveModel
+[ActiveRecord vs. ActiveModel](https://stackoverflow.com/questions/12653296/difference-between-active-model-active-record-and-active-resource)
+* ActiveRecord - e.g., Appeal or Tasks in Caseflow's DB 
+* ActiveModel - e.g., LegacyAppeals in VACOLS
+
+Related: [where vs. find](https://stackoverflow.com/questions/9574659/rails-where-vs-find)
+```ruby
+> Task.where(id: [1, 2]).class
+=> Task::ActiveRecord_Relation
+
+> Task.find([1, 2]).class
+=> Array
+```
+
 ## URLs handled by a Rails Controller
 
 Given a controller, look for the controller name on the right-hand side of `bundle exec rake routes` output 
