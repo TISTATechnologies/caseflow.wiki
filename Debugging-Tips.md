@@ -67,3 +67,21 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
   * Find using the `vacols_id`: 
     * `LegacyHearing.find_by(vacols_id: "707133")`
     * or `Hearing.find_hearing_by_uuid_or_vacols_id("707133")`
+
+## Create Colocated Tasks in Dev/Demo
+
+https://dsva.slack.com/archives/CJL810329/p1581700299284200
+
+Log in as “VLJ_SUPPORT_ADMIN”
+
+Create a bunch of colocated tasks to play with:
+
+``` ruby
+ColocatedTask.actions_assigned_to_colocated.map(&:to_sym).each { |action|
+  FactoryBot.create(:ama_colocated_task, action, 
+    assigned_by: User.first,
+    assigned_to: Colocated.singleton, 
+    appeal: FactoryBot.create(:appeal), 
+    parent: FactoryBot.create(:task, assigned_to: User.first, assigned_by: User.first) ) }
+```
+
