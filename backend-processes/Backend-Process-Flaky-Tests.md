@@ -1,9 +1,7 @@
 # [Process] Flaky Tests
 
-| Issues | URL                                                    |
-|--------| -------------------------------------------------------|
-| Open   | [![Open Issues][open issues badge]][open issues]       |
-| Closed | [![Closed Issues][closed issues badge]][closed issues] |
+[![Open Issues][open issues badge]][open issues]
+[![Closed Issues][closed issues badge]][closed issues]
 
 ## Overview
 
