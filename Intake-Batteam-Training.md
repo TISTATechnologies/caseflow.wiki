@@ -3,6 +3,12 @@ This document provides an overview of Intake's functionality from a technical po
 
 **Shorthand** abbreviations are used to stand for different objects in code snippets, for example an EndProductEstablishment may be referred to as `epe`.  Multiple EndProductEstablishments may be referred to as `epes`.
 
+# Strategies for batteam
+- First review the Caseflow data related to the issue
+- If this is due to a known, unresolved issue, such as an upstream error, link the GitHub Issue for Support
+- Also check BGS and VBMS data to see if there are unexpected discrepancies
+- If the app behaved as expected, the user may need an explanation
+
 # Primary Models of interest and shorthand
 - Veteran (v)
 - User (u)
@@ -314,12 +320,18 @@ These are being handled in a separate process in collaboration with external par
 When these are successfully established, users will get another message informing them.
 
 ### Request issues being removed, but the contention isn't removed
-If a request issue is removed, it will have a closed_status of "removed" or "withdrawn".  If the ri.contention still exists, then the contention was not successfully removed in VBMS.
+If a request issue is removed, it will have a closed_status of "removed" or "withdrawn" and it will not show up on the Caseflow UI.  If the ri.contention still exists, then the contention was not successfully removed in VBMS and it will still show up in VBMS.
 
 This can be re-attempted in the case of a locked rating that did not have a matching rating issue. However, there are cases where we should not be allowing the user to remove a contention and we are not effectively preventing it yet.  In this case, it is best to update the request issue to show that it is not removed:
 ```ruby
 ri.update!(closed_status: nil, closed_at: nil)
 ```
+
+### Request issue withdrawals
+There is a bug processing request issue withdrawals to have them removed in VBMS.  These should be manually removed in VBMS.  See RequestIssueContention.
+
+### Board grant rating issues are not editable
+If we get a report of a board grant contention having text that is not sufficiently descriptive, these need to be updated manually because there is currently no user interface for updating these.  See RequestIssueContention. In order to update these, we need to get the desired text from the user.
 
 ## Recently fixed
 ### Difference of Opinion claims
