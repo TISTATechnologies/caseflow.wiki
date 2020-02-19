@@ -363,3 +363,8 @@ Sometimes End Products are changed to a 400 EP and manually cleared. The request
 These are automatically being handled now if their EP was changed to a 400 EP. If there is a case where they were not changed to a 400 EP, but the user manually cleared the claim and wants the request issues closed as not expecting a decision.
 
 See [Making a stuck issue available from a manually cleared claim](https://github.com/department-of-veterans-affairs/caseflow/wiki/Bat-Team#making-a-stuck-issue-available-from-a-manually-cleared-claim)
+
+# Additional documentation
+[Page with more links!](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
+[Intake wiki page](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake)
+[Presentation about issues in Caseflow](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Caseflow%20Projects/Intake/AMA%20ISSUES.pdf)
