@@ -18,12 +18,12 @@ PRs from getting merged into master.
 
 ![Flaky Test Spelling from Google](images/FlakyTestSpelling.png)
 
-There are primarily two spellings of "flaky" that appear in our codebase:
+There are two spellings of "flaky" that appear in our codebase:
 
   1. flaky
   2. flakey
 
-To standardize, we have chosen to go with the spelling "flaky" because it is the accepted
+For consistency, we have chosen to go with the spelling "flaky" because it is the recommended
 spelling when doing a Google search.
 
 ## Process
@@ -37,8 +37,8 @@ spelling when doing a Google search.
 You can identify a flaky test by running a test that failed in CircleCI in your local environment. If
 the test failed in the test environment, but succeeds in your local environment, it is most likely a
 flaky test. More generally, any test that does not consistently pass or fail is considered a flaky
-test. Sometimes, running the test suite again can be used as a workaround if you need your build to
-succeed urgently, but this isn't always reliable.
+test. If you need your build to pass, you can typically run the test suite multiple times as a workaround
+to a flaking test.
 
 For a more thorough description of how to identify and debug a flaky test see the documentation here:
 https://github.com/department-of-veterans-affairs/caseflow/wiki/Flakey-Test-Remedies#debugging-flakey-tests
@@ -51,7 +51,7 @@ https://github.com/department-of-veterans-affairs/caseflow/wiki/Flakey-Test-Reme
 
 We used to track flaky tests on a [single GitHub issue][old github tracking issue].
 The advantages of this process was that it was very lightweight and allowed
-developers to quickly and easily track flaky tests and search for them in a centralized place.
+developers to quickly track flaky tests and search for them in a centralized place.
 The downside was that it was difficult to integrate the work of fixing flaky tests into
 the sprint planning process, so the work was not being tracked or prioritized.
 
@@ -91,8 +91,8 @@ Each ticket should be estimated and timeboxed.
 ### Can't Resolve in Allotted Time
 
 If the developer hasn't made any progress on the ticket in the allotted time, they should create a PR
-to skip the flaking test(s), and create a follow up issue, checking the appropriate check box for
-`Has the test already been skipped in the code?`.
+to skip the flaking test. Afterward the PR gets merged, they should create a follow up issue,
+checking the appropriate check box for `Has the test already been skipped in the code?`.
 
 ![Skipped Flaky Test Box Checked](images/FlakyTestSkipped.png)
 
