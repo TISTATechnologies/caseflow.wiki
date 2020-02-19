@@ -35,7 +35,7 @@ accepted spelling when doing a Google search.
 - [Flaky Test Remedies](/Flakey-Test-Remedies)
 
 [flaky test label]: https://img.shields.io/github/labels/department-of-veterans-affairs/caseflow/Flaky%20test
-[open issues]: 
+[open issues]: https://github.com/department-of-veterans-affairs/caseflow/labels/Flaky%20test
 [open issues badge]: https://img.shields.io/github/issues/department-of-veterans-affairs/caseflow/Flaky%20test?color=orange&label=flaky%20test%20issues
 [closed issues]: https://github.com/department-of-veterans-affairs/caseflow/issues?utf8=✓&q=is%3Aclosed+label%3A%22Flaky+test%22+
 [closed issues badge]: https://img.shields.io/badge/flaky%20test%20issues-closed-green
