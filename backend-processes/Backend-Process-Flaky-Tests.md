@@ -90,8 +90,8 @@ Each ticket should be estimated and timeboxed.
 
 ### Can't Resolve in Allotted Time
 
-If the developer hasn't made any progress on the ticket in the allotted time, they should mark the flaking tests in the
-test suite as skipped, and create a follow up issue and check the appropriate check box for
+If the developer hasn't made any progress on the ticket in the allotted time, they should create a PR
+to skip the flaking test(s), and create a follow up issue, checking the appropriate check box for
 `Has the test already been skipped in the code?`.
 
 ![Skipped Flaky Test Box Checked](images/FlakyTestSkipped.png)
