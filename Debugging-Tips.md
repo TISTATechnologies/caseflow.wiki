@@ -3,6 +3,9 @@
 This page provides an introduction to debugging in Caseflow.
 Post your questions and ask someone to answer it on this page.
 
+Also see these:
+* [[Intake Batteam Training]]
+
 ## ActiveRecord vs ActiveModel
 [ActiveRecord vs. ActiveModel](https://stackoverflow.com/questions/12653296/difference-between-active-model-active-record-and-active-resource)
 * ActiveRecord - e.g., Appeal or Tasks in Caseflow's DB 
