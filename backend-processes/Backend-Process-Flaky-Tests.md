@@ -10,9 +10,9 @@ and fixing flaky tests.
 
 ## Definition
 
-A "flaky test" is defined as any test that does not reliably pass. Flaky tests are an issue
-because they intermittently cause Caseflow's test suite to fail, which can prevent PRs from
-getting merged into master.
+A "flaky test" is defined as any test that does not reliably pass or fail. Flaky tests are
+an issue because they intermittently cause Caseflow's test suite to fail, which can prevent
+PRs from getting merged into master.
 
 ### A note on spelling
 
