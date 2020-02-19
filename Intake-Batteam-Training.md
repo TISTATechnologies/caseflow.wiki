@@ -203,6 +203,18 @@ If successful, `contention_removed_at` will be populated.
 
 Deleting a contention can fail if the contention is in the process of being decided and is connected to a new rating issue. It can also fail if the contention has an exam scheduled.
 
+Previously, contention removal would also fail if the text was not populated in VBMS. Hopefully these are being prevented now.  If you notice the `ri.contention.text` is blank, and a user is trying to remove it, it can be removed with:
+```ruby
+c=ri.contention
+c.text = "something nonblank"
+VBMSService.remove_contention!(c)
+```
+
+After manually removing a contention, it would be good to run the RequestIssuesUpdate again to ensure all other actions have happened.
+```ruby
+riu.perform!
+```
+
 If the veteran has a locked rating, which means there's a rating that is actively being worked on, we are not able to fetch it. We detect these if the rating that a request issue is associated with does not show up in the veteran's ratings when we fetch them from BGS.  If a rating connected to a request issue is locked, it is presumed that the contention may have a new rating issue associated to it, so removal is prevented.
 
 To see if a request issue might have a rating issue (if it's not locked):
@@ -257,3 +269,72 @@ From the remanded supplemental claim, you can access the original claim:
 ```ruby
 dr.decision_review_remanded
 ```
+
+## Summary of interactions with external systems
+- Establishing an End Product
+  - After Intake for eligible issues that are processed in VBMS
+  - After editing a Decision Review, and adding request issues whose end product type is not yet created
+  - Automatically after a request issue gets decided with a remanded disposition
+- Creating a contention
+  - Contentions are added to an End Product
+  - Happens when an eligible request issue that is processed in VBMS is added to a Decision Review
+  - This can happen during Intake, or during an edit
+- Editing a contention
+  - Users can edit the contention text for issues processed in VBMS, unless the issue is an "Unidentified issue"
+- Removing a contention
+  - Contentions are removed when an issue is removed during edit
+  - Contentions are also removed when an issue is withdrawn
+- Cancelling an end product
+  - If all contentions on an end product are removed, the end product is also cancelled
+- Syncing decision issues
+  - Once an End Product is cleared (synced_status: "CLR"), we start checking VBMS for a contention disposition, and a matching rating issue (if rating). Once both of these happen, a decision issue is created
+- Opting in Legacy Issues
+  - When a user connects a request issue to an eligible legacy issue, the legacy issue is closed in VACOLS
+  - If all legacy issues on a legacy appeal are closed, the legacy appeal is also closed in VACOLS
+- Rolling back a legacy issue opt-in
+  - If an opted-in issue is removed or withdrawn from a review, the legacy issue is re-opened
+  - If the legacy appeal was closed, it is also re-opened
+
+## Known problems
+### Missing ratings
+If a user is unable to find the issue they are looking for, this is a missing rating. The user should add the issue as an unidentified issue, and wait to hear back from the business on when they can try to process it again.
+
+### Upstream errors
+If an end product fails to establish, the error will likely be stored in the `dr.establishment_error` or the `riu.error`.
+
+If the establishment was attempted less than a day ago, it may be due to an issue that will resolve itself such as an upstream error. You can re-attempt these manually:
+```ruby
+DecisionReviewProcessJob.new.perform(dr)
+```
+
+If establishment is still failing after 1 day, it may be due to a longer term issue. Users should get a message in their inbox discouraging them from submitting a support ticket.
+
+These are being handled in a separate process in collaboration with external partners.  To see the relevant error, check the "Icebox" pipeline in ZenHub, or look for issues labeled "upstream-error", and provide the link to the issue to Support.
+
+When these are successfully established, users will get another message informing them.
+
+### Request issues being removed, but the contention isn't removed
+If a request issue is removed, it will have a closed_status of "removed" or "withdrawn".  If the ri.contention still exists, then the contention was not successfully removed in VBMS.
+
+This can be re-attempted in the case of a locked rating that did not have a matching rating issue. However, there are cases where we should not be allowing the user to remove a contention and we are not effectively preventing it yet.  In this case, it is best to update the request issue to show that it is not removed:
+```ruby
+ri.update!(closed_status: nil, closed_at: nil)
+```
+
+## Recently fixed
+### Difference of Opinion claims
+We did not have EP codes for DOO claims until recently, so if these were reported previously the only guidance we could give was to wait.  This was just implemented, and these should start being automatically processed as of 2/19/2020.
+
+### Contention text is blank
+There were some contentions being created with blank text in VBMS due to having newline characters. This impacted some, but not all request issues with newline characters.
+
+A fix for this was merged on 2/18/2020 and previously impacted contentions were manually cleaned up.
+
+This was also causing contention removal to fail, because VBMS did not allow removing contentions with blank text.  This can be overridden by setting the contention text for the contention to be removed to a non-blank value.
+
+### Claim was manually cleared and the request issues should be "re-opened"
+Sometimes End Products are changed to a 400 EP and manually cleared. The request issues on that end product are not expecting decisions, and are still considered active.  The user probably wants to try to intake them again, but they are ineligible due to being active on another review.
+
+These are automatically being handled now if their EP was changed to a 400 EP. If there is a case where they were not changed to a 400 EP, but the user manually cleared the claim and wants the request issues closed as not expecting a decision.
+
+See [Making a stuck issue available from a manually cleared claim](https://github.com/department-of-veterans-affairs/caseflow/wiki/Bat-Team#making-a-stuck-issue-available-from-a-manually-cleared-claim)
