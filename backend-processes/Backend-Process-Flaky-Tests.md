@@ -81,7 +81,7 @@ if they are not tagged by the template.
 
 [Example of a GitHub issue for a flaky test][example pr for a flaky test]
 
-### Integrate Work into Sprint
+### Include Flaky Test Work During Sprints
 
 Tech leads for each sprint should aim to include flaky test tickets during sprint planning, and treat them separately
 from tech improvement tickets.
