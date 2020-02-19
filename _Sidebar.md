@@ -18,6 +18,7 @@
   * [[Bat Team]]
   * [Technical Documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Technical-Documentation)
   * [Backend Patterns](./Backend-Pattern--META-Home)
+  * [Flaky Tests](./Backend-Process-Flaky-Tests)
   * [[Code Quality]]
   * [[Testing Best Practices]]
   * [[FACOLS]], [[VACOLS DB Schema]]
