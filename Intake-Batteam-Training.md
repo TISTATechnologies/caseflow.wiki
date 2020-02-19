@@ -177,3 +177,83 @@ These are saved with the rating issue reference ID in Caseflow.
 If an issue is a rating issue, and it's not showing up, the user can add it as an unidentified issue. These have the is_unidentified flag set to true.  This is currently what users should do if the rating issue is missing.
 
 ### Request issues
+Once an issue is added to a decision review, it becomes a request issue.  Some of these are closed immediately due to ineligibility (see `ri.ineligible_reason`).
+
+If a request issue is processed in VBMS, it will have an EPE:
+```ruby
+ri.end_product_establishment
+```
+
+#### Contentions
+If a Decision Review is processed in VBMS, a contention will be added to the End Product representing the request issue.
+
+```ruby
+# If the contention still exists, you can look at the VBMS data for it with this:
+ri.contention
+```
+
+**Editing a contention**
+Contention text can be edited in the Caseflow UI. If so, they will have an `edited_description`. If this has been successful, `contention_updated_at` will be populated.
+This is done through RequestIssueContention.
+
+**Deleting a contention**
+If a request issue is removed from a Decision Review, the contention is removed. This is also done through RequestIssueContention.
+
+If successful, `contention_removed_at` will be populated.
+
+Deleting a contention can fail if the contention is in the process of being decided and is connected to a new rating issue. It can also fail if the contention has an exam scheduled.
+
+If the veteran has a locked rating, which means there's a rating that is actively being worked on, we are not able to fetch it. We detect these if the rating that a request issue is associated with does not show up in the veteran's ratings when we fetch them from BGS.  If a rating connected to a request issue is locked, it is presumed that the contention may have a new rating issue associated to it, so removal is prevented.
+
+To see if a request issue might have a rating issue (if it's not locked):
+```ruby
+ri.end_product_establishment.associated_rating
+```
+
+Currently, we do not detect if a contention has an exam scheduled, but accounting for this is planned.
+
+If an End Product has no more contentions on it, because all of the issues have been removed, the End Product gets cancelled.  Therefore, if manually removing a request issue, it is best to do it through RequestIssuesUpdate.
+
+### Decision issues
+Once a request issue's End Product is cleared, we start pinging VBMS and BGS to see if there's a decision issue.
+For nonrating issues, the request issue only needs to have a contention_disposition:
+```ruby
+ri.contention_disposition
+```
+
+For rating issues, they must have both a contention disposition, and a new rating issue.
+```ruby
+ri.matching_rating_issues
+```
+
+Once these conditions are met, then decision issues are created. They can be accessed through:
+```ruby
+ri.decision_issues
+```
+If these conditions ARE met, but there is no decision issue, then the job may have expired. To re-attempt, try:
+
+```ruby
+ri.sync_decision_issues!
+```
+
+## Remand Supplemental Claims
+If an issue gets a remanded disposition - remanded, DTA error, or Difference of Opinion, then we automatically generate a Supplemental Claim contesting that decision. These are called Remand Supplemental Claims.
+
+In order for a remand supplemental claim to be created, the original review must have decision issues, and at least one of them needs to have one of those types of dispositions.
+
+From the original review:
+```ruby
+# Check if there are remand supplemental claims
+dr.remand_supplemental_claims
+
+# If not, check the decision issues
+dr.decision_issues
+dr.decision_issues.map(&:disposition)
+```
+
+If there are not decision issues with a remanded disposition, please see the Decision Issues section to check if the request issue has met the required conditions for getting a decision issue.  If so, you can try syncing the decision issues.  If not, you can report to Support why it hasn't happened yet, such as not having a decision issue, or not having the correct disposition.
+
+From the remanded supplemental claim, you can access the original claim:
+```ruby
+dr.decision_review_remanded
+```
