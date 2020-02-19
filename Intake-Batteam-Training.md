@@ -109,8 +109,9 @@ dr.request_issues.map(&:ineligible_reason)
 ```
 
 ### If an End Product Establishment is found
-# If the epe has a reference_id, then it has been established in VBMS.
-# You can look at the actual End Product data from BGS:
+If the epe has a reference_id, then it has been established in VBMS.
+You can look at the actual End Product data from BGS:
+```ruby
 ep=epe.result
 
 # This allows you to compare the EPE to the EP, such as if the status, and the epe.code and ep.claim_type_code matches
@@ -124,7 +125,7 @@ ep=epe.result
 dr.establishment_processed_at
 dr.establishment_error
 
-# In order to reattempt a Decision Review with an error:
+# How to reattempt a Decision Review with an error:
 DecisionReviewProcessJob.new.perform(dr)
 
 # If the Decision Review was successfully established, you can try looking at RequestIssuesUpdates for that Decision Review
@@ -140,3 +141,39 @@ DecisionReviewProcessJob.new.perform(riu)
 For End Products that have failed to establish, we keep track of the upstream errors with the `upstream-error` label. If these are ongoing issues we are trying to resolve with external stakeholders, they are in the **Icebox** column. If they are in a regular engineering column, then it's something we have engineering work to do on.
 
 ## Problem with an issue
+The life of an issue:
+Prior decision -> Request Issue on AMA form -> New Decision
+
+### Prior decisions
+In order for an issue to be added as a request issue to an AMA Decision Review, it should first have a prior decision.
+
+To see prior decisions that we know about:
+```ruby
+dr.contestable_issues
+```
+
+#### Nonrating issues
+If the issue is a nonrating issue and it has not yet been through AMA then we do not have access to prior decision data for it and raw data needs to be entered by the user.
+
+The user will enter:
+- A description
+- A category
+- A decision date
+
+Once the issue has an AMA decision, then that decision becomes a contestable issue in the future.
+
+#### Rating issues
+We get data for prior decisions on rating issues from BGS.
+```ruby
+rs=v.ratings
+
+# You can look at the issues on a rating with:
+is=r.issues
+```
+
+These are saved with the rating issue reference ID in Caseflow.
+
+#### Unidentified issues
+If an issue is a rating issue, and it's not showing up, the user can add it as an unidentified issue. These have the is_unidentified flag set to true.  This is currently what users should do if the rating issue is missing.
+
+### Request issues
