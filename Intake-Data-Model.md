@@ -73,7 +73,7 @@ During the intake process, a DecisionReview must get at least one [RequestIssue]
 - [veteran](#veteran)
 
 ### ClaimReview
-Abstract superclass of [SupplementalClaim](#supplementalclaim) and [HigherLevelReview](#higherlevelreview), subclass of [DecisionReview](#decisionreview). A claim review is not sent to the Board of Appeals. The benefit type (i.e. line of business) is specified on the form and determines whether the review is processed in Caseflow (compensation and pension) or not.
+Abstract superclass of [SupplementalClaim](#supplementalclaim) and [HigherLevelReview](#higherlevelreview), subclass of [DecisionReview](#decisionreview). A claim review is not sent to the Board of Appeals. The benefit type (i.e. line of business) is specified on the form and determines whether the review is processed in VBMS (compensation and pension) or not.
 - benefit_type - The line of business specified on the form. Current allowed values: compensation, pension, fiduciary, insurance, education, voc_rehab, loan_guaranty, vha, nca.
 - [end_product_establishments](#endproductestablishment)
 - inherited from [DecisionReview](#decisionreview): claimants, decision_issues, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
