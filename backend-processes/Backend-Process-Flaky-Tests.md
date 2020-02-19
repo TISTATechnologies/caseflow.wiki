@@ -31,6 +31,7 @@ spelling when doing a Google search.
 ### Overview
 
 ![Flaky Test Decision Tree](images/FlakyTestDecisionTree.png)
+![Flaky Test Decision Tree](images/FlakyTestDecisionTree.svg)
 
 ### Identifying
 
