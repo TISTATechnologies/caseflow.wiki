@@ -16,6 +16,8 @@ getting merged into master.
 
 ### A note on spelling
 
+![Flaky Test Spelling from Google](images/FlakyTestSpelling.png)
+
 There are primarily two spellings of "flaky" that appear in our codebase:
 
   1. flaky
@@ -23,8 +25,6 @@ There are primarily two spellings of "flaky" that appear in our codebase:
 
 To standardize, we have chosen to go with the spelling "flaky" because it is the accepted
 spelling when doing a Google search.
-
-![Flaky Test Spelling from Google](images/FlakyTestSpelling.png)
 
 ## Process
 
