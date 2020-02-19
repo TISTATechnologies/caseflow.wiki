@@ -110,8 +110,7 @@ Hopefully, you can get the same failures. If you can't reproduce using the same 
 
 ### Binary search your way to victory
 
-You can try the [rspec --bisect feature](https://relishapp.com/rspec/rspec-core/docs/command-line/bisect) is
-great when you are running random order of tests.
+You can try the [rspec --bisect feature](https://relishapp.com/rspec/rspec-core/docs/command-line/bisect) which is ideal when you are running random order of tests.
 
 Otherwise, if you are running a predictable order of tests, assuming you can duplicate the errors, you want to apply a [binary search](https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/binary-search) pattern (which is essentially what `rspec --bisect` does for you).
 
