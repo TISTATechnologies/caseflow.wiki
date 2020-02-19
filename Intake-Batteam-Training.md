@@ -366,5 +366,7 @@ See [Making a stuck issue available from a manually cleared claim](https://githu
 
 # Additional documentation
 [Page with more links!](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
+
 [Intake wiki page](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake)
+
 [Presentation about issues in Caseflow](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Caseflow%20Projects/Intake/AMA%20ISSUES.pdf)
