@@ -28,13 +28,17 @@ spelling when doing a Google search.
 
 ## Process
 
+### Overview
+
+![Flaky Test Decision Tree](images/FlakyTestDecisionTree.png)
+
 ### Identifying
 
 You can identify a flaky test by running a test that failed in CircleCI in your local environment. If
 the test failed in the test environment, but succeeds in your local environment, it is most likely a
-flaky test. More generally, any test that appears to fail occasionally across different branches 
-is considered a flaky test (sometimes running the test suite again can be used as a workaround if
-you need your build to succeed urgently, but this isn't always reliable).
+flaky test. More generally, any test that does not consistently pass or fail is considered a flaky
+test. Sometimes, running the test suite again can be used as a workaround if you need your build to
+succeed urgently, but this isn't always reliable.
 
 For a more thorough description of how to identify and debug a flaky test see the documentation here:
 https://github.com/department-of-veterans-affairs/caseflow/wiki/Flakey-Test-Remedies#debugging-flakey-tests
@@ -46,14 +50,14 @@ https://github.com/department-of-veterans-affairs/caseflow/wiki/Flakey-Test-Reme
 *Written on 2/19/2020*
 
 We used to track flaky tests on a [single GitHub issue][old github tracking issue].
-The advantages of this process was that it was a very lightweight process that allowed
+The advantages of this process was that it was very lightweight and allowed
 developers to quickly and easily track flaky tests and search for them in a centralized place.
 The downside was that it was difficult to integrate the work of fixing flaky tests into
 the sprint planning process, so the work was not being tracked or prioritized.
 
 While developing this new process for tracking flaky tests, we wanted to preserve both of the
-advantages of the old process, while also allowing sprint teams to easily find, estimate, and incorporate
-fixing flaky tests into their sprint planning processes.
+advantages of the old process, while also allowing sprint teams to easily find, estimate, and
+incorporate fixing flaky tests into their sprint planning processes.
 
 See the [notes from the backend workgroup discussion on 2/18/2020][notes from backend workgroup discussion].
 
