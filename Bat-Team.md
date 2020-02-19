@@ -31,7 +31,9 @@ regular sprint team work.
 
 ## Protocols
 
-General guidelines for how to respond to incoming requests on Bat Team is described in this [decision tree](https://drive.google.com/file/d/1lAm0Hnym42mKoHKa9T-dfuXnh0kq5gdM/view).
+General guidelines for how to respond to incoming requests on Bat Team is described in the following [decision tree](https://drive.google.com/file/d/1lAm0Hnym42mKoHKa9T-dfuXnh0kq5gdM/view). Use this as a guideline for responding to incoming requests and timeboxing your effort effectively.
+
+![Bat Team Decision Tree](https://user-images.githubusercontent.com/1198106/74862971-1339d100-531b-11ea-90bb-a32287dfa83f.png)
 
 ### 1. Respond to Production Incidents
 The most important priority for Bat Team members is to respond and facilitate resolution of production Caseflow incidents as they arise. A [production incident](https://en.wikipedia.org/wiki/Incident_management_(ITSM)#Definition) is any unplanned interruption to Caseflow or a reduction in quality or a failure of a dependency that impacts Caseflow. These will most likely be detected as Datadog or PagerDuty alerts on #appeals-app-alerts, by a Support team member responding to a user request, or by users themselves on Slack or email.
