@@ -276,6 +276,19 @@ From the remanded supplemental claim, you can access the original claim:
 dr.decision_review_remanded
 ```
 
+## Legacy issue opt-ins
+When a request issue is connected to an eligible legacy issue, it should be opted-in which means it was closed in VACOLS.
+
+A majority of reported issues with this is due to user error and requires manual handling.  This points to the code to start looking into that, but does not get into details of opting in issues or rolling back opt-ins if they were not properly connected to the request issue.
+
+```ruby
+# Find the legacy issue opt-ins
+lio=ri.legacy_issue_optins
+
+# if processed_at is blank, then you can try re-processing:
+LegacyOptinManager.new(decision_review: dr).process!
+```
+
 ## Summary of interactions with external systems
 - Establishing an End Product
   - After Intake for eligible issues that are processed in VBMS
