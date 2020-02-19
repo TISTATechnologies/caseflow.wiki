@@ -140,8 +140,9 @@ A RequestIssue can match a legacy VACOLS issue, but is only eligible if the vete
 
 Note that some of the methods on RequestIssue are only applicable in certain situations, e.g. [Contention](#contention)-related methods for reviews processed in VBMS.
 - benefit_type
+- contention - the VBMS contention corresponding to this issue, if it has been created
 - contention_disposition - the disposition of this issue's contention if it has one yet
-- contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created.
+- contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created
 - [contested_decision_issue](#decisionissue) - a DecisionIssue, if contesting one
 - [contested_rating_issue_reference_id](#ratingissue) - a RatingIssue reference ID, if contesting a rating issue
 - decision_date - Date of the RatingIssue or DecisionIssue being contested, or a date entered by the user. Even if this is an unidentified issue, the date may help determine which issue it should be matched to.
@@ -150,6 +151,7 @@ Note that some of the methods on RequestIssue are only applicable in certain sit
 - [end_product_establishment](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS
 - is_unidentified[?] - whether this is an unidentified request issue
 - legacy_issue_opted_in?
+- matching_rating_issues - for a VBMS issue, a list of RatingIssues on the decision that decide this particular issue
 - nonrating? - whether this is a non-rating request issue
 - nonrating_issue_category
 - rating? - whether this is a rating request issue
@@ -173,9 +175,10 @@ A RequestIssuesUpdate represents a change to a decision review, consisting of ad
 ### EndProduct
 When completing an intake for a [ClaimReview](#claimreview) processed in VBMS, or finalizing [DecisionIssues](#decisionissue), Caseflow creates one or more end products (EPs) in VBMS. Because EP creation is asynchronous and complex, Caseflow stores and deals with [EndProductEstablishments](#endproductestablishment) (EPEs).
 
-EndProduct is an ephemeral model used when interacting with VBMS, and end_product.rb is the canonical document for understanding the specifics of this interaction.
-- claim_id - a unique identifier in VBMS, which is stored as the EPE's reference_id
+EndProduct is an ephemeral model used when interacting with VBMS, and end_product.rb is the canonical document for understanding the specifics of this interaction. It is possible to instantiate an EndProduct object before the EP is actually created in VBMS, for the purposes of working with EP-related logic (although this usually lives in the EPE).
+- claim_id - a unique identifier in VBMS, which is stored as the EPE's reference_id, or nil if EP doesn't exist yet
 - claim_type_code - the main source of information about what this EP is, stored as the EPE's code
+- contentions - fetch a list of contentions on this EP in VBMS, or nil if it doesn't exist yet
 
 ### EndProductEstablishment
 An EPE is a Caseflow model and abstraction layer over the fact that we need to work with or reason about an EP that may not actually exist in VBMS yet (conceptually: a Promise, with many other capabilities).
@@ -186,6 +189,7 @@ The process of syncing decision issues may trigger further EPs, e.g. in the case
 - [associated_rating](#rating) - A new Rating that provides a decision on the rating RequestIssues associated with this EPE (if applicable). Fetched from BGS.
 - [claimant_participant_id](#humans-of-caseflow-intake)
 - code - EP code, containing lots of information about the EP being established
+- contentions - fetch a list of contentions on the EP in VBMS, if it has been created
 - end_product - alias for result
 - established_at
 - [reference_id](#endproduct) - the VBMS identifier (claim_id) of the established EP
