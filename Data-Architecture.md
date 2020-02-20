@@ -293,7 +293,8 @@ Redshift is updated once a day, beginning at 8pm ET. All schema tables are dropp
 * `ods` 9pm ET
 * `vacols` 10pm ET
 
-The Caseflow ODS (RDS) updates every 6 hours, at midnight, 6am, noon, 6pm, UTC (1am, 7am, 1pm, 7pm ET).
+The Caseflow ODS (RDS) updates every 6 hours, at 20 minutes after the hour.
+The schedule is on UTC, so 00:20, 06:20, 12:20, 18:20 (1:20am, 7:20am, 1:20pm, 7:20pm EST).
 
 ## Schemas
 
