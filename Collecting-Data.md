@@ -23,7 +23,7 @@ If your metric doesn't rely on when your query is run, then create a [dashboard 
 If your query result changes depending on when your query is run (such as the current number of Veterans who have a POA representative), then the query result needs to be recorded so it can be later visualized.
 Create a [DataDog Custom Metrics](#datadog-custom-metrics) that gets fed to DataDog.  Within DataDog, you can then generate dashboards and timelines using your new metric.
 
-If you save your query results in a table within Caseflow, then the results can be queried at any time and charted using any tool like Metabase.
+If you save your query results in a database table, then the results can be queried at any time and charted using any tool like Metabase.
 
 #### Want to create an alert or notification when a condition occurs?
 
