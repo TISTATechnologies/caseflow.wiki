@@ -1,8 +1,7 @@
-# Collecting Data
-
 Want to collect metrics and data that will help inform your work or your team's work to ultimately increase timely, accurate appeals decisions and improve the Veteran experience?
 
 This page provides guidance on using our current set of tools to collect data.
+Feel free to add examples or links to your use cases for others to bask in your awesomeness!
 
 ## Guidelines
 
