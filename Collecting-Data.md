@@ -12,18 +12,21 @@ You'll want to know the database schemas, which are available at [Data-Architect
 
 #### Want to run queries periodically?
 
-Once tested and refined, the queries could be implemented as an automated daily or weekly [CaseflowJob](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/caseflow_job.rb) (which reports metrics to DataDog) or [ApplicationJob](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/application_job.rb). Both report runtime errors to Sentry.
-
-(TODO: Add detailed instructions for creating, testing, and monitoring such jobs.)
+Once tested and refined, the queries could be implemented as an automated daily or weekly [CaseflowJob](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/caseflow_job.rb) (which reports metrics to DataDog) or [ApplicationJob](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/application_job.rb) -- see [DataDog Custom Metrics](#datadog-custom-metrics). Both report runtime errors to Sentry.
 
 #### Want to show a dashboard or timeline?
 
-Create a [dashboard in Metabase](https://www.metabase.com/docs/latest/users-guide/07-dashboards.html).
+For webpage and service performance charts, check out the [NewRelic](#newrelic) and [Google Analytics](#google-analytics) sections below.
 
-Monitoring tools (e.g., DataDog, NewRelic, and Google Analytics) can provide dashboards and visualizations over time:
+If your metric doesn't rely on when your query is run, then create a [dashboard in Metabase](https://www.metabase.com/docs/latest/users-guide/07-dashboards.html).
 
-* Custom metrics can be created for DataDog -- see [DataDog Custom Metrics](#datadog-custom-metrics)
-* Free-form alerting can be implemented as [Sentry Alerts](#sentry-alerts)
+If your query result changes depending on when your query is run (such as the current number of Veterans who have a POA representative), then the query result needs to be recorded so it can be later visualized.
+Create a [DataDog Custom Metrics](#datadog-custom-metrics) that gets fed to DataDog.  Within DataDog, you can then generate dashboards and timelines using your new metric.
+
+#### Want to create an alert or notification when a condition occurs?
+
+Perhaps implementing your query as a free-form [Sentry Alert](#sentry-alerts) is appropriate.
+Sentry provides charts of alert frequency and timeline, along with contextual data for each alert.
 
 #### Want to do data analytics?
 
