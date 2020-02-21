@@ -160,14 +160,15 @@ puts csv_output
 
 ## Metabase Queries
 
-Our Metabase instance is currently in development. When ready, it will provide access to Caseflow prod replica, Caseflow prod ETL, and Redshift.
+(Our Metabase instance is currently in development. When ready, it will provide access to Caseflow prod replica, Caseflow prod ETL, and Redshift.)
 
 Let's say we want to answer: "How many veterans have a POA and how many are representing themselves?"
-There may be many ways to get the same answer, we'll walk through one possible method in this section.
+There may be many ways to get the same answer; we'll walk through one possible method in this section.
 
 The Veteran and POA are both available in the [Appeal model](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb#L104).
 This info is also available in the [ETL Appeal model](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/etl/schema.rb#L44).
-We'll run SQL queries against the Caseflow ETL database using the Metabase web UI.
+We'll run SQL queries against the Caseflow ETL database using the Metabase UI.
+You can use Metabase's UI to construct your query without using SQL (as shown in [this video](https://youtu.be/Abza9SKoWPs?t=256)), but it's easier to explain this example using SQL. 
 
 First, click on the "Write SQL" icon on the upper-right, and select "Caseflow ETL". Then run the following queries:
 
