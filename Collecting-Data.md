@@ -9,7 +9,7 @@ This page provides guidance on using our current set of tools to collect data.
 #### Want to test or run data queries manually?
 
 Many data and metrics needs can be fulfilled using queries to Caseflow's DB and/or VACOLS. Manually running these queries as [Rails Queries](#rails-queries) or [Metabase Queries](#metabase-queries) will provide the requested data at the current point in time. Depending on the metric and its use, teams can manually save or publish the data for others to review.
-You'll want to know the database schemas, which are available at [Data-Architecture#schemas](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data-Architecture#schemas) and [VACOLS DB Schema](VACOLS-DB-Schema.md).
+You'll want to know the database schemas, which are available at [Data-Architecture#schemas](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data-Architecture#schemas) and [[VACOLS DB Schema]].
 
 #### Want to run queries periodically?
 
@@ -101,7 +101,7 @@ Also check out:
 * [Caseflow Rails models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models)
 * [VACOLS Rails models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols)
 * [VACOLS AppealRepository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/appeal_repository.rb)
-* [VACOLS DB Schema](VACOLS-DB-Schema.md)
+* [[VACOLS DB Schema]]
 
 ### Running SQL queries in Rails
 
@@ -245,7 +245,7 @@ Another option is [Custom Metrics](https://docs.datadoghq.com/developers/metrics
 
 [Caseflow's Sentry](https://sentry.ds.va.gov/organizations/department-of-veterans-affairs/activity/)
 * For example uses of logging to Sentry, search our codebase for `Raven`.
-* How Sentry works: https://blog.sentry.io/2018/03/06/the-sentry-workflow
+* [How Sentry works](https://blog.sentry.io/2018/03/06/the-sentry-workflow)
   * "reporting can be completely automatic or you can choose to send specific errors."
 
 
