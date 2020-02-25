@@ -69,7 +69,7 @@ If you're really interested in Git on the command line, here is [an introduction
 
 Markdown is how GitHub formats its wiki pages and how developers _tend_ to take notes, so it's useful to know. You might even end up liking it enough to use it on your own! 
 
-Markdown exists outside of and beyond GitHub. It is a formatting syntax akin to `HTML` or `LaTeX`. A favorite markdown editor of mine is [StackEdit](https://stackedit.io/app#), which lets you edit and view a document side-by-side, giving hte best of both worlds for portability and WYSIWYG.
+Markdown exists outside of and beyond GitHub. It is a formatting syntax akin to `HTML` or `LaTeX`. Some favorite markdown editors of mine are [HackMD.io](https://hackmd.io) and [StackEdit](https://stackedit.io/app#), which let you edit and view a document side-by-side, giving the best of both worlds for portability and WYSIWYG.
 
 Let's walk through [Markdown as it exists in GitHub](https://guides.github.com/features/mastering-markdown/)
 
