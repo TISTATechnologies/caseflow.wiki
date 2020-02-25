@@ -140,3 +140,9 @@ If you see the message `This branch is out-of-date with the base branch` and a b
 #### Merge!
 
 Everyone on board and your branch up to date? Hurray! Hit the `Merge pull request` button. Add a short, informative message here and hit the final button. You're done! The pull request will mark itself as merged. You can delete your branch as prompted (as the changes are now in master) and close out any related issue.
+
+### Additional References
+
+Github has [wonderful documentation](https://help.github.com/en). Here's the official info about [pull requests](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests), how to [review them](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-request-reviews) and how to [merge them](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/merging-a-pull-request).
+
+If you want to work with GitHub documents locally, you can also checkout [GitHub Desktop](https://desktop.github.com/). This lets you manage editing the files locally in any editor and then handling the commits in the app. You will need to understand [pulling and pushing with git to sync](https://help.github.com/en/desktop/contributing-to-projects/syncing-your-branch) to use this, but it's a great additional option if you want it!
