@@ -25,7 +25,7 @@
 
 ### Redux state
 
-Often seen in React components, `export default (connect(mapStateToProps, mapDispatchToProps)(QueueLoadingScreen))`.
+Ever see this in React components: `export default (connect(mapStateToProps, mapDispatchToProps)(QueueLoadingScreen))`. Here's what it's used for:
 
 * `mapStateToProps` maps Redux `state` to the component's `props`
   - it calls functions like `getTasks` and `taskById` (defined in `selectors.js`)
@@ -34,7 +34,7 @@ Often seen in React components, `export default (connect(mapStateToProps, mapDis
   - These functions return an object with `type` being the *Redux action* (defined in `uiConstants.js`) and `payload` being the thing to be added to `props`.
 
 Reducers are defined in `uiReducer.js` and are keyed off *Redux action* `type` and do the actual update to the Redux `state`.
-
+* When are these reducers called?
 
 ### React Component Trees for reference
 
