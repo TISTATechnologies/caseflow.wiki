@@ -253,3 +253,10 @@ Pension and compensation reviews are administered via VBMS. When a LOB is select
 SELECT * FROM tasks
 WHERE assigned_to_id IN (SELECT id FROM organizations WHERE url = 'vha')
 ```
+
+or Ruby like:
+
+```ruby
+vha = BusinessLine.find_by url: 'vha'
+vha.tasks.open # returns array of open tasks that inherit from DecisionReviewTask
+```
