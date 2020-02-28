@@ -60,6 +60,8 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
 	* Update `propTypes` to define the shape of the data.
 	* Use the `props` within the React component.
 
+[[Queue Frontend Development]]
+
 ## How do you find a hearing?
 * **Hearing** for AMA appeals
   * Find using the `appeal_id`: `Hearing.find_by(appeal_id: 864)`
