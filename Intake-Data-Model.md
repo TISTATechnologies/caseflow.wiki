@@ -10,6 +10,7 @@ The page is divided into thematic groupings:
 3. [Ratings and Request Issues](#ratings-and-request-issues)
 4. [VBMS and End Products](#vbms-and-end-products)
 5. [Decisions](#decisions)
+6. [Decision Review Tasks](#decision-review-tasks)
 
 ## Humans of Intake
 
@@ -241,3 +242,14 @@ Represents the work item of updating records for a granted DecisionIssue on a Bo
 - [decision_document](#decisiondocument) - the decision document that triggered this
 - [end_product_establishment](#endproductestablishment)
 - [granted_decision_issue](#decisionissue)
+
+## Decision Review Tasks
+
+Caseflow supports multiple [lines of business](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake#queue-for-non-vbms-supplemental-claims-and-higher-level-reviews) (LOB) within the VA. During Intake, it is possible to select a LOB based on the Benefit Type selected for the Decision Review and/or Non-Rating Request Issue.
+
+Pension and compensation reviews are administered via VBMS. When a LOB is selected that is not administered via VBMS, Caseflow creates tasks that each business line must process. These are available via the `/decision_reviews/:business-line:/` endpoint. The `Task` model is used with the same status categories as for Caseflow Queue with the one exception that `DecisionReviewTask` instances do not have a parent `RootTask`. They are not part of the Queue task tree. To locate the relevant tasks for a given LOB, you would use SQL similar to:
+
+```sql
+SELECT * FROM tasks
+WHERE assigned_to_id IN (SELECT id FROM organizations WHERE url = 'vha')
+```
