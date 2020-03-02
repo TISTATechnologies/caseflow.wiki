@@ -36,7 +36,7 @@ Ever see this in React components: `export default (connect(mapStateToProps, map
 Reducers are defined in `uiReducer.js` and are keyed off *Redux action* `type` and do the actual update to the Redux `state`.
 * When are these reducers called?
 
-Selectors are defined in `selectors.js` and are what we use to read and filter through the Redux `state`.
+Selectors are defined in `selectors.js` and are what we use to read and filter through the Redux `state`.  Here's a quick article with more on what selectors are and why we use them: https://medium.com/@matthew.holman/what-is-a-redux-selector-a517acee1fe8
 
 ### React Component Trees for reference
 
