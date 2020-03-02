@@ -6,7 +6,7 @@
 
 ### Caseflow transactional DB
 
-The data store of record for Caseflow. [Normalized schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb) (lots of tables, few columns, store values once).
+The data store of record for Caseflow. [Normalized schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/schema/caseflow.csv) (lots of tables, few columns, store values once).
 
 ### Caseflow transactional replica
 
@@ -14,7 +14,7 @@ An [RDS](https://aws.amazon.com/rds/) real-time replica of the Caseflow transact
 
 ### Caseflow ODS DB
 
-Caseflow Operational Data Store (ODS) is for reporting. [Denormalized schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/etl/schema.rb) (few tables, lots of columns, store values multiple times). See the [ETL section](#ETL) for details on how ODS is populated. ODS is an [industry term](https://en.wikipedia.org/wiki/Operational_data_store).
+Caseflow Operational Data Store (ODS) is for reporting. [Denormalized schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/schema/etl.csv) (few tables, lots of columns, store values multiple times). See the [ETL section](#ETL) for details on how ODS is populated. ODS is an [industry term](https://en.wikipedia.org/wiki/Operational_data_store).
 
 > An ODS is a database designed to integrate data from multiple sources for 
 > additional operations on the data, for reporting, controls and operational decision 
