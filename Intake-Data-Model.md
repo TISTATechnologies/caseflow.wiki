@@ -70,7 +70,7 @@ During the intake process, a DecisionReview must get at least one [RequestIssue]
 - processed_in_vbms? - All compensation and pension ClaimReviews are processed in VBMS.
 - receipt_date - Date the form was received. Determines which issues are eligible to be contested. Note that SupplementalClaims don't have the same timeliness restriction as Appeals and HigherLevelReviews.
 - [request_issues](#requestissue)
-- [request_issues_updates](#requestissueupdate)
+- [request_issues_updates](#requestissuesupdate)
 - [veteran](#veteran)
 
 ### ClaimReview
@@ -204,6 +204,8 @@ The process of syncing decision issues may trigger further EPs, e.g. in the case
 
 ### Contention
 A contention is a VBMS entity corresponding to a [RequestIssue](#requestissue), attached to an [EP](#endproduct). Contentions eventually get dispositions in VBMS, which are loaded by the EPE and accessible via the original RequestIssue or a newly created [DecisionIssues](#decisionissue).
+
+Note that the Contention class in the Caseflow codebase is only used to manage string processing operations for contentions' description text. In this document, a contention fetched from VBMS (e.g. returned by `EndProductEstablishment#contentions`) is actually an instance of `VBMS::Responses::Contention`.
 
 ### RequestIssueContention
 An ephemeral class for managing the work between a [RequestIssue](#requestissue) and its [Contention](#contention).
