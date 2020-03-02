@@ -315,6 +315,6 @@ Do not confuse the `*_type` polymorphic pattern with the [Single Table Inheritan
 
 ### Definitions
 
-The [Caseflow transactional schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb).
+The [Caseflow transactional schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/schema/caseflow.csv).
 
-The [Caseflow ODS schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/etl/schema.rb).
+The [Caseflow ODS schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/schema/etl.csv).
