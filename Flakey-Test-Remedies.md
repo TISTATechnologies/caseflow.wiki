@@ -144,6 +144,10 @@ The binary search pattern means you keep commenting out half the active lines in
 
 Now you know the file(s) that caused the flake. You'll have to inspect each one to try and see what might trigger the bug. Often it's databases not being cleaned up, or global variables being set (things like `FeatureToggle` or `RequestStore` are often culprits).
 
+## Use ensure_stable to re-run a test 
+
+In trying to replicate a flake or test if a flake fix is working, you may want to try wrapping the test with [`ensure_stable`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/spec/rails_helper.rb#L81) to run it many times.
+
 ## OS-dependencies
 
 * Use round to avoid precision differences: `let(:time) { 1.day.ago.round }`
