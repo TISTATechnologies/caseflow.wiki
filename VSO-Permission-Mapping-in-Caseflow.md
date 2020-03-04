@@ -53,7 +53,7 @@ From the Rails console, a VSO `User` can be identified by their roles. All VSO u
 
 VSOs and their users can be managed by a team admin in Caseflow. The easiest way to do this is by accessing the UI, and using the team management page:
 
-![VSO Section on Team Management Page](/images/VsoTeamManagement.png)
+![VSO Section on Team Management Page](images/VsoTeamManagement.png)
 
 ### Diagram
 
