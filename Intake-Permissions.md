@@ -14,9 +14,11 @@ Users with the Mail Intake role can:
 
 ## Additional restrictions
 **Appeal Intakes**
+
 Only members of the BvaIntake (Case Reviews), or MailTeam organizations will be able to intake appeals. This work is still in development.
 
 **Withdrawing issues**
+
 In order to withdraw an issue, the user either needs to be at a regional office (their station is not NWQ or VACO), or they need to be a member of the BvaIntake (Case Reviews) organization.
 
 # Admins
