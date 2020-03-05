@@ -1,6 +1,7 @@
 * [[Home]]
 * Caseflow products
   * [[Caseflow Intake]]
+    * [[Intake Permissions]]
     * [[Intake Data Model]]
   * [[Caseflow Queue]]
     * [[Automatic case distribution]]
