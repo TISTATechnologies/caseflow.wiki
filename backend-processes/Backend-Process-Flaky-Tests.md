@@ -104,9 +104,9 @@ checking the appropriate check box for `Has the test already been skipped in the
 
 [flaky test label]: https://img.shields.io/github/labels/department-of-veterans-affairs/caseflow/Flaky%20test
 [tech improvement label]: https://img.shields.io/github/labels/department-of-veterans-affairs/caseflow/tech-improvement
-[open issues]: https://github.com/department-of-veterans-affairs/caseflow/labels/Flaky%20test
-[open issues badge]: https://img.shields.io/github/issues/department-of-veterans-affairs/caseflow/Flaky%20test?color=orange&label=flaky%20test%20issues
-[closed issues]: https://github.com/department-of-veterans-affairs/caseflow/issues?utf8=✓&q=is%3Aclosed+label%3A%22Flaky+test%22+
+[open issues]: https://github.com/department-of-veterans-affairs/caseflow/labels/Eng%3A%20Flaky%20Test
+[open issues badge]: https://img.shields.io/github/issues/department-of-veterans-affairs/caseflow/Eng%3A%20Flaky%20Test?color=orange&label=flaky%20test%20issues
+[closed issues]: https://github.com/department-of-veterans-affairs/caseflow/issues?utf8=✓&q=is%3Aclosed+label%3AEng%3A%20Flaky%20Test+
 [closed issues badge]: https://img.shields.io/badge/flaky%20test%20issues-closed-green
 [old github tracking issue]: https://github.com/department-of-veterans-affairs/caseflow/issues/10516
 [notes from backend workgroup discussion]: https://docs.google.com/document/d/1TvDnY0JQ8T1TK1ccYUhC3o_gVF17xMEihIQekY1IhEo/edit?usp=sharing
