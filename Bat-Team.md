@@ -253,14 +253,14 @@ You can skip specific exception classes from generating Slack messages via [the 
 
 If a user removes the final issue on an appeal, they will trigger cancellation of the case. See [this slack thread](https://dsva.slack.com/archives/CHX8FMP28/p1569254042098800). If an appeal in this state is brought to support/batteam, this state has most likely been caused accidentally by an attorney or intentionally by another person to cancel the appeal.
 
-To determine whether this was done accidentally (and is in need of fixing) or intentionally (and the user needs to be notified as such) we need to confirm who removed the final request issue. [Relevant Slack conversation](https://dsva.slack.com/archives/CHX8FMP28/p1573157792181300?thread_ts=1573156263.176700&cid=CHX8FMP28).
+To determine whether this was done accidentally (by the attorney and is in need of fixing) or intentionally (by a non-attorney and the user needs to be notified as such) we need to confirm who removed the final request issue. [Relevant Slack conversation](https://dsva.slack.com/archives/CHX8FMP28/p1573157792181300?thread_ts=1573156263.176700&cid=CHX8FMP28).
 
 Example:
 ```ruby
 uuid = ""
 appeal = Appeal.find_by(uuid: uuid)
 puts appeal.structure_render(:status, :closed_at)
-# Note the time that the AttorneyTask, JudgeDecisionReviewTask, and RootTask were all cancelled
+# Note the time that the AttorneyTask, JudgeDecisionReviewTask, and RootTask were all closed/cancelled
 pp appeal.request_issues.pluck(:id, :closed_status, :closed_at)
 # Confirm the most recently closed issue has the same timestamp as the cancelled tasks
 remover_id = RequestIssuesUpdate.where(review: appeal, after_request_issue_ids: []).order(updated_at: :desc).first.user_id
