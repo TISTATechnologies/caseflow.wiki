@@ -56,7 +56,8 @@ Selectors are defined in `selectors.js` and are what we use to read and filter t
         + JudgeAssignTaskListView.jsx
 
 ### Useful Links
-* Below are pages within the greater Caseflow wiki related to the Frontend 
+* Below are pages within the greater Caseflow wiki related to Frontend development
+
   - [Frontend Application State](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Application-State)
   - [Frontend Basic Principles](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Basic-Principles)
   - [Frontend Best Practices](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Best-Practices)
