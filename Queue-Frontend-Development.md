@@ -36,7 +36,7 @@ Ever see this in React components: `export default (connect(mapStateToProps, map
 Reducers are defined in `uiReducer.js` and are keyed off *Redux action* `type` and do the actual update to the Redux `state`.
 * When are these reducers called?
 
-Selectors are defined in `selectors.js` and are what we use to read and filter through the Redux `state`.  Here's a quick article with more on what selectors are and why we use them: https://medium.com/@matthew.holman/what-is-a-redux-selector-a517acee1fe8
+Selectors are defined in `selectors.js` and are what we use to read and filter through the Redux `state`.  Here's a [quick article](https://medium.com/@matthew.holman/what-is-a-redux-selector-a517acee1fe8) with more on what selectors are and why we use them.
 
 ### React Component Trees for reference
 
@@ -54,3 +54,11 @@ Selectors are defined in `selectors.js` and are what we use to read and filter t
     * QueueApp.jsx
       - QueueLoadingScreen.jsx
         + JudgeAssignTaskListView.jsx
+
+### Useful Links
+* Below are pages within the greater Caseflow wiki related to the Frontend 
+  - [Frontend Application State](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Application-State)
+  - [Frontend Basic Principles](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Basic-Principles)
+  - [Frontend Best Practices](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Best-Practices)
+  - [Frontend Directory Structure](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Directory-Structure)
+  - [Frontend Things to Avoid](https://github.com/department-of-veterans-affairs/caseflow/wiki/Frontend-Things-to-Avoid)
