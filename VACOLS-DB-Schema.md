@@ -2,10 +2,12 @@ This page documents the VACOLS DB and its schema.
 * VACOLS is the source of truth for Legacy Appeals.
 * [VACOLS Data Dictionary spreadsheet](https://docs.google.com/spreadsheets/d/1I8vb7PWeDSJBQhwUFAkvywlwNXJW0KnzQQtb_rxz7j4/edit?usp=sharing) copied from VACOLS.Database.tables.pdf (Last Updated: July 12, 2016). Ask for permission to edit via Google.
 
-
 [Caseflow's VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols)
-* [legacy_appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/legacy_appeal.rb)
-* [vacols_helper.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/5239ba26d810386a2873b6042038459bee4b61ee/app/helpers/vacols_helper.rb)
+* [appeal_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/appeal_repository.rb) to query and update VACOLS
+* [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb) has mappings of VACOLS values to more intuitive values
+* [legacy_appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/legacy_appeal.rb) - model that queries VACOLS for Legacy appeal info
+* [vacols_helper.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/helpers/vacols_helper.rb) - utility methods to handle VACOLS quirks
+* How does [associated_vacols_model.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/associated_vacols_model.rb) work?
 
 ## Tables
 
