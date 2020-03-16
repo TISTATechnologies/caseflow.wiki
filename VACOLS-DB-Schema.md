@@ -7,7 +7,13 @@ This page documents the VACOLS DB and its schema.
 * [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb) has mappings of VACOLS values to more intuitive values
 * [legacy_appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/legacy_appeal.rb) - model that queries VACOLS for Legacy appeal info
 * [vacols_helper.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/helpers/vacols_helper.rb) - utility methods to handle VACOLS quirks
-* How does [associated_vacols_model.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/associated_vacols_model.rb) work?
+* [associated_vacols_model.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/associated_vacols_model.rb)
+  - `vacols_attr_accessors` will lazy load the underlying data from the VACOLS DB upon first call.
+    For example, `appeal = LegacyAppeal.find(id)` will *not* make any calls to load the data from VACOLS,
+    but soon as we call `appeal.veteran_first_name`, it will trigger the VACOLS DB lookup and fill in
+    all instance variables for the appeal. Further requests will pull the values from memory and not
+    do subsequent VACOLS DB lookups
+  - `AppealRepository.load_vacols_data` calls [`set_vacols_values`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/appeal_repository.rb#L177) to load appeal (aka "case") information from VACOLS.
 
 ## Tables
 
