@@ -5,6 +5,9 @@
 **Intended audience:** Caseflow team members
 
 # Background
+
+**NOTE:** For a list of user roles, see the [Roles Overview](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/roles/role-overview.md) page.
+
 Caseflow has disparate permissioning sources:
 1. CSEM/CSUM roles and functions
 2. Feature toggles
