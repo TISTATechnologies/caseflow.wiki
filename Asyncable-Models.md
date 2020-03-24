@@ -42,7 +42,7 @@ We use those scoping methods in a cron job:
 https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/sync_reviews_job.rb
 
 to fire off shoryuken jobs:
-https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/claim_review_process_job.rb
+https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/decision_review_process_job.rb
 
 ## Admin
 
