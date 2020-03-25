@@ -31,6 +31,7 @@ Ever see this in React components: `export default (connect(mapStateToProps, map
   - it calls functions like `getTasks` and `taskById` (defined in `selectors.js`)
 * `mapDispatchToProps` maps results of functions (defined in `uiActions.js`) to `props` and Redux `state`
   - functions like `setUserId` and `fetchAllAttorneys`
+  - The functions can be called within the file to update the `state` and hence the page.
   - These functions return an object with `type` being the *Redux action* (defined in `uiConstants.js`) and `payload` being the thing to be added to `props`.
 
 Reducers are defined in `uiReducer.js` and are keyed off *Redux action* `type` and do the actual update to the Redux `state`.
