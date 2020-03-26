@@ -21,7 +21,7 @@ In order to opt-in an issue, both the appeal **AND** the issue need to be eligib
   - NOD date
     - The appeal is eligible if the NOD date is within 372 days before the receipt date.
 
-## Issue level eligibility
+### Issue level eligibility
 - Active issues are eligible.
 - Closed issue
   - If the issue's disposition is "failure to respond", then it's eligible if the close date is after the legacy appeal's SOC date.
