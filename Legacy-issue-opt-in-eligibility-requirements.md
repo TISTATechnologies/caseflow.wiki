@@ -1,6 +1,6 @@
 When a veteran fills out their AMA form, they have the option to opt-in issues from their legacy appeals to move them from VACOLS to AMA.
 
-When a Claims Assistant is first intaking an AMA review, they indicate whether the veteran selected the SOC/SSOC opt-in option.  Next when they add issues, they'll get the option to connect each issue to a legacy issue.  This is not available for unidentified issues.
+When a claims assistant is first intaking an AMA review, they indicate whether the veteran selected the SOC/SSOC opt-in option.  Next when they add issues, they'll get the option to connect each issue to a legacy issue.  This is not available for unidentified issues.
 
 The legacy issues that appear for selection depend on whether the veteran select yes to opt-in, or not.
 
