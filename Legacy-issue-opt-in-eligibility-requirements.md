@@ -23,7 +23,7 @@ In order to opt-in an issue, both the appeal **AND** the issue need to be eligib
 
 ### Issue level eligibility
 - Active issues are eligible.
-- Closed issue
+- Closed issues
   - If the issue's disposition is "failure to respond", then it's eligible if the close date is after the legacy appeal's SOC date.
   - If there's no SOC date, it is eligible if any SSOC dates meet this requirement.
   - All other closed issues are ineligible.
