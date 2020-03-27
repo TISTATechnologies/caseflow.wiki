@@ -73,6 +73,10 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
     * `LegacyHearing.find_by(vacols_id: "707133")`
     * or `Hearing.find_hearing_by_uuid_or_vacols_id("707133")`
 
+## How do you look up an appeal using the decision document id?
+  * `Appeal.find_by(decision_documents: "00000-12345678")`
+
+
 ## Create Colocated Tasks in Dev/Demo
 
 https://dsva.slack.com/archives/CJL810329/p1581700299284200
