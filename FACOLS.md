@@ -103,6 +103,43 @@ To add a new case:
 
 This will seed FACOLS with the new data. Note when seeding data, all date-time fields are date shifted as if today was November, 1, 2017. In this way we can keep even old data current. After this you should be good to go! Note all PII will be sanitized, and staff ids will be scrambled, but you can backtrack any necessary information from the bfkey which stays the same.
 
+# Adding new Case Review to FACOLS
+
+A VACOLS Case Review is comprised of a few different models from the VACOLS DB. The first thing to note is that a VACOLS Case Review is just an alias for a VACOLS Case Assignment (see [Legacy Appeal](https://github.com/department-of-veterans-affairs/caseflow/blob/1d5bbcf189b2e8c3088ed30da6676fd1b70c8fc0/app/models/legacy_appeal.rb#L815)). VACOLS Case Assignments is not a table of records that exists, but rather a collection of tables that have been joined into the Case Assignments view on the DB. The following models are involved in the VACOLS Case Assignment:
+
+- VACOLS::Case (also called `brieff` see [Case](https://github.com/department-of-veterans-affairs/caseflow/blob/1d5bbcf189b2e8c3088ed30da6676fd1b70c8fc0/app/models/vacols/case.rb#L4))
+    - Vacols ID (bfkey) **required** (Can be any unique number)
+    - VBMS ID (bfcorlid) **required** (Must be a valid VBMS ID defined in [vbms_setup](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/vbms_setup.csv))
+    - Docket Date (bfd19) **required**
+    - Assigned to Location Date (bfdloout) **required**
+- VACOLS::Decass
+    - Assigned to Attorney Date (deasign)
+    - Re-Assigned to Judge Date (dereceive)
+    - Date Completed (decomp)
+    - Document ID (dedocid)
+    - Work Product (deprod)
+    - Attorney ID (deatty)
+- VACOLS::Folder
+    - Docket Number (tinum)
+- VACOLS::Staff
+    - **Added by** First Name (snamef)
+    - **Added by** Middle Name (snamemi)
+    - **Added by** Last name (snamel)
+    - **Added by** CSS ID (sdomainid)
+    - **Assigned by** First Name (snamef)
+    - **Assigned by** Last Name (snamel)
+    - **Written by** First Name (snamef)
+    - **Written by** Last Name (snamel)
+
+In order to add a new Case Review, a unique record needs to be added to the FACOLS CSV file for each of the above tables (except for staff). The staff record should be whatever the `slogid` of the VACOLS::Staff to which you want to assign the case. After the seed data has been updated, you will need to associate the VACOLS::Case with a Legacy Appeal and VACOLS::Correspondent in the `seeds,rb` file.
+
+**Reference**
+
+- [Seeds](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/seeds.rb)
+- [VACOLS::Case CSV](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/VACOLS::Case_dump.csv)
+- [VACOLS::Folder CSV](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/VACOLS::Folder_dump.csv)
+- [VACOLS::Decass CSV](https://github.com/department-of-veterans-affairs/caseflow/blob/master/local/vacols/VACOLS::Decass_dump.csv)
+
 # Adding new tables to FACOLS
 When adding a new table you must add code to sanitize any potential PII. Unfortunately, adding a new table is somewhat complicated, and if done incorrectly may leak PII, so please pair with either Mark or Chris on this process. 
 
