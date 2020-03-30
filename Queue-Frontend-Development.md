@@ -66,13 +66,16 @@ Route [`/queue/:user_id(*rest)(.:format)`](https://github.com/department-of-vete
 
 If the request is for `html`, then controller will [`render "queue/index"`](https://github.com/department-of-veterans-affairs/caseflow/blob/0be2c8d52f1458db7b7ac56f0fe491bc67861378/app/controllers/legacy_tasks_controller.rb#L24), which is provided by
 * app/views/queue/index.html.erb which 
-  * sets [`props.userId`](https://github.com/department-of-veterans-affairs/caseflow/blob/fb9fe5f54b392f28d54ec58274a0bd95a9f82211/app/views/queue/index.html.erb#L4);
+  * sets [`props.userId`](https://github.com/department-of-veterans-affairs/caseflow/blob/fb9fe5f54b392f28d54ec58274a0bd95a9f82211/app/views/queue/index.html.erb#L4) based on the `current_user`;
   * forwards the `props` to children React components, including `QueueApp.jsx`;
   * and loads React component generator called `Queue`, which:
     * is defined in [`client/app/queue/index.jsx`](https://github.com/department-of-veterans-affairs/caseflow/blob/5fc7d88144b0003e17daed97d1cacfd5977973e0/client/app/queue/index.jsx#L10)
     * and wraps `client/app/queue/QueueApp.jsx` in a `ReduxBase` that [sets up the Redux store](https://github.com/department-of-veterans-affairs/caseflow/blob/5fc7d88144b0003e17daed97d1cacfd5977973e0/client/app/queue/index.jsx#L9) with [`initialState`](https://github.com/department-of-veterans-affairs/caseflow/blob/c690d641ea4ca7f14757b5168b2e76aff3a78ec2/client/app/queue/reducers.js#L20)
 
 `QueueApp.jsx` feeds the props (including `userId`) to other React components.
+
+`QueueLoadingScreen.jsx` sets [`ui.loadedUserId`](https://github.com/department-of-veterans-affairs/caseflow/blob/8909999ce5c7cd133722d9cb3349ca9aca334bf2/client/app/queue/uiReducer/uiReducer.js#L153) in the Redux store based on `props.userId`.
+
 
 ### Useful Links
 Below are pages within the greater Caseflow wiki related to Frontend development
