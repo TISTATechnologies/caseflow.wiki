@@ -56,6 +56,24 @@ Selectors are defined in `selectors.js` and are what we use to read and filter t
       - QueueLoadingScreen.jsx
         + JudgeAssignTaskListView.jsx
 
+### Routes
+
+Let's track how `:user_id` is propagated to components:
+
+Route [`/queue/:user_id(*rest)(.:format)`](https://github.com/department-of-veterans-affairs/caseflow/blob/dbd12673ccf72aea3b8f51af7e6e5440b273837e/config/routes.rb#L232) is handled by
+* [`app/controllers/legacy_tasks_controller.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/0be2c8d52f1458db7b7ac56f0fe491bc67861378/app/controllers/legacy_tasks_controller.rb#L16)
+  * which is an ApplicationController (which sets [`current_user`](https://github.com/department-of-veterans-affairs/caseflow/blob/25c78d144e79182c43c5d2d0eb21c1cd8e3b7093/app/controllers/application_controller.rb#L81) based on the authenticated logged-in user)
+
+If the request is for `html`, then controller will [`render "queue/index"`](https://github.com/department-of-veterans-affairs/caseflow/blob/0be2c8d52f1458db7b7ac56f0fe491bc67861378/app/controllers/legacy_tasks_controller.rb#L24), which is provided by
+* app/views/queue/index.html.erb which 
+  * sets [`props.userId`](https://github.com/department-of-veterans-affairs/caseflow/blob/fb9fe5f54b392f28d54ec58274a0bd95a9f82211/app/views/queue/index.html.erb#L4);
+  * forwards the `props` to children React components, including `QueueApp.jsx`;
+  * and loads React component generator called `Queue`, which:
+    * is defined in [`client/app/queue/index.jsx`](https://github.com/department-of-veterans-affairs/caseflow/blob/5fc7d88144b0003e17daed97d1cacfd5977973e0/client/app/queue/index.jsx#L10)
+    * and wraps `client/app/queue/QueueApp.jsx` in a `ReduxBase` that [sets up the Redux store](https://github.com/department-of-veterans-affairs/caseflow/blob/5fc7d88144b0003e17daed97d1cacfd5977973e0/client/app/queue/index.jsx#L9) with [`initialState`](https://github.com/department-of-veterans-affairs/caseflow/blob/c690d641ea4ca7f14757b5168b2e76aff3a78ec2/client/app/queue/reducers.js#L20)
+
+`QueueApp.jsx` feeds the props (including `userId`) to other React components.
+
 ### Useful Links
 Below are pages within the greater Caseflow wiki related to Frontend development
 
