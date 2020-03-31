@@ -8,31 +8,6 @@ This page documents how a VSO's permissions in BGS get mapped to capabilities in
 
 ## Process
 
-### Glossary
-
-  * POA: Power of Attorney. A person or organizaiton that represents the veteran.
-
-  * VSO: Veteran Service Organization. An organization that works on behalf of the veteran.
-    - `"VSO"` is also a role for users in Caseflow.
-    - `Vso` is also a kind of `Representative`, and by extension, a kind of `Organization` in Caseflow.
-
-  * `User`: A user in Caseflow.
-
-  * `User#vsos_user_represents`: Returns all VSOs that the user represents from BGS.
-
-  * `Organization`: A grouping of users in Caseflow.
-
-  * A person or organization that represents the appellant (usually the veteran but doesn't have to be).
-    - `Representative`: A Caseflow `Representative` is a kind of `Organization` that groups together users from a VSO. There is a `Representative` record for each VSO in Caseflow.
-
-  * `Representative#user_has_access?`: Tests through BGS if a user is a POA representing the VSO.
-
-  * `TrackVeteranTask`: A `Task` that indicates that an appeal is visible to a representative
-
-  * `UpdateAppellantRepresentationJob`:  A recurring job that updates any changes to the veteran's representation for an appeal. The job does this by creating or closing any `TrackVeteranTask`s on the appeal.
-
-  * `BgsService#fetch_poas_by_participant_id`: Fetches POAs related to a BGS participant ID. The participant ID here refers to the participant id for a specific user. The BGS call returns all POAs that the user represents.
-
 ### Identifying a VSO user in Caseflow
 
 From the Rails console, a VSO `User` can be identified by their roles. All VSO users will have a `VSO` role.
@@ -86,11 +61,55 @@ Once a VSO is tracked in Caseflow, members of the VSO can be added to VSO using 
 
 ### Creating `TrackVeteranTask`s in Caseflow
 
-`UpdateAppellantRepresentationJob`
+*Refer to the [Task Tree](https://github.com/department-of-veterans-affairs/appeals-team/blob/86dffd0e90b7789976b6636cdbddf9f4049048f0/Project%20Folders/Tasks/tasktrees/descr/TrackVeteranTask_Organization.md) documentation for actual task trees with the `TrackVeteranTask`.*
 
-### Diagram
+A `TrackVeteranTask` is created for every one of the Veteran's representatives that is working a case. The task doesn't track work that needs to be completed like other tasks, but instead functions as a marker task that grants access for an appeal to an `Organization` (POA). Because the `TrackVeteranTask` doesn't track work, some statuses for the task carry slightly different meanings:
 
-### Example
+| Status      | Description                                                                        |
+|-------------|------------------------------------------------------------------------------------|
+| in_progress | The `assigned_to` organization is an active representative for the case            |
+| cancelled   | The `assigned_to` organization was previously a representative for the case        |
 
-### Faking in Dev. Environment
+`UpdateAppellantRepresentationJob` runs `TrackVeteranTask#sync_tracking_tasks` for a set number of appeals periodically. This will create or update `TrackVeteranTask`s for each representative on an appeal. The `TrackVeteranTask` ultimately maps a Caseflow `Organization` to POA in BGS.
 
+### Determining Access
+
+Caseflow primarily consults BGS to determine whether or not a POA should have access to a case. To do this, Caseflow checks if an appeal has a `TrackVeteranTask` associated with it. If there is one, Caseflow uses the `assigned_to` field and checks if the current user has access to the `Organization` associated with the `TrackVeteranTask`.
+
+See [this code](https://github.com/department-of-veterans-affairs/caseflow/blob/8b684626de422886c1934d7e0eedd92818e0375c/app/models/hearing.rb#L91-L98).
+
+Caseflow does this by obtaining a list of POAs a user represents from BGS using the user's participant ID. Once Caseflow has this list, it just checks if the BGS participant ID associated with the `Organization` is among the list of POAs the user represents -- if it is, then Caseflow will grant access to that user to view the case.
+
+See [this code](https://github.com/department-of-veterans-affairs/caseflow/blob/8b684626de422886c1934d7e0eedd92818e0375c/app/models/representative.rb#L6-L11).
+
+## Glossary
+
+  * POA: Power of Attorney. A person or organizaiton that represents the veteran.
+
+  * VSO: Veteran Service Organization. An organization that works on behalf of the veteran.
+    - `"VSO"` is also a role for users in Caseflow.
+    - `Vso` is also a kind of `Representative`, and by extension, a kind of `Organization` in Caseflow.
+
+  * `User`: A user in Caseflow.
+
+  * `User#vsos_user_represents`: Returns all VSOs that the user represents from BGS.
+
+  * `Organization`: A grouping of users in Caseflow.
+
+  * Representative: A person or organization that represents the appellant (usually the veteran but doesn't have to be).
+    - `Representative`: A Caseflow `Representative` is a kind of `Organization` that groups together users from a VSO. There is a `Representative` record for each VSO in Caseflow.
+
+  * `Representative#user_has_access?`: Tests through BGS if a user is a POA representing the VSO.
+
+  * `TrackVeteranTask`: A `Task` that indicates that an appeal is visible to a representative.
+
+  * `UpdateAppellantRepresentationJob`:  A recurring job that updates any changes to the veteran's representation for an appeal. The job does this by creating or cancelling any `TrackVeteranTask`s on the appeal.
+
+  * `BgsService#fetch_poas_by_participant_id`: Fetches POAs related to a BGS participant ID. The participant ID here refers to the participant id for a specific user. The BGS call returns all POAs that the user represents.
+
+  * `Hearing#assigned_to_vso?`: Determines if a VSO user can access a Hearing.
+    - Same as `LegacyHearing#assigned_to_vso?`
+
+## Additional Resources
+
+  * [VSO Overview Documentation](./VSO)
