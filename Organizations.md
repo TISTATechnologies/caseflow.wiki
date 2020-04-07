@@ -27,6 +27,7 @@ In order to create an organization that maps directly to a specific Board team a
 * **Bva** - Catch-all organization for Board of Veteran Appeals. Used for Caseflow superadmins and support team - people who can visit the team organization page.
 * **BvaDispatch** - 
 * **BvaIntake** - Team which oversees intake. 
+* **CaseReview** -  
 * **Colocated** - Veteran Law Judge support staff.
 * **FieldVso** - VSO which does _not_ write IHP.
 * **HearingAdmin** - 
