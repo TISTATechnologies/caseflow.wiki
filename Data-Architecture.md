@@ -1,4 +1,4 @@
-![Caseflow Data Architecture](images/caseflow-data-arch-2020-01-23-3.png)
+![Caseflow Data Architecture](images/caseflow-data-arch-2020-04-07-1.png)
 
 (solid lines indicate data is written, dotted lines indicate data is read-only)
 
