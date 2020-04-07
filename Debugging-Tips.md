@@ -74,7 +74,7 @@ For more, see https://reinteractive.com/posts/188-rails-discovery-magical-routes
     * or `Hearing.find_hearing_by_uuid_or_vacols_id("707133")`
 
 ## How do you look up an appeal using the decision document id?
-  * `Appeal.find_by(decision_documents: "00000-12345678")`
+  * `AttorneyCaseReview.find_by(document_id: "12345-12345678").appeal`
 
 
 ## Create Colocated Tasks in Dev/Demo
