@@ -145,3 +145,6 @@ The Board only makes decisions, it does not actually execute them. So when a dec
 ### Eligibility rules
 - [[Request issue eligibility requirements]]
 - [[Legacy issue opt-in eligibility requirements]]
+
+### Intake Error Alerts
+- [[Intake Error Alerts]]
