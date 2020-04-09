@@ -15,7 +15,7 @@ Users with the Mail Intake role can:
 ## Additional restrictions
 **Appeal Intakes**
 
-Only members of the BvaIntake (Case Reviews), or MailTeam organizations will be able to intake appeals. This work is still in development.
+Only members of the MailTeam organization who have intake permissions can intake appeals.
 
 **Withdrawing issues**
 
