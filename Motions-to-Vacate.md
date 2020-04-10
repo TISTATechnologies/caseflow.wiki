@@ -27,7 +27,7 @@ The Board's Mail Team would initiate a vacatur requested by the veteran.  In add
 
 The Motion To Vacate task would then get assigned to the Litigation Support team who would review the vacatur and make a draft proposal to send to the Judge for review.
 
-The proposal would have a recommendation to deny, dismiss, or grant the vacatur.
+The proposal would have a recommendation to deny, dismiss, or grant the vacatur, either fully or partially.
 
 Then the Judge reviews the proposal, and makes a decision on whether to deny, dismiss, or grant the vacatur.  If the Judge denies or dismisses the vacatur (which would include withdrawals requested from the veteran), the Motions Attorney with Litigation Support would finalize the decision and complete the process, including informing the veteran.
 
