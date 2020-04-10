@@ -15,7 +15,7 @@ Users with the Mail Intake role can:
 ## Additional restrictions
 **Appeal Intakes**
 
-Only members of the MailTeam organization who have intake permissions can intake appeals.
+Only members of the MailTeam organization who have intake permissions (Mail Intake or Admin Intake roles) can intake appeals.
 
 **Withdrawing issues**
 
