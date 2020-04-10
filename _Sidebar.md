@@ -12,6 +12,8 @@
   * [[Caseflow Hearings]]
   * [[Caseflow APIs]]
   * [[Appeal Status API]]
+  * Caseflow Dispatch
+    * [Front-End Architecture](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Dispatch-Frontend)
 * [[Caseflow demo users]]
   * [[Admins in Caseflow]]
 * Background

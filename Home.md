@@ -54,6 +54,7 @@ Legacy appeals only:
 - Caseflow Certification
   - Form/data intake
 - Caseflow Dispatch
+  - [Front-End Architecture](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Dispatch-Frontend)
   - Work management
   - Manager view
   - Missing decisions
