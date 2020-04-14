@@ -20,8 +20,12 @@
 * QueueLoadingScreen.jsx
   - used to (potentially) load queues: `queueConfig`, `fetchAllAttorneys`, `fetchAmaTasksOfUser`, `loadAttorneys`
   - sets common Redux `state.ui` properties, e.g. `userId`, `userRole`
-  - In what order to these things happen?
 
+* An appeal's case detail pages shows available actions for the logged-in user.
+* A task defines `available_actions` which references constants in TASK_ACTIONS.json.
+* `TaskActionHelper` build a hash of available actions by returning the TASK_ACTIONS constants or [calling `func`](https://github.com/department-of-veterans-affairs/caseflow/blob/cfe6228b5050b2734d35d4b47ac4fe5fb70d9d58/app/helpers/task_action_helper.rb#L7).
+* A task calls `TaskActionHelper.build_hash` [to create the list of available actions](https://github.com/department-of-veterans-affairs/caseflow/blob/761e76a628fb5b5a2ea322755d51133d8e33ffe8/app/models/task.rb#L268).
+* The logic to determine available actions is sometimes defined in `task_action_repository.rb` and other times [in the task itself](https://github.com/department-of-veterans-affairs/caseflow/blob/a167f15862c8f20642d1e0f23192220eac6f3a0b/app/models/tasks/judge_decision_review_task.rb#L12).
 
 ### Redux state
 
