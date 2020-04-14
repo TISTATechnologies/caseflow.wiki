@@ -21,6 +21,7 @@
   - used to (potentially) load queues: `queueConfig`, `fetchAllAttorneys`, `fetchAmaTasksOfUser`, `loadAttorneys`
   - sets common Redux `state.ui` properties, e.g. `userId`, `userRole`
 
+### Available actions
 * An appeal's case detail pages shows available actions for the logged-in user.
 * A task defines `available_actions` which references constants in TASK_ACTIONS.json.
 * `TaskActionHelper` build a hash of available actions by returning the TASK_ACTIONS constants or [calling `func`](https://github.com/department-of-veterans-affairs/caseflow/blob/cfe6228b5050b2734d35d4b47ac4fe5fb70d9d58/app/helpers/task_action_helper.rb#L7).
