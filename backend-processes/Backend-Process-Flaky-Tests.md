@@ -102,8 +102,8 @@ checking the appropriate check box for `Has the test already been skipped in the
 
 - [Flaky Test Remedies](Flakey-Test-Remedies)
 
-[flaky test label]: https://img.shields.io/github/labels/department-of-veterans-affairs/caseflow/Flaky%20test
-[tech improvement label]: https://img.shields.io/github/labels/department-of-veterans-affairs/caseflow/tech-improvement
+[flaky test label]: https://img.shields.io/github/labels/department-of-veterans-affairs/caseflow/Eng:%20Flaky%20Test
+[tech improvement label]: https://img.shields.io/github/labels/department-of-veterans-affairs/caseflow/Type:%20Tech-Improvement
 [open issues]: https://github.com/department-of-veterans-affairs/caseflow/labels/Eng%3A%20Flaky%20Test
 [open issues badge]: https://img.shields.io/github/issues/department-of-veterans-affairs/caseflow/Eng%3A%20Flaky%20Test?color=orange&label=flaky%20test%20issues
 [closed issues]: https://github.com/department-of-veterans-affairs/caseflow/issues?utf8=✓&q=is%3Aclosed+label%3AEng%3A%20Flaky%20Test+
