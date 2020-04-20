@@ -174,6 +174,7 @@ We get data for prior decisions on rating issues from BGS.
 rs=v.ratings
 
 # You can look at the issues on a rating with:
+r=rs.first
 is=r.issues
 ```
 
