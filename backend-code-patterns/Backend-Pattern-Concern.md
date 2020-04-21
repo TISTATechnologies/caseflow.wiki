@@ -2,13 +2,14 @@
 
 ## Description
 
-Concerns are a builtin of the [Ruby on Rails Active Support component](https://api.rubyonrails.org/classes/ActiveSupport/Concern.html). The high level concerpt of a concern is to contain functionality that may be used by multiple, otherwise unrelated models or controllers. 
+Concerns are a builtin of the [Ruby on Rails Active Support component](https://api.rubyonrails.org/classes/ActiveSupport/Concern.html).  
+The high level concerpt of a concern is to contain functionality that may be used by multiple, otherwise unrelated models or controllers. 
 
 ### Location
 
 All Caseflow concerns live in [`app/models/concerns`](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/concerns) or [`app/controllers/concerns`](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/controllers/concerns)
 
-**Caseflow Concerns, as of April 2020:**
+**Caseflow Concerns, as of April 2020:**  
 [Controller Concerns](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/controllers/concerns):
 ```
 authenticated_controller_action.rb  hearings_concerns.rb
@@ -55,6 +56,8 @@ Concerns DRY up the code at the cost of obscuring of dependencies.
 
 ### Examples in Caseflow
 
+Examples of good concerns in Ccaseflow:  
+[`has_task_history.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/has_task_history.rb) - gives both Appeal and LgacyAppeal the ability to access versions through the AppealTaskHistory service. 
 
 
 ### Additional Reading
