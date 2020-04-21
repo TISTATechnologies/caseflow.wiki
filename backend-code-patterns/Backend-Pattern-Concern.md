@@ -9,13 +9,13 @@ Concerns are a builtin of the [Ruby on Rails Active Support component](https://a
 All Caseflow concerns live in [`app/models/concerns`](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/concerns) or [`app/controllers/concerns`](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/controllers/concerns)
 
 **Caseflow Concerns, as of April 2020:**
-Controller Concerns:
+[Controller Concerns](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/controllers/concerns):
 ```
 authenticated_controller_action.rb  hearings_concerns.rb
 collect_data_dog_metrics.rb         pagination_concern.rb
 errors.rb                           track_request_id.rb
 ```
-Model Concerns:
+[Model Concerns](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/concerns):
 ```
 ama_case_distribution.rb                has_task_history.rb
 appeal_available_hearing_locations.rb   has_virtual_hearing.rb
@@ -34,8 +34,11 @@ has_hearing_task.rb                     uploadable_document.rb
 
 ## Best Practices
 
-* Rails best practice places all concerns inside of `app/models/concerns/`, and Caseflow follows that norm. 
+* Rails best practice places all concerns inside of `app/models/concerns/` or `app/controllers/concerns`, and Caseflow follows that norm. 
 * Rails also favors naming concerns with as an adjective with the -able prefix. Caseflow sometimes follows this norm.
+* Concerns should focus on a single capability shared by unrelated objects
+* Concerns should have limited dependencies to avoid collisions and conflicts in the importing models
+* Concerns should name their functions thoughtfully, as those functions will be pulled into the utilizing code scope
 
 ## Tradeoffs
 
@@ -43,7 +46,7 @@ has_hearing_task.rb                     uploadable_document.rb
 Concerns DRY up the code at the cost of obscuring of dependencies.
 
 **Alternatives**
- - If the two models are related, consider Inheritence
+ - If the two models are related, consider Inheritance
  - If the functionality exists in only one model, consider a PORO (Plain Old Ruby Object)
 
 ## Resources
