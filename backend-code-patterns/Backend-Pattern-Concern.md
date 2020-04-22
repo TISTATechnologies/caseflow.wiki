@@ -56,8 +56,8 @@ Concerns DRY up the code at the cost of obscuring of dependencies.
 
 ### Examples in Caseflow
 
-Examples of good concerns in Ccaseflow:  
-[`has_task_history.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/has_task_history.rb) - gives both Appeal and LgacyAppeal the ability to access versions through the AppealTaskHistory service. 
+Examples of good concerns in Caseflow:  
+[`has_task_history.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/concerns/has_task_history.rb) - gives both Appeal and LegacyAppeal the ability to access versions through the AppealTaskHistory service. 
 
 
 ### Additional Reading
@@ -73,3 +73,4 @@ Examples of good concerns in Ccaseflow:
 ### Related Patterns
 **Aggregation**  
 **Composition**  
+**[Decorator](../Backend-Pattern-Decorator)**
