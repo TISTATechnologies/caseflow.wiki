@@ -4,6 +4,8 @@ When a claims assistant is first intaking an AMA review, they indicate whether t
 
 The legacy issues that appear for selection depend on whether the veteran select yes to opt-in, or not.
 
+When a request issue is connected to a legacy issue, the regular timeliness requirement that the decision date is within 372 days of the receipt date is waived, and instead the request issue is subject to the legacy issue eligibility requirements below.  See [[Request issue eligibility requirements]] for more information.
+
 ## Veteran did not select to opt-in their legacy issues
 In this case, only the eligible issues are shown to the claims assistant for connecting to the AMA request issue. 
  Appeals that are not eligible but have active issues are not shown.  In this case, if an AMA issue gets connected to a legacy issue, the AMA issue is marked as ineligible with the reason: "legacy_issue_not_withdrawn".
