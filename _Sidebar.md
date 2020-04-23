@@ -6,6 +6,7 @@
   * [[Caseflow Queue]]
     * [[Automatic case distribution]]
     * [[Tasks]], [[Table]]
+    * [[Automatic task distribution]]
     * [[Organizations]]
     * [[Post Decision Motions]]
   * [[Caseflow Reader]]
