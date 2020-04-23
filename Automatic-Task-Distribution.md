@@ -14,7 +14,7 @@ Caseflow Organizations that use this feature are, as of 2020-April:
 
  - [BVA Dispatch](#bva-dispatch-round-robin)
  - [VLJ Support](#vlj-support-round-robin)
- - [Pulac Cerullo](#pulac-cerullo)
+ - [Pulac Cerullo](#pulac-cerullo-automatic-assignment)
 
 ## Round Robin Assignment
 
@@ -23,7 +23,7 @@ Round robin assignment rotates assignements evenly through an entire team by dis
 # Caseflow Task Distribution Algorithms
 
 ## Pure Round Robin
-The entire team is pulled in order, and the last assigned task. The next task will be assigned to whomever is after the last assigned task's assignee.
+The entire set of users for a team is pulled, in order, along with the last assigned task. The next task will be assigned to whomever is after the last assigned task's assignee.
 
 Implemented in Caseflow in the [RoundRobinTaskDistributor Model](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/round_robin_task_distributor.rb)
 
@@ -47,7 +47,13 @@ The Pulac Cerullo team is a single person. [The task is automatically assigned t
 Written 2020-April. _Code will drift_
 
 When a Task is created that is assigned to an Organization we ask the organization if the team users task should be automatically created.  
-[`after_create :create_and_auto_assign_child_task, if: :automatically_assign_org_task?`](https://github.com/department-of-veterans-affairs/caseflow/blob/6a57a2f14b21428c80391eaa79cc8b0dc331e29f/app/models/task.rb#L34)
+
+```
+after_create :create_and_auto_assign_child_task, if: :automatically_assign_org_task?
+```
+[ref](https://github.com/department-of-veterans-affairs/caseflow/blob/6a57a2f14b21428c80391eaa79cc8b0dc331e29f/app/models/task.rb#L34)
+
+
 ```ruby
 def automatically_assign_org_task?
   assigned_to.is_a?(Organization) && assigned_to.automatically_assign_to_member?
