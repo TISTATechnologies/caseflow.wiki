@@ -53,4 +53,5 @@ Some organizations [`automatically_assign_to_member`](https://github.com/departm
 * app/models/organizations/colocated.rb
 * app/models/organizations/pulac_cerullo.rb
 
+See [[Automatic Task Distribution]]
 
