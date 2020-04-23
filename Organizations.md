@@ -28,7 +28,7 @@ In order to create an organization that maps directly to a specific Board team a
 * **BvaDispatch** - 
 * **BvaIntake** - Team which oversees intake. 
 * **CaseReview** -  
-* **Colocated** - Veteran Law Judge support staff.
+* **Colocated** - now called "VLJ Support". Veteran Law Judge support staff.
 * **FieldVso** - VSO which does _not_ write IHP.
 * **HearingAdmin** - 
 * **HearingsManagement** - responsible for scheduling hearings
@@ -49,9 +49,9 @@ In order to create an organization that maps directly to a specific Board team a
 ### Auto-assign Organizations
 
 Some organizations [`automatically_assign_to_member`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/organization.rb#L90), i.e., tasks that are assigned to the organization are automatically assigned to one of the organization's members. Such organizations override the `next_assignee` method, for example:
-* app/models/organizations/bva_dispatch.rb
-* app/models/organizations/colocated.rb
-* app/models/organizations/pulac_cerullo.rb
+* **BvaDispatch** - app/models/organizations/bva_dispatch.rb
+* **Colocated** (VLJ Support) - app/models/organizations/colocated.rb
+* **PulacCerullo** - app/models/organizations/pulac_cerullo.rb
 
-See [[Automatic Task Distribution]]
+See [[Automatic Task Distribution]] for details
 
