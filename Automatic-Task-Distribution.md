@@ -18,7 +18,7 @@ Caseflow Organizations that use this feature are, as of 2020-April:
 
 ## Round Robin Assignment
 
-Round robin assignment rotates assignements evenly through an entire team by distributing a task to each user on a team before starting back at the beginning.
+Round robin assignment rotates assignments evenly through an entire team by distributing a task to each user on a team before starting back at the beginning.
 
 # Caseflow Task Distribution Algorithms
 
@@ -46,7 +46,7 @@ The Pulac Cerullo team is a single person. [The task is automatically assigned t
 
 Written 2020-April. _Code will drift_
 
-When a Task is created that is assigned to an Organization we ask the organization if the team users task should be automatically created.  
+When a Task is created that is assigned to an Organization we ask the organization if the user task should be automatically created.  
 
 ```
 after_create :create_and_auto_assign_child_task, if: :automatically_assign_org_task?
@@ -61,7 +61,7 @@ end
 ```
 [ref](https://github.com/department-of-veterans-affairs/caseflow/blob/6a57a2f14b21428c80391eaa79cc8b0dc331e29f/app/models/task.rb#L566)
 
-That function checks if this Organization overrides the method to find the next assignee to return any non-nil  
+That function checks if this Organization overrides the method to find the next assignee to return any non-nil value 
 ```ruby
 def automatically_assign_to_member?
   !!next_assignee
