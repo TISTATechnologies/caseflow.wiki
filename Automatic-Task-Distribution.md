@@ -1,6 +1,6 @@
 # Goal
 
-Some organizations at the Board support a standard assignment process to assign tasks to their team. Automatic Task Distribution solves this need.
+[Some organizations at the Board](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations#auto-assign-organizations) support a standard assignment process to assign tasks to their team. Automatic Task Distribution solves this need.
 
 **NB**: This is not how cases are assigned to VLJs. See [[Automatic case distribution]] for how cases move from Case Storage to a Judge's assign queue.
 
