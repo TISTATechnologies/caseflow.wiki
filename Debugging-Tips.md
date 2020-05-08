@@ -105,17 +105,6 @@ ColocatedTask.actions_assigned_to_colocated.map(&:to_sym).each { |action|
     + and `User.authentication_service.user_session = { ... "FAKEUSER" }`
     + This mimics `app/controllers/application_controller.current_user`.
 
-## Application Startup
-
-* Different environments are specified in `config/environments/`: demo, development, prod, staging, test
-* Base settings are in `config/application.rb`, including Rails console and pry, and are overridden by environment settings
-* Database settings are in `config/database.yml`
-* Application configurations are in `config/initializers/`; all .rb files in this directory are automatically loaded
-  - `fake_dependencies.rb` calls `Fakes::Initializer.app_init!(Rails.env)`, which for certain configurations:
-    + sets `User.authentication_service = Fakes::AuthenticationService`
-    + and `User.authentication_service.user_session = { ... "FAKEUSER" }`
-    + This mimics `app/controllers/application_controller.current_user`.
-
 ## User Sessions
 
 [About sessions](https://www.justinweiss.com/articles/how-rails-sessions-work/) and [ActionController Session details](https://guides.rubyonrails.org/action_controller_overview.html#session).
