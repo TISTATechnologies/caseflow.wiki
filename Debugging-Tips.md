@@ -94,3 +94,71 @@ ColocatedTask.actions_assigned_to_colocated.map(&:to_sym).each { |action|
     parent: FactoryBot.create(:task, assigned_to: User.first, assigned_by: User.first) ) }
 ```
 
+## Application Startup
+
+* Different environments are specified in `config/environments/`: demo, development, prod, staging, test
+* Base settings are in `config/application.rb`, including Rails console and pry, and are overridden by environment settings
+* Database settings are in `config/database.yml`
+* Application configurations are in `config/initializers/`; all .rb files in this directory are automatically loaded
+  - `fake_dependencies.rb` calls `Fakes::Initializer.app_init!(Rails.env)`, which for certain configurations:
+    + sets `User.authentication_service = Fakes::AuthenticationService`
+    + and `User.authentication_service.user_session = { ... "FAKEUSER" }`
+    + This mimics `app/controllers/application_controller.current_user`.
+
+## Application Startup
+
+* Different environments are specified in `config/environments/`: demo, development, prod, staging, test
+* Base settings are in `config/application.rb`, including Rails console and pry, and are overridden by environment settings
+* Database settings are in `config/database.yml`
+* Application configurations are in `config/initializers/`; all .rb files in this directory are automatically loaded
+  - `fake_dependencies.rb` calls `Fakes::Initializer.app_init!(Rails.env)`, which for certain configurations:
+    + sets `User.authentication_service = Fakes::AuthenticationService`
+    + and `User.authentication_service.user_session = { ... "FAKEUSER" }`
+    + This mimics `app/controllers/application_controller.current_user`.
+
+## User Sessions
+
+[About sessions](https://www.justinweiss.com/articles/how-rails-sessions-work/) and [ActionController Session details](https://guides.rubyonrails.org/action_controller_overview.html#session).
+
+* `User.authenticate!` authenticates as a specific user or a default user with specified `css_id` and/or `roles` (see method definition in `StubbableUser`)
+  - Feature RSpecs (those within `./spec/feature`) and other RSpecs use `User.authenticate!`
+  - It sets `RequestStore.store[:current_user] = user` and `User.stub = user`
+  - `unauthenticate!` resets these
+* `RequestStore.store[:current_user] = user` sets the current user as `user`.
+  - Many non-feature RSpecs use `RequestStore.store[:current_user]` directly
+  - It gets overridden in `app/controllers/application_controller.current_user` with every HTTP request based on info in the request.
+* Some early code uses `User.stub` to set the current user.
+
+`User.authenticate!` and `User.stub` are provided by `StubbableUser`, which is only available for RSpec tests.
+  - In `StubbableUser`, if `stub` is set, it is returned for `User.from_session(session)`, which is used for authentication in `app/controllers/application_controller`
+
+### Authenticating in the Rails console
+
+Below are two methods to authenticate as any user in the Rails console (of the development environment). 
+* Method 1 makes use of `Fakes::AuthenticationService` providing `.default_user_session`, which is used when no one is authenticated. See `User.from_session(session)`, which is used by `StubbableUser.authenticate!` (aka `User.authenticate!`).  
+* Method 2 uses the '/test/set_user' route.
+
+```ruby
+User.authentication_service
+=> Fakes::AuthenticationService
+
+# Who I want to authenticate as
+me=User.find(3)
+
+# Method 1: Set me the default user
+# Only works if you haven't authenticated yet (e.g., just started a new Rails console).
+# But you don't need a CSRF token
+User.authentication_service.user_session = User.authentication_service.get_user_session(me.id)
+# To debug, add `binding.pry` in app/models/user.from_session(session)
+app.get '/';  app.response.body[/userDisplayName.*/]
+
+# Method 2: Get CSRF token and authenticate
+app.get '/';
+parameters = { authenticity_token: app.session.to_hash["_csrf_token"] }
+# Repeat this for different user_ids as many times as you want
+app.post "/test/set_user/#{me.id}", params: parameters
+app.get '/';  app.response.body[/userDisplayName.*/]
+
+# To log out
+app.get '/logout'
+```
