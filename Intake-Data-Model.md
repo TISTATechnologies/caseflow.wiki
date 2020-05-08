@@ -163,6 +163,8 @@ Note that some of the methods on RequestIssue are only applicable in certain sit
 
 ### RequestIssuesUpdate
 A RequestIssuesUpdate represents a change to a decision review, consisting of additions, removals, edits, withdrawals, and corrections of [RequestIssues](#requestissue).
+- [review](#decisionreview)
+- [user](#user) - the user who initiated this update
 - before_issues
 - after_issues
 - removed_issues - collection of issues that appear in the before list but not in the after list
