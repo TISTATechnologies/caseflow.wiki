@@ -103,7 +103,7 @@ ColocatedTask.actions_assigned_to_colocated.map(&:to_sym).each { |action|
   - `fake_dependencies.rb` calls `Fakes::Initializer.app_init!(Rails.env)`, which for certain configurations:
     + sets `User.authentication_service = Fakes::AuthenticationService`
     + and `User.authentication_service.user_session = { ... "FAKEUSER" }`
-    + This mimics `app/controllers/application_controller.current_user`.
+    + This mimics `ApplicationController.current_user`.
 
 ## User Sessions
 
@@ -115,11 +115,11 @@ ColocatedTask.actions_assigned_to_colocated.map(&:to_sym).each { |action|
   - `unauthenticate!` resets these
 * `RequestStore.store[:current_user] = user` sets the current user as `user`.
   - Many non-feature RSpecs use `RequestStore.store[:current_user]` directly
-  - It gets overridden in `app/controllers/application_controller.current_user` with every HTTP request based on info in the request.
+  - It gets overridden in `ApplicationController.current_user` with every HTTP request based on info in the request.
 * Some early code uses `User.stub` to set the current user.
 
 `User.authenticate!` and `User.stub` are provided by `StubbableUser`, which is only available for RSpec tests.
-  - In `StubbableUser`, if `stub` is set, it is returned for `User.from_session(session)`, which is used for authentication in `app/controllers/application_controller`
+  - In `StubbableUser`, if `stub` is set, it is returned for `User.from_session(session)`, which is used for authentication in `ApplicationController`
 
 ### Authenticating in the Rails console
 
@@ -151,3 +151,7 @@ app.get '/';  app.response.body[/userDisplayName.*/]
 # To log out
 app.get '/logout'
 ```
+
+## Get tasks for a Legacy Appeal
+
+Certain tasks for legacy appeals are not saved to Caseflow's database. They are transient tasks and are created in memory based on VACOLS data using `LegacyWorkQueue.tasks_by_appeal_id(vacols_id)`. The transient tasks are defined in `app/models/legacy_tasks/`.
