@@ -34,10 +34,10 @@ In order to opt-in an issue, both the appeal **AND** the issue need to be eligib
   - All other closed issues are ineligible.
 
 ## Timeliness exemptions
-Currently, timeliness exemptions do not usually apply to legacy issue opt-in eligibility unless they are requested for "good cause".  There is currently one good cause timeliness exemption which applies to legacy issue opt-ins on Higher Level Reviews and Supplemental Claims, but not appeals.
+Currently, timeliness exemptions do not usually apply to legacy issue opt-in eligibility unless they are requested for "good cause".  There is currently one good cause timeliness exemption.
 
 ### Good Cause related to COVID-19
-If a timeliness exemption is requested for reasons related to COVID-19, the following timeliness eligibility changes occur:
+This applies to Higher Level Reviews and Supplemental Claims, but not Appeals.  If a timeliness exemption is requested for reasons related to COVID-19, the following timeliness eligibility changes occur:
 
 **Legacy Appeal**
 - If the NOD date is greater than 372 days old, the legacy appeal is still eligible if it is on or after March 1, 2019.
