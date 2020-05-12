@@ -40,8 +40,8 @@ Currently, timeliness exemptions do not usually apply to legacy issue opt-in eli
 If a timeliness exemption is requested for reasons related to COVID-19, the following timeliness eligibility changes occur:
 
 **Legacy Appeal**
-- If the NOD date is greater than 372 days old, it is still eligible if it is on or after March 1, 2019
-- If the SOC or SSOC dates are older than 60 days old, it is still eligible if one of those dates is on or after January 1, 2020
+- If the NOD date is greater than 372 days old, the legacy appeal is still eligible if it is on or after March 1, 2019.
+- If the SOC or SSOC dates are older than 60 days old, the legacy appeal is still eligible if one of those dates is on or after January 1, 2020.
 
 **Legacy Issue**
 - If an issue has a disposition of "failure to respond", it is eligible regardless of when that disposition was added relative to the SOC or SSOC dates.
