@@ -24,7 +24,10 @@ In order to opt-in an issue, both the appeal **AND** the issue need to be eligib
     - The appeal is eligible if the NOD date is within 372 days before the receipt date.
 
 ### Issue level eligibility
-- Active issues are eligible.
+- Active issues are eligible
+  - An issue is considered active if it's parent legacy appeal is still active (it does not have a status of "Complete")
+  - AND the issue does not have a disposition, or it's remanded and the legacy appeal is remanded
+  - To be in remand, the issue needs a disposition of "remanded" or "manlincon_remand", and the parent legacy appeal needs a status of "Remand"
 - Closed issues
   - If the issue's disposition is "failure to respond", then it's eligible if the close date is after the legacy appeal's SOC date.
   - If there's no SOC date, it is eligible if any SSOC dates meet this requirement.
