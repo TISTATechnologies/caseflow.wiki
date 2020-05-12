@@ -33,5 +33,17 @@ In order to opt-in an issue, both the appeal **AND** the issue need to be eligib
   - If there's no SOC date, it is eligible if any SSOC dates meet this requirement.
   - All other closed issues are ineligible.
 
-## Additional information
-If the veteran requested a timeliness exemption, this has no impact on legacy opt-in eligibility.
+## Timeliness exemptions
+Currently, timeliness exemptions do not usually apply to legacy issue opt-in eligibility unless they are requested for "good cause".  There is currently one good cause timeliness exemption which applies to legacy issue opt-ins on Higher Level Reviews and Supplemental Claims, but not appeals.
+
+### Good Cause related to COVID-19
+If a timeliness exemption is requested for reasons related to COVID-19, the following timeliness eligibility changes occur:
+
+**Legacy Appeal**
+- If the NOD date is greater than 372 days old, it is still eligible if it is on or after March 1, 2019
+- If the SOC or SSOC dates are older than 60 days old, it is still eligible if one of those dates is on or after January 1, 2020
+
+**Legacy Issue**
+- If an issue has a disposition of "failure to respond", it is eligible regardless of when that disposition was added relative to the SOC or SSOC dates.
+
+Otherwise all the same eligibility checks still apply.
