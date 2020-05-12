@@ -35,7 +35,7 @@ Implemented in Caseflow in the [BvaDispatchTaskDistributor](https://github.com/d
 ### VLJ Support Round Robin
 The VLJ Support team uses a modified [Round Robin](#pure-round-robin). 
 
-If the appeal for this new task already has an open task assigned to any member of the VLJ team, the next task will always be assigned to that team member.
+If the appeal for this new task already has an open task assigned to any member of the VLJ team, the next task will always be assigned to that team member. The intent is to have the one member, who is already working on the appeal, handle any additional tasks on that same appeal.
 
 Implemented in Caseflow in the [ColocatedTaskDistributor Model](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/colocated_task_distributor.rb)
 
