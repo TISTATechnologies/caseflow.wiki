@@ -23,7 +23,7 @@ Round robin assignment rotates assignments evenly through an entire team by dist
 # Caseflow Task Distribution Algorithms
 
 ## Pure Round Robin
-The entire set of users for a team is pulled, in order, along with the last assigned task. The next task will be assigned to whomever is after the last assigned task's assignee.
+The entire set of users for a team is pulled, in order, along with the last assigned user-visible task. The next task will be assigned to whomever is after this last visible assigned task's assignee.
 
 Implemented in Caseflow in the [RoundRobinTaskDistributor Model](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/round_robin_task_distributor.rb)
 
@@ -43,6 +43,8 @@ Implemented in Caseflow in the [ColocatedTaskDistributor Model](https://github.c
 The Pulac Cerullo team is a single person. [The task is automatically assigned to the first member of the team](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/organizations/pulac_cerullo.rb#L8)
 
 # Detailed Caseflow Architecture
+
+## Task/Org logic
 
 Written 2020-April. _Code will drift_
 
@@ -90,3 +92,7 @@ def create_and_auto_assign_child_task(_options = {})
 end
 ```
 [ref](https://github.com/department-of-veterans-affairs/caseflow/blob/6a57a2f14b21428c80391eaa79cc8b0dc331e29f/app/models/tasks/colocated_task.rb#L138)
+
+## Bugs
+
+**Bugfix:** in 2020-May we [addressed](https://github.com/department-of-veterans-affairs/caseflow/pull/14250) a [bug](https://github.com/department-of-veterans-affairs/caseflow/issues/14084) where RoundRobin distributions type considered _any_ task of their specified Type, even tasks invisible to users. When analyzing assignment history across this point, you may need to factor that in.
