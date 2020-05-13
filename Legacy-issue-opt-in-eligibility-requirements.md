@@ -8,12 +8,12 @@ When a request issue is connected to a legacy issue, the regular timeliness requ
 
 ## Veteran did not select to opt-in their legacy issues
 In this case, only the eligible issues are shown to the claims assistant for connecting to the AMA request issue. 
- Appeals that are not eligible but have active issues are not shown.  In this case, if an AMA issue gets connected to a legacy issue, the AMA issue is marked as ineligible with the reason: "legacy_issue_not_withdrawn".
+ Appeals that are not eligible but have active issues are not shown.  In this case, if an AMA issue gets connected to a legacy issue, the AMA issue is marked as ineligible with the reason: "legacy_issue_not_withdrawn".  This is to prevent the issue from being processed in both systems.
 
 ## Veteran selected to opt-in their legacy issues
 In this case, the claims assistant will see issues for all legacy appeals that are eligible for opt-in, as well as all legacy appeals for the veteran that still have at least one active issue.  Both the legacy appeal and issue have to be eligible for opt-in, otherwise the AMA issue will be closed as ineligible with the reason: "legacy_appeal_not_eligible".
 
-In order to opt-in an issue, both the appeal **AND** the issue need to be eligible.
+In order to opt-in an issue, both the legacy appeal **AND** the issue need to be eligible.
 
 ### Appeal level eligibility
 - The appeal's eligibility can be determined with the SOC date **OR** the NOD date.
