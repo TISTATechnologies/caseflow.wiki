@@ -341,9 +341,6 @@ This can be re-attempted in the case of a locked rating that did not have a matc
 ri.update!(closed_status: nil, closed_at: nil)
 ```
 
-### Request issue withdrawals
-There is a bug processing request issue withdrawals to have them removed in VBMS.  These should be manually removed in VBMS.  See RequestIssueContention.
-
 ### Board grant rating issues are not editable
 If we get a report of a board grant contention having text that is not sufficiently descriptive, these need to be updated manually because there is currently no user interface for updating these.  See RequestIssueContention. In order to update these, we need to get the desired text from the user.
 
@@ -364,6 +361,9 @@ Sometimes End Products are changed to a 400 EP and manually cleared. The request
 These are automatically being handled now if their EP was changed to a 400 EP. If there is a case where they were not changed to a 400 EP, but the user manually cleared the claim and wants the request issues closed as not expecting a decision.
 
 See [Making a stuck issue available from a manually cleared claim](https://github.com/department-of-veterans-affairs/caseflow/wiki/Bat-Team#making-a-stuck-issue-available-from-a-manually-cleared-claim)
+
+### Request issue withdrawals
+There was a bug processing request issue withdrawals to have them removed in VBMS.  These should be manually removed in VBMS.  See RequestIssueContention. Fixed in [#14116](https://github.com/department-of-veterans-affairs/caseflow/pull/14116).
 
 # Additional documentation
 [Page with more links!](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
