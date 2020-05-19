@@ -9,10 +9,10 @@ When we get a production incident from PagerDuty or DataDog alert, we typically 
   * [triggered monitors](https://app.datadoghq.com/monitors/triggered)
   * Be aware of [scheduled downtime](https://app.datadoghq.com/monitors#/downtime)
   * List of [production machines](https://app.datadoghq.com/infrastructure) and [AWS zones](https://app.datadoghq.com/infrastructure/map?fillby=avg%3Acpuutilization&sizeby=avg%3Anometric&groupby=availability-zone&nameby=name&nometrichosts=false&tvMode=false&nogrouphosts=true&palette=green_to_orange&paletteflip=false&node_type=host)
-* [Cloudwatch logs](https://caseflow-kibana.va.gov/)
+* Cloudwatch logs: directly from [AWS](https://console.amazonaws-us-gov.com/cloudwatch/home?region=us-gov-west-1#logs:prefix=dsva-appeals) or via [Kibana](https://caseflow-kibana.va.gov/)
 
 ### Take action
-* Follow [[Bat-Team#1-respond-to-production-incidents]]
+* Follow the Bat Team manual on [responding to production incidents](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team#1-respond-to-production-incidents)
 * If needed, refer to [First Responder Manual](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/First-Responder-Manual)
 
 ## Support Issues
@@ -49,15 +49,15 @@ To find similar real task trees, check out [Task Tree docs](https://github.com/d
 
 ### Search for existing solutions
 Search on:
-* [[Bat Team]] wiki page
+* [Bat Team quick ref](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref)
 * Slack messages
-* Previous Bat Team journals on [Bat Team handoffs page](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Bat-Team-handoffs)
+* Previous Bat Team journals on [Bat Team handoffs page](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Handoffs)
 
 ### Find expertise
 * Ask Tech Lead of relevant team/product: 
   * Echo (Queue, Reader): Hunter
   * Foxtrot (Intake, Decision Reviews): Sally 
-  * Tango (Hearings): Ferris
+  * Tango (Hearings): Tomas
 * Ask Engineering Lead: Alisa
 
 ## Sentry Alerts
@@ -76,7 +76,7 @@ When we investigate a Sentry alert, we typically do the following.
 * See the other "Search for existing solutions" section above
 
 ### Creating a GitHub issue/ticket
-* See [[Bat Team#github-issue-creation]] wiki page
+* See the [relevant section](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team#github-issue-creation) in the Bat Team manual.
 * Post ticket in Sentry alert's Comment tab and in a Slack thread for the alert.
 
 [All the Caseflow Sentry alerts](https://sentry.ds.va.gov/department-of-veterans-affairs/caseflow/).
