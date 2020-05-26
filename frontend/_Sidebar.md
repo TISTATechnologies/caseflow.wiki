@@ -8,6 +8,7 @@
   * [Directory Structure](./Frontend-Directory-Structure)
   * [Application State](./Frontend-Application-State)
   * [Styling](./Styling)
+  * [Storybook](../Documenting-React-Components-with-Storybook.md)
   * [Things to Avoid](Frontend-Things-to-Avoid)
   
   
