@@ -11,6 +11,6 @@ The Caseflow code base itself shows a swath of this history. Most components wer
 * [Functional vs Class Components](Functional-vs-Class-Components)
 * [Directory Structure](Frontend-Directory-Structure)
 * [Styling](Styling)
-* [Application State](./Frontend-Application-State)
-* [Storybook](./Documenting-React-Components-with-Storybook.md)
+* [Application State](Frontend-Application-State)
+* [Storybook](../Documenting-React-Components-with-Storybook)
 * [Things to Avoid](Frontend-Things-to-Avoid)
