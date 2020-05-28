@@ -152,6 +152,9 @@ app.get '/';  app.response.body[/userDisplayName.*/]
 app.get '/logout'
 ```
 
+(Going to http://localhost:3000/test/users/me will show the `_csrf_token` in the browser.)
+
+
 ## Get tasks for a Legacy Appeal
 
 Certain tasks for legacy appeals are not saved to Caseflow's database. They are transient tasks and are created in memory based on VACOLS data using `LegacyWorkQueue.tasks_by_appeal_id(vacols_id)`. The transient tasks are defined in `app/models/legacy_tasks/`.
