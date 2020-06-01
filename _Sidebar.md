@@ -5,8 +5,12 @@
     * [[Intake Data Model]]
   * [[Caseflow Queue]]
     * [[Automatic case distribution]]
-    * [[Tasks]], [[Table]]
+    * [[Tasks]]
+      * [Task Actions](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-task-actions)
+      * [Timed Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-timed-tasks)
+      * [Blocking Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-blocking-tasks)
     * [[Automatic task distribution]]
+    * [[Table]]
     * [[Organizations]]
     * [[Post Decision Motions]]
   * [[Caseflow Reader]]
