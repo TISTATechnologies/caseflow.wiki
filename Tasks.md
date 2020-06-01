@@ -54,3 +54,29 @@ When the task tree cannot be restored to the correct state by actions available 
 
 ## What are Timed Tasks?
 Tasks indicate that an action needs to be performed by somebody or some automated process. In addition to tasks that indicate some action needs to be taken by a person or some other active system, sometimes an appeal just needs to wait for some time to pass, so we created the [timed task mechanism](https://github.com/department-of-veterans-affairs/caseflow/wiki/Timed-Tasks) as a way to satisfy that need.
+
+## What are Blocking Tasks?
+[WIP]
+
+### Blocking
+
+Nearly any task can be a blocking task. In caseflow the concept of "blocking' is implemented via the task tree. If a task blocks another task, it will be created as a child of that task. On completion, the original task is unblocked.
+
+For example:
+  - [Timed Hold Tasks are created as children of the task placed on hold](https://github.com/department-of-veterans-affairs/caseflow/blob/d33b1abcebd1945eff503e3574005bb6b660c5c9/app/controllers/tasks/place_hold_controller.rb#L5)
+  - [
+
+### Non blocking
+
+The Root Task is not considered blocked by the children underneath. Rather, when a child of the root task is completed, a new child is created under the root task to track the next stage of the case process.
+
+Tasks created off the Root Task do not block other active tasks.
+
+For example:
+  - [
+
+### Exceptions
+
+Intake, Dispatch, and Hearing Tasks may follow different paradigms.
+
+In Queue, User tasks do not block their matching parent Organization Task. Rather, the pair tend to complete at the same time.
