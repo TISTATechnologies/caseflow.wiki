@@ -7,13 +7,13 @@ Controller schemas are a way to perform validation on input data received by Rai
 2. For a specific endpoint method, e.g. `def action` defined on `ExampleController`, validation is enabled by prepending a line like `validates :action, using ExampleSchemas.action`. Methods without this line will skip schema validation.
 
 3. Continuing with the above example, create a new file for an `ExampleSchemas` class in the `app/schemas/` directory, with a class method `action` that calls `ControllerSchema.params` or `ControllerSchema.json` and returns the resulting schema.
-    - Note that the naming of this new class and class method, as well as the directory location, are determined by convention to mirror the controller class layout. Following convention is encourage, although choosing different names merely requires updating the `validates` line.
+    - Note that the naming of this new class and class method, as well as the directory location, are determined by convention to mirror the controller class layout. Following convention is encouraged, although choosing different names merely requires updating the `validates` line.
 
 4. Fill out the schema as desired, using the schema definition DSL.
 
 ## ControllerSchema DSL
 
-Although under the hood we use [dry-schema](https://dry-rb.org/gems/dry-schema/) which has a DSL, `ControllerSchema` provides its own DSL as a thin layer of abstraction more in line with our documentation needs. An example is the easiest way to get a sense of this DSL:
+Although under the hood we use [dry-schema](https://dry-rb.org/gems/dry-schema/) which comes with a DSL, `ControllerSchema` provides its own DSL as a thin layer of abstraction more in line with our documentation needs. An example is the easiest way to get a sense for this DSL:
 
 ```ruby
 def update_account
@@ -38,7 +38,7 @@ Supported types currently include bool, date, datetime, integer, and string, and
 
 - `optional:` By default, fields are required, i.e. the key must be present in the input data. Optional fields don't have this restriction.
 - `nullable:` By default, fields must not have null values. Nullable fields don't have this restriction.
-- `included_in:` Specify a list of allowed values, for enumeration-style validation.
+- `included_in:` Specify a list of allowed values, for enumeration-style validation. Note that making a field nullable will implicitly include null as an allowed value.
 - `doc:` Provide additional context for this field.
 
 Note that a field can be both required and nullable, or both optional and non-nullable (although this latter combination is probably rare).
