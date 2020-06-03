@@ -1,4 +1,3 @@
-## Processing Decisions
 There are a variety of actions that need to happen when a decision is made. Caseflow Intake is not just responsible for the creation of the initial data, but performs many cleanup tasks related to a decision review.
 
 ### Synchronizing Decision Reviews with VBMS
