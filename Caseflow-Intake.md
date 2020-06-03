@@ -64,7 +64,7 @@ After an intake is completed, it moves onto other processes where decisions are 
 ## [[Rapid Appeals Modernization Program]]
 Rapid Appeals Modernization Program (RAMP), is a program that allowed veterans to participate in a simplified version of the AMA process more than a year before the AMA launched by converting eligible legacy appeals into supplemental claims or higher level reviews. Intake was originally built to orchestrate the actions required for processing a RAMP forms. 
 
-Read more about [[Rapid Appeals Modernization Program]].
+Read more about the [[Rapid Appeals Modernization Program]].
 
 ## Canceling an intake
 If the user deems the intake as not able to be completed for any reason, they can cancel the intake by selecting the "Cancel Intake" button at the bottom of the screen. Caseflow records the reason for canceling the intake, and this data can be used to better understand how Caseflow can be improved.
