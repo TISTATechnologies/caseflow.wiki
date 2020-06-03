@@ -64,7 +64,7 @@ There are three general ways we use the concept of "blocking" in Caseflow, one g
 Task A is blocking task B if no work can be done on Task B until Task A is completed.  
 Examples here would include Attorney Drafting Tasks blocking Judge Decision Review, Timed Hold Tasks block any task that requests it, etc.
 
-This is implemented in two ways, via a child-task relationship of task B to task A in the task tree, or by the explicit creation of Task B upon completion of Task A.
+This is implemented in two ways, via a child-task relationship of task B to task A in the task tree (eg Attorney Decision Drafting is the child of a Judge Decision Review), or by the explicit creation of Task B upon completion of Task A (eg Judge Assign Task is created when the Distribution Task completes).
 
 **Blocks Distribution**
 Tasks which block distribution are a specific case of general blocking, implemented via the child-task relationship. Tasks which block distribution are created as children of the Distribution Task. A case is ready for distribution only when all children of the Distribution Task are complete.
@@ -79,12 +79,12 @@ As of June 2020, there is _no special handling for blocking dispatch_. Only the 
 ### Non blocking
 
 In Caseflow, nonblocking tasks can be worked in parallel.  
-This is implemented by having the Tasks be on diferent branches. All leaf tasks on a task tree can be worked in parallel.  
+This is implemented by having the Tasks be on different branches. All leaf tasks on a task tree can be worked in parallel.  
 Examples include an attorney creating two colocated tasks, or if a non-blocking Mail task comes in.
 
 ### The Root Task
 
-Root tasks are never considered blocked. It is used as a container and tracker for the entire case's task tree.
+Every Appeal has one root task. It is used as a container and tracker for the entire case's task tree. The root task is never considered blocked.
 
 Tasks created off the Root Task can run in parallel to each other.
 When any child task of the root task is completed, that task is responsible for creating a new sibling on the root task to track the next stage of the case process.
