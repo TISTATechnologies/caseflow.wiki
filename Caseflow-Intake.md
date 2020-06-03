@@ -36,7 +36,7 @@ This step includes entering data from the AMA form, including:
   * Selecting same station review (Higher-level review only)
   * Requesting an informal conference (Higher-level review only)
 
-Read more about [the review request step](review-request). 
+Read more about [[the review request step|review-request]]. 
 
 ### [[Adding request issues]]
 Once the basic form data is entered, the user adds information about the issues that the veteran is contesting on the add issues page at https://appeals.cf.ds.va.gov/intake/add_issues
@@ -50,12 +50,13 @@ The confirmation includes reminders about which issues are ineligible (in order 
 * Creating tasks
 * Requesting same station review or an informal conference
 
-Read more about [what happens when an intake is submitted](completing an intake).
+Read more about [[what happens when an intake is submitted|completing-an-intake]].
 
 ## After an intake
 After an intake is completed, it moves onto other processes where decisions are made on the issues.  During this process, the issues can still be edited.
 
-[[Editing, removing or withdrawing a decision review]]
+[[Editing, removing or withdrawing a decision review|editing-a-decision-review]]
+
 [[After a review is decided]]
 
 ## [[Rapid Appeals Modernization Program]]
