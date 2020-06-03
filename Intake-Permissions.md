@@ -6,6 +6,8 @@ The Intake application includes the following:
 
 Permissions for intake can be impacted by role, organization membership, and user station.
 
+Please contact your supervisor for instructions on access.
+
 # Mail Intake role
 Users with the Mail Intake role can:
 1. Create a new intake at `/intake`
