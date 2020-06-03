@@ -1,92 +1,67 @@
 ## What is Caseflow Intake?
-The **Caseflow Intake** feature facilitates data entry of AMA decision review requests, and converts them in to structured data that can be used to process and report on those decision reviews.
+The **Caseflow Intake** feature facilitates data entry of AMA decision review requests, and converts them in to structured data that can be used to process and report on those decision reviews.  It also contains triggered data flows between different VA systems upon the completion of AMA reviews.
 
-It also contains the many of the triggered data flows between different VA systems upon the completion of AMA reviews. For example, Caseflow Intake automatically creates a supplemental claim as a response to any duty to assist (DTA) error decisions.
+## Before getting started
+[[Why Caseflow Intake?]] - read more about the background and purpose of Intake
 
-## Why Caseflow Intake?
-### 1. To collect comprehensive data for AMA decision reviews.
+[[Intake Permissions]] - information about access and permissions
 
-VACOLS is the system of record for the legacy appeals process. Architecturally, the VACOLS database exists on an island. It does not integrate to the VBA corporate database, and any data points shared between the two databases are synchronized manually, often incorrectly (see #2).
+## [[Starting an Intake]]
+Users can start new intakes at https://appeals.cf.ds.va.gov/intake
 
-The parallel, issue-oriented nature of AMA decision reviews is far more complex than the serial legacy appeals process. There are also a number of complex metrics that are congressionally mandated to be reported on.
+There are three types of AMA decision reviews:
+* Appeals
+* Higher level reviews
+* Supplemental claims
 
-Any software tooling used to improve the processes of AMA or automate collection of many of these metrics is going to require a much more complex and integrated data model than VACOLS provides. Namely, one that can track individual issues as they are contested, decided, and potentially re-contested through different types of decision reviews. 
+Higher level reviews and supplemental claims can be referred to as Claim Reviews.
 
-The data structure for Caseflow Intake does just this. It distinguishes between issues as they are requested by the veteran (request issues), and issues as they are decided by attorneys or case workers (decision issues). It accounts for a myriad of different possibilities, such as when one decision satisfies many request issues, or vice versa, when one request issue is decided by many decision issues. It creates data that can trace a claim through its initial decision, through any requests to contest that decision or subsequent decisions, all the way to the final decision(s).
-
-Structuring the data in this way helps present data to veterans online in the same way they already view decision reviews, as an extension to their original claim. This was not possible with VACOLS.
-
-### 2. To use automation to prevent as many errors as possible, and ensure trustworthy data throughout the entire AMA process.
-
-Uncaught errors can cause major issues with how veterans' appeals are processed. They can cause veterans to not be notified of mistakes made on their form for weeks, months or years. They can cause decision reviews to wait in the wrong queue unnecessarily, or worse, never be processed at all.
-
-Additionally, when building early Caseflow features, it quickly became apparent that our options for improving the appeals workflow were extremely limited without trustworthy data. Improving the correctness of data will open up options for process improvements in the future that were previously unviable.
-
-We found that the best place to catch errors was at the very beginning of the process, the point at which claims assistants intake veteran form data. We use canonical VBA corporate data when possible to ensure consistency of data between the AMA and the rest of the VBA processes. We also perform a number of other automated form specific validations during this process.
-
-### 3. To provide a logic core to enable veterans to submit decision review requests online and receive real time feedback.
-
-Decision review requests can be difficult for veterans to fill out, and it's easy to make mistakes. It can be especially frustrating to only be notified of those mistakes after an entire round trip of paper mail and manual processing.
-
-An online form could provide digital assistance for veterans attempting to submit a decision review. For example, it could show all reviewable VA decisions, so veterans would simply select from a list, instead of having to write each disagreement down, which opens the door for misinterpretations. It could also immediately tell the veteran if the decision is ineligible for review in the selected lane, and why. Additionally, if the data appears to be incorrect, it could empower the veteran to notify the VA in a much more informed way, noting exactly how the VA's data differs from what they expected. 
-
-The current core of logic used to process intake of paper forms could be easily adapted into an API, used to power such an online form.
-
-### 4. To have a single application manage and distribute AMA tasks 
-AMA decision reviews can be requested of almost every business line at the VA. Also, an appeal to the Board can contain issues contesting decisions from multiple different business lines. Coordinating the tasks and data of these issues that span different organizational boundaries of the VA can be challenging, and requires a central software system.
-
-## Accessing Caseflow Intake
-- Please contact your supervisor for instructions on access.
-
-## Starting an Intake
-When processing an form using Caseflow Intake, it is expected that the user has access to both the form they are going to intake, the receipt date of that form, and either the VBA file number or the SSN for that veteran. For Compensation and Pension lines of business, the **Mail Portal** is used to queue and display incoming mail. Business lines with smaller volumes sometimes have more manual processes for managing incoming mail.
-
-*NOTE:* The Mail Portal is also responsible for uploading the document to the veteran's VBMS eFolder. For this reason, intake does not handle uploading the document to the eFolder or any other document store.
-
-In order to start an intake, the user can visit https://appeals.cf.ds.va.gov/intake where they can select the form they will be intaking. Then, they will type in the user's SSN or VBA file number to begin the intake.
-
-Before the intake is started, Caseflow Intake performs a handful of automated checks:
-1) It validates that there is a veteran that matches the SSN or file number entered
-2) It validates that the user performing the intake has the appropriate access level for the veteran, based on the veteran's sensitivity.
-3) It validates that no other user is currently performing an intake for the same type of form. In these cases, there is high risk of duplicate work being performed.
-
-*NOTE:* If an intake stays open for longer than 24 hours, it is considered to be expired, and other users will be allowed to perform an intake for that veteran again.
-
-If the search succeeds, Caseflow will record the user who started it, and when the intake was started. This data can be used to form a paper trail of actions performed related to a veteran's decision review forms, or collect data on how long it takes employees to process a form intake. It will also prevent that user from concurrently intaking any other form - they must either successfully complete this intake, or cancel it (see: "Canceling an intake").
+Read more about [[starting an intake]] including:
+* AMA review types and intake forms
+* Veteran search
 
 ## Performing an Intake
-Once started, an intake is split into two steps requiring input, as well as a confirmation if the intake is completed successfully. The input required for these steps will vary based on the type of form being processed.
+Once an Intake is started, there are two pages to complete, the review page and adding issues.
 
-### RAMP Reviews
-RAMP (Rapid Appeals Modernization Program), is a program that allowed veterans to participate in a simplified version of the AMA process more than a year before the AMA launched by converting eligible legacy appeals into supplemental claims or higher level reviews. Intake was originally built to orchestrate the actions required for processing a RAMP forms. The two types of RAMP forms are:
+### [[Review Request]]
+The user adds data about the decision review on the review request page at https://appeals.cf.ds.va.gov/intake/review_request
 
-1) **RAMP Election** - This is the form used to opt-in _all_ eligible legacy appeals, and create either a supplemental claim or higher level review to process them. Additionally, it creates the appropriate EP in VBMS to process the supplemental claim or higher level review.
- 
-2) **RAMP Selection** - This is the name for the form used to contest decisions made as part of RAMP Election. "RAMP Selection" is the official for the form chosen by AMO, but because it's easily confused with "RAMP Election", we use the term "RAMP Refiling" in the codebase.  loads up any issues on past RAMP decisions that are selectable for review. Unlike RAMP Elections, RAMP Selections allow veterans to select the board appeal lane.
-    Appeals requested via RAMP Selection forms are processed and stored identically to AMA appeals, for this reason, users perform two intakes for these forms. First, they must intake the RAMP Selection form, then they intake an AMA board appeal to construct the more complex issue data required to process AMA appeals.
+This step includes entering data from the AMA form, including:
+* Receipt date
+* Claimant
+* Whether the veteran is opting to move their legacy issues to the AMA process
+* Docket type (Appeals only)
+* Benefit type / business line (Claim reviews only)
+* Additional options
+  * Selecting same station review (Higher-level review only)
+  * Requesting an informal conference (Higher-level review only)
 
-*NOTE:* RAMP is intended to be a temporary pilot, and will sunset soon. For that reason we have chosen to deprioritize all but the most urgent development tasks associated with RAMP issues.
+Read more about [the review request step](review-request). 
 
-### AMA Decision Reviews
-The three forms used to intake AMA decision reviews correspond to the three decision review lanes as described in the AMA: supplemental claims, higher level reviews, and board appeals. The flow for processing an intake in any of these three lanes is similar, because the most complex part, adding issues, is almost identical regardless of the lane.
+### [[Adding request issues]]
+Once the basic form data is entered, the user adds information about the issues that the veteran is contesting on the add issues page at https://appeals.cf.ds.va.gov/intake/add_issues
 
-On the review screen, the user will be asked to record the receipt date of the form, the claimant information, as well as any other selections made on the form (these vary per form). 
+## [[Completing an intake]]
+Once a user submits an intake, they'll be taken to the confirmation page at:
+https://appeals.cf.ds.va.gov/intake/completed
 
-There are some automated checks to prevent typos from creating bad data. First, the receipt date must not be before the start date of AMA as this is impossible, and probably means there may be a typo in the date (i.e. "01/09/201"). Second, the receipt date cannot be in the future.
+The confirmation includes reminders about which issues are ineligible (in order for the intake user to notify the veteran), unidentified issues that need to be resolved, and other information about what happens when submitting the intake, such as:
+* Creating end products
+* Creating tasks
+* Requesting same station review or an informal conference
 
-Additionally, the claimant must be selected from the list of potential claimants in the VBA corporate database. This is to ensure consistency of data between Caseflow and the VBA Corporate database. If the claimant recorded on the decision review is not recorded in the VBA corporate database, the user must add the claimant using VBMS or SHARE, or ask for assistance in adding it if they do not have access to either of these systems.
+Read more about [what happens when an intake is submitted](completing an intake).
 
-If all the data is validated on the review screen, then the user may advance to the **Add Issues** screen. On this screen, the user will input issues recorded on the veteran's decision review, attempting to match them to the decision they are contesting, or a potential duplicate issue in the legacy system. This is the crux of the Caseflow issue data model, and for that reason, it will be addressed in depth in the [AMA Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Editing-AMA-Issues) section of the documentation.
+## After an intake
+After an intake is completed, it moves onto other processes where decisions are made on the issues.  During this process, the issues can still be edited.
 
-## Completing an Intake
-When an intake is completed, all data for that intake is saved in the Caseflow database and the user will be shown a confirmation screen which displays the outcome of the intake. The user may then take any follow up actions based on that result, such as mailing any required correspondence to the veteran. Caseflow will also begin to attempt to process any resulting actions in other VA systems.
+[[Editing, removing or withdrawing a decision review]]
+[[After a review is decided]]
 
-- Creating one or more end products (EPs) in VBMS
-- Creating contentions on each of those EPs
-- Connecting those contentions to the rating issues they contest
-- Closing one or more legacy appeal issues, and one or more legacy appeals.
+## [[Rapid Appeals Modernization Program]]
+Rapid Appeals Modernization Program (RAMP), is a program that allowed veterans to participate in a simplified version of the AMA process more than a year before the AMA launched by converting eligible legacy appeals into supplemental claims or higher level reviews. Intake was originally built to orchestrate the actions required for processing a RAMP forms. 
 
-These operations are complex and must be performed in a very specific order. They can also fail for a variety of system reasons. In order to maintain the integrity of these operations in spite of failures, retrying just the parts that failed and maintaining robust data about when they failed and for what reason, we process completed intakes as part of an asynchronous job. The full list of asynchronous jobs that have not successfully processed can be found at https://appeals.cf.ds.va.gov/jobs. An engineer should be monitoring and resolving these jobs daily. Additionally, any decision reviews that have not yet processed are visible on the the Caseflow search page.
+Read more about [[Rapid Appeals Modernization Program]].
 
 ## Canceling an intake
 If the user deems the intake as not able to be completed for any reason, they can cancel the intake by selecting the "Cancel Intake" button at the bottom of the screen. Caseflow records the reason for canceling the intake, and this data can be used to better understand how Caseflow can be improved.
@@ -142,8 +117,6 @@ When a decision is made either in VBMS or Caseflow, if the dispositions of any i
 ### Board Grant Effectuations
 The Board only makes decisions, it does not actually execute them. So when a decision for an appeal is outcoded, the appropriate business line must be notified of any granted issues, so the business line can take the appropriate actions for that grant to take effect. This is called an **effectuation**. If the business line uses VBMS, the effectuation is managed via an EP, which is automatically generated by Caseflow. If the EP resulted in a rating change, the resulting rating issues are connected to back to the granted decision issues that prompted them. If the business line does not use VBMS, the effectuation is managed using a Caseflow task (see: [Confirming an Board Grant Effectuation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake#confirming-an-board-grant-effectuation))
 
-### Intake Permissions
-- [[Intake Permissions]]
 
 ### Eligibility rules
 - [[Request issue eligibility requirements]]
