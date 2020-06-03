@@ -79,13 +79,16 @@ As of June 2020, there is _no special handling for blocking dispatch_. Only the 
 ### Non blocking
 
 In Caseflow, nonblocking tasks can be worked in parallel.  
-This is implemented by having the Tasks be on diferent branches. All leaf tasks on a task tree can be worked in parrallel.  
+This is implemented by having the Tasks be on diferent branches. All leaf tasks on a task tree can be worked in parallel.  
 Examples include an attorney creating two colocated tasks, or if a non-blocking Mail task comes in.
 
-Root tasks are also never considered blocked. When a child task of the root task is completed, that task generally creates a new sibling on the root task to track the next stage of the case process.
-For example, when a Distribution task is completed, the Judge Assign task is created. When the Judge Assign task is completed, the Judge Decision Review Task with a child Attorney Decision Drafting tasks are created.
+### The Root Task
 
-Tasks created off the Root Task do not block other active tasks. This is how non-blocking Mail tasks are created.
+Root tasks are never considered blocked. It is used as a container and tracker for the entire case's task tree.
+
+Tasks created off the Root Task can run in parallel to each other.
+When any child task of the root task is completed, that task is responsible for creating a new sibling on the root task to track the next stage of the case process.
+For example, when a Distribution task is completed, the Judge Assign task is created. When the Judge Assign task is completed, the Judge Decision Review Task with a child Attorney Decision Drafting tasks are created.
 
 ### Mail Tasks
 
