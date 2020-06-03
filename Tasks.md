@@ -69,7 +69,7 @@ This is implemented in two ways, via a child-task relationship of task B to task
 **Blocks Distribution**
 Tasks which block distribution are a specific case of general blocking, implemented via the child-task relationship. Tasks which block distribution are created as children of the Distribution Task. A case is ready for distribution only when all children of the Distribution Task are complete.
 
-In Evidence Window dockets, the Evidence Submission window blocks distribution. In hearing dockets, the hearing task & all it's children block distribution. In Direct Review, there are no tasks blocking distribution by default.
+In Evidence Window dockets, the Evidence Submission window blocks distribution. In hearing dockets, [the hearing task & all its children](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md#hearing-phase) block distribution. In Direct Review, there are no tasks blocking distribution by default.
 
 All dockets may have their distribution blocked if they receive a Blocking Mail Task.
 
@@ -107,10 +107,14 @@ Other Mail Tasks are worked in parallel.
 
 Any mail tasks that come in after a case has been distributed are created off the root task, and worked in parallel.
 
+See the [Mail Tasks TaskTree Documentation](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md#mailtasks)
+
 ### Exceptions
 
 `DecisionReviewTask` and `Dispatch::Task`s may follow different paradigms.
 
 Hearing Tasks follow general blocking, but may have different flow within the Hearing Task Tree Branch.
 
-In Queue, User tasks do not block their matching parent Organization Task. Rather, the pair tend to complete at the same time.
+In Queue, User tasks do not block their matching parent Organization Task. Rather, the pair tend to complete at the same time. 
+Organizations tasks are used by Organization admin users to track the appeal as it is under control of their org. They also give the admin users access to reassign or cancel that user task, as appropriate.
+User tasks are assigned to individual users within the org to track to actual work of the case. 
