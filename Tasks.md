@@ -56,27 +56,61 @@ When the task tree cannot be restored to the correct state by actions available 
 Tasks indicate that an action needs to be performed by somebody or some automated process. In addition to tasks that indicate some action needs to be taken by a person or some other active system, sometimes an appeal just needs to wait for some time to pass, so we created the [timed task mechanism](https://github.com/department-of-veterans-affairs/caseflow/wiki/Timed-Tasks) as a way to satisfy that need.
 
 ## What are Blocking Tasks?
-[WIP]
+### What Blocking Means
 
-### Blocking
+There are three general ways we use the concept of "blocking" in Caseflow, one general, and two aligned with how a case processes runs.
 
-Nearly any task can be a blocking task. In caseflow the concept of "blocking' is implemented via the task tree. If a task blocks another task, it will be created as a child of that task. On completion, the original task is unblocked.
+**General Use**
+Task A is blocking task B if no work can be done on Task B until Task A is completed.  
+Examples here would include Attorney Drafting Tasks blocking Judge Decision Review, Timed Hold Tasks block any task that requests it, etc.
 
-For example:
-  - [Timed Hold Tasks are created as children of the task placed on hold](https://github.com/department-of-veterans-affairs/caseflow/blob/d33b1abcebd1945eff503e3574005bb6b660c5c9/app/controllers/tasks/place_hold_controller.rb#L5)
-  - [
+This is implemented in two ways, via a child-task relationship of task B to task A in the task tree, or by the explicit creation of Task B upon completion of Task A.
+
+**Blocks Distribution**
+Tasks which block distribution are a specific case of general blocking, implemented via the child-task relationship. Tasks which block distribution are created as children of the Distribution Task. A case is ready for distribution only when all children of the Distribution Task are complete.
+
+In Evidence Window dockets, the Evidence Submission window blocks distribution. In hearing dockets, the hearing task & all it's children block distribution. In Direct Review, there are no tasks blocking distribution by default.
+
+All dockets may have their distribution blocked if they receive a Blocking Mail Task.
+
+**Blocks Dispatch**
+As of June 2020, there is _no special handling for blocking dispatch_. Only the general blocking as defined above applies.
 
 ### Non blocking
 
-The Root Task is not considered blocked by the children underneath. Rather, when a child of the root task is completed, a new child is created under the root task to track the next stage of the case process.
+In Caseflow, nonblocking tasks can be worked in parallel.  
+This is implemented by having the Tasks be on diferent branches. All leaf tasks on a task tree can be worked in parrallel.  
+Examples include an attorney creating two colocated tasks, or if a non-blocking Mail task comes in.
 
-Tasks created off the Root Task do not block other active tasks.
+Root tasks are also never considered blocked. When a child task of the root task is completed, that task generally creates a new sibling on the root task to track the next stage of the case process.
+For example, when a Distribution task is completed, the Judge Assign task is created. When the Judge Assign task is completed, the Judge Decision Review Task with a child Attorney Decision Drafting tasks are created.
 
-For example:
-  - [
+Tasks created off the Root Task do not block other active tasks. This is how non-blocking Mail tasks are created.
+
+### Mail Tasks
+
+Most tasks of the same type tend to behave the same. Mail Tasks are the exception to this. Some Mail tasks block Distribution, if the case has not yet been sent to a judge for drafting the decision.
+
+These mail tasks will block case distribution if they come in before the distribution, pulled June 2020.
+
+```ruby
+> MailTask.blocking_subclasses
+=> ["CongressionalInterestMailTask",
+ "ExtensionRequestMailTask",
+ "FoiaRequestMailTask",
+ "HearingRelatedMailTask",
+ "PowerOfAttorneyRelatedMailTask",
+ "PrivacyActRequestMailTask",
+ "PrivacyComplaintMailTask"]
+```
+Other Mail Tasks are worked in parallel.
+
+Any mail tasks that come in after a case has been distributed are created off the root task, and worked in parallel.
 
 ### Exceptions
 
-Intake, Dispatch, and Hearing Tasks may follow different paradigms.
+`DecisionReviewTask` and `Dispatch::Task`s may follow different paradigms.
+
+Hearing Tasks follow general blocking, but may have different flow within the Hearing Task Tree Branch.
 
 In Queue, User tasks do not block their matching parent Organization Task. Rather, the pair tend to complete at the same time.
