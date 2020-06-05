@@ -32,7 +32,7 @@ From [Reader's VBMS integration](https://github.com/department-of-veterans-affai
 > Each document has a `series_id` and a `version_id` (unfortunately we refer to `version_id` as `vbms_document_id` in most of the code). In VBMS a document may be uploaded with multiple versions. Each version of the document gets its own `version_id`, but will have the same `series_id`. Whenever we see a new document with the same `series_id` as an existing document, we copy over all the metadata (comments, tags, etc.) we'd associated with that first document.
 
 ### `EfolderService.fetch_documents_for(appeal, user)`
-`EfolderService` is a client for the eFolder Express service (aka Caseflow eFolder). `EfolderService.fetch_documents_for` is used by Reader to download documents from VBMS and VVA.
+`EfolderService` is a client for the eFolder service (aka [Caseflow eFolder Express](https://github.com/department-of-veterans-affairs/caseflow-efolder/blob/master/README.md), not to be confused with VBMS eFolder). `EfolderService.fetch_documents_for` is used by Reader to download documents from VBMS and VVA.
 
 * First it sends a POST request to `/api/v2/manifests` (see [Reader access to VBMS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader#vbms))
   * In response to the POST request, eFolder Express (specifically `Api::V2::ManifestsController#start`) creates a `Manifest` (and a corresponding `FilesDownload` per current_user) for the Veteran. A `Manifest` typically has 2 `ManifestSource`s -- one for each of VBMS and VVA. 
