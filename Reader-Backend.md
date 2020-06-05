@@ -4,7 +4,7 @@ There are 2 pages for Caseflow Reader:
 * Document List page - shows a table of documents for the Veteran
 * Document View page - shows one document at a time
 
-To help diagnose problems, a description of backend calls for each page are described below, followed by a list of recent known and resolved problems.
+To help diagnose problems, a description of backend calls for each page are described below, followed by a list of recent known and resolved problems. Reader calls eFolder Express, which does the actual document retrieval from VBMS and VVA, so a section is dedicated to describing that aspect of eFolder.
 
 ## Document List page
 Upon load or page refresh, the [Document List page](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader#document-list) makes 2 requests to the backend:
