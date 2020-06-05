@@ -146,7 +146,7 @@ Document counts are shown in the table on some Queue pages.
 2. Why document counts change over time? e.g., 421 + 5 more: [#14289](https://github.com/department-of-veterans-affairs/caseflow/issues/14289)
    * Why 425 vs 426? 2 gone + 1 added; VBMS's response changes over time
    * 6/2/2020: Now 440. `docs.pluck(:series_id).uniq.size => 440`
-     * Added details at [14081 investigation Part-3](https://hackmd.io/9DYl3EwdTqKCpALVbIWnQg#Part-3)
+     * Added details at [#14081](https://github.com/department-of-veterans-affairs/caseflow/issues/14081) [Investigation Part-3](https://hackmd.io/9DYl3EwdTqKCpALVbIWnQg#Part-3)
    * Need to better synchronize documents with VBMS/VVA.
 3. Is the same job submitted within the same time span? "active user" check and limited to 5 at a time
 4. [Should no longer be a problem] Document count numbers are not the same in Queue and Reader ([Related resolved ticket due to VBMS pagination](https://github.com/department-of-veterans-affairs/caseflow/issues/13261))
