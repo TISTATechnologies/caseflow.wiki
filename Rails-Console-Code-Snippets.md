@@ -1,15 +1,16 @@
 # Rails Console Code Snippets
 
-Motivated by Bat Team and onboarding new teammates to Caseflow products, this page provides a collection of code snippets that you can run in the Rails console to get a quick view of records and their associations (similar to [`structure_render`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Investigating-and-diagnosing-issues) and [`treee`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Task-Tree-Render) but on a wider range of record types).
+In support of handling Bat Team support tickets, onboarding new teammates to Caseflow products, and general data investigation, this page provides a collection of code snippets that you can run in the Rails console to get a quick view of records and their associations (similar to [`structure_render`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Investigating-and-diagnosing-issues) and [`treee`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Task-Tree-Render) but on a wider range of record types).
 
 To use these snippets, paste the method definitions into your console or add them to your `.pryrc` and call the methods as needed.
+   * Methods like `user` or `appeal` provide easier ways to retrieve the desired records.
    * The `p_` prefix for many of the methods means "print" to the console.
 
 These methods can always be improved, so please contribute your knowledge of useful methods that can be called for each model.
 
 ## General helper methods
 ```ruby
-# prints history of commands in the irb REPL
+# Prints history of commands in the irb REPL
 def hist
   puts *(Readline::HISTORY.to_a)
 end
@@ -19,6 +20,7 @@ def uuid?(uuid)
   uuid_regex.match?(uuid.to_s.downcase)
 end
 
+# Suppress SQL queries to reduce console clutter
 def quietly
   saved_logger_level = ActiveRecord::Base.logger.level
   ActiveRecord::Base.logger.level = :warn
@@ -30,16 +32,6 @@ end
 def could_be_ssn?(ssn)
   ssn =~ /^[0-8]\d{8}$/
 end
-
-def sql_off
-  @saved_logger_level = ActiveRecord::Base.logger.level
-  ActiveRecord::Base.logger.level = 1
-end
-
-def sql_restore
-  ActiveRecord::Base.logger.level = @saved_logger_level
-end
-
 ```
 
 ## Person
@@ -81,7 +73,8 @@ def p_user(obj)
   
   puts VACOLS::Staff.find_by_sdomainid(user.css_id).attributes
   
-  # Can also run this on the command line such as `CSS_ID=BVAAABSHIRE bundle exec rake users:footprint`
+  # Can also run this on the command line such as 
+  # `CSS_ID=BVAAABSHIRE bundle exec rake users:footprint`
   pp UserReporter.new(user.css_id).report
   user
 end
