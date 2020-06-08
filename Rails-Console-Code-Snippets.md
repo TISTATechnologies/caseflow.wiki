@@ -5,6 +5,7 @@ In support of handling Bat Team support tickets, onboarding new teammates to Cas
 To use these snippets, paste the method definitions into your console or add them to your `.pryrc` and call the methods as needed.
    * Methods like `user` or `appeal` provide easier ways to retrieve the desired records.
    * The `p_` prefix for many of the methods means "print" to the console.
+   * In the future, these snippets could be incorporated into the codebase (as monkey-patches) and enabled with a special incantation, but for now you'll have to copy and paste.
 
 These methods can always be improved, so please contribute your knowledge of useful methods that can be called for each model.
 
