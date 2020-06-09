@@ -15,6 +15,7 @@ This page documents the VACOLS DB and its schema.
     all instance variables for the appeal. Further requests will pull the values from memory and not
     do subsequent VACOLS DB lookups
   - `AppealRepository.load_vacols_data` calls [`set_vacols_values`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/appeal_repository.rb#L177) to load appeal (aka "case") information from VACOLS.
+* [Location codes](https://github.com/department-of-veterans-affairs/appeals-support/wiki/VACOLS-Location-Codes) - in the [code](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/legacy_appeal.rb#L149)
 
 ## Tables
 
