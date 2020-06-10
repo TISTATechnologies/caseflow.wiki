@@ -66,11 +66,13 @@ During the intake process, a DecisionReview must get at least one [RequestIssue]
 - [claimants](#claimant) - Currently AMA only supports one claimant per decision review.
 - [decision_issues](#decisionissue)
 - [intake](#intake)
+- legacy_opt_in_approved - whether the legacy opt-in check-box was selected on the intake form
 - processed_in_caseflow? - All Appeals, and ClaimReviews that are not compensation or pension are processed in Caseflow.
 - processed_in_vbms? - All compensation and pension ClaimReviews are processed in VBMS.
 - receipt_date - Date the form was received. Determines which issues are eligible to be contested. Note that SupplementalClaims don't have the same timeliness restriction as Appeals and HigherLevelReviews.
 - [request_issues](#requestissue)
 - [request_issues_updates](#requestissuesupdate)
+- uuid - a public unique identifier for this review, e.g. in Caseflow URLs
 - [veteran](#veteran)
 
 ### ClaimReview
@@ -98,8 +100,10 @@ Subclass of [DecisionReview](#decisionreview), representing an AMA review sent t
 - inherited from [DecisionReview](#decisionreview): claimants, decision_issues, intake, processed_in_caseflow?, processed_in_vbms?, receipt_date, request_issues, request_issues_updates, veteran
 
 ### LegacyAppeal
-- issues
-- vacols_id
+A LegacyAppeal represents an appeal in the pre-AMA system. The growing backlog of legacy appeals was the primary impetus for AMA which, in addition to creating the 3 new [DecisionReview](#decisionreview) lanes, also allows a legacy appeal to be opted-in as an AMA DecisionReview. Legacy appeals are stored in VACOLS, and do not necessarily have a corresponding LegacyAppeal record in Caseflow.
+- case_record - a `VACOLS::Case` object representing the underlying VACOLS record
+- [issues](#issue) - a list of legacy issues associated with this appeal
+- vacols_id - primary key for this appeal within VACOLS, and a public identifier e.g. in Caseflow URLs.
 
 ### RampReview
 Abstract superclass of RampElection and RampRefiling.
@@ -137,7 +141,7 @@ An atomic unit of disagreement with a prior VA decision. The original issue may 
 2. Non-rating RequestIssues are more unstructured; we store just the category, decision date, and a description. The set of valid categories depends on the benefit type (line of business).
 3. Unidentified RequestIssues are issues where the intake user isn't sure which rating issue is being contested. Each should be resolved downstream (by a user clicking "Edit in Caseflow") and replaced with a rating RequestIssue, or else will be considered ineligible to be decided on. Currently, these occur often because older rating issues are missing from the upstream database.
 
-A RequestIssue can match a legacy VACOLS issue, but is only eligible if the veteran checks a box to withdraw it from the legacy appeals process and opt-in to AMA.
+A RequestIssue can be connected to a legacy VACOLS issue, but is only eligible if the veteran checks a box to withdraw it from the legacy appeals process and opt-in to AMA.
 
 Note that some of the methods on RequestIssue are only applicable in certain situations, e.g. [Contention](#contention)-related methods for reviews processed in VBMS.
 - benefit_type
@@ -157,6 +161,7 @@ Note that some of the methods on RequestIssue are only applicable in certain sit
 - nonrating_issue_category
 - rating? - whether this is a rating request issue
 - vacols_id
+- [vacols_issue](#issue) - the connected legacy issue, if the VACOLS id and sequence id are set
 - vacols_sequence_id
 - [veteran_participant_id](#humans-of-caseflow-intake)
 - delegated to decision_review: [veteran](#veteran)
@@ -171,6 +176,15 @@ A RequestIssuesUpdate represents a change to a decision review, consisting of ad
 - withdrawn_issues
 - removed_or_withdrawn_issues
 - corrected_issues - issues that need updating after the corresponding EP has already cleared
+
+### Issue
+An Issue is an ephemeral object that represents a legacy issue stored in VACOLS.
+- close_date
+- disposition - a snake_case symbol representing the issue's disposition, e.g. `allowed`, `remanded`, `denied`, `ama_soc_ssoc_opt_in`, etc
+- disposition_id - VACOLS code determining the issue's disposition. See this [file](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/VACOLS_DISPOSITIONS_BY_ID.json) for the mapping to human-readable values.
+- disposition_date
+- [legacy_appeal](#legacyappeal)
+- vacols_sequence_id
 
 
 ## VBMS and End Products
