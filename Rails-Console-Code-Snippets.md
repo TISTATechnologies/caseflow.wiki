@@ -174,6 +174,10 @@ def legacy_appeals_by_file_number(fn)
   LegacyAppeal.fetch_appeals_by_file_number(fn)
 end
 
+def legacies(fn)
+  LegacyAppeal.fetch_appeals_by_file_number(fn).map{|l| {nod: l.nod_date, soc: l.soc_date, ssoc: l.ssoc_dates, vacols_id: l.vacols_id, disposition: l.disposition}}
+end
+
 # Find a specific legacy appeal
 def legacy(vacols_id)
   LegacyAppeal.find_or_create_by_vacols_id(vacols_id)
