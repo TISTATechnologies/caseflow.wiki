@@ -332,6 +332,7 @@ On success returns `200` HTTP code and a body like:
          "last_name" : "Veteran",
          "participant_id" : "12345",
          "hearing_location" : "Boston",
+         "is_virtual":false
          "room" : "123",
          "scheduled_for" : "2019-07-24T13:30:00.000-04:00",
          "ssn" : "666456999",
