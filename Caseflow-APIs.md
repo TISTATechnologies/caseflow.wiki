@@ -322,39 +322,40 @@ On success returns `200` HTTP code and a body like:
 
 ```json
 {
-   "hearings" : [
+   "hearings": [
       {
-         "address" : "15 New Sudbury Street JFK Federal Building",
-         "appeal" : "182fd411-c770-44c8-8491-0de36ac6f92c",
-         "city"   : "Boston",
-         "facility_id" : "vba_301",
-         "first_name" : "John",
-         "last_name" : "Veteran",
-         "participant_id" : "12345",
-         "hearing_location" : "Boston",
-         "is_virtual":false
-         "room" : "123",
-         "scheduled_for" : "2019-07-24T13:30:00.000-04:00",
-         "ssn" : "666456999",
-         "state" : "MA",
-         "timezone" : "America/New_York",
-         "zip_code" : "02203"
+         "address": "15 New Sudbury Street JFK Federal Building",
+         "appeal": "182fd411-c770-44c8-8491-0de36ac6f92c",
+         "city": "Boston",
+         "facility_id": "vba_301",
+         "first_name": "John",
+         "last_name": "Veteran",
+         "participant_id": "12345",
+         "hearing_location": "Boston",
+         "is_virtual": false,
+         "room": "123",
+         "scheduled_for": "2019-07-24T13:30:00.000-04:00",
+         "ssn": "666456999",
+         "state": "MA",
+         "timezone": "America/New_York",
+         "zip_code": "02203"
       },
       {
-         "address" : "123 Main St.",
-         "appeal" : "d69d7c3f-fd68-45aa-9bb9-556622fd557b",
-         "city"   : "Providence",
-         "facility_id" : "vba_999",
-         "first_name" : "Jane",
-         "last_name" : "Veteran",
-         "participant_id" : "23456",
-         "hearing_location" : "Providence",
-         "room" : "456",
-         "scheduled_for" : "2019-07-24T13:30:00.000-04:00",
-         "ssn" : "666456000",
-         "state" : "RI",
-         "timezone" : "America/New_York",
-         "zip_code" : "12345"
+         "address": "123 Main St.",
+         "appeal": "d69d7c3f-fd68-45aa-9bb9-556622fd557b",
+         "city": "Providence",
+         "facility_id": "vba_999",
+         "first_name": "Jane",
+         "last_name": "Veteran",
+         "participant_id": "23456",
+         "hearing_location": "Providence",
+         "is_virtual": false,
+         "room": "456",
+         "scheduled_for": "2019-07-24T13:30:00.000-04:00",
+         "ssn": "666456000",
+         "state": "RI",
+         "timezone": "America/New_York",
+         "zip_code": "12345"
       }
    ]
 }
