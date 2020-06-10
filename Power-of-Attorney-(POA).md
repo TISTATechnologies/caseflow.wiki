@@ -22,7 +22,7 @@ The 8-digit number assigned by VA (BIRLS).
 
 ### Participant ID (PID)
 
-The internal identifier used by BGS to uniquely track entities. Every Veteran, Person, and Organization has a unique participant ID.
+The internal identifier used by BGS to uniquely track entities. Every Veteran, Claimant, Person, Organization, etc, has a unique participant ID.
 
 ## Determining POA
 
