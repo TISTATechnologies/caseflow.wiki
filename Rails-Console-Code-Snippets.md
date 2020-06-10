@@ -189,16 +189,6 @@ def vacols_issue(vacols_id, vacols_sequence_id)
   end
 end
 
-# Simple code to manually close a legacy appeal if requested, disposition can be "RAMP Opt-in" for example
-# Only use for client requests
-def close_legacy_appeal(legacy_appeal, disposition)
-  LegacyAppeal.close(
-    appeals: [legacy_appeal],
-    user: User.system_user,
-    closed_on: Time.zone.now,
-    disposition: disposition
-  )
-end
 ```
 
 ## Hearing
