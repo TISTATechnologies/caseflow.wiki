@@ -168,6 +168,39 @@ end
 
 ```
 
+## Legacy appeal
+```ruby
+def legacy_appeals_by_file_number(fn)
+  LegacyAppeal.fetch_appeals_by_file_number(fn)
+end
+
+# Find a specific legacy appeal
+def legacy(vacols_id)
+  LegacyAppeal.find_or_create_by_vacols_id(vacols_id)
+end
+
+# Get the data for a specific vacols issue, useful for validating results after making manual updates,
+# because otherwise the issue will be memoized and may not show the current status
+def vacols_issue(vacols_id, vacols_sequence_id)
+  return unless vacols_id && vacols_sequence_id
+
+  @vacols_issue ||= AppealRepository.issues(vacols_id).find do |issue|
+    issue.vacols_sequence_id == vacols_sequence_id
+  end
+end
+
+# Simple code to manually close a legacy appeal if requested, disposition can be "RAMP Opt-in" for example
+# Only use for client requests
+def close_legacy_appeal(legacy_appeal, disposition)
+  LegacyAppeal.close(
+    appeals: [legacy_appeal],
+    user: User.system_user,
+    closed_on: Time.zone.now,
+    disposition: disposition
+  )
+end
+```
+
 ## Hearing
 ```ruby
 def hearing(id)
