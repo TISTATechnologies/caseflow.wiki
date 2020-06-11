@@ -33,6 +33,8 @@ This page documents the VACOLS DB and its schema.
   * From Caseflow: [folder.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/folder.rb)
 #### HEARSCHED	
   * From Caseflow: [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case_hearing.rb)
+  * Caseflow’s `legacy_hearings.vacols_id` corresponds to VACOLS’ `hearsched.hearing_pkseq`
+    * mentioned in [dsva-vacols#124](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/124)
 #### ISSREF	(issue reference)
 #### ISSUES	(case issues)
   * From Caseflow: [issue.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/issue.rb)
