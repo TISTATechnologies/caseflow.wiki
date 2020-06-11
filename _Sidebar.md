@@ -10,6 +10,7 @@
       * [Timed Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-timed-tasks)
       * [Blocking Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-blocking-tasks)
     * [[Automatic task distribution]]
+    * [[AMA Dispatch]]
     * [[Table]]
     * [[Organizations]]
     * [[Post Decision Motions]]
@@ -17,7 +18,7 @@
   * [[Caseflow Hearings]]
   * [[Caseflow APIs]]
   * [[Appeal Status API]]
-  * Caseflow Dispatch
+  * [[Caseflow Dispatch]]
     * [Front-End Architecture](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Dispatch-Frontend)
 * [[Caseflow demo users]]
   * [[Admins in Caseflow]]
