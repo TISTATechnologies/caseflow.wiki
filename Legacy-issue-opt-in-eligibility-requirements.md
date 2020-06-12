@@ -6,16 +6,16 @@ The legacy issues that are matchable and appear for selection depend on whether 
 
 When a request issue is connected to a legacy issue, the regular timeliness requirement that the decision date is within 372 days of the receipt date is waived, and instead the request issue is subject to the legacy issue eligibility requirements below.  See [[Request issue eligibility requirements]] for more information.
 
-## Matchable legacy issues
-The matchable legacy issues shown depend on whether the veteran selected to opt-in their legacy issues or not.  In both cases, the user will not see legacy appeals that have no legacy issues on them, and they will see issues for all legacy appeals that are still active.
+## Matchable legacy appeals
+The matchable legacy appeals shown depend on whether the veteran selected to opt-in their legacy issues or not.  In both cases, the user will not see legacy appeals that have no legacy issues on them, and they will see issues for all legacy appeals that are still active.
 
 ### Veteran did not select to opt-in their legacy issues
-Only issues on active legacy appeals will be shown to connect to request issues.  If an AMA issue gets connected to a legacy issue, the AMA issue is marked as ineligible with the reason: "legacy_issue_not_withdrawn".  This is to prevent the issue from being processed in both systems.
+Only issues on active legacy appeals will be shown to connect to request issues.  If an AMA issue gets connected to a legacy issue, the AMA issue is marked as ineligible with the reason: "legacy_issue_not_withdrawn".  This is to prevent the active issue from being processed in both systems.
 
 ### Veteran selected to opt-in their legacy issues
 In this case, the claims assistant will see all issues on legacy appeals that are active as well as issues on inactive legacy appeals that are eligible for opt-in. VBA users may see more issues for a veteran because of extensions to eligibility that are available to them with a good cause flag due to COVID-19.
 
-Both the legacy appeal and issue have to be eligible for opt-in.  If so, the issue will get closed in VACOLS when it's added to the AMA claim.  Otherwise the AMA issue will be closed as ineligible with the reason: "legacy_appeal_not_eligible".
+If a legacy appeal is matchable, all of its issues will be presented although some individual issues may not be eligible.  Both the legacy appeal and issue have to be eligible for opt-in.  If so, the issue will get closed in VACOLS when it's added to the AMA claim.  Otherwise the AMA issue will be closed as ineligible with the reason: "legacy_appeal_not_eligible".
 
 ## Eligibility
 If the veteran did not opt-in their appeals, and a request issue is connected to an active issue in VACOLS, it will automatically be closed as ineligible to prevent the issue from being processed in both systems.
@@ -41,7 +41,7 @@ If they chose to opt-in their appeals, the following additional eligibility rule
   - All other closed issues are ineligible.
 
 ## Weekends and holidays
-If the eligibility for an issue expires on a Saturday, Sunday, or Holiday, it is extended to the next business day. For example, if a legacy appeal has an SOC date of 12/31/2019, 61 days later falls on Sunday 3/1/2020.  If the form receipt date is 3/2/2020, it will still be considered eligible.
+If the eligibility for an issue expires on a Saturday, Sunday, or holiday (observed), it is extended to the next business day. For example, if a legacy appeal has an SOC date of 12/31/2019, 61 days later falls on Sunday 3/1/2020.  If the form receipt date is on Monday 3/2/2020, it will still be considered eligible.
 
 ### Holidays
 - New Year's Day - January 1
@@ -56,7 +56,7 @@ If the eligibility for an issue expires on a Saturday, Sunday, or Holiday, it is
 - Thanksgiving Day - Fourth Thursday in November
 - Christmas Day - December 25
 
-When a holiday occurs on a Saturday, the Friday immediately before is the legal public holiday. When a holiday occurs on a Sunday, the Monday immediately after is the legal public holiday.
+Actual dates used are based on when the holiday is observed.  When a holiday occurs on a Saturday, the Friday immediately before is the legal public holiday. When a holiday occurs on a Sunday, the Monday immediately after is the legal public holiday.
 
 ## Timeliness exemptions
 Currently, timeliness exemptions do not usually apply to legacy issue opt-in eligibility unless they are requested for "good cause".  There is currently one good cause timeliness exemption.
