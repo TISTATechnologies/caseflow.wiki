@@ -69,9 +69,12 @@ Read more about the [[Rapid Appeals Modernization Program]].
 ## Canceling an intake
 If the user deems the intake as not able to be completed for any reason, they can cancel the intake by selecting the "Cancel Intake" button at the bottom of the screen. Caseflow records the reason for canceling the intake, and this data can be used to better understand how Caseflow can be improved.
 
-### Eligibility rules
+## Eligibility rules
 - [[Request issue eligibility requirements]]
 - [[Legacy issue opt-in eligibility requirements]]
 
-### Intake Integrations
+## Intake Integrations
 - [[Intake Integrations]]
+
+## Intake Data Model
+- [[Intake Data Model]]
