@@ -1,4 +1,4 @@
-Controller schemas are a way to perform validation on input data received by Rails controllers, as well as automatically generate documentation about the fields and their expected values.
+Controller schemas are a way to perform validation on input data received by Rails controllers, as well as automatically generate documentation about the fields and their expected values. The generated documentation is served by the Rails app at [/route_docs](https://www.caseflowdemo.com/route_docs).
 
 ## Adding a new schema
 
