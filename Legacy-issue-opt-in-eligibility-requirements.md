@@ -1,24 +1,31 @@
 When a veteran fills out their AMA form, they have the option to opt-in issues from their legacy appeals to move them from VACOLS to AMA.
 
-When a claims assistant is first intaking an AMA review, they indicate whether the veteran selected the SOC/SSOC opt-in option.  Next when they add issues, they'll get the option to connect each issue to a legacy issue.  This is not available for unidentified issues.
+When a claims assistant is first intaking an AMA review, they indicate whether the veteran selected the SOC/SSOC opt-in option.  Next when they add issues, they'll get the option to connect each issue to a legacy issue if the veteran has matchable legacy appeals.  This is not available for unidentified issues.
 
-The legacy issues that appear for selection depend on whether the veteran select yes to opt-in, or not.
+The legacy issues that are matchable and appear for selection depend on whether the veteran select yes to opt-in, or not.
 
 When a request issue is connected to a legacy issue, the regular timeliness requirement that the decision date is within 372 days of the receipt date is waived, and instead the request issue is subject to the legacy issue eligibility requirements below.  See [[Request issue eligibility requirements]] for more information.
 
-## Veteran did not select to opt-in their legacy issues
-In this case, only the eligible issues are shown to the claims assistant for connecting to the AMA request issue. 
- Appeals that are not eligible but have active issues are not shown.  In this case, if an AMA issue gets connected to a legacy issue, the AMA issue is marked as ineligible with the reason: "legacy_issue_not_withdrawn".  This is to prevent the issue from being processed in both systems.
+## Matchable legacy issues
+The matchable legacy issues shown depend on whether the veteran selected to opt-in their legacy issues or not.  In both cases, the user will not see legacy appeals that have no legacy issues on them, and they will see issues for all legacy appeals that are still active.
 
-## Veteran selected to opt-in their legacy issues
-In this case, the claims assistant will see issues for all legacy appeals that are eligible for opt-in, as well as all legacy appeals for the veteran that still have at least one active issue.  Both the legacy appeal and issue have to be eligible for opt-in, otherwise the AMA issue will be closed as ineligible with the reason: "legacy_appeal_not_eligible".
+### Veteran did not select to opt-in their legacy issues
+Only issues on active legacy appeals will be shown to connect to request issues.  If an AMA issue gets connected to a legacy issue, the AMA issue is marked as ineligible with the reason: "legacy_issue_not_withdrawn".  This is to prevent the issue from being processed in both systems.
 
-In order to opt-in an issue, both the legacy appeal **AND** the issue need to be eligible.
+### Veteran selected to opt-in their legacy issues
+In this case, the claims assistant will see all issues on legacy appeals that are active as well as issues on inactive legacy appeals that are eligible for opt-in. VBA users may see more issues for a veteran because of extensions to eligibility that are available to them with a good cause flag due to COVID-19.
+
+Both the legacy appeal and issue have to be eligible for opt-in.  If so, the issue will get closed in VACOLS when it's added to the AMA claim.  Otherwise the AMA issue will be closed as ineligible with the reason: "legacy_appeal_not_eligible".
+
+## Eligibility
+If the veteran did not opt-in their appeals, and a request issue is connected to an active issue in VACOLS, it will automatically be closed as ineligible to prevent the issue from being processed in both systems.
+
+If they chose to opt-in their appeals, the following additional eligibility rules apply.
 
 ### Appeal level eligibility
 - The appeal's eligibility can be determined with the SOC date **OR** the NOD date.
   - SOC date
-    - The appeal is eligible if the SOC date was within 60 days before the receipt date, but not before AMA was launched on February 19, 2019.
+    - The appeal is eligible if the SOC date was within 61 days before the receipt date, but not before AMA was launched on February 19, 2019.
     - If there's no SOC date, it is eligible if any SSOC dates meet this requirement.
   - NOD date
     - The appeal is eligible if the NOD date is within 372 days before the receipt date.
@@ -32,6 +39,24 @@ In order to opt-in an issue, both the legacy appeal **AND** the issue need to be
   - If the issue's disposition is "failure to respond", then it's eligible if the close date is after the legacy appeal's SOC date.
   - If there's no SOC date, it is eligible if any SSOC dates meet this requirement.
   - All other closed issues are ineligible.
+
+## Weekends and holidays
+If the eligibility for an issue expires on a Saturday, Sunday, or Holiday, it is extended to the next business day. For example, if a legacy appeal has an SOC date of 12/31/2019, 61 days later falls on Sunday 3/1/2020.  If the form receipt date is 3/2/2020, it will still be considered eligible.
+
+### Holidays
+- New Year's Day - January 1
+- Inauguration Day - January 20 of every fourth year or, if the 20th falls on a Sunday, the next succeeding day - selected for public observance of the inauguration
+- Birthday of Martin Luther King, Jr. - Third Monday in January
+- Washington's Birthday - Third Monday in February
+- Memorial Day - Last Monday in May
+- Independence Day - July 4
+- Labor Day - First Monday in September
+- Columbus Day - Second Monday in October
+- Veterans Day - November 11
+- Thanksgiving Day - Fourth Thursday in November
+- Christmas Day - December 25
+
+When a holiday occurs on a Saturday, the Friday immediately before is the legal public holiday. When a holiday occurs on a Sunday, the Monday immediately after is the legal public holiday.
 
 ## Timeliness exemptions
 Currently, timeliness exemptions do not usually apply to legacy issue opt-in eligibility unless they are requested for "good cause".  There is currently one good cause timeliness exemption.
