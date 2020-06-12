@@ -38,14 +38,14 @@ This step includes entering data from the AMA form, including:
 
 Read more about [[the review request step|review-request]]. 
 
-### [[Adding request issues]]
+## [[Adding request issues]]
 Once the basic form data is entered, the user adds information about the issues that the veteran is contesting on the add issues page at https://appeals.cf.ds.va.gov/intake/add_issues
 
-#### Eligibility rules
+### Eligibility rules
 - [[Request issue eligibility requirements]]
 - [[Legacy issue opt-in eligibility requirements]]
 
-#### [[Completing an intake]]
+## [[Completing an intake]]
 Once a user submits an intake, they'll be taken to the confirmation page at:
 https://appeals.cf.ds.va.gov/intake/completed
 
@@ -67,6 +67,8 @@ After an intake is completed, it moves onto other processes where decisions are 
 
 ## Canceling an intake
 If the user deems the intake as not able to be completed for any reason, they can cancel the intake by selecting the "Cancel Intake" button at the bottom of the screen. Caseflow records the reason for canceling the intake, and this data can be used to better understand how Caseflow can be improved.
+
+Once a user has started an intake for a veteran, other users are not allow to start another intake for that veteran until the current user completes their current intake, cancels it, or it expires after one day.
 
 ## Additional technical documentation
 - [[Intake Integrations]]
