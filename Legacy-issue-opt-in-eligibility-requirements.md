@@ -41,7 +41,7 @@ If they chose to opt-in their appeals, the following additional eligibility rule
   - All other closed issues are ineligible.
 
 ## Weekends and holidays
-If the eligibility for an issue expires on a Saturday, Sunday, or holiday (observed), it is extended to the next business day. For example, if a legacy appeal has an SOC date of 12/31/2019, 61 days later falls on Sunday 3/1/2020.  If the form receipt date is on Monday 3/2/2020, it will still be considered eligible.
+If the eligibility for an issue expires on a Saturday, Sunday, or holiday (observed), it is extended to the next available business day. For example, if a legacy appeal has an SOC date of 12/31/2019, 61 days later falls on Sunday 3/1/2020.  If the form receipt date is on Monday 3/2/2020, it will still be considered eligible.
 
 ### Holidays
 - New Year's Day - January 1
