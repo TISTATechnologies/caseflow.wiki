@@ -13,7 +13,7 @@ Tasks are how Caseflow records who has responsibility for taking action on an ap
   * Tasks determine what actions are available to a role.
   * A task's state is affected by actions taken by a user.
 * Many tasks are first assigned to an `Organization`. When the _admin_ for the organization (e.g., judge, coordinator) assigns a case to an individual user, a child task (or subtask) is created and assigned to a user within that organization. The task and child task have the same type but different `assigned_to_type`.
-  * When the child task is created and assigned, the parent task's state is `on hold`.
+  * When the child task is created and assigned, the parent task's state is `on_hold`.
   * When the child task's state is complete, a hook causes the parent task's state to be complete. 
   * When the child task's state is cancelled, a hook causes the parent task's state to be cancelled. 
   * Task Types that do not follow the Parent Org - Child User structure are all Judge Tasks, all Attorney Tasks, and the root task. 
