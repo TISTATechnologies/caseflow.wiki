@@ -41,9 +41,11 @@ Occasionally the appellant's address data is incomplete or has errors in it. If 
 
 If the appellant has an address with a state code that isn't in the US or its territories, Caseflow will create a [new admin task to manually associate the appeal with a regional office](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/tasks/hearing_admin_action_foreign_veteran_case_task.rb). Caseflow will geomatch the appellant based on the manually-associated regional office, which enables them to be scheduled.
 
-#### The Philippines
+#### Addresses in the Philippines
 
 *[See error handling logic for more details](https://github.com/department-of-veterans-affairs/caseflow/blob/9d734efe25b927a8ebd9c08b8dff0b5dbf157f65/app/services/va_dot_gov_address_validator/error_handler.rb#L11)*
+
+If the appellant's address is verified but in the Philippines, the appeal is automatically associated with RO50, and geomatched as such.
 
 ## Resources
 
