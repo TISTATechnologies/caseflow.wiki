@@ -12,9 +12,9 @@ Caseflow integrates with VA.gov's [address validation service](https://developer
 
 #### Relationship to Appeal
 
-Each appeal (irrespective of whether it is an AMA or legacy appeal) is related to a collection of [hearing locations](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/hearings/available_hearing_locations.rb) that get populated on a recurring basis by a background job.
+Each appeal (irrespective of whether it is an AMA or legacy appeal) is related to a collection of [hearing locations](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/hearings/available_hearing_locations.rb) that gets populated on a recurring basis by a background job.
 
-The collection of hearing locations represents all of the locations that are nearby to the veteran/appellant that have the ability to hold hearings (including their nearest regional office). Each location has a distance associated with it that represents the driving distance between the veteran/appellant's address and the hearing location. These are presented as location options to the hearing coordinator when they go to schedule a veteran.
+The collection of hearing locations represents all of the locations that are nearby to the veteran/appellant that have the ability to hold hearings (including their nearest regional office). Each location has a distance associated with it that represents the driving distance between the veteran/appellant's geocoded address and the hearing location. These are presented as location options to the hearing coordinator when they go to schedule a veteran.
 
 #### Background Job
 
