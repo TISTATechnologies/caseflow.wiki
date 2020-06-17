@@ -16,6 +16,8 @@ Each appeal (irrespective of whether it is an AMA or legacy appeal) is related t
 
 The collection of hearing locations represents all of the locations that are nearby to the veteran/appellant that have the ability to hold hearings (including their nearest regional office). Each location has a distance associated with it that represents the driving distance between the veteran/appellant's geocoded address and the hearing location. These are presented as location options to the hearing coordinator when they go to schedule a veteran.
 
+![Hearing Location Selection on Schedule Hearing Task](images/HearingLocationSelection.png)
+
 #### Background Job
 
 [A background job](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/fetch_hearing_locations_for_veterans_job.rb) runs on an hourly schedule to determine nearby hearing locations for each appeal. The job orders appeals by when they were last updated and picks the top N (N = 1000 as of 6/17/2020) appeals to discover available hearing locations (AHLs) for. For each appeal, the job does the following:
@@ -36,8 +38,6 @@ Occasionally the appellant's address data is incomplete or has errors in it. If 
 #### Foreign Addresses
 
 *[See error handling logic for more details](https://github.com/department-of-veterans-affairs/caseflow/blob/9d734efe25b927a8ebd9c08b8dff0b5dbf157f65/app/services/va_dot_gov_address_validator/error_handler.rb#L11)*
-
-
 
 #### The Philippines
 
