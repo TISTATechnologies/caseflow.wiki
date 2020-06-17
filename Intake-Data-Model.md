@@ -110,7 +110,6 @@ Abstract superclass of RampElection and RampRefiling.
 - [intake](#intake)
 - [veteran](#veteran)
 
-
 ## Ratings and Request Issues
 
 ### Rating
@@ -133,6 +132,7 @@ Business lines other than compensation and pension don't use rating issues, so a
 
 - reference_id - primary key in BGS
 - benefit_type - either compensation or pension
+- contention_reference_ids - list of [contention](#contention) IDs that this issue matches. The many-to-many relationship between rating RequestIssues and their subsequent [DecisionIssues](#decisionissue) is based on this matching.
 - decision_text
 
 ### RequestIssue
