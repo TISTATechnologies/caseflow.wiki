@@ -16,6 +16,28 @@ This page documents the VACOLS DB and its schema.
     do subsequent VACOLS DB lookups
   - `AppealRepository.load_vacols_data` calls [`set_vacols_values`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/appeal_repository.rb#L177) to load appeal (aka "case") information from VACOLS.
 * [Location codes](https://github.com/department-of-veterans-affairs/appeals-support/wiki/VACOLS-Location-Codes) - in the [code](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/legacy_appeal.rb#L149)
+* [Docs in the VACOLS repo](https://github.com/department-of-veterans-affairs/VACOLS/tree/master/docs)
+  - [VACOLS Reference docs](https://github.com/department-of-veterans-affairs/VACOLS/tree/master/docs/VACOLS%20Reference%20Docs) - VACOLS_Table_Joins.xls
+
+## Table Joins
+
+| TABLE  | TABLE | Join |
+| -------- | -------- | -------- |
+| Brieff | Corres | bfcorkey to stafkey |
+| Folder | Corres | ticorkey to stafkey |
+| Brieff | Folder | bfkey to ticknum |
+| Brieff | Attach | bfkey to imgtkky |
+| Brieff | Assign | bfkey to tsktknum |
+| Brieff | Mail | bfkey to mlfolder |
+| Brieff | Cova | bfkey to cvfolder |
+| Brieff | PriorLoc | bfkey to lockey |
+| Brieff | Issues | bfkey to isskey |
+| Brieff | Hearsched | bfkey to folder_nr |
+| Brieff | Decass | bfkey to defolder |
+| Brieff | Othdocs | bfkey to ticknum |
+| Issues | Rmdrea | isskey to rmdkey |
+|  |  | issseq to rmdissseq |
+
 
 ## Tables
 
@@ -25,6 +47,12 @@ This page documents the VACOLS DB and its schema.
 #### BRIEFF	(Briefface table): 3.5+ million legacy appeals
   * Appeal Status:	BFMPRO,	3 chars
     * [Stats for Legacy Appeal status](https://github.com/department-of-veterans-affairs/caseflow/issues/13254#issuecomment-581648391)
+    * [Status code definitions](https://github.com/department-of-veterans-affairs/VACOLS/blob/master/docs/VACOLS%20Reference%20Docs/VACOLS.System.Codes.doc)
+    * ACT: ACTIVE (Case currently at BVA)
+    * ADV: ADVANCE (NOD Filed. Case currently at RO)
+    * REM: REMAND (Case has been Remanded to RO or AMC)
+    * HIS: HISTORY (BVA action is complete)
+    * MOT: MOTION (appellant has filed a motion for reconsideration)
   * From Caseflow: [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb)
 #### CORRES	(Veteran/Appellant table)
 #### CORRTYPS	 
