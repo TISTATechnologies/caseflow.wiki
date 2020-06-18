@@ -42,9 +42,16 @@ This page documents the VACOLS DB and its schema.
 ## Tables
 
 ### Main tables
-#### ASSIGN	(Diary Table)
+#### ASSIGN	(Diary Table; Notes about the claim)
 #### ATTACH	(Attachments table)
-#### BRIEFF	(Briefface table): 3.5+ million legacy appeals
+#### BRIEFF	(Briefface table; Appeal Info, multiple per Vet): 3.5+ million legacy appeals
+- BFKEY - Appeal ID (connects to FOLDER)
+- BFCORLID - Veteran ID, SSN (VBMS ID)
+- BFCORKEY - connects to CORRES
+- BFREGOFF - Regional Office
+- BFSO - Service organization (exclude 'T')
+- BFCURLOC - Location Code (99 - Full Grant, 97 - Partial/Remand)
+- BFDEC - Decision date (just visual, but make it equals TIOCTIME)
   * Appeal Status:	BFMPRO,	3 chars
     * [Stats for Legacy Appeal status](https://github.com/department-of-veterans-affairs/caseflow/issues/13254#issuecomment-581648391)
     * [Status code definitions](https://github.com/department-of-veterans-affairs/VACOLS/blob/master/docs/VACOLS%20Reference%20Docs/VACOLS.System.Codes.doc)
@@ -55,19 +62,24 @@ This page documents the VACOLS DB and its schema.
     * MOT: MOTION (appellant has filed a motion for reconsideration)
   * From Caseflow: [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb)
 #### CORRES	(Veteran/Appellant table)
+  * SNAMEF, SNAMEL, SSN - basic Info
+  * STAFKEY - connects to BRIEFF
 #### CORRTYPS	 
 #### COVA	
-#### FOLDER	
+#### FOLDER	(More claim info)
+- TICKNUM - connects to BRIEFF
+- TIOCTIME - Outcoding date (make sure BFDEC is the same)
+- TIVBMS - Appeal in VBMS?
   * From Caseflow: [folder.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/folder.rb)
 #### HEARSCHED	
   * From Caseflow: [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case_hearing.rb)
   * Caseflow’s `legacy_hearings.vacols_id` corresponds to VACOLS’ `hearsched.hearing_pkseq`
     * mentioned in [dsva-vacols#124](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/124)
 #### ISSREF	(issue reference)
-#### ISSUES	(case issues)
+#### ISSUES	(case issues; regarding claim (medical,etc), also connects to appeal type)
   * From Caseflow: [issue.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/issue.rb)
 #### MAIL	
-#### PRIORLOC	 (prior locations)
+#### PRIORLOC	 (prior locations; claim location history)
 #### OTHDOCS	
 #### RMDREA	
 #### REP	(representatives of veterans/claimants)
@@ -94,3 +106,14 @@ This page documents the VACOLS DB and its schema.
 #### ACTCODE	
 #### DECASS	
 
+## VACOLS - VBMS Mapping
+
+CORRES table contains most of Veteran's info (should match VBMS)
+
+TIVBMS field allows us to determine if the claim is ready for VBMS
+
+TIOCTIME of no greater than 3 days ago will let us pull that
+specific Full Grant (no time limit on Partial/Remands)
+
+BRIEFF.BFREGOFF and BFCURLOC, PRIORLOC.LOCDIN and LOCDOUT, ASSIGN.TSKRQACT will be
+updated by Dispatch must be validated
