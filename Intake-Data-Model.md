@@ -141,7 +141,7 @@ An atomic unit of disagreement with a prior VA decision. The original issue may 
 2. Non-rating RequestIssues are more unstructured; we store just the category, decision date, and a description. The set of valid categories depends on the benefit type (line of business).
 3. Unidentified RequestIssues are issues where the intake user isn't sure which rating issue is being contested. Each should be resolved downstream (by a user clicking "Edit in Caseflow") and replaced with a rating RequestIssue, or else will be considered ineligible to be decided on. Currently, these occur often because older rating issues are missing from the upstream database.
 
-A RequestIssue can be connected to a legacy VACOLS issue, but is only eligible if the veteran checks a box to withdraw it from the legacy appeals process and opt-in to AMA.
+A RequestIssue can be connected to a legacy VACOLS issue, but is only eligible if the veteran checks the SOC/SSOC box to withdraw it from the legacy appeals process and opt-in to AMA.
 
 Note that some of the methods on RequestIssue are only applicable in certain situations, e.g. [Contention](#contention)-related methods for reviews processed in VBMS.
 - benefit_type
@@ -149,11 +149,15 @@ Note that some of the methods on RequestIssue are only applicable in certain sit
 - contention_disposition - the disposition of this issue's contention if it has one yet
 - contention_reference_id - the ID of the VBMS contention corresponding to this issue, populated after the EP and contention are created
 - [contested_decision_issue](#decisionissue) - a DecisionIssue, if contesting one
-- [contested_rating_issue_reference_id](#ratingissue) - a RatingIssue reference ID, if contesting a rating issue
+- [contested_rating_issue](#ratingissue) - fetch a RatingIssue from BGS, if contesting a rating issue
+- contested_rating_issue_reference_id - a RatingIssue reference ID, if contesting a rating issue
 - decision_date - Date of the RatingIssue or DecisionIssue being contested, or a date entered by the user. Even if this is an unidentified issue, the date may help determine which issue it should be matched to.
 - [decision_issues](#decisionissue) - list of DecisionIssues providing resolution to this request issue (many-to-many relation)
 - [decision_review](#decisionreview)
-- [end_product_establishment](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS
+- decision_sync_error - error message describing why this issue failed to create a [DecisionIssue](#decisionissue), if applicable
+- [end_product_establishment](#endproductestablishment) - the EPE if this is a ClaimReview processed in VBMS. Note: this may also be nil if the issue is ineligible.
+- ineligible_due_to - a prior RequestIssue that caused this issue to be ineligible, if applicable
+- ineligible_reason - if ineligible, a string identifier for the reason this issue is ineligible
 - is_unidentified[?] - whether this is an unidentified request issue
 - legacy_issue_opted_in?
 - matching_rating_issues - for a VBMS issue, a list of RatingIssues on the decision that decide this particular issue
@@ -195,7 +199,8 @@ When completing an intake for a [ClaimReview](#claimreview) processed in VBMS, o
 EndProduct is an ephemeral model used when interacting with VBMS, and end_product.rb is the canonical document for understanding the specifics of this interaction. It is possible to instantiate an EndProduct object before the EP is actually created in VBMS, for the purposes of working with EP-related logic (although this usually lives in the EPE).
 - claim_id - a unique identifier in VBMS, which is stored as the EPE's reference_id, or nil if EP doesn't exist yet
 - claim_type_code - the main source of information about what this EP is, stored as the EPE's code
-- contentions - fetch a list of contentions on this EP in VBMS, or nil if it doesn't exist yet
+- contentions - fetch a list of this EP's contentions from VBMS, or nil if it doesn't exist yet. The resulting elements are instances of `VBMS::Responses::Contention`.
+- [bgs_contentions](#bgscontention) - fetch a list of this EP's contentions from BGS, which may be empty if doesn't exist yet
 
 ### EndProductEstablishment
 An EPE is a Caseflow model and abstraction layer over the fact that we need to work with or reason about an EP that may not actually exist in VBMS yet (conceptually: a Promise, with many other capabilities).
@@ -204,9 +209,10 @@ For VBMS-processed reviews, when an EP is "cleared" (completed) we load its new 
 
 The process of syncing decision issues may trigger further EPs, e.g. in the case of duty-to-assist (DTA) errors, the remand automatically generates a [SupplementalClaim](#supplementalclaim) with an EP 040.
 - [associated_rating](#rating) - A new Rating that provides a decision on the rating RequestIssues associated with this EPE (if applicable). Fetched from BGS.
+- [bgs_contentions](#bgscontention) - fetch a list of contentions on the EP from BGS, if it has been created
 - [claimant_participant_id](#humans-of-caseflow-intake)
 - code - EP code, containing lots of information about the EP being established
-- contentions - fetch a list of contentions on the EP in VBMS, if it has been created
+- contentions - fetch a list of contentions on the EP from VBMS, if it has been created
 - end_product - alias for result
 - established_at
 - [reference_id](#endproduct) - the VBMS identifier (claim_id) of the established EP
@@ -221,7 +227,10 @@ The process of syncing decision issues may trigger further EPs, e.g. in the case
 ### Contention
 A contention is a VBMS entity corresponding to a [RequestIssue](#requestissue), attached to an [EP](#endproduct). Contentions eventually get dispositions in VBMS, which are loaded by the EPE and accessible via the original RequestIssue or a newly created [DecisionIssues](#decisionissue).
 
-Note that the Contention class in the Caseflow codebase is only used to manage string processing operations for contentions' description text. In this document, a contention fetched from VBMS (e.g. returned by `EndProductEstablishment#contentions`) is actually an instance of `VBMS::Responses::Contention`.
+Note that the Contention class in the Caseflow codebase is only used to manage string processing operations for contentions' description text. In this document, a contention fetched from VBMS (e.g. returned by `EndProduct#contentions`) is actually an instance of `VBMS::Responses::Contention`.
+
+### BgsContention
+A BgsContention represents the same underlying record as a `VBMS::Responses::Contention`, but is fetched from BGS rather than VBMS. Used to determine whether a contention has an exam scheduled.
 
 ### RequestIssueContention
 An ephemeral class for managing the work between a [RequestIssue](#requestissue) and its [Contention](#contention).
