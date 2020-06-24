@@ -26,3 +26,7 @@ Factors in determining a claim label:
     - Control
     - Local quality error
     - National quality error
+
+Additional factors indirectly influence end product code selection as well.  For example, whether an issue gets added to a follow up board grant effectuation or remand claim depend on the disposition of request issues when they are decided on the previous claim.
+
+In the future, we may be accounting for special types of claims such as spina bifida and fiduciary claims.
