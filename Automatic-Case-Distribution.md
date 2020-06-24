@@ -1,3 +1,7 @@
+# Presentations
+- [May 2020 Case Distribution Overview](https://docs.google.com/presentation/d/143KwMEkw55YoKRxPL3vumVFGPR3X2n23eqxrcy1tDyM/edit#slide=id.g54fd333abc_0_70)
+- [November 2018 Presentation with cute robots describing how Automatic Case Distribution works](https://github.com/department-of-veterans-affairs/caseflow/files/2971837/2018-11-14.Automatic.Case.Distribution.UPDATED.pdf)
+
 # Goal
 
 When a Veterans Law Judge requests cases that are ready for a decision, those cases are drawn from the Board's various dockets according to a set of rules. Prior to the implementation of the Appeals Modernization Act in February 2019, there was only a single docket, and the distribution of cases could be done by hand. With AMA in place, there are now four dockets, and the rules for distribution have reached a level of complexity that this task now must be automated.
@@ -110,6 +114,5 @@ When a judge requests the distribution, we distribute cases according to the fol
 1) If when we try to distribute cases from a given docket, we find that it has no cases that are ready to distribute, we'll reallocate those cases among the other dockets according to the docket proportions and try again until we've found a number of cases equal to the batch size.
 
 # Further reading
-[Levers that stakeholders can pull]
 [Presentation with cute robots describing how Automatic Case Distribution works](https://github.com/department-of-veterans-affairs/caseflow/files/2971837/2018-11-14.Automatic.Case.Distribution.UPDATED.pdf)
 [Jupyter Notebooks](https://github.com/department-of-veterans-affairs/docketeer)
