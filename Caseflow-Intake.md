@@ -45,6 +45,13 @@ Once the basic form data is entered, the user adds information about the issues 
 - [[Request issue eligibility requirements]]
 - [[Legacy issue opt-in eligibility requirements]]
 
+### End product codes
+Some request issues are processed in Caseflow, and some are processed in VBMS.  Issues processed in Caseflow include issues on board appeals, and issues for non-compensation or pension lines of business.  Issues processed in VBMS include compensation and pension issues for supplemental claims and higher level reviews.
+
+If an issue is processed in VBMS, it gets added as a contention to an end product.  Please see below for more information about end products, including how they are selected.
+
+- [[End product codes]]
+
 ## [[Completing an intake]]
 Once a user submits an intake, they'll be taken to the confirmation page at:
 https://appeals.cf.ds.va.gov/intake/completed
