@@ -1,2 +1,28 @@
 Request issues that are processed in VBMS get added as contentions to end products.  End products represent units of work that are then distributed and routed to different offices for processing.  There are many different types of end products. This page is to document more about the types of end products and how the correct code to use is chosen by Caseflow.
 
+Factors in determining a claim label:
+- Source type
+  - Higher level review
+  - Supplemental claim
+  - Decision document (board grant effectuation)
+  - And more!
+- Rating / non-rating
+  - Rating
+  - Non-rating
+  - Not specified
+- Benefit type
+  - Compensation
+  - Pension
+  - Not specified
+- Original or remand
+  - Original - the claim was initiated by the claimant
+  - Remand - the claim has been sent from the business back (potentially to a different part of the business) for additional review
+    - Board remands
+    - VBA Duty to assist errors
+    - Difference of opinion
+- Primary or correction
+  - Primary - This is the first claim, not a correction of another claim
+  - Correction - The claim has been created to correct mistakes and data on another claim
+    - Control
+    - Local quality error
+    - National quality error
