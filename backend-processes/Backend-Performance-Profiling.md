@@ -40,7 +40,7 @@ $ apt-get install kcachegrind
 
 Caseflow leverages the [ruby-prof gem](https://ruby-prof.github.io) to capture performance on a per-route basis.
 
-Performance profiling can only be enabled in the dev environment. Caseflow will only capture performance metrics if you start the server with `PERFORMANCE_PROFILE=1`. *Note: the environment variable can be set to anything, since the server just checks if the environment variable is set*.
+Performance profiling can only be enabled in the dev environment. Caseflow will only capture performance metrics if you start the server with `PERFORMANCE_PROFILE=1`. *Note: the environment variable can be set to anything, since the server is just checking if it is set at all*.
 
 ```bash
 $ PERFORMANCE_PROFILE=1 make -f Makefile.example run-backend
@@ -68,11 +68,11 @@ When you find the controller function, you can drill into the functions that it 
 
 ### External Services
 
-In many cases, slow performance in production can be traced to slowness in external systems (e.g. BGS). If you suspect an external service is the culprit behind any slow routes in Caseflow, a good place to start is by confirming that in New Relic.
+In many cases, slow performance in production can be traced to slowness in an external systems (e.g. BGS). If you suspect an external service could be the culprit, a good place to start is by confirming that in New Relic.
 
-While it's difficult to replicate the slowness of external services in your development environment, you can use KCachegrind to identify places where BGS calls are happening, and figure out if those calls are actually necessary. You can do this by searching for `BGSService`, and inspecting any calls to the external service. You should be able to access all the methods that call into the `BGSService` (either directly or indirectly), and figure out from there whether or not your route needs that BGS data.
+While it's difficult to replicate the slowness of external services in your development environment, you can use KCachegrind to identify places where BGS calls are happening, and determine if those calls are actually necessary. You can do this by searching for `BGSService`, and inspecting any calls to the external service. You should be able to access all the methods that call into the `BGSService` (either directly or indirectly), and figure out from there whether or not your route needs that data.
 
-The `Called` column is really useful here, and can flag if too many BGS are being made:
+The `Called` column is really useful here, and can flag if too many BGS calls are being made:
 
 ![Screenshot of investing BGS calls in KCachegrind](images/KCachegrind-BGS.png)
 
@@ -82,7 +82,7 @@ The `Called` column is really useful here, and can flag if too many BGS are bein
 
 ## Examples
 
-Here are some PRs where I have used this technique to diagnose bottlenecks in the application:
+Here are some PRs where I have used this technique to diagnose bottlenecks in Caseflow:
 
   * [Scheduled veterans page](https://github.com/department-of-veterans-affairs/caseflow/pull/13668)
   * [Hearing days index](https://github.com/department-of-veterans-affairs/caseflow/pull/12084)
