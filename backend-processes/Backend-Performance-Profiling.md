@@ -6,7 +6,7 @@
 | ------ | --------- |
 | Ferris | 6/25/2020 |
 
-This page describes how to use [KCachegrind/QCachegrind](https://github.com/KDE/kcachegrind) to profile Caseflow in your developer environment.
+This page describes how to use [KCachegrind/QCachegrind (macOS)](https://github.com/KDE/kcachegrind) to profile Caseflow in your developer environment.
 
 ## Setup
 
@@ -33,7 +33,7 @@ $ dnf install kcachegrind
 You can install KCachegrind on Ubuntu with apt:
 
 ```bash
-$ apt install kcachegrind
+$ apt-get install kcachegrind
 ```
 
 ## Enabling Performance Profiling
@@ -64,23 +64,27 @@ The best place to start is usually by trying to find the controller function tha
 
 ![Screenshot of controller function selected in KCachegrind](images/KCachegrind-Controller-Function.png)
 
-When you find the controller function, you can drill into the functions that it calls, and look for any bottlenecks by looking at the relative time for each function. One example that I've run into is finding places where a good chunk of time is spent in the serializer code. I've traced that down to the serializer causing different pieces of associated data to be loaded. Focusing the serializer down to only what is needed by the frontend is a good way to optimize cases where you run into that.
+When you find the controller function, you can drill into the functions that it calls, and look for any bottlenecks by looking at the time each function takes. One common case that I've run into is finding routes where a good chunk of time is spent in the serializer code. In every cirucmstance, I've traced this down to the serializer loading associated data from an external system. Focusing the serializer down to only what is needed by the frontend or prefetching data is a good way to optimize these cases.
 
 ### External Services
 
-In many cases, slow performance in production can be traced to slowness in external systems (e.g. VACOLS). If you suspect an external service is the culprit behind any slow routes in Caseflow, a good place to start is by confirming that in New Relic.
+In many cases, slow performance in production can be traced to slowness in external systems (e.g. BGS). If you suspect an external service is the culprit behind any slow routes in Caseflow, a good place to start is by confirming that in New Relic.
 
-While it's difficult to replicate the slowness of external services in your development environment, you can use KCachegrind to identify places where BGS calls are happening, and figure out if a specific route is calling BGS too many times.
+While it's difficult to replicate the slowness of external services in your development environment, you can use KCachegrind to identify places where BGS calls are happening, and figure out if those calls are actually necessary. You can do this by searching for `BGSService`, and inspecting any calls to the external service. You should be able to access all the methods that call into the `BGSService` (either directly or indirectly), and figure out from there whether or not your route needs that BGS data.
+
+The `Called` column is really useful here, and can flag if too many BGS are being made:
+
+![Screenshot of investing BGS calls in KCachegrind](images/KCachegrind-BGS.png)
 
 ### Common Gotchas
 
-  * Performance in Caseflow isn't that consistent. I've run into cases where I think something is causing the issue, but there's no evidence in the code that suggests that it *should* be an issue. If you run into that, sometimes the best approach is to generate a new profile. Also, this could also be an indicator that the slowness is being caused by an external system.
+  * Performance in Caseflow isn't that consistent. I've run into cases where I think something is causing the issue, but there is no evidence in the code that suggests that it *should* be an issue. If you run into that, sometimes the best approach is to generate a new profile. Also, this could also be an indicator that the slowness is being caused by an external system.
 
 ## Examples
 
-Here are some PRs that have used this technique to diagnose bottlenecks in the application:
+Here are some PRs where I have used this technique to diagnose bottlenecks in the application:
 
-  * [PR to improve performance of scheduled veterans page](https://github.com/department-of-veterans-affairs/caseflow/pull/13668)
-  * [PR to improve performance of hearing days index](https://github.com/department-of-veterans-affairs/caseflow/pull/12084)
-  * [PR to improve performance of most recently held hearing route](https://github.com/department-of-veterans-affairs/caseflow/pull/12090)
-  * [PR to improve performance of daily docket](https://github.com/department-of-veterans-affairs/caseflow/pull/14594)
+  * [Scheduled veterans page](https://github.com/department-of-veterans-affairs/caseflow/pull/13668)
+  * [Hearing days index](https://github.com/department-of-veterans-affairs/caseflow/pull/12084)
+  * [Most recently held hearing route](https://github.com/department-of-veterans-affairs/caseflow/pull/12090)
+  * [Daily docket](https://github.com/department-of-veterans-affairs/caseflow/pull/14594)
