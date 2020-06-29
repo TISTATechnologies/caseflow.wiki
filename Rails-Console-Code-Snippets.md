@@ -72,7 +72,7 @@ def p_user(obj)
   puts UserRepository.user_info_from_vacols(user.css_id)
   puts UserRepository.user_info_for_idt(user.css_id)
   
-  puts VACOLS::Staff.find_by_sdomainid(user.css_id).attributes
+  puts VACOLS::Staff.find_by_sdomainid(user.css_id)&.attributes
   
   # Can also run this on the command line such as 
   # `CSS_ID=BVAAABSHIRE bundle exec rake users:footprint`
