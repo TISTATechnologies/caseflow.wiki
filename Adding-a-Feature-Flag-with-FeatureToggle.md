@@ -52,3 +52,46 @@ Individual global features can be adjusted on the [user selection page](http://l
 In many parts of the caseflow application, we use the following pattern to pass feature flags to and check if they are enabled on the front end.
 
 `FeatureToggle`s are passed to a specific application through its [index.html.erb](https://github.com/department-of-veterans-affairs/caseflow/blob/79cf7a4a613fb61b6ccf4ee6360f854f5b6b57a6/app/views/reader/appeal/index.html.erb#L8-L10) file. This gives us the ability to [check these feature toggles](https://github.com/department-of-veterans-affairs/caseflow/blob/fa141c1cb21f27fd6f0049cc50f9fd57d4f98377/client/app/reader/PdfSidebar.jsx#L174) in specific components.
+
+## Currently Implemented Toggles
+
+Toggle Name|Description|Related Epic/Tickets|Notes
+---|---|---|---
+alert_duplicate_veterans||
+api_v3||
+appeal_viz||
+attorney_fees||
+automatic_ramp_rollback||
+bgs_forward_proxy||
+contestable_rating_decisions||
+correct_claim_reviews||
+covid_timeliness_exemption||
+detect_contention_exam||
+disability_issue_test||
+disable_claim_establishment||
+edit_contention_text||
+inbox||
+judge_admin_scm|Related to work around allowing judge teams to have admins that are neither attorneys or judges|[#11801](https://github.com/department-of-veterans-affairs/caseflow/issues/11801)|Was scrapped by board and has a planned rollback in [#13991](https://github.com/department-of-veterans-affairs/caseflow/issues/13991)
+legacy_das_deprecation||
+overtime_revamp||
+priority_acd|Determines whether the requested case distribution for a judge should use the updated distribution logic described in [#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)|[#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)| Will remove once enabled for all judges
+ramp_intake||
+ratings_at_issue||
+release_db_connections||
+restrict_appeal_intakes||
+review_motion_to_vacate||
+schedule_virtual_hearings||
+scm_view_judge_assign_queue||
+send_original_dta_contentions||
+set_no_cache_headers||
+show_future_ratings||
+special_issues_revamp||
+unidentified_issue_decision_date||
+use_ama_activation_date||
+use_poa_claimants||
+user_queue_pagination||
+vbms_forward_proxy||
+vbms_pagination||
+verify_unidentified_issue||
+vso_claimant_representative||
+window_slider||
