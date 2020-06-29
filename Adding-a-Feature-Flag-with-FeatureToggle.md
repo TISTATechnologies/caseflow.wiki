@@ -80,7 +80,8 @@ ratings_at_issue||
 release_db_connections||
 restrict_appeal_intakes||
 review_motion_to_vacate||
-schedule_virtual_hearings||
+schedule_virtual_hearings|Enables a dropdown in Hearing Details page to allow hearing coordinators to switch a video hearing to a virtual hearing|[#11132](https://app.zenhub.com/workspaces/caseflow-5915dd178f67e20b5553ba0c/issues/department-of-veterans-affairs/caseflow/11132)| :dancer: Tango| 10/25/2019 | 05/19/2020 | | IN PROD | It's been enabled for all hearing coordinators ([#14282](https://github.com/department-of-veterans-affairs/caseflow/issues/14282)) and will be removed
+schedule_virtual_hearings_for_central| Enables a dropdown in Hearing Details page to allow hearing coordinators to switch a central hearing to a virtual hearing| [#13804](https://github.com/department-of-veterans-affairs/caseflow/issues/13804) | :dancer: Tango | | | | WIP | It's being worked on in [#13832](https://github.com/department-of-veterans-affairs/caseflow/pull/13832)
 scm_view_judge_assign_queue| Gives members of the Case Movement team access to Judge Assign queues | [#12423](https://github.com/department-of-veterans-affairs/caseflow/issues/12423) | :dolphin: Echo | | | | | Might be ready to be removed?
 send_original_dta_contentions||
 set_no_cache_headers||
