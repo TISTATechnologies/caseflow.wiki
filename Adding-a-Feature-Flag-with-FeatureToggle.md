@@ -81,11 +81,11 @@ release_db_connections||
 restrict_appeal_intakes||
 review_motion_to_vacate||
 schedule_virtual_hearings||
-scm_view_judge_assign_queue||
+scm_view_judge_assign_queue| Gives members of the Case Movement team access to Judge Assign queues | [#12423](https://github.com/department-of-veterans-affairs/caseflow/issues/12423) | Might be ready to be removed?
 send_original_dta_contentions||
 set_no_cache_headers||
 show_future_ratings||
-special_issues_revamp||
+special_issues_revamp| Controls whether the four new contentions & validation applies for Atty Checkout, Judge Checkout and Caseflow Dispatch | [#13423](https://github.com/department-of-veterans-affairs/caseflow/issues/13423) | To be removed after epic is user tested and fully released
 unidentified_issue_decision_date||
 use_ama_activation_date||
 use_poa_claimants||
