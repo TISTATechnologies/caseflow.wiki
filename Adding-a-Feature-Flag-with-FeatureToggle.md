@@ -55,8 +55,8 @@ In many parts of the caseflow application, we use the following pattern to pass 
 
 ## Currently Implemented Toggles
 
-Toggle Name|Description|Related Epic/Tickets|Notes
----|---|---|---
+Toggle Name|Description|Related Epic/Tickets|Sprint Team|Created|Released|Paused|State|Notes
+---|---|---|---|---|---|---|---|---
 alert_duplicate_veterans||
 api_v3||
 appeal_viz||
@@ -71,10 +71,10 @@ disability_issue_test||
 disable_claim_establishment||
 edit_contention_text||
 inbox||
-judge_admin_scm|Related to work around allowing judge teams to have admins that are neither attorneys or judges|[#11801](https://github.com/department-of-veterans-affairs/caseflow/issues/11801)|Was scrapped by board and has a planned rollback in [#13991](https://github.com/department-of-veterans-affairs/caseflow/issues/13991)
+judge_admin_scm|Related to work around allowing judge teams to have admins that are neither attorneys or judges|[#11801](https://github.com/department-of-veterans-affairs/caseflow/issues/11801)|:dolphin: Echo||||PLANNED ROLLBACK|Was scrapped by board and has a planned rollback in [#13991](https://github.com/department-of-veterans-affairs/caseflow/issues/13991)
 legacy_das_deprecation||
 overtime_revamp||
-priority_acd|Determines whether the requested case distribution for a judge should use the updated distribution logic described in [#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)|[#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)| Will remove once enabled for all judges
+priority_acd|Determines whether the requested case distribution for a judge should use the updated distribution logic described in [#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)|[#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)|:dolphin: Echo|6/29/2020|||IN DEV|Will remove once enabled for all judges
 ramp_intake||
 ratings_at_issue||
 release_db_connections||
