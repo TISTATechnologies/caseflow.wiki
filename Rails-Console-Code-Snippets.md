@@ -162,7 +162,7 @@ def p_legacy_appeal(appeal)
 
     puts "---- Prior Locations"
     puts "changed_at, change_to, changed_by, prior_loc"
-    appeal.location_history.pluck(:locdout, :locstto, :locstrcv, :locstout)
+    pp appeal.location_history.pluck(:locdout, :locstto, :locstrcv, :locstout)
     puts "^^^^^^^^^^^^^^^^^^^^"
     tasks
   end
