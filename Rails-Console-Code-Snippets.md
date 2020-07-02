@@ -59,7 +59,7 @@ def user(id)
   user=User.find_by(css_id: id.upcase) if id.is_a? String
   return user if user
 
-  staff=VACOLS::Staff.find_by(slogid: "MJSKALT")
+  staff=VACOLS::Staff.find_by(slogid: id.upcase)
   return User.find_by(css_id: staff.sdomainid) if staff
 
   users = User.where("UPPER(full_name) LIKE ?", "%#{id.upcase}%")
