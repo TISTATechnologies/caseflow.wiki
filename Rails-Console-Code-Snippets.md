@@ -58,7 +58,10 @@ def user(id)
   
   user=User.find_by(css_id: id.upcase) if id.is_a? String
   return user if user
-  
+
+  staff=VACOLS::Staff.find_by(slogid: "MJSKALT")
+  return User.find_by(css_id: staff.sdomainid) if staff
+
   users = User.where("UPPER(full_name) LIKE ?", "%#{id.upcase}%")
   return users.first if users.count==1
   puts "Found #{users.count} users with full_name like %#{id.upcase}%: #{users.map{|u| [u.css_id, u.full_name]}}"
