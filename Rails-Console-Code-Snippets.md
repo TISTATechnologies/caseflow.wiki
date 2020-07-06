@@ -2,7 +2,7 @@
 
 In support of handling Bat Team support tickets, onboarding new teammates to Caseflow products, and general data investigation, this page provides a collection of code snippets that you can run in the Rails console to get a quick view of records and their associations (similar to [`structure_render`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Investigating-and-diagnosing-issues) and [`treee`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Task-Tree-Render) but on a wider range of record types).
 
-To use these snippets, paste the method definitions into your console or add them to your `.pryrc` and call the methods as needed.
+To use these snippets, paste the method definitions into your console or add them to your `.pryrc` and call the methods as needed ([my_repl.rb](https://github.com/yoomlam/homedir/blob/master/my_repl.rb) is an example and offers different options).
    * Methods like `user` or `appeal` provide easier ways to retrieve the desired records.
    * The `p_` prefix for many of the methods means "print" to the console.
    * In the future, these snippets could be incorporated into the codebase (as monkey-patches) and enabled with a special incantation, but for now you'll have to copy and paste.
