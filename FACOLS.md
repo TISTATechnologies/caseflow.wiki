@@ -31,7 +31,7 @@ Note: in this example, the latest image is `facols:20190508`. To find the latest
 4. Rebuild the image by overriding the command to pull down the image: `./build_push.sh local`
 5. Once this finishes, run `make reset` and your environment will now contain the new version of the build
 
-**NOTE:** This will only rebuild the image locally for you, in order to update the image for all developers you will need to coordinate with the DevOps team to rebuild and push the new image to ECR. All that should be needed is to drop a message in `#appeals-devops` slack channel
+**NOTE:** This will only rebuild the image locally for you, in order to update the image for all developers you will need to coordinate with the DevOps team to rebuild and push the new image to ECR. Message one of the DevOps team members in `#appeals-devops` slack channel and they will be happy to assist you
 
 # Development data pipeline
 
