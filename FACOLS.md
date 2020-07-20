@@ -28,10 +28,8 @@ Note: in this example, the latest image is `facols:20190508`. To find the latest
 1. Clear your locally docker environment: `bundle exec rake local:nuke` **WARNING** This will destroy everything in your docker environment, proceed with caution
 2. Make changes to whatever SQL files are needed to be updated both for `test` and for `dev` that are located in the `local/vacols` folder and are prefixed with `vacols_copy_`
 3. Change to the facols directory to pick up contextual dependencies `cd local/vacols`
-4. Rebuild the image by overriding the command to pull down the image: `./build_push.sh local`
+4. Rebuild the image by overriding the command to pull down the image: `./build_push.sh remote`
 5. Once this finishes, run `make reset` and your environment will now contain the new version of the build
-
-**NOTE:** This will only rebuild the image locally for you, in order to update the image for all developers you will need to coordinate with the DevOps team to rebuild and push the new image to ECR. Message one of the DevOps team members in `#appeals-devops` slack channel and they will be happy to assist you
 
 # Development data pipeline
 
