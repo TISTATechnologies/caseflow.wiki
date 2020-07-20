@@ -29,6 +29,9 @@ Note: in this example, the latest image is `facols:20190508`. To find the latest
 2. Make changes to whatever SQL files are needed to be updated both for `test` and for `dev` that are located in the `local/vacols` folder and are prefixed with `vacols_copy_`
 3. Change to the facols directory to pick up contextual dependencies `cd local/vacols`
 4. Rebuild the image by overriding the command to pull down the image: `./build_push.sh remote`
+
+**NOTE:** By using the `remote` flag you will be pushing up a new version of the FACOLS image for other developers to use
+
 5. Once this finishes, run `make reset` and your environment will now contain the new version of the build
 
 # Development data pipeline
