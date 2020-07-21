@@ -1,6 +1,13 @@
 # FeatureToggle
 
-[FeatureToggle](https://github.com/department-of-veterans-affairs/caseflow-commons/blob/master/app/services/feature_toggle.rb) allows us to hide features behind a flag. Using this we can safely release partial features, hold back new UI until users have been prepared, and selectively activate features for testing with specific users.
+[FeatureToggle](https://github.com/department-of-veterans-affairs/caseflow-commons/blob/master/app/services/feature_toggle.rb) allows us to hide features behind a flag. Using this we can safely release partial features, hold back new UI until users have been prepared, and selectively activate features for testing with specific users. These feature toggles are managed in our [appeals-deployment](https://github.com/department-of-veterans-affairs/appeals-deployment) repository in [features-config.yml](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml).
+
+## Enabling a feature in production
+1. Either find your flag or add it under features_config -> certification -> prod in [features-config.yml](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml).
+1. You can add which users or regional offices the feature should be enabled for by adding [users' css_ids](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml#L116-120) or [regional office codes](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/features-config.yml#L100-103)
+1. Create a PR ([example](https://github.com/department-of-veterans-affairs/appeals-deployment/pull/2747/files)) with your changes and grab a fellow caseflower to review.
+1. Either wait for the standard deployment at 10:45a EST or manually run the enable feature script in [jenkins](https://appealsjenkins.ds.va.gov/job/devops/job/set-features/job/certification-prod/)
+1. Look for a [successful deploy](https://dsva.slack.com/archives/C7VNGMYUQ/p1595343005021400) in slack
 
 ## Usage on the back end
 
