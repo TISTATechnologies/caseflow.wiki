@@ -18,6 +18,7 @@ This page documents the VACOLS DB and its schema.
 * [Location codes](https://github.com/department-of-veterans-affairs/appeals-support/wiki/VACOLS-Location-Codes) - in the [code](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/legacy_appeal.rb#L149)
 * [Docs in the VACOLS repo](https://github.com/department-of-veterans-affairs/VACOLS/tree/master/docs)
   - [VACOLS Reference docs](https://github.com/department-of-veterans-affairs/VACOLS/tree/master/docs/VACOLS%20Reference%20Docs) - VACOLS_Table_Joins.xls
+  - [Feb 2017 VACOLS doc in appeals-data repo](https://github.com/department-of-veterans-affairs/appeals-data/blob/master/vacols.pdf) - explanations of example queries
 
 ## Table Joins
 
