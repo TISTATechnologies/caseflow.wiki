@@ -29,6 +29,8 @@ If they chose to opt-in their appeals, the following additional eligibility rule
     - If there's no SOC date, it is eligible if any SSOC dates meet this requirement.
   - NOD date
     - The appeal is eligible if the NOD date is within 372 days before the receipt date.
+- Legacy appeals that are already decided are not eligible unless they have an "Advance Failure to Respond" disposition.
+- Legacy appeals with a remand disposition can be opted in if they are in the "Remand" status
 
 ### Issue level eligibility
 - Active issues are eligible
