@@ -77,15 +77,19 @@ Otherwise all the same eligibility checks still apply.
 After an issue is opted in, we may also close the parent legacy appeal with the "AMA SOC/SSOC Opt-in" disposition, disposition code "O".  This depends on more information about the legacy appeals:
 
 **Active Appeals**
+
 After an issue is opted-in, if there are no other issues on the legacy appeal that are still active, then we also close the parent legacy appeal.  The other issues may have been opted-in with the "O" decision, or may reflect other dispositions such as "Allowed". As long as they're all decided, and the last one to get decided was an AMA opt-in, the parent appeal is also opted-in.
 
 **Remand Appeals**
+
 If the parent legacy appeal has a status of "REM" (Remand), before the legacy appeal is opted-in to AMA, first we revert the opt-ins for each of the issues on the appeal back to the remanded disposition, then we close the legacy appeal with the "O" disposition.
 
 Currently, if the legacy appeal has a remanded disposition, but a closed status instead of a remand status, we do not opt-in the legacy appeal.
 
 **Decided Appeals**
+
 If the legacy appeal was previously closed with the "Advance Failure to Respond" disposition, disposition code "G", then we currently only opt-in the parent legacy appeal if _all of it's issues_ have been opted-in to AMA with the "O" disposition.  So if some of the issues have other decisions, the parent legacy appeal is not being opted in.  Since the legacy appeal is already closed, this mainly involves updating the disposition, the decision date, and the user.
 
 **Rollbacks**
+
 If the parent legacy appeal is opted-in to AMA, and one of the request issues gets removed, we rollback the opt-in on the parent legacy appeal.
