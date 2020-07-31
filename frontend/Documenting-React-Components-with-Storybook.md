@@ -59,5 +59,14 @@ MyComponent.defaultProps = {
 }
 ```
 
+### Components that require providers
+What if the component one is documenting relies on an external context provider, such as `react-redux` or `react-router`?
+
+First, determine if such dependencies are really necessary, or if you could instead focus your story on just the presentational component(s) involved. This might be a good impetus to refactor and/or add an export of the component without the `connect` HoC of `redux` for instance.
+
+If you decide that your story requires these external context providers, the best way to do it is by utilizing [Storybook decorators](https://storybook.js.org/docs/basics/writing-stories/#decorators). These allow you to wrap your story with whatever is necessary without needing to add it into each individual story.
+
+* [Example PR that created story for `AddressMotionToVacateView`](https://github.com/department-of-veterans-affairs/caseflow/pull/14777)
+
 ### Known issues
 - When writing MDX stories, be sure to not have empty lines in your actual JSX component code — it can break the MDX parser. Empty lines in the markdown portions are fine, however.
