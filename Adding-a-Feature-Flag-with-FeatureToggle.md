@@ -93,7 +93,8 @@ scm_view_judge_assign_queue| Gives members of the Case Movement team access to J
 send_original_dta_contentions||
 set_no_cache_headers||
 show_future_ratings||
-special_issues_revamp| Controls whether the four new contentions & validation applies for Atty Checkout, Judge Checkout and Caseflow Dispatch | [#13423](https://github.com/department-of-veterans-affairs/caseflow/issues/13423) | :dolphin: Echo | | | | WIP | To be removed after epic is user tested and fully released
+special_issues_revamp| Controls whether the four new contentions & validation applies for **Queue** (Atty Checkout and Judge Checkout) | [#13423](https://github.com/department-of-veterans-affairs/caseflow/issues/13423) | :dolphin: Echo | | | | Release Pending | To be removed after epic is user tested and fully released
+special_issues_revamp_dispatch| Controls whether the four new contentions & validation applies for Caseflow Dispatch | [#13423](https://github.com/department-of-veterans-affairs/caseflow/issues/13423) | :dolphin: Echo | | | | OBE | Feature to be removed from Caseflow Dispatch completely
 unidentified_issue_decision_date||
 use_ama_activation_date||
 use_poa_claimants||
