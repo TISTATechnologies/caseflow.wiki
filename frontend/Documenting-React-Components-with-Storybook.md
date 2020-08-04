@@ -69,6 +69,19 @@ MyComponent.defaultProps = {
 }
 ```
 
+One can also specify general or story-specific descriptions by [specifying the `docs.description` parameter](https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#docs-description-parameter) in your CSF story file:
+```js
+import { Button } from './Button';
+
+export default {
+  title: 'Button'
+  parameters: { docs: { description: { component: 'some component **markdown**' }}}
+}
+
+export const Basic = () => <Button />
+Basic.parameters = { docs: { description: { story: 'some story **markdown**' }}}
+```
+
 ### Components that require providers
 What if the component one is documenting relies on an external context provider, such as `react-redux` or `react-router`?
 
