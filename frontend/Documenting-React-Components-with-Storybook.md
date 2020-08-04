@@ -16,6 +16,16 @@ Storybook supports [writing stories](https://storybook.js.org/docs/basics/writin
 
 The CSF format is written in pure JavaScript, and is pretty straightforward. The MDX format unlocks much richer and more customizable options for writing documentation. It is even possible to [use both for the same components](https://github.com/storybookjs/storybook/blob/next/addons/docs/docs/recipes.md#csf-stories-with-mdx-docs), writing basic stories in CSF and more complex documentation using MDX.
 
+The easiest way to use this mixed approach is to create both a `.js` file (where the stories will be written), and a `.mdx` file (from where the stories will be referenced). When doing this, the key is to not have the `export default` in the JS file, and to instead import and reference the stories like this in the MDX:
+
+```js
+import * as ButtonStories from './Button.stories.js';
+
+<Preview>
+  <Story story={ButtonStories.Basic} />
+</Preview>
+```
+
 ### Where to write the stories
 For Caseflow, we have set up Storybook to look for stories in two places:
 - inline alongside the component that is being documented (most cases)
@@ -32,7 +42,7 @@ Addons allow Storybook's functionality to be extended and customized in various 
 - [Accessibility](https://github.com/storybookjs/storybook/tree/master/addons/a11y)
 - [Actions](https://github.com/storybookjs/storybook/tree/master/addons/actions)
 - [Docs](https://github.com/storybookjs/storybook/tree/master/addons/docs)
-- [Knobs](https://github.com/storybookjs/storybook/tree/master/addons/knobs)
+- [Controls](https://github.com/storybookjs/storybook/tree/next/addons/controls)
 
 ### Documenting components
 Storybook automates much of the process of documenting a component. It does so by analyzing various hints present in the component's code, which makes following best practices all the more important as we build components. 
@@ -45,7 +55,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 /**
- * MyComponent doesn't do much, but this demonstrates description!
+ * MyComponent doesn't do much, but this demonstrates the description!
  */
 export const MyComponent = ({title}) => <h1>{title}</h1>;
 MyComponent.propTypes = {
