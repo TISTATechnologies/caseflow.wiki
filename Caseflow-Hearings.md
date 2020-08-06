@@ -9,8 +9,8 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 #### Types of Hearings
  - **Central Hearing:** An in-person hearing at BVA's central office (425 I st.)
  - **Video Hearing:** A hearing over video conference conducted between a regional office or alternate hearing location and central office 
- - **Virtual Hearing:** a hearing over video conference conducted between any location (usually the representative's office) and central office
- - **Travel Board:** An in person hearing where judge travels to regional office. These are not currently supported by Caseflow and are handled in VACOLS.
+ - **Virtual Hearing:** a hearing over video conference conducted between any location (sometimes the representative's office) and central office
+ - **Travel Board:** An in person hearing where judge travels to regional office. These are not currently supported by Caseflow and are handled in VACOLS. If Caseflow serves Travel Board hearings it will be only through converting them to video or virtual hearings.
 
 #### Dispositions
 
@@ -194,3 +194,13 @@ The Daily Docket contains a handful of edit options at the top of the page ([`Da
 Any user with the ability to `Edit HearSched` or `Build HearSched` can "lock" a hearing. This prevents any additional hearing from being added to the hearing day, as if the hearing day were full ([`HearingDay#hearing_day_full?`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/hearing_day.rb#L95-L97)). In addition, the `HearingDispositionChangeJob` [automatically locks](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearing_disposition_change_job.rb#L13) a Hearing Day 24 hours after the hearing date. 
 
 ### Virtual Hearings
+
+Virtual hearings are a new type of hearing we are in the process of integrating into Caseflow. Virtual hearings allow the Veteran, representative, and VLJ to be in different locations and attend their hearing and and alleviates reliance on a Veteran's ability to travel to a designated RO. The Board has a large inventory of hearings that are reliant on spatial capacity of hearing rooms in the Washington D.C. offices. Once there is wider adoption, and once the new virtual type is fully integrated, the Board can begin to realize the benefits of moving beyond room constraints. The broad goals and integration points:
+Caseflow users should be able to:
+* Build quarterly and yearly expanded schedules that include virtual-only days 
+* Build one-off virtual only days for a variety of VLJs to be able to pick up capacity
+* Intake a hearing request as virtual from the start of the appeals process
+* Mark that a Veteran has requested or opted-in to a virtual hearing in advance of scheduling their hearing
+* Find virtual-eligible Veterans in a scheduling queue
+* Schedule a virtual hearing for a Veteran who has a requested virtual for their hearing type
+* Convert a hearing to virtual for any Veteran who had previously opted for another hearing type
