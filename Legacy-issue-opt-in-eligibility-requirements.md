@@ -88,7 +88,7 @@ Currently, if the legacy appeal has a remanded disposition, but a closed status 
 
 **Decided Appeals**
 
-If the legacy appeal was previously closed with the "Advance Failure to Respond" disposition, disposition code "G", then we currently only opt-in the parent legacy appeal if _all of it's issues_ have been opted-in to AMA with the "O" disposition.  So if some of the issues have other decisions, the parent legacy appeal is not being opted in.  Since the legacy appeal is already closed, this mainly involves updating the disposition, the decision date, and the user.
+If the legacy appeal was previously closed with the "Advance Failure to Respond" disposition, disposition code "G", then we currently only opt-in the parent legacy appeal if none of its issues still have the "G" disposition.  Since the legacy appeal is already closed, this mainly involves updating the disposition, the decision date, and the user.
 
 **Rollbacks**
 
