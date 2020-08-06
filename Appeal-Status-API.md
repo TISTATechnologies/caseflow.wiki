@@ -8,8 +8,10 @@ Appeal Status API will return the legacy appeals and decision reviews associated
 Remanded supplememental claims are created for an HLR when there is a DTA error and are created for an Appeal when a decision is remanded. 
 
 # API Schema
+https://developer.va.gov/explore/appeals/docs/appeals?version=current
 
-https://github.com/department-of-veterans-affairs/vets-api/tree/master/lib/appeals/schema
+# Background
+https://github.com/department-of-veterans-affairs/va.gov-team/tree/master/products/claim-appeal-status/appeals-status
 
 ## Schema Description
 Describes some of the fields in the schema where the name is not self explanatory.
