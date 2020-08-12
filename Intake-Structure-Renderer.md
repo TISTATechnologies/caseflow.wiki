@@ -14,7 +14,7 @@ There are two ways to call the renderer, depending on your preference for conven
 > puts hlr.veteran.render_intake
 ```
 
-By default, PII is omitted from the rendered output, but it can be included explicitly:
+By default, [PII](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/pii-handbook.md) is omitted from the rendered output, but it can be included explicitly:
 
 ```ruby
 > puts IntakeRenderer.render(hlr, show_pii: true)
