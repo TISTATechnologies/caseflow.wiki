@@ -3,6 +3,7 @@
   * [[Caseflow Intake]]
     * [[Intake Permissions]]
     * [[Intake Data Model]]
+    * [[Intake Structure Renderer]]
   * [[Caseflow Queue]]
     * [[Automatic case distribution]]
     * [[Tasks]]
