@@ -80,7 +80,7 @@ edit_contention_text||
 inbox||
 judge_admin_scm|Related to work around allowing judge teams to have admins that are neither attorneys or judges|[#11801](https://github.com/department-of-veterans-affairs/caseflow/issues/11801)|:dolphin: Echo||||PLANNED ROLLBACK|Was scrapped by board and has a planned rollback in [#13991](https://github.com/department-of-veterans-affairs/caseflow/issues/13991)
 legacy_das_deprecation||
-overtime_revamp||
+overtime_revamp|Determines whether judges can mark cases as overtime in caseflow [#13418](https://github.com/department-of-veterans-affairs/caseflow/issues/13418)|[#13418](https://github.com/department-of-veterans-affairs/caseflow/issues/13418)|:dolphin: Echo|5/23/2020|||READY FOR PILOT|Will remove once enabled for all judges
 priority_acd|Determines whether the requested case distribution for a judge should use the updated distribution logic described in [#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)|[#14538](https://github.com/department-of-veterans-affairs/caseflow/issues/14538)|:dolphin: Echo|6/29/2020|||IN DEV|Will remove once enabled for all judges
 ramp_intake||
 ratings_at_issue||
