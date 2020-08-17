@@ -47,6 +47,24 @@ puts appeal.structure_render(:id, :status, :updated_at)
 ```
 To find similar real task trees, check out [Task Tree docs](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/README.md#how-to-use-and-interpret-this-documentation)
 
+### Locate the Intake models in Rails console
+
+* Similarly to AMA Appeals, HLRs and SCs are identified by UUID:
+```ruby
+sc = SupplementalClaim.find_by(uuid: "77cdc5af-cc7b-4662-acd6-0ddfc3ed0136")
+```
+* Given a VBMS Claim ID, we can also retrieve Caseflow's corresponding EPE:
+```ruby
+epe = EndProductEstablishment.find_by(reference_id: CLAIM_ID)
+```
+* Once you have any relevant model (even just a Veteran object), print the intake structure:
+```ruby
+puts IntakeRenderer.render(obj)
+```
+Read more about the [[Intake Structure Renderer]] on its wiki page.
+
+Keep the [[Intake Data Model]] handy, as a guide to the complicated relationships between intake models.
+
 ### Search for existing solutions
 Search on:
 * [Bat Team quick ref](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref)
@@ -80,5 +98,3 @@ When we investigate a Sentry alert, we typically do the following.
 * Post ticket in Sentry alert's Comment tab and in a Slack thread for the alert.
 
 [All the Caseflow Sentry alerts](https://sentry.ds.va.gov/department-of-veterans-affairs/caseflow/).
-
-
