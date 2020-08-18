@@ -62,6 +62,8 @@ This page documents the VACOLS DB and its schema.
     * HIS: HISTORY (BVA action is complete)
     * MOT: MOTION (appellant has filed a motion for reconsideration)
   * From Caseflow: [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb)
+- BFDLOOUT - represents how long the case has been ready to distribute
+
 #### CORRES	(Veteran/Appellant table)
   * SNAMEF, SNAMEL, SSN - basic Info
   * STAFKEY - connects to BRIEFF
