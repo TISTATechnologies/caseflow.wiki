@@ -28,7 +28,7 @@ The user adds data about the decision review on the review request page at https
 
 This step includes entering data from the AMA form, including:
 * Receipt date
-* Claimant
+* [Claimant (and payee code if required)](https://github.com/department-of-veterans-affairs/caseflow/wiki/Claimants-and-payee-codes)
 * Whether the veteran is opting to move their legacy issues to the AMA process
 * Docket type (Appeals only)
 * Benefit type / business line (Claim reviews only)
