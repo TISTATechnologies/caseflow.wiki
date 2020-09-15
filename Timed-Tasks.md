@@ -81,7 +81,7 @@ There are several timestamps associated with task timers that determine how they
    * `processed_at` : when the job completed the timer
    * `cancelled_at` : when the timer was abandoned and not completed
 
-Currently there is nothing stopping a timer's `last_submitted_at` from being in the past. This is often seen in [EvidenceSubmissionWindowTasks](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/EvidenceSubmissionWindowTask_Organization.md) as the start time of its 90 day window could be calculated to be more than 90 days ago.
+Currently there is nothing stopping a timer's `last_submitted_at` from being in the past. This is often seen in [EvidenceSubmissionWindowTasks](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/EvidenceSubmissionWindowTask_Organization.md) as the start time of its 90 day window could be calculated to be more than 90 days ago. To handle timers that should have been completed outside of the 4 day window in `TaskTimerJob`, we [automatically reset](https://github.com/department-of-veterans-affairs/caseflow/blob/26ffdc679233e54ae268c2fa531f36fcbf8a0c07/app/models/concerns/asyncable.rb#L202-L209) `last_submitted_at` so the timer can be picked up the next time the job is run.
 
 ### `TaskTimerJob`
 
