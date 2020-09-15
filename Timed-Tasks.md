@@ -72,6 +72,17 @@ having count(*) > 1;
 
 We have [a `TaskTimerJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/jobs/task_timer_job.rb#L9) that [runs every hour](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/6ee5174c1089f872e6b4c99ba025d6ecbd608a07/ansible/vars/aws-config.yml#L423) checking for `TaskTimer`s that have reached their expiration and calls `when_timer_ends` on the associated task, completing the timed task process.
 
+There are several timestamps associated with task timers that determine how they are processed.
+   * `created_at` : when the timer was created, automatically set by rails.  
+   * `updated_at` : the last time any attribute of the timer was updated, automatically set by rails.  
+   * `last_submitted_at` : when the timer should be completed
+   * `submitted_at` : when the timer first became eligible to be completed
+   * `attempted_at` : when the job last attempted to complete the timer
+   * `processed_at` : when the job completed the timer
+   * `cancelled_at` : when the timer was abandoned and not completed
+
+Currently there is nothing stopping a timer's `last_submitted_at` from being in the past. This is often seen in [EvidenceSubmissionWindowTasks](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/EvidenceSubmissionWindowTask_Organization.md) as the start time of its 90 day window could be calculated to be more than 90 days ago.
+
 ## Why did we implement timed tasks this way?
 
 At the time of this writing there are only two task classes that include `TimeableTask`: `TimedHoldTask` and [`EvidenceSubmissionWindowTask`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/models/tasks/evidence_submission_window_task.rb). We anticipate more types of tasks needed the ability to have some action happen after a defined amount of time. For example, it may be desirable for the window for a VSO to submit an IHP to be closed after 90 days which could be accomplished by `InformalHearingPresentationTask` including `TimeableTask`.
