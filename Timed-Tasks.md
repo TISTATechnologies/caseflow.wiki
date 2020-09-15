@@ -70,7 +70,7 @@ group by task_id
 having count(*) > 1;
 ```
 
-These task timers are automatically processed and completed by our [TaskTimerJob](https://github.com/department-of-veterans-affairs/caseflow/wiki/Timed-Tasks#tasktimerjob).
+These task timers are automatically processed and completed by our [`TaskTimerJob`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Timed-Tasks#tasktimerjob).
 
 There are several timestamps associated with task timers that determine how they are processed.
    * `created_at` : when the timer was created, automatically set by rails.  
