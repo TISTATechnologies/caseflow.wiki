@@ -70,7 +70,7 @@ group by task_id
 having count(*) > 1;
 ```
 
-We have [a `TaskTimerJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/jobs/task_timer_job.rb#L9) that [runs every hour](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/6ee5174c1089f872e6b4c99ba025d6ecbd608a07/ansible/vars/aws-config.yml#L423) checking for `TaskTimer`s that have reached their expiration and calls `when_timer_ends` on the associated task, completing the timed task process.
+These task timers are automatically processed and completed by our [TaskTimerJob](https://github.com/department-of-veterans-affairs/caseflow/wiki/Timed-Tasks#tasktimerjob).
 
 There are several timestamps associated with task timers that determine how they are processed.
    * `created_at` : when the timer was created, automatically set by rails.  
@@ -82,6 +82,26 @@ There are several timestamps associated with task timers that determine how they
    * `cancelled_at` : when the timer was abandoned and not completed
 
 Currently there is nothing stopping a timer's `last_submitted_at` from being in the past. This is often seen in [EvidenceSubmissionWindowTasks](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/EvidenceSubmissionWindowTask_Organization.md) as the start time of its 90 day window could be calculated to be more than 90 days ago.
+
+### `TaskTimerJob`
+
+We have [a `TaskTimerJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/61a87f3b356cfd3d31dbd2be36e0bf311fd66e85/app/jobs/task_timer_job.rb#L9) that [runs every hour](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/6ee5174c1089f872e6b4c99ba025d6ecbd608a07/ansible/vars/aws-config.yml#L423) checking for `TaskTimer`s that have reached their expiration and calls `when_timer_ends` on the associated task, completing the timed task process.
+
+`TaskTimerJob` looks for all task timers that
+1. should have been completed before today (`last_sumbitted_at < Time.zone.now`)
+2. have not been processed (`processed_at_ == nil`)
+3. have not been cancelled (`cancelled_at_ == nil`)
+4. have not had an attempt at processing within the last 3 hours (`attempted_at < 3.hours.ago`)
+5. OR never been attempted (`attempted_at == nil` ) AND should have been completed before 3 hours ago (`last_submitted_at < 3.hours.ago`)
+6. should have been completed within the last 4 days (`last_submitted_at > 4.days.ago`)
+
+It then
+1. sets the timer's `attempted_at` to now
+2. processes the timer as defined by the task's `when_timer_ends` method
+  3. closes the task
+  4. creates any IHP tasks if needed
+5. clears out any errors
+6. sets the timer's `processed_at` to now
 
 ## Why did we implement timed tasks this way?
 
