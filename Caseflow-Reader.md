@@ -100,5 +100,11 @@ We aim to empower our users to review documents as quickly as possible. Load tim
 ## Rendering multiple documents
 On the document view page, we don't just render the current document, but also the next and previous documents. The advantage here is that flipping between documents becomes much smoother. They're already rendered, and the initial processing is already done. Note, this can make debugging the rendering flow tricky because adding a breakpoint in the main flow might get triggered for all of the rendered documents, even those that are invisible.
 
-## Eagerly caching documents in S3
+## Caching documents in S3
+The first time a user views a claims file in Caseflow (visits Reader's Document list page), the product fetches the file and its contents from VBMS and caches them in the system for 5 days. The Caseflow user can view those documents for the 5 days regardless of VBMS being out of service.
+
+After 5 days from the initial claims file cache from VBMS, Caseflow waits on the next user attempt to view the claims file to cache its contents from VBMS again.
+
 The RetrieveDocumentsForReaderJob job runs regularly, pulling the list of appeals assigned to any active users of Reader. This job calls eFolder to pull all the documents for those appeals, caching them in S3. When a user later tries to access one of these cases, they can download the documents very quickly.
+
+More details can be found in the [Reader backend wiki](https://github.com/department-of-veterans-affairs/caseflow/wiki/Reader-Backend#documents-cached-in-s3).
