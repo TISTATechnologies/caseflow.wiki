@@ -68,7 +68,7 @@ Sometimes we get the actual UUID and Decision Review Type from an edit URL:
 https://appeals.cf.ds.va.gov/supplemental_claims/a8e27ef6-6776-4138-b848-cce9348ac452/edit
 
 ```ruby
-hlr=HigherLevelReview.find_by(uuid: "a8e27ef6-6776-4138-b848-cce9348ac452")
+hlr=SupplementalClaim.find_by(uuid: "a8e27ef6-6776-4138-b848-cce9348ac452")
 ```
 
 ### Given a Claim ID
