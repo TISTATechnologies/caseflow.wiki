@@ -6,6 +6,7 @@ Factors in determining a claim label:
   - Supplemental claim
   - Decision document (board grant effectuation)
   - And more!
+  - Claim labels cannot be changed to switch between these.
 - Rating / non-rating
   - Rating
   - Non-rating
@@ -16,10 +17,11 @@ Factors in determining a claim label:
   - Not specified
 - Original or remand
   - Original - the claim was initiated by the claimant
-  - Remand - the claim has been sent from the business back (potentially to a different part of the business) for additional review
+  - Remand - the claim has been sent from the business back (potentially to a different part of the business) for additional review.
     - Board remands
     - VBA Duty to assist errors
     - Difference of opinion
+    - Note: An EP in one of these remand categories cannot be changed to a different type, or to a non-remand.
 - Primary or correction
   - Primary - This is the first claim, not a correction of another claim
   - Correction - The claim has been created to correct mistakes and data on another claim
