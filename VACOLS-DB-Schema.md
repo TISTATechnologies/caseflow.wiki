@@ -62,6 +62,7 @@ This page documents the VACOLS DB and its schema.
     * HIS: HISTORY (BVA action is complete)
     * MOT: MOTION (appellant has filed a motion for reconsideration)
   * From Caseflow: [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb)
+- BFDC - Disposition of Appeal; see `VACOLS.System.Codes.doc` at [VACOLS Reference Docs](https://github.com/department-of-veterans-affairs/VACOLS/tree/master/docs/VACOLS%20Reference%20Docs) for Disposition Codes 
 - BFDLOOUT - represents how long the case has been ready to distribute
 
 #### CORRES	(Veteran/Appellant table)
