@@ -63,6 +63,17 @@ This page documents the VACOLS DB and its schema.
     * MOT: MOTION (appellant has filed a motion for reconsideration)
   * From Caseflow: [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/case.rb)
 - BFDC - Disposition of Appeal; see `VACOLS.System.Codes.doc` at [VACOLS Reference Docs](https://github.com/department-of-veterans-affairs/VACOLS/tree/master/docs/VACOLS%20Reference%20Docs) for Disposition Codes 
+  * 1: Allowed
+  * 3: Remanded
+  * 4: Denied
+  * 5: Vacated
+  * 6: Dismissed, Other
+  * 8: Dismissed, Death
+  * 9: Withdrawn
+  * D: Designation of Record
+  * M: Merged Appeal
+  * R: Reconsideration by Letter
+  * Above are codes for "BVA Disposition". There are other disposition codes that refer to "Field Disposition"
 - BFDLOOUT - represents how long the case has been ready to distribute
 
 #### CORRES	(Veteran/Appellant table)
