@@ -74,4 +74,16 @@ Can be skipped if ETL transformations or interactive dashboard needed.
 Add a description and links to the solution(s) in the [[Database Query Registry]].
 
 
+# Challenges
 
+## Keeping SQL and Dashboards up-to-date with Caseflow
+
+Current problem: Tableau reports query Caseflow's database using hand-crafted SQL queries based on Caseflow's logic and interpretation of Caseflow's data model. Over time, Caseflow's logic changes to accommodate new features or Board-requested changes in Caseflow behavior. As a result, Tableau may be presenting outdated information to the Board.
+
+General problem:
+- Rails queries run in the production Rails Console is always up-to-date with Caseflow code changes, however external tools generally don't support Rails (except for example [DARU (Data Analysis in RUby)](https://github.com/SciRuby/daru-view)). To capture Caseflow's logic, an external tool would have to run against the Caseflow codebase or somehow import Caseflow's models.
+- Dashboard/BI/Data exploration tools (Tableau, Metabase, Jupyter Notebooks, etc.) support SQL, however the SQL queries could become outdated as Caseflow changes.
+  - Side problem: The SQL for Tableau reports can only be captured using Tableau Desktop, so we'll have to ask the Reporting Team to get the SQLs or examine Redshift logs for incoming queries.
+
+Current solution: The current approach is to run the Rails and SQL queries to ensure the results are the same. This can be automated.
+- An alternative solution for Python-based dashboards is (1) to have it call a Caseflow API that effectively runs the Rails query and returns the results, or (2) import results from a file exported by some recurring job that runs the Rails query.
