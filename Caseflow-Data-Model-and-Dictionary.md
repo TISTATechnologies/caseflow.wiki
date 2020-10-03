@@ -11,19 +11,31 @@ Also check out [[Caseflow Database Schema Documentation]].
 * User, OrganizationsUser, Organization for permissions, task actions, JudgeTeam organizations
 * Appeal
 
+[tables diagram](https://dbdiagram.io/d/5f790a8f3a78976d7b763c61)
+
 ### Caseflow Reader
+
+[tables diagram](https://dbdiagram.io/d/5ed6793d39d18f5553002077)
 
 ### Caseflow Dispatch
 * LegacyAppeal
 * Dispatch::Task
 * User
 
+[tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
+
+### E-Folder Express
+
+[tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
+
 ## By workflow
 
 ### Judge and Attorney Checkout workflow
-* RequestIssue, DecisionIssue
+* RequestIssue, DecisionIssue, RequestDecisionIssue
 * SpecialIssuesList
 * JudgeCaseReview, AttorneyCaseReview
+
+[tables diagram](https://dbdiagram.io/d/5f790c8f3a78976d7b763c75)
 
 ## By page
 
