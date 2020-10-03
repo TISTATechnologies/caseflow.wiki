@@ -44,5 +44,6 @@
   * [[Editing AMA issues]]
   * [[Fixing task trees]]
   * [[Investigating and diagnosing issues]]
+  * [[Data and Metric Request Workflow]]
 * Technical Talks
   * [2019-12 WW Task Trees](https://github.com/department-of-veterans-affairs/caseflow/wiki/2019-12-04-Wisdom-Wednesday---Tasks-and-their-Trees)
