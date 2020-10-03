@@ -2,7 +2,9 @@ This page provides information about Caseflow's data model, data dictionary, and
 
 Also check out [[Caseflow Database Schema Documentation]].
 
-## Most relevant database tables (or models) for each Caseflow product, workflow, or page
+# Most relevant database tables (or Active Models)
+
+## By product
 
 ### Caseflow Queue
 * Task
@@ -16,10 +18,18 @@ Also check out [[Caseflow Database Schema Documentation]].
 * Dispatch::Task
 * User
 
+## By workflow
+
 ### Judge and Attorney Checkout workflow
 * RequestIssue, DecisionIssue
 * SpecialIssuesList
 * JudgeCaseReview, AttorneyCaseReview
 
-### Case details page
+## By page
 
+### Case Details page
+
+
+# Data Dictionary
+
+(TBD)
