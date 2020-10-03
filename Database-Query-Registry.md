@@ -1,9 +1,28 @@
+This page lists database queries used to address [data and metric requests](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data-and-Metric-Request-Workflow). 
+
+To facilitate search, cross-referencing, and reuse, items on this page have:
+- numeric ID
+- description 
+- calculation description
+- assumptions
+- link to related GitHub tickets or PRs
+- link to Gist containing SQL or query code
+- link to dashboards
 
 ## BVA Annual Report Metrics
 Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_Annual_Rpts/BVA2019AR.pdf)
-* 1.1 Dispatched AMA Appeals: 
-  * BvaDispatchTask completion date grouped by month
+
+[Metabase collection 24](https://query.prod.appeals.va.gov/collection/24)
+
+* 1.1 Dispatched AMA Appeals
+  * calculation: BvaDispatchTask completion date grouped by month
+  * [Metabase dashboard 13](https://query.prod.appeals.va.gov/dashboard/13)
   * https://gist.github.com/yoomlam/bf720a75fad832d934323a6e09654eb1
+* 1.2 Appeals worked Overtime vs. Regular
+  * [Metabase dashboard 13](https://query.prod.appeals.va.gov/dashboard/13)
+* 1.3 Scheduled hearings
+  * [Metabase dashboard 13](https://query.prod.appeals.va.gov/dashboard/13)
+
 
 ## OIT Metrics
 * Reader Adoption
