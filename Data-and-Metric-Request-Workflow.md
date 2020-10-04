@@ -1,10 +1,10 @@
 This page provides a workflow on handling data and metric requests in order to ensure consistency, encourage knowledge sharing, and improve responsiveness.
 
-## 1. Incoming data or metric request
+## 1. Check for existing solutions
 
-Check if metric has been provided before: [[Database Query Registry]].  If not, add it below.
+Check if the or a similar metric has been provided before in the [[Database Query Registry]].  If not, add a link to the request below for future reference. A solution for the request will be added to the [[Database Query Registry]] at the end of this workflow.
 
-Metric requests:
+Data or metric requests:
 * Jan 2020 and Sep 2020 - [Caseflow OIT Metrics](https://github.com/department-of-veterans-affairs/caseflow/issues/12748#) #12748
 * Aug 7, 2020 - [OIT Metrics Request: # of Vets served in FY 2020](https://github.com/department-of-veterans-affairs/caseflow/issues/14916#)#14916
 * Nov 1, 2019 - [Deliver Annual OIT Metrics Report](https://github.com/department-of-veterans-affairs/caseflow/issues/12555#) #12555
@@ -54,23 +54,23 @@ Other processes include:
 * Exporting Rails query results to a CSV file and processing the CSV file with a script (e.g., in  Ruby or Python) to produce an answer.
 * Exporting a CSV file from Metabase results and loading it in a spreadsheet investigate and produce an answer.
 
-### Rails query
+### A. Rails query
 Determine the correct Rails query based on Caseflow's data model and codebase.
 
 (More details to come)
 
-### Metabase SQL query and chart
+### B. Metabase SQL query and chart
 Replicate Rails query in Metabase to enable non-engineers to assess the results and present basic visualizations. 
 Can be skipped if ETL transformations or interactive dashboard needed.
 
 (More details to come)
 
-### Jupyter Notebook and interactive dashboard
+### C. Jupyter Notebook and interactive dashboard
 
 (More details to come)
 
 
-## 4. Update Query Registry
+## 4. Update Database Query Registry with the solution
 Add a description and links to the solution(s) in the [[Database Query Registry]].
 
 
