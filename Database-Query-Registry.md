@@ -30,3 +30,32 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
   * A user is considered to have "used Reader" if that user opened at least 5 different documents during the month.
   * count of unique users (and their role: VLJ vs attorney) using Reader per month
   * https://github.com/department-of-veterans-affairs/caseflow/issues/12556
+
+
+## Feature work
+
+### AOD Motions
+[Metabase collection 27](https://query.prod.appeals.va.gov/collection/27)
+
+### Case Distribution
+[Metabase collection 26](https://query.prod.appeals.va.gov/collection/26)
+[Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
+
+### Hearings
+[Metabase collection 30](https://query.prod.appeals.va.gov/collection/30)
+[Metabase dashboard 5](https://query.prod.appeals.va.gov/dashboard/5)
+
+### Motions to Vacate
+[Metabase collection 26](https://query.prod.appeals.va.gov/collection/26)
+[Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
+
+### New Contentions Tracking
+[Metabase collection 29](https://query.prod.appeals.va.gov/collection/29)
+[Metabase dashboard 9](https://query.prod.appeals.va.gov/dashboard/9)
+
+### Regional Offices
+[Metabase collection 31](https://query.prod.appeals.va.gov/collection/31)
+
+### Time spent on IHP tasks
+[Metabase collection 25](https://query.prod.appeals.va.gov/collection/25)
+
