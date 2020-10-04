@@ -17,7 +17,7 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
 * 1.1 Dispatched AMA Appeals
   * calculation: BvaDispatchTask completion date grouped by month
   * [Metabase dashboard 13](https://query.prod.appeals.va.gov/dashboard/13)
-  * https://gist.github.com/yoomlam/bf720a75fad832d934323a6e09654eb1
+  * [queries](https://gist.github.com/yoomlam/bf720a75fad832d934323a6e09654eb1)
 * 1.2 Appeals worked Overtime vs. Regular
   * [Metabase dashboard 13](https://query.prod.appeals.va.gov/dashboard/13)
 * 1.3 Scheduled hearings
@@ -25,11 +25,11 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
 
 
 ## OIT Metrics
-* Reader Adoption
+* Reader Adoption - [#12556](https://github.com/department-of-veterans-affairs/caseflow/issues/12556)
   * percentage of unique users who have used Reader during the calendar year
   * A user is considered to have "used Reader" if that user opened at least 5 different documents during the month.
   * count of unique users (and their role: VLJ vs attorney) using Reader per month
-  * https://github.com/department-of-veterans-affairs/caseflow/issues/12556
+  * [queries](https://gist.github.com/yoomlam/485285c97e0a1039a8855a0c73431b59)
 
 
 ## Feature work
@@ -42,7 +42,7 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
 [Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
 
 * [Querying for case distribution numbers #149](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/149)
-  * Distributed priority cases: https://gist.github.com/yoomlam/551f418bd3af015c79823be6eb4ae28e
+  * Distributed priority cases: [queries](https://gist.github.com/yoomlam/551f418bd3af015c79823be6eb4ae28e)
 
 ### Hearings
 [Metabase collection 30](https://query.prod.appeals.va.gov/collection/30)
