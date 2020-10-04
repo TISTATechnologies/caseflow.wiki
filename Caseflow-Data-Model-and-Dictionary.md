@@ -30,6 +30,12 @@ Also check out [[Caseflow Database Schema Documentation]].
 
 ## By workflow
 
+### Case Distribution workflow
+* Distribution, CaseDistribution
+* Task
+
+[tables diagram](https://dbdiagram.io/d/5f7928353a78976d7b763d6d)
+
 ### Judge and Attorney Checkout workflow
 * RequestIssue, DecisionIssue, RequestDecisionIssue
 * SpecialIssuesList
