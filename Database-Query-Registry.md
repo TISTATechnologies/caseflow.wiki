@@ -41,6 +41,9 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
 [Metabase collection 26](https://query.prod.appeals.va.gov/collection/26)
 [Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
 
+* [Querying for case distribution numbers #149](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/149)
+  * Distributed priority cases: https://gist.github.com/yoomlam/551f418bd3af015c79823be6eb4ae28e
+
 ### Hearings
 [Metabase collection 30](https://query.prod.appeals.va.gov/collection/30)
 [Metabase dashboard 5](https://query.prod.appeals.va.gov/dashboard/5)
