@@ -28,6 +28,7 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
   * percentage of unique users who have used Reader during the calendar year
   * A user is considered to have "used Reader" if that user opened at least 5 different documents during the month.
   * count of unique users (and their role: VLJ vs attorney) using Reader per month
+  * [Metabase dashboard 14](https://query.prod.appeals.va.gov/dashboard/14)
   * [queries](https://gist.github.com/yoomlam/485285c97e0a1039a8855a0c73431b59)
 
 
