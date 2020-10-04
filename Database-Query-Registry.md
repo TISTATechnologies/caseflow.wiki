@@ -1,6 +1,6 @@
 This page lists database queries used to address [data and metric requests](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data-and-Metric-Request-Workflow). 
 
-To facilitate search, cross-referencing, and reuse, items on this page have:
+To facilitate search, cross-referencing, and reuse, items on this page should have:
 - numeric ID
 - description 
 - calculation description
@@ -12,8 +12,7 @@ To facilitate search, cross-referencing, and reuse, items on this page have:
 ## BVA Annual Report Metrics
 Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_Annual_Rpts/BVA2019AR.pdf)
 
-[Metabase collection 24](https://query.prod.appeals.va.gov/collection/24)
-
+* [Metabase collection 24](https://query.prod.appeals.va.gov/collection/24)
 * 1.1 Dispatched AMA Appeals
   * calculation: BvaDispatchTask completion date grouped by month
   * [Metabase dashboard 13](https://query.prod.appeals.va.gov/dashboard/13)
@@ -35,30 +34,29 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
 ## Feature work
 
 ### AOD Motions
-[Metabase collection 27](https://query.prod.appeals.va.gov/collection/27)
+* [Metabase collection 27](https://query.prod.appeals.va.gov/collection/27)
 
 ### Case Distribution
-[Metabase collection 26](https://query.prod.appeals.va.gov/collection/26)
-[Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
-
+* [Metabase collection 26](https://query.prod.appeals.va.gov/collection/26)
+* [Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
 * [Querying for case distribution numbers #149](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/149)
-  * Distributed priority cases: [queries](https://gist.github.com/yoomlam/551f418bd3af015c79823be6eb4ae28e)
+  * Distributed _priority_ cases: [queries](https://gist.github.com/yoomlam/551f418bd3af015c79823be6eb4ae28e)
 
 ### Hearings
-[Metabase collection 30](https://query.prod.appeals.va.gov/collection/30)
-[Metabase dashboard 5](https://query.prod.appeals.va.gov/dashboard/5)
+* [Metabase collection 30](https://query.prod.appeals.va.gov/collection/30)
+* [Metabase dashboard 5](https://query.prod.appeals.va.gov/dashboard/5)
 
 ### Motions to Vacate
-[Metabase collection 26](https://query.prod.appeals.va.gov/collection/26)
-[Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
+* [Metabase collection 26](https://query.prod.appeals.va.gov/collection/26)
+* [Metabase dashboard 7](https://query.prod.appeals.va.gov/dashboard/7)
 
 ### New Contentions Tracking
-[Metabase collection 29](https://query.prod.appeals.va.gov/collection/29)
-[Metabase dashboard 9](https://query.prod.appeals.va.gov/dashboard/9)
+* [Metabase collection 29](https://query.prod.appeals.va.gov/collection/29)
+* [Metabase dashboard 9](https://query.prod.appeals.va.gov/dashboard/9)
 
 ### Regional Offices
-[Metabase collection 31](https://query.prod.appeals.va.gov/collection/31)
+* [Metabase collection 31](https://query.prod.appeals.va.gov/collection/31)
 
 ### Time spent on IHP tasks
-[Metabase collection 25](https://query.prod.appeals.va.gov/collection/25)
+* [Metabase collection 25](https://query.prod.appeals.va.gov/collection/25)
 
