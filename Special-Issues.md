@@ -16,6 +16,7 @@ In 2018 we decided to [test allowing Judges & Attorneys to select Special Issues
 In 2020 we extended the available special issues with four more reporting-only special issues, and an explicit No Special Issues option. All cases going forward would need at least one Special Issue selected. At this point we enabled the Queue Special Issues for AMA with only the four new options.
 
 ## Current Usage
+See https://github.com/department-of-veterans-affairs/dsva-vacols/issues/126#issuecomment-703949279
 
 ### Caseflow Queue
 
