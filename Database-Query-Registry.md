@@ -30,6 +30,8 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
   * count of unique users (and their role: VLJ vs attorney) using Reader per month
   * [Metabase dashboard 14](https://query.prod.appeals.va.gov/dashboard/14)
   * [queries](https://gist.github.com/yoomlam/485285c97e0a1039a8855a0c73431b59)
+  * [Jupyter Notebook](https://ip-10-247-40-83.us-gov-west-1.compute.internal:3000/notebooks/on_host/yoom/12556-Reader-adoption.ipynb)
+    * TODO: Dashboard
 
 
 ## Feature work
