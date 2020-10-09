@@ -39,6 +39,8 @@ Depending on the request, it can be addressed using any combination of:
 * **Metabase SQL** for answering recurring questions and visualizing charts that can be run and viewed by non-engineers;
 * **Jupyter Notebook** for interactive visualizations and results that require data merging (e.g., Caseflow with VACOLS data) or more data transformation.
 
+Note that any of these solutions can query the **Caseflow ODS database** (see [[Data Architecture]]), which has denormalizing data, to provide faster query results.
+
 Details are provided in subsections below.
 
 Recommendation: this process can be interrupted once a satisfactory solution is created:
