@@ -39,6 +39,7 @@ This page documents the VACOLS DB and its schema.
 | Issues | Rmdrea | isskey to rmdkey |
 |  |  | issseq to rmdissseq |
 
+Also check out [visualization of table relationships](https://dbdiagram.io/d/5f8225973a78976d7b77234f).
 
 ## Tables
 
