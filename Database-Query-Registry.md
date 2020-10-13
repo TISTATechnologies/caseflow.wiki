@@ -62,3 +62,8 @@ Metrics from [BVA's FY19 Annual Report](https://www.bva.va.gov/docs/Chairmans_An
 ### Time spent on IHP tasks
 * [Metabase collection 25](https://query.prod.appeals.va.gov/collection/25)
 
+### Stuck Appeals
+
+#### Tasks assigned to/by inactive users
+* [Task types and counts](https://query.prod.appeals.va.gov/question/122)
+* [Tasks and inactive users](https://query.prod.appeals.va.gov/question/123)
