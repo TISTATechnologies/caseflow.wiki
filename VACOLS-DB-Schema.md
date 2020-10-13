@@ -96,7 +96,8 @@ Also check out [visualization of table relationships](https://dbdiagram.io/d/5f8
   * From Caseflow: [issue.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/issue.rb)
 #### MAIL	
 #### PRIORLOC	 (prior locations; claim location history)
-#### OTHDOCS	
+#### OTHDOCS
+  * CLMFLD - 3 characters; Claims folder volumes; "for virtual appeals the value should be left null ... should only be entered for paper cases and is normally 1 or 2 volumes" [ref](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/97)
 #### RMDREA	
 #### REP	(representatives of veterans/claimants)
   * [representative.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/vacols/representative.rb)
