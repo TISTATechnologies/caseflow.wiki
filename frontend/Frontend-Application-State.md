@@ -7,6 +7,8 @@ The parent/container component maintains state (using `this.setState` for classe
 ### Redux
 Caseflow uses [React Redux](https://react-redux.js.org/) to store global application state. This is particularly useful for storing data that needs to be accessed in completely separate parts of the application (such as accessing the currently logged-in user), but accessing it is often more complicated than is needed for most simple uses cases. One should resist using it until placing something in global state seems definitively better than simpler alternatives.
 
+The official Redux site provides a [collection of best practices](https://redux.js.org/style-guide/style-guide) for its usage.
+
 It should be noted that React Redux also now [supports the use of hooks](https://react-redux.js.org/api/hooks) for functional components.
 
 ### React Context API
