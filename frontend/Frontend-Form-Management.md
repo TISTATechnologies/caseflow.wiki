@@ -1,8 +1,12 @@
 ## Form Management & Validation
-Caseflow is an application built around forms. From intake to scheduling of hearings, nearly every part of Caseflow depends on the use of forms. As such, we should try to make using them as easy as possible!
+Caseflow is an application built around forms. From intake to scheduling of hearings, nearly every part of Caseflow depends on the use of forms. As such, we try to make using them as easy as possible!
 
 ### React Hook Form
 Instead of writing bespoke logic for managing forms and/or form fields for every use case, we can take advantage of libraries that can handle much of the boilerplate functionality for us. We have adopted the usage of [React Hook Form](https://react-hook-form.com/) as a form management library. It allows us to rapidly build forms and not have to worry about getting/setting all the individual field values, building out our own custom validation, and more — all using a lightweight standards-based implementation.
+
+By passing `register` into the `inputRef` prop on our form fields, we allow the usage of uncontrolled components (eliminating the need to set `value` and `onChange` on each field), but still maintain the overall form state. We pass `handleSubmit` (returned from `useForm`) to the `onSubmit` prop of the form, allowing it to intercept the submission and perform validation, etc before passing the full data to our specified callback function.
+
+By default, `useForm` runs validation, etc on form submission. However, [it supports](https://react-hook-form.com/api#useForm) specifying these modes: `onSubmit`, `onBlur`, `onChange`, `onTouched`, or `all`
 
 #### Basic Usage
 
@@ -40,6 +44,8 @@ export const MyComponent = () => {
 
 ### Validation with Yup
 Using the form management library becomes particularly useful when coupled with a validation schema. [Yup](https://github.com/jquense/yup) is a library that allows us to build validation schemata, and it integrates really easily with `react-hook-form`.
+
+#### Basic Integration of React Hook Form & Yup
 
 ```jsx
 import React from 'react';
