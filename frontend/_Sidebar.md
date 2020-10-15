@@ -7,6 +7,7 @@
   * [Functional vs Class Components](./Functional-vs-Class-Components)
   * [Directory Structure](./Frontend-Directory-Structure)
   * [Application State](./Frontend-Application-State)
+  * [Form Management](./Frontend-Form-Management)
   * [Styling](./Styling)
   * [Storybook](Documenting-React-Components-with-Storybook)
   * [Things to Avoid](Frontend-Things-to-Avoid)
