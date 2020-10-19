@@ -28,6 +28,7 @@ In order to create an organization that maps directly to a specific Board team a
 * **BvaDispatch** - 
 * **BvaIntake** - Team which oversees intake. 
 * **CaseReview** -  
+* **CavcLitigationSupport** - For Litigation Support team members who only works on CAVC cases #15278
 * **Colocated** - now called "VLJ Support". Veteran Law Judge support staff.
 * **FieldVso** - VSO which does _not_ write IHP.
 * **HearingAdmin** - 
