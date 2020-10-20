@@ -57,8 +57,8 @@ For legacy appeals, the appeal must meet the following conditions to be consider
 1. The appeal must be active at the board (`bfmpro` of the vacols case is "ACT")
 1. The appeal must be in case storage (`bfcurloc` of the vacols case is "81" or "83")
 1. The appeal must not belong to a special team at the board (`bfbox` of the vacols case is null)
-1. The appeal must not have any open blocking vacols diaries (`tskdcls` is null and `tskactcd` is one of 'EXT', 'HCL', or 'POA' of any associated vacols diary record)
-1. The appeal must not have any open blocking vacols mail (`mlcompdate ` is null and `tskactcd` is NOT one of '02', '05', '08', or '13' of any associated vacols mail record)
+1. The appeal must not have any open blocking vacols diaries (`tskdcls` is null (diary is open) and `tskactcd` is one of 'EXT', 'HCL', or 'POA' of any associated vacols diary record (diary is a blocking diary type))
+1. The appeal must not have any open blocking vacols mail (`mlcompdate` is null (mail task is open) and `mltype` is NOT one of '02', '05', '08', or '13' of any associated vacols mail record (mail task is a blocking distribution type))
 
 
 # AMA dockets
