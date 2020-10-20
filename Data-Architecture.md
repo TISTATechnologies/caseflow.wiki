@@ -2,6 +2,8 @@
 
 (solid lines indicate data is written, dotted lines indicate data is read-only)
 
+![Caseflow Database Dataflow Architecture](images/caseflow-database-dataflow-2020-10-19.png)
+
 ## Definitions
 
 ### Caseflow transactional DB
