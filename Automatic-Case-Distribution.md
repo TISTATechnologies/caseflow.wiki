@@ -47,6 +47,20 @@ The legacy docket combines hearing and non-hearing appeals. As a result, it is n
 
 The legacy docket range is equal to the total batch size, minus the count of priority cases, times the legacy docket proportion (see Docket Proportions below). A hearing case within that range is considered eligible to be distributed to its judge as if it was at the front of the line.
 
+## Ready
+
+Cases considered "ready" for distribution must have all pre-distribution tasks completed.
+
+For AMA Appeals, this is simply determined by the state of the appeal's [distribution task](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/DistributionTask_Organization.md). If this task has a status of "assigned", all child tasks that must be completed for distribution are either complete or cancelled, meaning the appeal is ready for distribution.
+
+For legacy appeals, the appeal must meet the following conditions to be considered ready to distribute:
+1. The appeal must be active at the board (`bfmpro` of the vacols case is "ACT")
+1. The appeal must be in case storage (`bfcurloc` of the vacols case is "81" or "83")
+1. The appeal must not belong to a special team at the board (`bfbox` of the vacols case is null)
+1. The appeal must not have any open blocking vacols diaries (`tskdcls` is null and `tskactcd` is one of 'EXT', 'HCL', or 'POA' of any associated vacols diary record)
+1. The appeal must not have any open blocking vacols mail (`mlcompdate ` is null and `tskactcd` is NOT one of '02', '05', '08', or '13' of any associated vacols mail record)
+
+
 # AMA dockets
 
 The Appeals Modernization Act created two new dockets, in addition to the existing "legacy" docket, and allowed VA to create as many additional dockets as it wants. VA decided to make one additional docket, bringing the total number to four.
