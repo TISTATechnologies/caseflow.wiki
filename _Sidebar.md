@@ -38,6 +38,7 @@
   * [User Access Permissions](https://github.com/department-of-veterans-affairs/caseflow/wiki/User-access-permissions-in-Caseflow)
   * [[Controller Schemas]]
 * [[Frontend Best Practices]]
+  * [[Version 2.0]]
 * How-To
   * [[Debugging Tips]]
   * [[Adding a Feature Flag with FeatureToggle]]
