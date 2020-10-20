@@ -1,8 +1,8 @@
-![Caseflow Data Architecture](images/caseflow-data-arch-2020-04-07-1.png)
-
-(solid lines indicate data is written, dotted lines indicate data is read-only)
-
 ![Caseflow Database Dataflow Architecture](images/caseflow-database-dataflow-2020-10-19.png)
+
+[graphviz source](https://hackmd.io/MbqOsY5eRemEiIonDvdBoA)
+
+[Prior Caseflow Data Architecture](images/caseflow-data-arch-2020-04-07-1.png)
 
 ## Definitions
 
