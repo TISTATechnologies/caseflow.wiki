@@ -40,6 +40,16 @@ Data is synced via [AWS DMS](https://aws.amazon.com/dms/).
 
 *NOTE* that we currently take advantage of two Redshift features, namely that it integrates with DMS and allows for original source data stores of heterogenous types (in our case, PostgreSQL and Oracle). We do not, however, take advantage of its large data volume scaling since we do not have large volumes of data, nor do we use any of the [sorting](https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-sort-key.html) and [distribution key](https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html) features, nor have we performed any [custom schema/table design](https://docs.aws.amazon.com/redshift/latest/dg/c_designing-tables-best-practices.html) to take advantage of Redshift's architecture. We are using it primarily because it allows for bringing together different schemas (Caseflow and VACOLS) into one query interface.
 
+### DMS tasks
+
+* [dsva-appeals-vacols-spoke-prod-dms-task](https://console.amazonaws-us-gov.com/dms/v2/home?region=us-gov-west-1#taskDetails/dsva-appeals-vacols-spoke-prod-dms-task): copies from VACOLS to VACOLS copy
+* [appeals-caseflow-prodtest-redshift-full-load](https://console.amazonaws-us-gov.com/dms/v2/home?region=us-gov-west-1#taskDetails/appeals-caseflow-prodtest-redshift-full-load): copies Caseflow's DB to Redshift **prodtest** env
+* [appeals-caseflow-redshift-onetable-fix](https://console.amazonaws-us-gov.com/dms/v2/home?region=us-gov-west-1#taskDetails/appeals-caseflow-redshift-onetable-fix): manually run to copy one or a few tables to update tables that were locked when another DMS job ran
+* [dsva-appeals-certification-redshift-onetime](https://console.amazonaws-us-gov.com/dms/v2/home?region=us-gov-west-1#taskDetails/dsva-appeals-certification-redshift-onetime): copies from Caseflow's DB to Redshift (prod env)
+* [dsva-appeals-ods-redshift-onetime](https://console.amazonaws-us-gov.com/dms/v2/home?region=us-gov-west-1#taskDetails/dsva-appeals-ods-redshift-onetime): copies from Caseflow's ODS DB to Redshift (prod env)
+* [dsva-appeals-vacols-redshift-onetime](https://console.amazonaws-us-gov.com/dms/v2/home?region=us-gov-west-1#taskDetails/dsva-appeals-vacols-redshift-onetime): copies from VACOLS copy to Redshift (prod env)
+
+See https://console.amazonaws-us-gov.com/dms/v2/home?region=us-gov-west-1#tasks for when each DMS task was last Started and Stopped. (Ignore the misleading Status column, which indicates the lambda job that initiated the DMS job.)
 
 ### Tableau
 
