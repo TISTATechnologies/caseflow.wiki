@@ -24,11 +24,12 @@ Also check out [[Caseflow Database Schema Documentation]].
 
 ### Caseflow Hearings
 
+* [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
 * [tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
 
 #### Unscheduled hearings
 
-A case waiting for a hearing to be scheduled will have an _open_ [`ScheduleHearingTask`](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/ScheduleHearingTask_Organization.md), meaning the `status` table column of the task record should be `assigned`, `in_progress`, or `on_hold`. 
+A case waiting for a hearing to be scheduled will have an _open_ [`ScheduleHearingTask`](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/ScheduleHearingTask_Organization.md), meaning the `status` field of the task record should be `assigned`, `in_progress`, or `on_hold`. 
 
 For AMA cases, Caseflow does not know the hearing request type until it is scheduled by the Hearing Coordinator.
 
@@ -36,7 +37,7 @@ For AMA cases, Caseflow does not know the hearing request type until it is sched
 
 As user BVASYELLOW, go to [Schedule Veterans demo page](https://www.caseflowdemo.com/hearings/schedule/assign?tab=amaAssignHearingsTab&regional_office_key=RO17&page=1).
 
-From the Regional Office dropdown, Hearing Coordinator selects an RO or Central, which determines the hearing type (either `Video` or `Central`). Select a case to go to the Case Details page; select "Schedule Veteran" action; and choose another hearing type (e.g., `Virtual`) if desired.
+From the Regional Office dropdown, Hearing Coordinator selects an RO or Central, which determines the hearing type (either `Video` or `Central`). Select an unscheduled case to go to the Case Details page; select "Schedule Veteran" action; and choose another hearing type (such as `Virtual`) if desired.
 
 ##### Case Details page
 
@@ -45,14 +46,14 @@ For unscheduled AMA appeals, the hearing type in the Case Details page will show
 For an AMA case:
 * If the appellant’s closest regional office is `C` (Central Office), the hearing type defaults to `Central`.
 * If the appellant’s closest regional office is `ROxx` (e.g., RO01), the hearing type defaults to `Video`.
-* If the appellant’s closest regional office is null , then hearing request type should not be shown -- [code](https://github.com/department-of-veterans-affairs/caseflow/blob/0324c07738bcfc62ca997e8850965bc27243f498/app/models/appeal.rb#L517).
+* If the appellant’s closest regional office is null , then hearing request type is not shown -- [appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/0324c07738bcfc62ca997e8850965bc27243f498/app/models/appeal.rb#L517).
 
-For a Legacy case -- [code](https://github.com/department-of-veterans-affairs/caseflow/blob/ecd819c09696ceba80e1597231d6a3c48bcc01b1/app/models/legacy_appeal.rb#L437-L447):
-* If `legacy_appeals.changed_request_type` is not null, then shows this value.
-* Otherwise VACOLS is queried for the `hearing_request_type` (`VACOLS::Case::HEARING_REQUEST_TYPES[case_record.bfhr]` [code](https://github.com/department-of-veterans-affairs/caseflow/blob/aec6a6a130402ca04a9330adbc60a70547af9005/app/repositories/appeal_repository.rb#L210-L213))
-  * If VACOLS returns `travel_board` and `.video_hearing_requested` returns true (`case_record.bfdocind == "V"`), then the Case Details page shows `Video`.
-  * If VACOLS returns `travel_board` and `.video_hearing_requested` returns false, then the Case Details page shows `Travel`.
-  * If VACOLS returns `none`, then the Case Details page shows no hearing type.
+For a Legacy case -- [legacy_appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/ecd819c09696ceba80e1597231d6a3c48bcc01b1/app/models/legacy_appeal.rb#L437-L447):
+* If `legacy_appeals.changed_request_type` is not null, then the Case Details page shows this value.
+* Otherwise VACOLS is queried for the `hearing_request_type` (`VACOLS::Case::HEARING_REQUEST_TYPES[case_record.bfhr]` [appeal_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/aec6a6a130402ca04a9330adbc60a70547af9005/app/repositories/appeal_repository.rb#L210-L213) and [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/4065f138db5d862731f892d9dbff86dd0be46d9c/app/models/vacols/case.rb#L84-L90))
+  * If VACOLS returns `2` (aka `travel_board`) and `case_record.bfdocind == "V"` (`.video_hearing_requested` is true), then the Case Details page shows `Video`.
+  * If VACOLS returns `2` (aka `travel_board`) and `case_record.bfdocind != "V"` (`.video_hearing_requested` is false), then the Case Details page shows `Travel`.
+  * If VACOLS returns `5` (aka `none`), then the Case Details page does not show a hearing type.
 * Rails code for exploration
   ```ruby
   sql="LEFT JOIN legacy_appeals ON legacy_appeals.id=tasks.appeal_id"
@@ -65,14 +66,14 @@ For an AMA case:
 Once a hearing is scheduled, check the `hearings` record associated with the completed `ScheduleHearingTask` via the `hearing_task_associations` table. 
 * The hearing request type is `virtual` if there is a `virtual_hearings` record associated the `hearings` record.
 * Otherwise, use the `request_type` value (`video` or `central`) of the associated `hearing_days` record.
-* Note: Caseflow does not currently support `travel` hearing types of AMA cases.
+* Note: Caseflow does not currently support `travel` hearing types for AMA cases.
 
 For a Legacy case:
 * If `legacy_appeals.changed_request_type` is not null, then the hearing request type is this value.
 * Otherwise VACOLS is queried
-  * `legacy_hearings#request_type` = current value of HEARSCHED.HEARING_TYPE in VACOLS; 'R', 'T', 'V', 'C' [code](https://github.com/department-of-veterans-affairs/caseflow/blob/689300c737ae8799f23c4731d09a378db5321cea/app/models/vacols/case_hearing.rb#L22-L27) 
+  * `legacy_hearings#request_type` = current value of `HEARSCHED.HEARING_TYPE` in VACOLS; 'R', 'T', 'V', 'C' [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/689300c737ae8799f23c4731d09a378db5321cea/app/models/vacols/case_hearing.rb#L22-L27) 
 * Notes
-  * `legacy_hearings.original_vacols_request_type` = The original request type of the hearing in VACOLS
+  * `legacy_hearings.original_vacols_request_type` = the original request type of the hearing in VACOLS; the value of `HEARSCHED.HEARING_TYPE` before type was changed to `virtual`
 
 
 #### Virtual hearing
