@@ -13,18 +13,18 @@ Also check out [[Caseflow Database Schema Documentation]].
    * [By page](by-page)
    * (Feel free to add another section if desired)
 
-# Most relevant database tables (or ActiveModels)
+# By product
 
-## By product
-
-### Caseflow Intake
+## Caseflow Intake
 * [Intake](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
 * [Caseflow Intake](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake)
   * [Intake Data Model](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model)
 
-### Caseflow Hearings
+## Caseflow Hearings
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
 * [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
+
+### Hearing Request Type
 
 #### Unscheduled hearings
 
@@ -83,18 +83,18 @@ Once a virtual hearing is scheduled, the associated record in `hearing_days` is 
 Caseflow does not support Travel Board hearing type for AMA appeals. For Legacy appeals, if a Travel Board is requested, then `Travel` will be displayed.
 
 
-### Caseflow Queue
+## Caseflow Queue
 * [Caseflow Queue](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Queue)
   * [Organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations)
 * [Queue tables diagram](https://dbdiagram.io/d/5f790a8f3a78976d7b763c61)
   * Appeal, Task
   * User, OrganizationsUser, Organization, JudgeTeam organizations
 
-### Caseflow Reader
+## Caseflow Reader
 * [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) and [Reader Backend](https://github.com/department-of-veterans-affairs/caseflow/wiki/Reader-Backend)
 * [Reader tables diagram](https://dbdiagram.io/d/5ed6793d39d18f5553002077)
 
-### Caseflow Dispatch
+## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
 * [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
   * LegacyAppeal
@@ -102,31 +102,31 @@ Caseflow does not support Travel Board hearing type for AMA appeals. For Legacy 
   * User
 
 
-### E-Folder Express (EE)
+## E-Folder Express (EE)
 
 * [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
 
-## By workflow
+# By workflow
 
-### Case Distribution workflow
+## Case Distribution workflow
 * Distribution, CaseDistribution, Task
 * [Case Distribution tables diagram](https://dbdiagram.io/d/5f7928353a78976d7b763d6d)
 
-### Judge and Attorney Checkout workflow
+## Judge and Attorney Checkout workflow
 * RequestIssue, DecisionIssue, RequestDecisionIssue
 * SpecialIssuesList
 * JudgeCaseReview, AttorneyCaseReview
 * [JudgeTeam Checkout tables diagram](https://dbdiagram.io/d/5f790c8f3a78976d7b763c75)
 
-### Appeals caching
+## Appeals caching
 (TBD)
 
-### BGS caching
+## BGS caching
 (TBD)
 
-## By page
+# By page
 
-### Case Details page
+## Case Details page
 
 (TBD)
