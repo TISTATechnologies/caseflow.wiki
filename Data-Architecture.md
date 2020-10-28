@@ -300,12 +300,15 @@ WHERE ods.appeals.appeal_id = 123
 ```
 ## Scheduling
 
-Data refresh in general Caseflow Read Replica(near real-time) Redshift prod(daily) Redshift prodTest(weekly).
-Redshift is updated once a day, beginning at 11pm ET. All schema tables are dropped and re-imported. This allows for schema changes in the transactional and ODS data stores to be reflected in Redshift. The schedule is:
+Redshift (prod environment) is updated once a day. All schema tables are dropped and re-imported. This allows for schema changes in the transactional and ODS data stores to be reflected in Redshift. The schedule is:
 
 * `public` (transactional schema) 11pm ET
 * `ods` 12am ET
 * `vacols` 1am ET
+
+Redshift (**prodTest** environment) is updated weekly. This is used by the Reporting Team to test performance against real data.
+
+Caseflow Replica (RDS) is updated in near real-time.
 
 The Caseflow ODS (RDS) updates every 6 hours, at 20 minutes after the hour.
 The schedule is on UTC, so 00:20, 06:20, 12:20, 18:20 (1:20am, 7:20am, 1:20pm, 7:20pm EST).
