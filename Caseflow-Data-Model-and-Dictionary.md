@@ -1,4 +1,5 @@
 This page provides information about Caseflow's data model, data dictionary, and resources to help understand Caseflow's database contents ([terminology](https://dataedo.com/blog/data-model-data-dictionary-database-schema-erd) and [example data-dictionaries](https://www.usgs.gov/products/data-and-tools/data-management/data-dictionaries)).
+The main audience are Caseflow engineers, BVA's Reporting Team, those who know SQL, and onboarders.
 
 This page consists of these major sections:
    * [By product](#by-product)
@@ -9,7 +10,7 @@ This page consists of these major sections:
 Also check out [[Caseflow Database Schema Documentation]].
 
 **Instructions:**
-* Document any non-obvious semantics or logic that would be useful to interpret database tables.
+* Document any non-obvious semantics or logic that would be useful when interpreting database tables and constituent data.
    * Reference other relevant wiki pages to provide context/background.
    * Link to relevant code (in case it changes in the future).
 * To create tables diagram, go to http://dbdiagram.io/, click "Import", and paste table definition excerpts from [`schema.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb); then add cross-table links using the mouse and move the boxes around to your liking. Click "Save" and copy the URL to this page. 
