@@ -103,7 +103,7 @@ For Legacy appeals, if a Travel Board is requested, then `Travel` will be displa
 * [Queue tables diagram](https://dbdiagram.io/d/5f790a8f3a78976d7b763c61)
   * Appeal, Task
   * User, OrganizationsUser, Organization, JudgeTeam organizations
-  <br/>![image](https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png)
+  <br/>[<img src="https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png">](https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png)
 
 ## Caseflow Reader
 * [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) and [Reader Backend](https://github.com/department-of-veterans-affairs/caseflow/wiki/Reader-Backend)
