@@ -17,7 +17,8 @@ Users with the Mail Intake role can:
 ## Additional restrictions
 **Appeal Intakes**
 
-Only members of the BvaIntake organization who have intake permissions (Mail Intake or Admin Intake roles) can intake appeals.
+1. Only members of the BvaIntake organization who have intake permissions (Mail Intake or Admin Intake roles) can intake appeals.
+1. Additionally, Senior Veterans Service Representatives (SVSR) will not be able to intake appeals.
 
 **Withdrawing issues**
 
