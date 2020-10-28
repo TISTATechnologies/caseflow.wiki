@@ -75,7 +75,7 @@ For a Legacy case:
   * `legacy_hearings.original_vacols_request_type` = the original request type of the hearing in VACOLS; the value of `HEARSCHED.HEARING_TYPE` before type was changed to `virtual`
 
 ##### Hearing Disposition
-Scheduled hearings can have a disposition of `nil`, `held`, `no_show`, `cancelled` or `postponed.` A hearing with `nil` disposition means that the hearing is scheduled for future date and the disposition has not been set yet. 
+Scheduled hearings can have a disposition of `nil`, `held`, `no_show`, `cancelled` or `postponed.` A hearing with `nil` disposition means that the hearing is scheduled for future date and the disposition has not been set yet. A hearing with `held` disposition would indicate that it's a completed hearing.
 * For an AMA case, 
   * this is a field (`disposition`) on `hearings`
 * For a Legacy Case, 
