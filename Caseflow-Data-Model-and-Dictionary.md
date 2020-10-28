@@ -79,8 +79,8 @@ Scheduled hearings can have a disposition of `nil`, `held`, `no_show`, `cancelle
 * For an AMA case, 
   * this is a field (`disposition`) on `hearings`
 * For a Legacy Case, 
-  * legacy hearings this is a field (`hearing_disp`) that we write to and read from in VACOLS 
-  * `legacy_hearings#disposition` = current value of `HEARSCHED.HEARING_DISP` in VACOLS; 'H', 'C', 'P', 'N'([hearing_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/dc0f11dd0415ee4e9d5569b0e70341342a257eb7/app/repositories/hearing_repository.rb#L199), [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/dc0f11dd0415ee4e9d5569b0e70341342a257eb7/app/models/vacols/case_hearing.rb#L31)
+  * this is a field (`hearing_disp`) that we write to and read from in VACOLS 
+  * `legacy_hearings#disposition` = current value of `HEARSCHED.HEARING_DISP` in VACOLS; 'H', 'C', 'P', 'N'([hearing_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/dc0f11dd0415ee4e9d5569b0e70341342a257eb7/app/repositories/hearing_repository.rb#L199), [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/dc0f11dd0415ee4e9d5569b0e70341342a257eb7/app/models/vacols/case_hearing.rb#L31))
 #### Virtual hearing
 Once a virtual hearing is scheduled, the associated record in `hearing_days` is not changed because a record in the `hearing_days` table represents the whole day, which consists of different types of hearings (e.g., video and virtual). In other words, many hearing types are associated with that `hearing_days` record, so `hearing_days.request_type` should not be changed. This is an artifact of how the virtual hearings feature was introduced into Caseflow, i.e., as a conversion of video hearings into virtual hearings.
 
