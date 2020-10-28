@@ -1,17 +1,21 @@
 This page provides information about Caseflow's data model, data dictionary, and resources to help understand Caseflow's database contents ([terminology](https://dataedo.com/blog/data-model-data-dictionary-database-schema-erd) and [example data-dictionaries](https://www.usgs.gov/products/data-and-tools/data-management/data-dictionaries)).
 
-Also check out [[Caseflow Database Schema Documentation]].
-
-**Instructions:**
-* Document any non-obvious semantics or logic that would be useful to interpret database tables.
-* Reference other relevant wiki pages to provide context/background.
-* Link to relevant code (in case it changes in the future).
-* To create tables diagram, go to http://dbdiagram.io/, click "Import", and paste table definition excerpts from [`schema.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb); then add cross-table links using the mouse and move the boxes around to your liking. Click "Save" and copy the URL to this page. (Note: you can only import once; try it a couple of times to get a hang of it before spending too much time. Pro-tip: Open another browser tab, paste the new excerpt, then copy-and-paste the resulting Table definition into the original tab.)
-* This page consists of these major sections:
+This page consists of these major sections:
    * [By product](#by-product)
    * [By workflow](#by-workflow)
    * [By page](by-page)
    * (Feel free to add another section if desired)
+
+Also check out [[Caseflow Database Schema Documentation]].
+
+**Instructions:**
+* Document any non-obvious semantics or logic that would be useful to interpret database tables.
+   * Reference other relevant wiki pages to provide context/background.
+   * Link to relevant code (in case it changes in the future).
+* To create tables diagram, go to http://dbdiagram.io/, click "Import", and paste table definition excerpts from [`schema.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/schema.rb); then add cross-table links using the mouse and move the boxes around to your liking. Click "Save" and copy the URL to this page. 
+   * Note: you can only import once; try it a couple of times to get a hang of it before spending too much time. 
+   * Pro-tip: Open another browser tab, paste the new excerpt, then copy-and-paste the resulting Table definition into the original tab.
+   * To insert a screenshot of the diagram, paste the image into a comment on [ticket #15510](https://github.com/department-of-veterans-affairs/caseflow/issues/15510), which will upload the image to GitHub and provide a URL for the image, which can then be linked from this page.
 
 # By product
 
@@ -22,7 +26,8 @@ Also check out [[Caseflow Database Schema Documentation]].
 
 ## Caseflow Hearings
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
-* [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
+* [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2): 
+  <br/>[<img src="https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png" height="600">](https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png)
 
 ### Hearing Request Type
 
@@ -97,11 +102,12 @@ For Legacy appeals, if a Travel Board is requested, then `Travel` will be displa
 * [Queue tables diagram](https://dbdiagram.io/d/5f790a8f3a78976d7b763c61)
   * Appeal, Task
   * User, OrganizationsUser, Organization, JudgeTeam organizations
+  <br/>![image](https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png)
 
 ## Caseflow Reader
 * [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) and [Reader Backend](https://github.com/department-of-veterans-affairs/caseflow/wiki/Reader-Backend)
 * [Reader tables diagram](https://dbdiagram.io/d/5ed6793d39d18f5553002077)
-
+  <br/>[<img src="https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png" height="600">](https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png)
 ## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
 * [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
