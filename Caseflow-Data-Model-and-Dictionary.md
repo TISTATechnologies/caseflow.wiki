@@ -2,30 +2,18 @@ This page provides information about Caseflow's data model, data dictionary, and
 
 Also check out [[Caseflow Database Schema Documentation]].
 
-# Most relevant database tables (or Active Models)
+# Most relevant database tables (or ActiveModels)
 
 ## By product
 
-### Caseflow Queue
-* Task
-* User, OrganizationsUser, Organization for permissions, task actions, JudgeTeam organizations
-* Appeal
-* [tables diagram](https://dbdiagram.io/d/5f790a8f3a78976d7b763c61)
-
-### Caseflow Reader
-
-* [tables diagram](https://dbdiagram.io/d/5ed6793d39d18f5553002077)
-
-### Caseflow Dispatch
-* LegacyAppeal
-* Dispatch::Task
-* User
-* [tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
+### Caseflow Intake
+* [Intake](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
+* [Caseflow Intake](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake)
+  * [Intake Data Model](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model)
 
 ### Caseflow Hearings
-
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
-* [tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
+* [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
 
 #### Unscheduled hearings
 
@@ -84,29 +72,44 @@ Once a virtual hearing is scheduled, the associated record in `hearing_days` is 
 Caseflow does not support Travel Board hearing type for AMA appeals. For Legacy appeals, if a Travel Board is requested, then `Travel` will be displayed.
 
 
-### E-Folder Express
+### Caseflow Queue
+* [Caseflow Queue](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Queue)
+  * [Organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations)
+* [Queue tables diagram](https://dbdiagram.io/d/5f790a8f3a78976d7b763c61)
+  * Appeal, Task
+  * User, OrganizationsUser, Organization, JudgeTeam organizations
 
-* [tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
+### Caseflow Reader
+* [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader)
+* [Reader tables diagram](https://dbdiagram.io/d/5ed6793d39d18f5553002077)
+
+### Caseflow Dispatch
+* [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
+* [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
+  * LegacyAppeal
+  * Dispatch::Task
+  * User
+
+
+### E-Folder Express (EE)
+
+* [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
 
 ## By workflow
 
 ### Case Distribution workflow
-* Distribution, CaseDistribution
-* Task
-* [tables diagram](https://dbdiagram.io/d/5f7928353a78976d7b763d6d)
+* Distribution, CaseDistribution, Task
+* [Case Distribution tables diagram](https://dbdiagram.io/d/5f7928353a78976d7b763d6d)
 
 ### Judge and Attorney Checkout workflow
 * RequestIssue, DecisionIssue, RequestDecisionIssue
 * SpecialIssuesList
 * JudgeCaseReview, AttorneyCaseReview
-* [tables diagram](https://dbdiagram.io/d/5f790c8f3a78976d7b763c75)
+* [JudgeTeam Checkout tables diagram](https://dbdiagram.io/d/5f790c8f3a78976d7b763c75)
 
 ## By page
 
 ### Case Details page
-
-
-# Data Dictionary
 
 (TBD)
