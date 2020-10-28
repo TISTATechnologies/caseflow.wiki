@@ -108,6 +108,12 @@ Caseflow does not support Travel Board hearing type for AMA appeals. For Legacy 
 * JudgeCaseReview, AttorneyCaseReview
 * [JudgeTeam Checkout tables diagram](https://dbdiagram.io/d/5f790c8f3a78976d7b763c75)
 
+### Appeals caching
+(TBD)
+
+### BGS caching
+(TBD)
+
 ## By page
 
 ### Case Details page
