@@ -32,6 +32,8 @@ Also check out [[Caseflow Database Schema Documentation]].
 
 ### Hearing Request Type
 
+With the incorporation of virtual hearings, the logic to retrieve the hearing request type is complex -- [here is why](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/117#issuecomment-621331588).
+
 #### Unscheduled hearings
 
 A case waiting for a hearing to be scheduled will have an _open_ [`ScheduleHearingTask`](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/ScheduleHearingTask_Organization.md), meaning the `status` field of the task record should be `assigned`, `in_progress`, or `on_hold`. 
