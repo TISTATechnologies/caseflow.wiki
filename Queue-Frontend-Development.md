@@ -81,6 +81,16 @@ If the request is for `html`, then controller will [`render "queue/index"`](http
 
 `QueueLoadingScreen.jsx` sets [`ui.loadedUserId`](https://github.com/department-of-veterans-affairs/caseflow/blob/8909999ce5c7cd133722d9cb3349ca9aca334bf2/client/app/queue/uiReducer/uiReducer.js#L153) in the Redux store based on `props.userId`.
 
+### How are alerts displayed in Queue pages? 
+(Or how to trigger the display of an alert there?)
+
+Success messages are typically shown with [showSuccessMessage](https://github.com/department-of-veterans-affairs/caseflow/blob/1b73b88bcc16369d848dae509d441e326d4ce030/client/app/queue/uiReducer/uiActions.js#L38-L43) ui action. Same for [errors](https://github.com/department-of-veterans-affairs/caseflow/blob/1b73b88bcc16369d848dae509d441e326d4ce030/client/app/queue/uiReducer/uiActions.js#L23-L28). Most components will [check the redux store](https://github.com/department-of-veterans-affairs/caseflow/blob/aea0b24b8e570af5b5548a1374d82cc2ca64f7ff/client/app/queue/AssignedCasesPage.jsx#L146-L164) to [show any error messages](https://github.com/department-of-veterans-affairs/caseflow/blob/aea0b24b8e570af5b5548a1374d82cc2ca64f7ff/client/app/queue/AssignedCasesPage.jsx#L87-L89) that are present. 
+A lot of components will use the [requestSave](https://github.com/department-of-veterans-affairs/caseflow/blob/bc509ada6c1ad02896f30a29a5513eeb2e1add67/client/app/queue/AssignToView.jsx#L99) ui action which handles sending a request to the backend and [dispatching the success message](https://github.com/department-of-veterans-affairs/caseflow/blob/1b73b88bcc16369d848dae509d441e326d4ce030/client/app/queue/uiReducer/uiActions.js#L103) it was provided, or an [error](https://github.com/department-of-veterans-affairs/caseflow/blob/1b73b88bcc16369d848dae509d441e326d4ce030/client/app/queue/uiReducer/uiActions.js#L106) if the request fails
+
+Error and success messages are stored in `state.ui.messages.error`  and `state.ui.messages.success` respectively.
+
+You may also want to subsequently clear the alert from the redux state by using something like [resetSuccessMessages](https://github.com/department-of-veterans-affairs/caseflow/blob/fbaefa649964252d2c27311ae433440fd345f087/client/app/queue/uiReducer/uiActions.js#L34)
+
 
 ### Useful Links
 Below are pages within the greater Caseflow wiki related to Frontend development
