@@ -76,6 +76,7 @@ covid_timeliness_exemption||
 detect_contention_exam||
 disability_issue_test||
 disable_claim_establishment||
+docket_switch|Related to work around enabling `ClerkOfTheBoard` users to initiate a docket switch|
 edit_contention_text||
 inbox||
 judge_admin_scm|Related to work around allowing judge teams to have admins that are neither attorneys or judges|[#11801](https://github.com/department-of-veterans-affairs/caseflow/issues/11801)|:dolphin: Echo||||PLANNED ROLLBACK|Was scrapped by board and has a planned rollback in [#13991](https://github.com/department-of-veterans-affairs/caseflow/issues/13991)
