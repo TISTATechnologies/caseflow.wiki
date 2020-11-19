@@ -55,7 +55,101 @@ Each room / `HearingDay` has a maximum number of hearings that can be held (slot
 
 ### Build Hearing Schedule
 
-A hearing admin can create individual hearing days from the hearing schedule page. However, most hearing days are generated through the "build hearing schedule" interface. There, a coordinator uploads a spreadsheet containing all the days each judge is **not** available and all the days a regional office will **not** be holding hearings and creates `HearingDays` over that period with room, regional office, and judge assignments.
+To test in dev/demo, login as `BVASYELLOW` and go to http://localhost:3000/hearings/schedule/build
+
+#### Background/Context
+A hearing day, also knowns as docket day, groups hearings, both AMA and legacy, by a regional office or CO and a room at the BVA. Hearing Admin can create a hearing day either individually or in bulk at the begining of each quarter by uploading spreadsheets. 
+
+Before `Build Hearing Schedule` functionality was implemented, hearing coordinators would collect non-availibility days for ROs and judges, figure out how many days each RO needed to be allocated for, and manually assign hearings days and assign judges to them. `Build Hearing Schedule` automates that last step: assigning hearings days and assigning judges to those hearing days. Only users with `Build HearSched` role (hearing admins) are allowed to build schedules. User can downdload templates: `RoAssignmentTemplate.xlxs` and `JudgeAssignmentTemplate.xlxs` to fill out and upload.
+
+2 upload options on the UI:
+- RO/CO hearings
+    Using `RoAssignmentTemplate.xlxs`, you can upload a spreadsheet to create desired video and central hearing days. The algorithm takes non-availibility days for ROs and CO and the number of allocations for the ROs and assigns hearing days for each RO/CO within a date range (usually uploaded every quarter). User is presented with the result to review the assignments. If confirmed, hearing days are created according to the results from the algo. 
+- Judge non-availability 
+   Given that RO/CO hearing days were created(meaning above step was completed), using `JudgeAssignmentTemplate.xlxs` you can upload a spreadsheet to assign judges to those hearing days. The algorithm takes blackout days for each judge and assigns judges to hearing days. Each judge is required to have 2.5 hearing days per month, or 2 in one month and 3 the next, about 6-7 hearing days every quarter. User is presented with the result to review the assignments. If confirmed, judges are assigned to the hearing days.
+   
+   
+#### Spreadsheet validations
+Can be found in `validate_ro_spreadsheet.rb`
+
+##### General
+1. The headers much match the template exactly.
+2. All dates should all be in this format: `mm/dd/yyyy`.
+3. All dates should be within the date range specified by the hearing coordinator.
+
+##### RO and CO Assignment
+###### RO Non-Availibility
+1. All RO identifiers(e.g `RO01`) in `BFREGOFF` column and city and state in `RO City, State` column should match what we have in `REGIONAL_OFFICE_INFORMATION.json`
+2. Every RO that hold hearings should have a column.
+3. The dates listed for each RO should be unique.
+   
+###### CO Non-Availability
+
+1. The dates should be unique.
+
+##### Judge Assignment
+###### Judge Non-Availability
+1. The CSS id and judge name should match what we already have stored in our database.
+2. The blackout dates for each judge should be unique.
+3. Judges have to be exist in database.
+
+#### Algorithms
+[Tech-Spec of original implementation](https://github.com/department-of-veterans-affairs/appeals-team/blob/113f99bedd608499406488569206365e35267489/Project%20Folders/Caseflow%20Projects/Hearings/Hearing%20Schedule/Tech%20Specs/HearingSchedule.md)
+##### RO and CO Allocation Algorithm
+can be found in `generate_hearing_days_schedule.rb`
+
+The algorithm takes all available days for ROs and CO and assigns hearing days according to the number of allocations desired for each RO and CO within the specified schedule period.
+
+###### CO Assignment
+
+**Sources of non-available dates**
+- Federal Reserve Holidays and weekends
+- Board Non-Availability days
+
+Assigning CO docket days is simple: create desired number of CO hearing days while taking board non-availibility days into account. Currently the algo creates 1 docket day per week within the schedule period.  
+
+###### RO Allocation
+
+**Sources of non-available dates**
+- Federal Reserve Holidays and weekends
+- Non-Available days specified in RoAssignment spreadsheet
+- Travel board hearing days; Since a Travel Board hearing day can have a start and end date, we accout for that range of dates when calculating non-available dates.
+
+Allocating desired RO hearing days is more complicated. It follows a set of steps (outlined in the tech-spec) to most optimally assign hearing days for each RO. The key points:
+- The RO allocations for the schedule period are evenly distributed across the months within the period.
+- The monthly RO allocations are then distributed across available dates for the RO in each month.
+- For a date, you can assign up to MAX_NUMBER_OF_BOARD_ROOMS hearing days. For example, if there are 23 board rooms, you can assign 23 hearing days for that date (across all ROs, not for an individual RO).
+- Dates are allocated to in order of co-occurences (number of ROs available on a date), least to most.
+- The algo allocates *in above order* to the 1st of each month, then the 2nd of each month, then the 3rd, and so on until all days are allocated for the RO or iterated 31 times (max number of days in a month).
+- An RO has rooms, to which docket days are assigned. Most ROs have one, but some have two.
+- Each room is available for one docket day assignment for each available date, so an RO can allocate a maximum of (RO number of rooms * RO available dates) docket days in total.
+- The algo will will fail if the RO has less available days than the number allocated to it.
+- Allocate the maximum possible number of docket days for a date, which is the minimum of the following: 
+    - remaining number of rooms at the board (*above point*, currently up to 23)
+    - the number of rooms this RO has (most have 1)
+    -  the remaining allocations for this RO
+- assign room number for each allocated docket day
+
+##### Judge Assignment Algorithm
+This algorithm takes all unassigned hearing days for a schedule period and tries to assign judges to those hearing days while taking into account the blackout days each judge has.
+
+###### Sources of unavailable days
+- Judge blackout days in JudgeAssignment spreadsheet
+- Travel board hearing days that judges are assigned to. Travel board hearing days have a start and end date. Judges cannot be assigned to hearing days 3 business days before and after after the travel hearing days.
+
+Judges are assigned to the the unassigned Video(RO) and CO hearing days that were created with above `RO and CO Allocation` algorithm within a schedule period. Some key points:
+- Unassigned hearing days are shuffled.
+- Judges are evenly assigned to unassigned hearing days.
+- Judges are first sorted in order of their non-available dates, most to least.
+- The algo assigns a maximum of `(total_number_of_unassigned_days/total_number_of_judges)` days to each judge
+- A hearing day cannot be assigned to a judge under the following conditions:
+    - the date is a blackout day for the judge
+    - the hearing day was already assigned
+    - the judge was assigned a different hearing day which falls within 3 days before or after this hearing day
+    - this hearing day is a CO hearing day and the judge was already assigned to 1 CO hearing day
+- Any remaining unassigned hearing days are assigned to judges, prioritizing assignment to judges with least number of assigned hearing days
+- run the above steps up to 20 times or until all hearing days are assigned
+- The algo will fail if it cannot assign judges to all hearing days
 
 ### Hearings Task Model
 
