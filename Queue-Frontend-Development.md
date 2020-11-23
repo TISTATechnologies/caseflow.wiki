@@ -12,6 +12,7 @@
     + `selected`: initial selection in dropdown menu
     + `modal_selector_placeholder`: placeholder text for dropdown menu
     + `redirect_after`: redirect path after submit is pressed and there's no error 
+    + `value`: used by QueueApp.jsx to route a URL to a modal component
     + custom configurations: `back_to_hearing_schedule`
 * QueueFlowModal.jsx
   - modal window that pops up when a user selects a task action from the dropdown (in the Case Details page of an appeal)
