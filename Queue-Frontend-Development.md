@@ -20,6 +20,9 @@
 * QueueLoadingScreen.jsx
   - used to (potentially) load queues: `queueConfig`, `fetchAllAttorneys`, `fetchAmaTasksOfUser`, `loadAttorneys`
   - sets common Redux `state.ui` properties, e.g. `userId`, `userRole`
+* app/controllers/tasks_controller.rb
+  - Update `TASK_CLASSES_LOOKUP` if a new task type is to be created via the `TaskController`. These task types are sent to the frontend via TaskActionRepository's `type` or `options` parameters.
+  - The controller calls `task.update_from_params` so the new task model should implement `update_from_params` or `update_with_instructions`. 
 
 ### Available actions
 * An appeal's case detail pages shows available actions for the logged-in user.
