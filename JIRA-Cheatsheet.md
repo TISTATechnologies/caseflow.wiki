@@ -39,3 +39,5 @@ If you title your PR with something like "CASEFLOW-106 #done Allow CAVC Litigati
    * Gotcha: Because the PR merge is done by GitHub using your primary email address of your GitHub account, you'll have to make your va.gov email as your primary email **and** uncheck "Keep my email addresses private" in your GitHub account settings (Settings > Email). 
    * GitHub notifications can still go to another email address (Settings > Notifications > Email notification preferences)
 
+## Getting email notifications from Jira
+If you want more immediate email notifications from Jira, create [an auto-forward rule in Outlook](https://support.microsoft.com/en-us/office/use-rules-to-automatically-forward-messages-45aa9664-4911-4f96-9663-ece42816d746) for your va.gov email account.
