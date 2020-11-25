@@ -1,0 +1,41 @@
+Below are results from [experimenting with our Jira's GitHub integration](https://vajira.max.gov/browse/CASEFLOW-106) and [Smart Commits](https://support.atlassian.com/jira-cloud-administration/docs/enable-smart-commits/).
+
+## Enable Smart Commits from your GitHub account
+
+[Our Jira](https://vajira.max.gov/projects/CASEFLOW/summary) uses your va.gov email addresses to recognize you as a user who can edit Jira tickets. This means your git commit messages must have that email address for the Smart Commit to work.
+
+1. Check your email address: in your caseflow directory, run `git config user.email`
+1. If needed, updated it: `git config user.email "email@example.com"` or edit `.git/config` ([more details](https://docs.github.com/en/free-pro-team@latest/github/setting-up-and-managing-your-github-user-account/setting-your-commit-email-address))
+
+## Using Smart Commit commands
+Things you can do with Smart Commit
+* comment on issues (using `#comment`)
+* transition issues to any status defined in the _project's workflow_
+* (irrelevant) record time tracking information against issues
+
+Smart Commit operates on all git branches, not just the main `master` branch.
+
+### Example workflow
+Given a Jira ticket workflow like this: 
+<br/><img src="https://user-images.githubusercontent.com/55255674/100265274-a260be80-2f15-11eb-92f9-b9ddcb3189b2.png" height="300">
+<br/>we can update the Jira ticket status and add comments without going to Jira:
+
+1. Create your feature branch (and eventually a GitHub PR) to work on Jira ticket [`CASEFLOW-106`](https://vajira.max.gov/browse/CASEFLOW-106)
+1. Update Jira ticket's status to "IN PROGRESS": `git commit --allow-empty -m "CASEFLOW-106 #in-progress starting on this ticket"`
+   - `--allow-empty` creates a git commit without any file changes
+   - Regarding the workflow transition name `in-progress`, [process-issues-with-smart-commits](https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/) states: "The Smart Commit only considers the part of a transition name before the first space. So, for a transition name such as `finish work`, then specifying `#finish` is sufficient. You must use hyphens to replace spaces when ambiguity can arise over transition names, for example: `#finish-work`"
+   - TODO: If we [set up a trigger](https://confluence.atlassian.com/adminjiraserver075/configuring-workflow-triggers-935391509.html), then the assignee could be automatically updated to the commenter.
+1. `git push` your latest branch so that Jira can know about the latest commit.
+1. Add a Jira comment with a link to the PR: `git commit --allow-empty -m "CASEFLOW-106 #comment Associated PR: https://github.com/department-of-veterans-affairs/caseflow/pull/15631"`. Note there should already be a link to the PR in Jira's "Development" sidebar.
+   - It could take about 30 minutes for Jira to update and show the "Development" sidebar, showing commits that contain the Jira ticket ID, along with branches and PRs associated with the commit messages:
+<br/>[<img src="https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png" height="200">](https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png)
+1. `git push` your latest branch so that Jira can know about the latest commit.
+1. `git commit --allow-empty -m "CASEFLOW-106 #in-code-review PR is ready for review"`
+1. `git push` your latest branch so that Jira can know about the latest commit.
+
+## Closing the Jira ticket automatically once PR merges
+
+If you title your PR with something like "CASEFLOW-106 #done Allow CAVC Litigation Support Users to Correct Issues", then once the PR is merged by GitHub, Jira will recognize the Smart Commit message and update the status of the Jira ticket.
+   * Gotcha: Because the PR merge is done by GitHub using your primary email address of your GitHub account, you'll have to make your va.gov email as your primary email **and** uncheck "Keep my email addresses private" in your GitHub account settings (Settings > Email). 
+   * GitHub notifications can still go to another email address (Settings > Notifications > Email notification preferences)
+
