@@ -37,8 +37,8 @@ Given a Jira ticket workflow like this:
 ## Closing the Jira ticket automatically once PR merges
 
 If you title your PR with something like "CASEFLOW-106 #done Allow CAVC Litigation Support Users to Correct Issues", then once the PR is merged by GitHub, Jira will recognize the Smart Commit message and update the status of the Jira ticket.
-   * Gotcha: Because the PR merge is done by GitHub using your primary email address of your GitHub account, you'll have to make your va.gov email as your primary email **and** uncheck "Keep my email addresses private" in your GitHub account settings (Settings > Email). 
-   * GitHub notifications can still go to another email address (Settings > Notifications > Email notification preferences)
+   * Gotcha: Because the PR merge is done by GitHub using your primary email address of your GitHub account, you'll have to make your va.gov email as your primary email **and** uncheck "Keep my email addresses private" in your GitHub account settings ([Settings > Email](https://github.com/settings/emails)). 
+   * GitHub notifications can still go to another email address ([Settings > Notifications > Email notification preferences](https://github.com/settings/notifications))
 
 ## Getting email notifications from Jira
 If you want more immediate email notifications from Jira, create [an auto-forward rule in Outlook](https://support.microsoft.com/en-us/office/use-rules-to-automatically-forward-messages-45aa9664-4911-4f96-9663-ece42816d746) for your va.gov email account.
