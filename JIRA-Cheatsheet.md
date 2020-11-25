@@ -28,7 +28,7 @@ Given a Jira ticket workflow like this:
 1. `git push` your latest branch so that Jira can know about the latest commit.
 1. Add a Jira comment with a link to the PR: `git commit --allow-empty -m "CASEFLOW-106 #comment Associated PR: https://github.com/department-of-veterans-affairs/caseflow/pull/15631"`. Note there should already be a link to the PR in Jira's "Development" sidebar.
    - It could take about 30 minutes for Jira to recognize the commit messages and update the "Development" sidebar, which shows the commits that contain the Jira ticket ID, along with branches and PRs associated with the commit messages:
-<br/>[<img src="https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png" height="200">](https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png)
+<br/>[<img src="https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png" width="400">](https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png)
    - Unlike GitHub, you'll have to refresh your browser to get updates to the Jira page.
 1. `git push` your latest branch so that Jira can know about the latest commit.
 1. `git commit --allow-empty -m "CASEFLOW-106 #in-code-review PR is ready for review"`
@@ -36,10 +36,16 @@ Given a Jira ticket workflow like this:
 
 ## Closing the Jira ticket automatically once PR merges
 
-If you title your PR with something like "CASEFLOW-106 #done Allow CAVC Litigation Support Users to Correct Issues", then once the PR is merged by GitHub, Jira will recognize the Smart Commit message and update the status of the Jira ticket.
+If you title your PR with something like "CASEFLOW-106 #done Allow CAVC Litigation Support Users to Correct Issues", then once the PR is merged by GitHub, Jira will recognize the Smart Commit message and update the status of the Jira ticket:
+<br/><img src="https://user-images.githubusercontent.com/55255674/100280755-48b8be00-2f2e-11eb-80df-92b6a251e47c.png" height="200">
+
+and the PR shows as "MERGED":
+<br/><img src="https://user-images.githubusercontent.com/55255674/100280405-c203e100-2f2d-11eb-810e-9cecd0430d6a.png" width="400">
+
    * Gotcha: Because the PR merge is done by GitHub using your primary email address of your GitHub account, you'll have to make your va.gov email as your primary email **and** uncheck "Keep my email addresses private" in your GitHub account settings ([Settings > Email](https://github.com/settings/emails)). 
    * GitHub notifications can still go to another email address ([Settings > Notifications > Email notification preferences](https://github.com/settings/notifications))
    * Why this works: Jira is not aware of Smart Commit commands in the PR's title until the PR is actually merged (and a corresponding commit is created).
+
 
 ## Getting email notifications from Jira
 If you want more immediate email notifications from Jira, create [an auto-forward rule in Outlook](https://support.microsoft.com/en-us/office/use-rules-to-automatically-forward-messages-45aa9664-4911-4f96-9663-ece42816d746) for your va.gov email account.
