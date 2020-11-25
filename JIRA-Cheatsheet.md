@@ -22,13 +22,14 @@ Given a Jira ticket workflow like this:
 
 1. Create your feature branch (and eventually a GitHub PR) to work on Jira ticket [`CASEFLOW-106`](https://vajira.max.gov/browse/CASEFLOW-106)
 1. Update Jira ticket's status to "IN PROGRESS": `git commit --allow-empty -m "CASEFLOW-106 #in-progress starting on this ticket"`
-   - `--allow-empty` creates a git commit without any file changes
-   - Regarding the workflow transition name `in-progress`, [process-issues-with-smart-commits](https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/) states: "The Smart Commit only considers the part of a transition name before the first space. So, for a transition name such as `finish work`, then specifying `#finish` is sufficient. You must use hyphens to replace spaces when ambiguity can arise over transition names, for example: `#finish-work`"
+   - The `--allow-empty` argument enables creating a git commit without any file changes.
+   - Regarding the workflow transition name `in-progress`, [process-issues-with-smart-commits](https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/) states: "The Smart Commit only considers the part of a transition name before the first space. So, for a transition name such as `finish work`, then specifying `#finish` is sufficient. You must use hyphens to replace spaces when ambiguity can arise over transition names, for example: `#finish-work`".
    - TODO: If we [set up a trigger](https://confluence.atlassian.com/adminjiraserver075/configuring-workflow-triggers-935391509.html), then the assignee could be automatically updated to the commenter.
 1. `git push` your latest branch so that Jira can know about the latest commit.
 1. Add a Jira comment with a link to the PR: `git commit --allow-empty -m "CASEFLOW-106 #comment Associated PR: https://github.com/department-of-veterans-affairs/caseflow/pull/15631"`. Note there should already be a link to the PR in Jira's "Development" sidebar.
-   - It could take about 30 minutes for Jira to update and show the "Development" sidebar, showing commits that contain the Jira ticket ID, along with branches and PRs associated with the commit messages:
+   - It could take about 30 minutes for Jira to recognize the commit messages and update the "Development" sidebar, which shows the commits that contain the Jira ticket ID, along with branches and PRs associated with the commit messages:
 <br/>[<img src="https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png" height="200">](https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png)
+   - Unlike GitHub, you'll have to refresh your browser to get updates to the Jira page.
 1. `git push` your latest branch so that Jira can know about the latest commit.
 1. `git commit --allow-empty -m "CASEFLOW-106 #in-code-review PR is ready for review"`
 1. `git push` your latest branch so that Jira can know about the latest commit.
