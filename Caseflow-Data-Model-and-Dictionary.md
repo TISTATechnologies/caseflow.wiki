@@ -41,7 +41,10 @@ Intake is the source of all AMA decision review request submissions. There are t
 
 ## Appeals
 [Appeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#appeal) represent an AMA review that gets filed with the Board of Veterans' Appeals. 
-* `docket_type`: Three categories: `direct_review` - No new evidence and not requesting a hearing, `evidence_submission` - New evidence but not requesting a hearing, `hearing` - Submit new evidence and want to testify before a VLJ
+* `docket_type`: Three categories 
+   * `direct_review` - No new evidence and not requesting a hearing 
+   * `evidence_submission` - New evidence but not requesting a hearing
+   *`hearing` - Submit new evidence and want to testify before a VLJ
 * `poa_participant_id`: Power of Attorney (POA) is connected to legacy appeals in VACOLS and veterans in BGS. Since this model represents AMA appeals, we are getting this data from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 * `veteran_is_not_claimant`: A claimant on an appeal does not have to be the veteran. It can be a spouse, child, or even an attorney.
 
