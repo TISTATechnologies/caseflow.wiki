@@ -37,11 +37,11 @@ Also check out [[Caseflow Database Schema Documentation]].
 * [Intake tables diagram](https://dbdiagram.io/d/5fc6c1163a78976d7b7e232c)
 
 ### Decision Reviews
-Intake is the source of all AMA decision review request submissions. There are three decision review options: Appeals, Higher Level Reviews, and Supplemental Claims. 
+Intake is the source of all AMA decision review request submissions. There are three decision review options: `Appeals`, `HigherLevelReviews`, and `SupplementalClaims`. 
 
 ## Appeals
 [Appeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#appeal) represent an AMA review that gets filed with the Board of Veterans' Appeals. 
-* `docket_type`: Three categories 
+* `docket_type`
    * `direct_review` - No new evidence and not requesting a hearing 
    * `evidence_submission` - New evidence but not requesting a hearing
    * `hearing` - Submit new evidence and want to testify before a VLJ
@@ -49,16 +49,11 @@ Intake is the source of all AMA decision review request submissions. There are t
 * `veteran_is_not_claimant`: A claimant on an appeal does not have to be the veteran. It can be a spouse, child, or even an attorney.
 
 ### Claim Reviews
-Claim reviews are a subclass of decision reviews and include the two options of Higher Level Review and Supplemental Claim. These reviews are sent to the Veterans Benefit Administration and differentiate from appeals in that they include a benefit type. Benefit types of ```compensation``` and ```pension``` are processed in VBMS where as the rest are processed in Caseflow. 
+`ClaimReviews` are a subclass of `DecisionReviews` and include the two options of [`HigherLevelReview`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) and [`SupplementalClaim`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim). These reviews are sent to the Veterans Benefit Administration and differentiate from `Appeals` in that they include a benefit type. Benefit types of `compensation` and `pension` are processed in VBMS, where as the rest are processed in Caseflow. 
 
-## Higher Level Reviews
-[Higher Level Reviews](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) allow veterans to have claims reviewed by a more senior claims adjudicator
-
-## Supplemental Claims
-[Supplemental Claims](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim) allow veterans to submit or identify new and/or relevant evidence
 
 ## Request Issues
-[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a ```DecisionReview```
+[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a ``DecisionReview`` and represent 
 * `contention_reference_id`: The ID of the corresponding contention exisiting in VBMS. Issues processed in VBMS include compensation and pension issues for supplemental claims and higher level reviews. Think of Caseflow Request Issues and VBMS contentions as synonyms
 * `vacols_id`: The ID of the legacy VACOLS issue if connected
 * `vacols_sequence_id`: This field exists to connect request issues with legacy VACOLS issues. All VACOLS issues have a sequence id and this is way to connect issues between Caseflow and VACOLS 
