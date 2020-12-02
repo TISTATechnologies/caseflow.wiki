@@ -52,7 +52,7 @@ Intake is the source of all AMA decision review request submissions. There are t
 Claim reviews are a subclass of decision reviews and include the two options of Higher Level Review and Supplemental Claim. These reviews are sent to the Veterans Benefit Administration and differentiate from appeals in that they include a benefit type. Benefit types of ```compensation``` and ```pension``` are processed in VBMS where as the rest are processed in Caseflow. 
 
 ## Higher Level Reviews
-[Higher Level Reviews]((https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review)) allow veterans to have claims reviewed by a more senior claims adjudicator
+[Higher Level Reviews](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) allow veterans to have claims reviewed by a more senior claims adjudicator
 
 ## Supplemental Claims
 [Supplemental Claims](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim) allow veterans to submit or identify new and/or relevant evidence
