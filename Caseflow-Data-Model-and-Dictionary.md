@@ -71,6 +71,14 @@ You will also note that the `request_issues` table's `id` is stored on the `end_
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
 * [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2): 
   <br/>[<img src="https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png" height="600">](https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png)
+  * Hearing
+  * Hearing Day
+  * Hearing Task Association
+  * Legacy Hearing
+  * Task
+  * Virtual Hearing
+
+
 
 ### Hearing Request Type
  
