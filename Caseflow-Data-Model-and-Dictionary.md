@@ -90,9 +90,8 @@ There are four types of hearings:
 
 
 ### Hearing Request Type
- 
 > 
-> With the incorporation of virtual hearings, the logic to retrieve the hearing request type is complex -- [here is why](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/117#issuecomment-621331588).
+With the incorporation of virtual hearings, the logic to retrieve the hearing request type is complex -- [here is why](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/117#issuecomment-621331588).
 > 
 > #### Unscheduled hearings
 > 
