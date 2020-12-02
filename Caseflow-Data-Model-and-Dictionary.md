@@ -64,7 +64,7 @@ The [EndProductEstablishment](https://github.com/department-of-veterans-affairs/
 In the diagram below you can see that the `appeals`, `supplemental_claims`, and `higher_level_reviews` table's `id` will correspond with the `request_issues` table's `decision_review_id` as well as the `end_product_establishments` table's `source_id`. 
 
 You will also note that the `request_issues` table's `id` is stored on the `end_product_establishments` table. The `end_product_establishments` table's `source_type` is the same as the `request_issues` table's `decision_review_type`.
-
+  <br/>[<img src="https://user-images.githubusercontent.com/63597932/100937806-99499180-34c1-11eb-9cae-97475c57b1f5.png">](https://user-images.githubusercontent.com/63597932/100937806-99499180-34c1-11eb-9cae-97475c57b1f5.png)
 
 ## Caseflow Hearings
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
