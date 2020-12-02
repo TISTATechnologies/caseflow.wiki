@@ -36,6 +36,35 @@ Also check out [[Caseflow Database Schema Documentation]].
   * [Intake Data Model](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model)
 * [Intake tables diagram](https://dbdiagram.io/d/5fc6c1163a78976d7b7e232c)
 
+### Decision Reviews
+Intake is the source of all AMA decision review request submissions. There are three decision review options: Appeals, Higher Level Reviews, and Supplemental Claims. 
+
+## [Appeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#appeal)
+Appeals represent an AMA review that gets filed with the Board of Veterans' Appeals. 
+* poa_participant_id: Power of Attorney (POA) is connected to legacy appeals in VACOLS and veterans in BGS. Since this model represents AMA appeals, we are getting this data from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
+* veteran_is_not_claimant: A claimant on an appeal does not have to be the veteran. It can be a spouse, child, or even an attorney.
+
+### Claim Reviews
+Claim reviews are a subclass of decision reviews and include the two options of Higher Level Review and Supplemental Claim. These reviews are sent to the Veterans Benefit Administration and differentiate from appeals in that they include a benefit type. Benefit types of ```compensation``` and ```pension``` are processed in VBMS where as the rest are processed in Caseflow. 
+
+## [Higher Level Reviews](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review)
+Higher Level Reviews allow veterans to have claims reviewed by a more senior claims adjudicator
+
+## [Supplemental Claims](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim)
+Supplemental Claims allow veterans to submit or identify new and/or relevant evidence
+
+## [Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue)
+Request Issues are submitted as part of a ```DecisionReview```
+
+## [End Product Establishments](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment)
+The ```EndProductEstablishment``` model in Caseflow exists to capture End Products that are created in VBMS upon compensation and/or pension claim review submission
+
+## Relationships
+In the diagram below you can see that the `appeals`, `supplemental_claims`, and `higher_level_reviews` table's `id` will correspond with the `request_issues` table's `decision_review_id` as well as the `end_product_establishments` table's `source_id`. 
+
+You will also note that the `request_issues` table's `id` is stored on the `end_product_establishments` table. The `end_product_establishments` table's `source_type` is the same as the `request_issues` table's `decision_review_type`.
+
+
 ## Caseflow Hearings
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
 * [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2): 
