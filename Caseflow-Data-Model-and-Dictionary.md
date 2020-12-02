@@ -21,8 +21,14 @@ Also check out [[Caseflow Database Schema Documentation]].
 # By product
 
 ## Caseflow Certification
-* [Caseflow Certification]
 * [Certification tables diagram](https://dbdiagram.io/d/5fc6a0143a78976d7b7e2059)
+
+## Caseflow Dispatch
+* [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
+* [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
+
+## E-Folder Express (EE)
+* [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
 ## Caseflow Intake
 * [Intake](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
@@ -121,17 +127,7 @@ Also check out [[Caseflow Database Schema Documentation]].
 * [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) and [Reader Backend](https://github.com/department-of-veterans-affairs/caseflow/wiki/Reader-Backend)
 * [Reader tables diagram](https://dbdiagram.io/d/5ed6793d39d18f5553002077)
   <br/>[<img src="https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png" height="600">](https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png)
-## Caseflow Dispatch
-* [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
-* [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
-  * LegacyAppeal
-  * Dispatch::Task
-  * User
 
-
-## E-Folder Express (EE)
-
-* [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
 
 # By workflow
