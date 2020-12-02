@@ -49,16 +49,16 @@ Intake is the source of all AMA decision review request submissions. There are t
 * `veteran_is_not_claimant`: A claimant on an appeal does not have to be the veteran. It can be a spouse, child, or even an attorney.
 
 ### Claim Reviews
-`ClaimReviews` are a subclass of `DecisionReviews` and include the two options of [`HigherLevelReview`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) and [`SupplementalClaim`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim). These reviews are sent to the Veterans Benefit Administration and differentiate from `Appeals` in that they include a benefit type. Benefit types of `compensation` and `pension` are processed in VBMS, where as the rest are processed in Caseflow. 
+ClaimReviews are a subclass of DecisionReviews and include the two options of [HigherLevelReview](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) and [SupplementalClaim](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim). These reviews are sent to the Veterans Benefit Administration and differentiate from Appeals in that they include a benefit type. Benefit types of `compensation` and `pension` are processed in VBMS, where as the rest are processed in Caseflow. 
 
 ### Request Issues
-[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a ``DecisionReview`` and represent a specific issue a veteran is facing, such as hearing loss or sleep apnea. There are three categories of `RequestIssues`: rating, nonrating, unidentified
+[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a DecisionReview and represent a specific issue a veteran is facing, such as hearing loss or sleep apnea. There are three categories of RequestIssues: rating, non-rating, unidentified
 * `contention_reference_id`: The ID of the corresponding contention existing in VBMS. Issues processed in VBMS include compensation and pension issues for supplemental claims and higher level reviews. Think of Caseflow Request Issues and VBMS contentions as synonyms
 * `vacols_id`: The ID of the legacy appeal in VACOLS, if connected
 * `vacols_sequence_id`: This field exists to connect request issues with legacy issues in VACOLS  
 
 ### End Product Establishments
-The [`EndProductEstablishment`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment) model in Caseflow exists to replicate End Products that are created in VBMS upon compensation and/or pension claim review submission
+The [EndProductEstablishment](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment) model in Caseflow exists to replicate End Products that are created in VBMS upon compensation and/or pension claim review submission
 
 ### Relationships
 In the diagram below you can see that the `appeals`, `supplemental_claims`, and `higher_level_reviews` table's `id` will correspond with the `request_issues` table's `decision_review_id` as well as the `end_product_establishments` table's `source_id`. 
