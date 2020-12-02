@@ -39,7 +39,7 @@ Also check out [[Caseflow Database Schema Documentation]].
 ### Decision Reviews
 Intake is the source of all AMA decision review request submissions. There are three decision review options: `Appeals`, `HigherLevelReviews`, and `SupplementalClaims`. 
 
-## Appeals
+### Appeals
 [Appeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#appeal) represent an AMA review that gets filed with the Board of Veterans' Appeals. 
 * `docket_type`
    * `direct_review` - No new evidence and not requesting a hearing 
@@ -58,8 +58,8 @@ Intake is the source of all AMA decision review request submissions. There are t
 * `vacols_id`: The ID of the legacy VACOLS issue if connected
 * `vacols_sequence_id`: This field exists to connect request issues with legacy VACOLS issues. All VACOLS issues have a sequence id and this is way to connect issues between Caseflow and VACOLS 
 
-## [End Product Establishments](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment)
-The ```EndProductEstablishment``` model in Caseflow exists to capture End Products that are created in VBMS upon compensation and/or pension claim review submission
+## End Product Establishments
+The [`EndProductEstablishment`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment) model in Caseflow exists to capture End Products that are created in VBMS upon compensation and/or pension claim review submission
 
 ## Relationships
 In the diagram below you can see that the `appeals`, `supplemental_claims`, and `higher_level_reviews` table's `id` will correspond with the `request_issues` table's `decision_review_id` as well as the `end_product_establishments` table's `source_id`. 
