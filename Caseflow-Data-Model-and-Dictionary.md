@@ -52,16 +52,16 @@ Intake is the source of all AMA decision review request submissions. There are t
 `ClaimReviews` are a subclass of `DecisionReviews` and include the two options of [`HigherLevelReview`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) and [`SupplementalClaim`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim). These reviews are sent to the Veterans Benefit Administration and differentiate from `Appeals` in that they include a benefit type. Benefit types of `compensation` and `pension` are processed in VBMS, where as the rest are processed in Caseflow. 
 
 
-## Request Issues
+### Request Issues
 [Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a ``DecisionReview`` and represent 
 * `contention_reference_id`: The ID of the corresponding contention exisiting in VBMS. Issues processed in VBMS include compensation and pension issues for supplemental claims and higher level reviews. Think of Caseflow Request Issues and VBMS contentions as synonyms
 * `vacols_id`: The ID of the legacy VACOLS issue if connected
 * `vacols_sequence_id`: This field exists to connect request issues with legacy VACOLS issues. All VACOLS issues have a sequence id and this is way to connect issues between Caseflow and VACOLS 
 
-## End Product Establishments
+### End Product Establishments
 The [`EndProductEstablishment`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment) model in Caseflow exists to capture End Products that are created in VBMS upon compensation and/or pension claim review submission
 
-## Relationships
+### Relationships
 In the diagram below you can see that the `appeals`, `supplemental_claims`, and `higher_level_reviews` table's `id` will correspond with the `request_issues` table's `decision_review_id` as well as the `end_product_establishments` table's `source_id`. 
 
 You will also note that the `request_issues` table's `id` is stored on the `end_product_establishments` table. The `end_product_establishments` table's `source_type` is the same as the `request_issues` table's `decision_review_type`.
