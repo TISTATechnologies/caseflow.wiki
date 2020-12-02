@@ -51,12 +51,13 @@ Intake is the source of all AMA decision review request submissions. There are t
 ### Claim Reviews
 `ClaimReviews` are a subclass of `DecisionReviews` and include the two options of [`HigherLevelReview`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) and [`SupplementalClaim`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim). These reviews are sent to the Veterans Benefit Administration and differentiate from `Appeals` in that they include a benefit type. Benefit types of `compensation` and `pension` are processed in VBMS, where as the rest are processed in Caseflow. 
 
-
 ### Request Issues
-[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a ``DecisionReview`` and represent 
+[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a ``DecisionReview`` and represent a specific issue a veteran is facing, such as hearing loss or sleep apnea
 * `contention_reference_id`: The ID of the corresponding contention exisiting in VBMS. Issues processed in VBMS include compensation and pension issues for supplemental claims and higher level reviews. Think of Caseflow Request Issues and VBMS contentions as synonyms
-* `vacols_id`: The ID of the legacy VACOLS issue if connected
-* `vacols_sequence_id`: This field exists to connect request issues with legacy VACOLS issues. All VACOLS issues have a sequence id and this is way to connect issues between Caseflow and VACOLS 
+* `contested_rating_decision_reference_id`: The ID of the associated rating decision
+* `contested_rating_issue_reference_id`: 
+* `vacols_id`: The ID of the legacy appeal in VACOLS, if connected
+* `vacols_sequence_id`: This field exists to connect request issues with legacy issues in VACOLS 
 
 ### End Product Establishments
 The [`EndProductEstablishment`](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment) model in Caseflow exists to capture End Products that are created in VBMS upon compensation and/or pension claim review submission
