@@ -51,10 +51,10 @@ Intake is the source of all AMA decision review request submissions. There are t
 ClaimReviews are a subclass of DecisionReviews and include the two options of [HigherLevelReview](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) and [SupplementalClaim](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim). These reviews are sent to the Veterans Benefit Administration and differentiate from Appeals in that they include a benefit type. Benefit types of `compensation` and `pension` are processed in VBMS, where as the rest are processed in Caseflow. 
 
 ### RequestIssues
-[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a DecisionReview and represent a specific issue a veteran is facing, such as hearing loss or sleep apnea. There are three categories of RequestIssues: rating, non-rating, and unidentified
+[RequestIssues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a DecisionReview and represent a specific issue a veteran is facing, such as hearing loss or sleep apnea. There are three categories of RequestIssues: rating, non-rating, and unidentified
  
 ### EndProductEstablishments
-The [EndProductEstablishment](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment) model exists in Caseflow to represent EndProducts created in VBMS. EndProducts are created upon the completion of a ClaimReview and are used to create DecisionIssues, either granting or denying a veteran's claim. 
+The [EndProductEstablishment](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproductestablishment) model exists in Caseflow to represent [EndProducts](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproduct) created in VBMS. EndProducts are created upon the completion of a ClaimReview and are used to create DecisionIssues, either granting or denying a veteran's claim. 
 
 ### Relationships
 In the diagram below you can see that the `appeals`, `supplemental_claims`, and `higher_level_reviews` table's `id` will correspond with the `request_issues` table's `decision_review_id` as well as the `end_product_establishments` table's `source_id`. 
