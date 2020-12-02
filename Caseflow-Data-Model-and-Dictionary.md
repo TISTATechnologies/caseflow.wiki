@@ -40,7 +40,8 @@ Also check out [[Caseflow Database Schema Documentation]].
 Intake is the source of all AMA decision review request submissions. There are three decision review options: Appeals, Higher Level Reviews, and Supplemental Claims. 
 
 ## Appeals
-[Appeals]((https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#appeal)) represent an AMA review that gets filed with the Board of Veterans' Appeals. 
+[Appeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#appeal) represent an AMA review that gets filed with the Board of Veterans' Appeals. 
+* `docket_type`: Three categories: `direct_review` - No new evidence and not requesting a hearing, `evidence_submission` - New evidence but not requesting a hearing, `hearing` - Submit new evidence and want to testify before a VLJ
 * `poa_participant_id`: Power of Attorney (POA) is connected to legacy appeals in VACOLS and veterans in BGS. Since this model represents AMA appeals, we are getting this data from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 * `veteran_is_not_claimant`: A claimant on an appeal does not have to be the veteran. It can be a spouse, child, or even an attorney.
 
@@ -53,8 +54,8 @@ Claim reviews are a subclass of decision reviews and include the two options of 
 ## Supplemental Claims
 [Supplemental Claims](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim) allow veterans to submit or identify new and/or relevant evidence
 
-## [Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue)
-Request Issues are submitted as part of a ```DecisionReview```
+## Request Issues
+[Request Issues](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#requestissue) are submitted as part of a ```DecisionReview```
 * `contention_reference_id`: The ID of the corresponding contention exisiting in VBMS. Issues processed in VBMS include compensation and pension issues for supplemental claims and higher level reviews. Think of Caseflow Request Issues and VBMS contentions as synonyms
 * `vacols_id`: The ID of the legacy VACOLS issue if connected
 * `vacols_sequence_id`: This field exists to connect request issues with legacy VACOLS issues. All VACOLS issues have a sequence id and this is way to connect issues between Caseflow and VACOLS 
