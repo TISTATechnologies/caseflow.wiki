@@ -20,10 +20,15 @@ Also check out [[Caseflow Database Schema Documentation]].
 
 # By product
 
+## Caseflow Certification
+* [Caseflow Certification]
+* [Certification tables diagram](https://dbdiagram.io/d/5fc6a0143a78976d7b7e2059)
+
 ## Caseflow Intake
 * [Intake](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
 * [Caseflow Intake](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake)
   * [Intake Data Model](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model)
+* [Intake tables diagram](https://dbdiagram.io/d/5fc6c1163a78976d7b7e232c)
 
 ## Caseflow Hearings
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
