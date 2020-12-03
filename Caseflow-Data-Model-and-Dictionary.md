@@ -158,7 +158,11 @@ With the incorporation of virtual hearings, the logic to retrieve the hearing re
 > Caseflow does not support Travel Board hearing type for AMA appeals.
 > 
 > For Legacy appeals, if a Travel Board is requested, then `Travel` will be displayed but travel board hearings are not scheduled in Caseflow. Recently, we've allowed users to convert the hearing type of travel board requested appeals to `Virtual` which allows them to schedule former travel board requested appeals for virtual hearings if requested by Appellant.
-> 
+>
+
+### Legacy Appeals
+Legacy Appeals are those appeals which originated inside of VACOLS and VACOLS is considered the authoratative source for those appeals.  Added here are additional information on the [VACOLS Schema](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) and the related [Caseflow VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols).
+
 ### Relationships
 In the diagram below you can see the following relationships between various hearing-related tables:
 * The `hearings` and `legacy_hearings` table's `id` corresponds with the `hearings_tasks_assocations` and `virtual_hearings` table's `hearing_id`.
