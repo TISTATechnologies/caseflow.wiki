@@ -174,6 +174,8 @@ In the diagram below you can see the following relationships between various hea
 ## Caseflow Queue
 * [Caseflow Queue](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Queue)
   * [Organizations](https://github.com/department-of-veterans-affairs/caseflow/wiki/Organizations)
+  * [Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks)
+    * [Tasks talk](https://github.com/department-of-veterans-affairs/caseflow/wiki/2019-12-04-Wisdom-Wednesday---Tasks-and-their-Trees)
 * [Queue tables diagram](https://dbdiagram.io/d/5f790a8f3a78976d7b763c61)
   * Appeal, Task
   * User, OrganizationsUser, Organization, JudgeTeam organizations
