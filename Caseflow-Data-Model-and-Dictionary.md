@@ -34,7 +34,7 @@ Also check out [[Caseflow Database Schema Documentation]].
 * [Intake](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
 * [Caseflow Intake](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Intake)
 * [Intake Data Model](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model)
-* [Intake tables diagram](https://dbdiagram.io/d/5fc6c1163a78976d7b7e232c)
+* [Intake tables diagram](https://dbdiagram.io/d/5fc9027b3a78976d7b7e6700)
 
 ### Decision Reviews
 Intake is the source of all AMA decision review request submissions. There are three decision review lanes: Appeals, HigherLevelReviews, and SupplementalClaims. 
