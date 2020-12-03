@@ -154,7 +154,12 @@ With the incorporation of virtual hearings, the logic to retrieve the hearing re
 > > 
 > > For Legacy appeals, if a Travel Board is requested, then `Travel` will be displayed but travel board hearings are not scheduled in Caseflow. Recently, we've allowed users to convert the hearing type of travel board requested appeals to `Virtual` which allows them to schedule former travel board requested appeals for virtual hearings if requested by Appellant.
 > 
- 
+### Relationships
+In the diagram below you can see the following relationships between various hearing-related tables:
+* The `hearings` and `legacy_hearings` table's `id` corresponds with the `hearings_tasks_assocations` and `virtual_hearings` table's `hearing_id`.
+* The `hearings` and `legacy_hearings` table's `hearing_day_id` corresponds with the `hearing_days` table's `id`.
+* The `hearings_tasks_assocations` table's hearing_task_id corresponds with the `tasks` table's `id`.
+<br/>[<img src="https://dbdiagram.io/d/5f98b2073a78976d7b796fa2g">](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
 
 ## Caseflow Queue
 * [Caseflow Queue](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Queue)
