@@ -32,6 +32,9 @@ Once an Appeal has been certified, the information on a Form8 form will be sent 
 *  Current appellant, veteran, representation, and hearing information
 * `power_of_attorney` information pulled from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 
+### Relationships
+
+
 ### LegacyAppeals
 [LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#legacyappeal) are non-AMA appeals but can be opted-in to an AMA DecisionReview during the Intake process, which is what this model represents in Caseflow. 
 * `changed_request_type` is either the value of `R` representing a virtual hearing or `V` representing a video hearing. Those are the only two options when updating a hearing request
