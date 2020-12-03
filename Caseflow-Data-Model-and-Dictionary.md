@@ -45,7 +45,7 @@ In the diagram below you will see the `certifications` table's `id` is stored on
 
 The `form8s` table connects with the `certifications` table through the `certification_date`, `representative_name`, `representative_type`, and `vacols_id`, which also connects it with the `legacy_appeals` table. It is connected with a veteran by storing the `veteran_file_number`. 
 
-<br/>[<img src=https://user-images.githubusercontent.com/63597932/101065766-8be4e380-3563-11eb-916b-0de600c2b2b4.png width=800>](https://user-images.githubusercontent.com/63597932/101065766-8be4e380-3563-11eb-916b-0de600c2b2b4.png)
+<br/>[<img src=https://user-images.githubusercontent.com/63597932/101071104-26e0bc00-356a-11eb-922b-b382ea41bb36.png width=800>](https://user-images.githubusercontent.com/63597932/101071104-26e0bc00-356a-11eb-922b-b382ea41bb36.png)
 
 ## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
