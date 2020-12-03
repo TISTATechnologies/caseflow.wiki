@@ -29,7 +29,13 @@ Caseflow Certification ensures accurate Veteran and appeal information are trans
 ### Form8s
 Once an Appeal has been certified, the information on a Form8 form will be sent to the Board and the representation and hearing information will be updated in VACOLS accordingly. The Form8 model stores a wide variety of information
 * `_initial` appellant, veteran, representation, and hearing information before the appeal was submitted
+*  Current appellant, veteran, representation, and hearing information
 * `power_of_attorney` information pulled from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
+
+### LegacyAppeals
+[LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#legacyappeal) are non-AMA appeals but can be opted-in to an AMA DecisionReview during the Intake process, which is what this model represents in Caseflow. 
+* `changed_request_type` is either the value of `R` representing a virtual hearing or `V` representing a video hearing. Those are the only two options when updating a hearing request
+* `vbms_id` is either the veteran's file number + "C" or the veteran's SSN + "S"
 
 ## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
