@@ -24,20 +24,28 @@ Also check out [[Caseflow Database Schema Documentation]].
 * [Certification tables diagram](https://dbdiagram.io/d/5fc6a0143a78976d7b7e2059)
 
 ### Certifications
-Caseflow Certification ensures accurate Veteran and appeal information are transferred from the Veterans Benefits Administration to the Board of Veterans Appeals. The Certifications model facilitates this process by ensuring necessary documentation has been submitted with an Appeal and is consistent between [VBMS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why) and [VACOLS](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) while also verifying the veteran's representation and hearings request are accurate and ready to be sent to the Board. 
+Caseflow Certification ensures accurate Veteran and appeal information are transferred from the Veterans Benefits Administration to the Board of Veterans Appeals. The Certifications table facilitates this process by ensuring necessary documentation has been submitted with an Appeal and is consistent between [VBMS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why) and [VACOLS](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) while also verifying the veteran's representation and hearings request are accurate and ready to be sent to the Board. 
 
 ### Form8s
-Once an Appeal has been certified, the information on a Form8 form will be sent to the Board and the representation and hearing information will be updated in VACOLS accordingly. The Form8 model stores a wide variety of information
+Once an Appeal has been certified, the information on a Form8 form will be sent to the Board and the representation and hearing information will be updated in VACOLS accordingly. The Form8 table stores a wide variety of information
 * `_initial` appellant, veteran, representation, and hearing information before the appeal was submitted
 *  Current appellant, veteran, representation, and hearing information
 * `power_of_attorney` information pulled from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 
 ### LegacyAppeals
-[LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#legacyappeal) are non-AMA appeals but can be opted-in to an AMA DecisionReview during the Intake process, which is what this model represents in Caseflow. 
+[LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#legacyappeal) are non-AMA appeals but can be opted-in to an AMA DecisionReview during the Intake process, which is what this table represents in Caseflow. 
 * `changed_request_type` is either the value of `R` representing a virtual hearing or `V` representing a video hearing. Those are the only two options when updating a hearing request
 * `vbms_id` is either the veteran's file number + "C" or the veteran's SSN + "S"
 
+### Certification Cancellations
+The CertificationCancellation table stores instances of cancelled certifications. The two main reasons a certification would be cancelled are either VBMS and VACOLS dates didn't match and couldn't be changed or missing documents.
+
 ### Relationships
+In the diagram below you will see the `certifications` table's `id` is stored on the `certification_cancellations` table as well well as the `form8s` table. 
+
+The `form8s` table connects with the `certifications` table through the `certification_date`, `representative_name`, `representative_type`, and `vacols_id`, which also connects it with the `legacy_appeals` table. It is connected with a veteran by storing the `veteran_file_number`. 
+
+<br/>[<img src=https://user-images.githubusercontent.com/63597932/101065766-8be4e380-3563-11eb-916b-0de600c2b2b4.png width=800>](https://user-images.githubusercontent.com/63597932/101065766-8be4e380-3563-11eb-916b-0de600c2b2b4.png)
 
 ## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
