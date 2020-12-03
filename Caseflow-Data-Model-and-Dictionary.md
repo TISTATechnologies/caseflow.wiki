@@ -38,7 +38,7 @@ Once an Appeal has been certified, the information on a Form8 form will be sent 
 * `vbms_id` is either the veteran's file number + "C" or the veteran's SSN + "S"
 
 ### CertificationCancellations
-The CertificationCancellation table stores instances of cancelled certifications. The two main reasons a certification would be cancelled are either VBMS and VACOLS dates didn't match and couldn't be changed or missing documents.
+The CertificationCancellation table stores instances of cancelled certifications. The two main reasons a certification would be cancelled are either "VBMS and VACOLS dates didn't match and couldn't be changed" or "missing documents".
 
 ### Relationships
 In the diagram below you will see the `certifications` table's `id` is stored on the `certification_cancellations` table as well as the `form8s` table. 
