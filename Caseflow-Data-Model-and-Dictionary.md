@@ -28,8 +28,8 @@ Caseflow Certification ensures accurate Veteran and appeal information are trans
 
 ### Form8s
 Once an Appeal has been certified, the information on a Form8 form will be sent to the Board and the representation and hearing information will be updated in VACOLS accordingly.
-* `_initial` appellant, veteran, representation, and hearing information before the appeal was submitted
-*  Current appellant, veteran, representation, and hearing information
+* `_initial` appellant, representation, and hearing information before the appeal was submitted
+*  Current appellant, representation, and hearing information
 * `power_of_attorney` information pulled from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 
 ### LegacyAppeals
