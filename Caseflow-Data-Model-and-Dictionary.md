@@ -37,7 +37,7 @@ Once an Appeal has been certified, the information on a Form8 form will be sent 
 * `changed_request_type` is either the value of `R` representing a virtual hearing or `V` representing a video hearing. Those are the only two options when updating a hearing request
 * `vbms_id` is either the veteran's file number + "C" or the veteran's SSN + "S"
 
-### Certification Cancellations
+### CertificationCancellations
 The CertificationCancellation table stores instances of cancelled certifications. The two main reasons a certification would be cancelled are either VBMS and VACOLS dates didn't match and couldn't be changed or missing documents.
 
 ### Relationships
@@ -79,7 +79,7 @@ Class diagram of relevant terminology:
 * `poa_participant_id`: Power of Attorney (POA) is connected to legacy appeals in VACOLS and veterans in BGS. Since this model represents AMA appeals, we are getting this data from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 * `veteran_is_not_claimant`: A claimant on an appeal does not have to be the Veteran. It can be a spouse, child, or even an attorney.
 
-#### Claim Reviews (i.e., HigherLevelReviews and SupplementalClaims)
+### Claim Reviews (i.e., HigherLevelReviews and SupplementalClaims)
 A [HigherLevelReview](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#higher-level-review) and [SupplementalClaim](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#supplementalclaim) are a type of [ClaimReviews](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#claimreview). These ClaimReviews are sent to the Veterans Benefit Administration (VBA) and differentiate from Appeals in that they include a benefit type. Benefit types of `compensation` and `pension` are processed in VBMS, where as the rest are processed in Caseflow. 
 
 ### RequestIssues
