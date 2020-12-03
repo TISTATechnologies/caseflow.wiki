@@ -23,6 +23,14 @@ Also check out [[Caseflow Database Schema Documentation]].
 ## Caseflow Certification
 * [Certification tables diagram](https://dbdiagram.io/d/5fc6a0143a78976d7b7e2059)
 
+### Certifications
+Caseflow Certification ensures accurate Veteran and appeal information are transferred from the Veterans Benefits Administration to the Board of Veterans Appeals. The Certifications model facilitates this process by ensuring necessary documentation has been submitted with an Appeal and is consistent between [VBMS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why) and [VACOLS](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) while also verifying the veteran's representation and hearings request are accurate and ready to be sent to the Board. 
+
+### Form8s
+Once an Appeal has been certified, the information on a Form8 form will be sent to the Board and the representation and hearing information will be updated in VACOLS accordingly. The Form8 model stores a wide variety of information
+* `_initial` appellant, veteran, representation, and hearing information before the appeal was submitted
+* `power_of_attorney` information pulled from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
+
 ## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
 * [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
