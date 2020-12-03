@@ -41,7 +41,7 @@ Once an Appeal has been certified, the information on a Form8 form will be sent 
 The CertificationCancellation table stores instances of cancelled certifications. The two main reasons a certification would be cancelled are either VBMS and VACOLS dates didn't match and couldn't be changed or missing documents.
 
 ### Relationships
-In the diagram below you will see the `certifications` table's `id` is stored on the `certification_cancellations` table as well well as the `form8s` table. 
+In the diagram below you will see the `certifications` table's `id` is stored on the `certification_cancellations` table as well as the `form8s` table. 
 
 The `form8s` table connects with the `certifications` table through the `certification_date`, `representative_name`, `representative_type`, and `vacols_id`, which also connects it with the `legacy_appeals` table. It is connected with a veteran by storing the `veteran_file_number`. 
 
