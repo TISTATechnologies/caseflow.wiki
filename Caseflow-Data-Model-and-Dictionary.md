@@ -81,8 +81,6 @@ In the diagram below you can see that every `FileDownload` will store a `manifes
 
 <br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/18618189/101195511-85bb3980-362d-11eb-91e4-7013d62502c3.png">
 
-## E-Folder Express (EE)
-* [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
 ## Caseflow Intake
 * [Intake](https://github.com/department-of-veterans-affairs/appeals-team/wiki/Intake)
