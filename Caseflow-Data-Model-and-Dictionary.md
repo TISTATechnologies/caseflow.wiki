@@ -249,7 +249,7 @@ Reader allows users to access all of the different documents related to an appea
 Users have the ability to add comments to documents in the document view via the "Add a comment" button.  Once a comment is created, it can be edited, shared via a link or deleted. In addition, comments can be seen on the document list view under the "Comment" column for the related document and also by selecting the "Comments" button which shows all comments.
 
 ### Tags
-Tags can be used by the user to further label and categorize documents based on issues that they identify.  Users may create a tag in the document view within the sidebar under the "Issue tags" dropdown section. Once a tag is created it is saved so that it is accesible for use on other documents for the appeal.  Tags can also easily be deleted by the user
+Tags can be used by the user to further label and categorize documents based on issues that they identify.  Users may create a tag in the document view within the sidebar under the "Issue tags" dropdown section. Once a tag is created it is saved so that it is accessible for use on other documents for the appeal.  Tags can also easily be deleted by the user
 
 ### Document views
 We keep track of when a user has viewed a document so the user is aware of which ones they have already opened.  To do this, documents in the document list are initally shown in bold text, however once a user has viewed a document the text will no longer be bold. 
