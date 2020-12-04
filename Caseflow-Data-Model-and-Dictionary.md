@@ -246,7 +246,7 @@ Finally, `organization_users` is representative of a users relationship to a par
 Reader allows users to access all of the different documents related to an appeal. Users first interact with a document list page which presents a list of the appeals related documents.  Upon selection of a particular document, they are redirected to the document view page where they can view and interact with the document. Documents are populated by [eFolder](https://github.com/department-of-veterans-affairs/caseflow-efolder#caseflow---efolder-express) which retrieves them from two upstream dependencies: VBMS & VVA.  
 
 ### Annotations
-Users have the ability to add comments to documents in the document view via the "Add a comment" button.  Once a comment is created, it can be edited, shared via a link or deleted. In addition, comments can be seen on the document view list under the "Comment" column for the related document and also by selecting the "Comments" button which shows all comments.
+Users have the ability to add comments to documents in the document view via the "Add a comment" button.  Once a comment is created, it can be edited, shared via a link or deleted. In addition, comments can be seen on the document list view under the "Comment" column for the related document and also by selecting the "Comments" button which shows all comments.
 
 ### Tags
 Tags can be used by the user to further label and categorize documents based on issues that they identify.  Users may create a tag in the document view within the sidebar under the "Issue tags" dropdown section. Once a tag is created it is saved so that it is accesible for use on other documents for the appeal.  Tags can also easily be deleted by the user
