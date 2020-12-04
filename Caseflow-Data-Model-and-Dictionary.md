@@ -221,8 +221,15 @@ With the incorporation of virtual hearings, the logic to retrieve the hearing re
 > For Legacy appeals, if a Travel Board is requested, then `Travel` will be displayed but travel board hearings are not scheduled in Caseflow. Recently, we've allowed users to convert the hearing type of travel board requested appeals to `Virtual` which allows them to schedule former travel board requested appeals for virtual hearings if requested by Appellant.
 >
 
-### Legacy Appeals
-Legacy Appeals are those appeals which originated inside of VACOLS and VACOLS is considered the authoratative source for those appeals.  Added here are additional information on the [VACOLS Schema](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) and the related [Caseflow VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols).
+### Legacy Hearings
+Legacy Appeals are those appeals which originated inside of VACOLS and VACOLS is considered the authoritative source for those appeals.  Added here are additional information on the [VACOLS Schema](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) and the related [Caseflow VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols).
+
+### Task
+
+### Virtual hearing
+Once a virtual hearing is scheduled, the associated record in `hearing_days` is not changed because a record in the `hearing_days` table represents the whole day, which consists of different types of hearings (e.g., video and virtual). In other words, many hearing types are associated with that `hearing_days` record, so `hearing_days.request_type` should not be changed. This is an artifact of how the virtual hearings feature was introduced into Caseflow, i.e., as a conversion of video hearings into virtual hearings.
+ 
+[`virtual_hearings`, `virtual_hearing_establishments`, and `sent_hearing_email_events` table descriptions](https://github.com/department-of-veterans-affairs/caseflow/issues/14067#issuecomment-620792309)
 
 ### Relationships
 In the diagram below you can see the following relationships between various hearing-related tables:
