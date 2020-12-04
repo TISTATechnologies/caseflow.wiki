@@ -51,8 +51,8 @@ The `form8s` table connects with the `certifications` table through the `certifi
 
 <br/>[<img src=https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png width=800>](https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png)
 
-## eFolder Express (EE)
-* [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
+## eFolder Express
+* [eFolder Express tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
 Caseflow eFolder Express (EE) serves the specific role of allowing users to bulk download all of a Veteran's files at once. It is the only Caseflow product that has a separate [code repository](https://github.com/department-of-veterans-affairs/caseflow-efolder) and runs on separate servers. 
 
