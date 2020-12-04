@@ -55,6 +55,8 @@ The `form8s` table connects with the `certifications` table through the `certifi
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
 * [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
 
+<br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/18618189/101195511-85bb3980-362d-11eb-91e4-7013d62502c3.png">
+
 ## E-Folder Express (EE)
 * [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
