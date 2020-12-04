@@ -261,7 +261,7 @@ When a tag is created for a document, the user can apply it on other documents t
 
 To track which document a comment/annotation is created for, the `id` from the `documents` table corresponds with the `document_id` on the `annotations` table.
 
-To track when a document has been viewed by a user we have the `document_views` table, the `id` from the `documents` table corresponds with the `document_id` in the `document_views` table.
+To track when a document has been viewed by a user we have the `document_views` table, the `id` from the `documents` table corresponds with the `document_id` in the `document_views` table, and the `user_id` refers to the `id` in the `users` table.
 
 <br/>[<img src="https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png" height="600">](https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png)
 
