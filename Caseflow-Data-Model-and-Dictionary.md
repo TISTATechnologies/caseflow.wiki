@@ -51,6 +51,28 @@ The `form8s` table connects with the `certifications` table through the `certifi
 
 <br/>[<img src=https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png width=800>](https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png)
 
+## E-Folder Express (EE)
+* [EE tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
+
+Caseflow eFolder Express (EE) serves the specific role of allowing users to bulk download all of a Veteran's files. It is the only Caseflow product that has a separate [code repository](https://github.com/department-of-veterans-affairs/caseflow-efolder) and runs on separate servers. 
+
+### Records
+When mentioning a Veteran's files in EE, those can vary between PDFs, TIFFs, and IMGs. The Records table stores all of these files. 
+
+### Manifests
+As mentioned above, the purpose of EE is to allow users to download all of a Veteran's files at once. The reasoning for this is to reduce the need for the user to select and download files individually. A `Manifest` represents the collection of all of a Veteran's files. 
+
+### ManifestSources
+The sources for files made available for download in EE are [VBMS](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/VA-API-services#vbms) and [Virtual VA(VVA)](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/VA-API-services#vva). The ManifestSources table 
+
+### FilesDownloads
+When a user searches for the Veteran they are looking for in EE, they are presented with a view of all files available for download. The FilesDownloads table stores each time a user downloads all of a Veteran's files.
+
+### Relationships
+In the diagram below you can see that every `FileDownload` will store a `manifest_id`, as well as every `ManifestSource`. This makes sense given the fact that a `Manifest` is a collection of a Veteran's `records` and needs to exist to be downloaded, and these `records` all have a `ManifestSource` meaning they have to . A `Manifest` can be downloaded as many times as needed. 
+
+  <br/>[<img src="https://user-images.githubusercontent.com/63597932/101203241-64137f80-3638-11eb-98b7-ebdc95a39533.png" width=800>](https://user-images.githubusercontent.com/63597932/101203241-64137f80-3638-11eb-98b7-ebdc95a39533.png)
+
 ## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
 * [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
