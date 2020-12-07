@@ -128,6 +128,7 @@ Also note that the `request_issues` table's `id` is referenced by the `end_produ
 
 ## Caseflow Hearings
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
+* [Hearing Request Type](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings#hearing-request-type)
 * [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
 
 ### Hearings
