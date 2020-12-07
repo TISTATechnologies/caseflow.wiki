@@ -222,7 +222,7 @@ With the incorporation of virtual hearings, the logic to retrieve the hearing re
 >
 
 ### Legacy Hearings
-Legacy Appeals are those appeals which originated inside of VACOLS and VACOLS is considered the authoritative source for those appeals.  Added here are additional information on the [VACOLS Schema](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) and the related [Caseflow VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols).
+Legacy Hearings... Added here are additional information on the [VACOLS Schema](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) and the related [Caseflow VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols).
 
 ### Task
 All appeals on the hearing docket have a series of tasks that can be divided into five groups.  Here is a brief summary of what those are, full description can be found [here](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings#hearings-task-model).
