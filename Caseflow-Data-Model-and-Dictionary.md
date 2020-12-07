@@ -51,14 +51,15 @@ The `form8s` table connects with the `certifications` table through the `certifi
 
 <br/>[<img src=https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png width=800>](https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png)
 
+
 ## eFolder Express
 * [eFolder Express tables diagram](https://dbdiagram.io/d/5ed6741c39d18f555300202a)
 
 Caseflow eFolder Express (EE) serves the specific role of allowing users to bulk download all of a Veteran's files at once. It is the only Caseflow product that has a separate [code repository](https://github.com/department-of-veterans-affairs/caseflow-efolder) and runs on separate servers. 
 
 ### Records
-When mentioning a Veteran's files in EE, those can vary between PDFs, TIFFs, and IMGs. The Records table stores all of these files. 
-
+When mentioning a Veteran's files in EE, those can vary between PDFs, TIFFs, and IMGs. The Records table exists to store references to these files
+ 
 ### Manifests
 As mentioned above, the purpose of EE is to allow users to download all of a Veteran's files at once. The reasoning for this is to reduce the need for the user to select and download files individually. A `Manifest` represents the collection of all of a Veteran's files and consists of a `ManifestSource` for each file, pointing to its source. 
 
@@ -74,6 +75,7 @@ When a user searches for the Veteran they are looking for in EE, they are presen
 In the diagram below you can see that every `FileDownload` will store a `manifest_id`, as well as every `ManifestSource`. This makes sense given the fact that a `Manifest` is a collection of `ManifestSources`, with each `ManifestSource` containing a `Record`. The files indirectly referenced by a `Manifest` can be downloaded as many times as needed. 
 
   <br/>[<img src="https://user-images.githubusercontent.com/63597932/101203241-64137f80-3638-11eb-98b7-ebdc95a39533.png" width=800>](https://user-images.githubusercontent.com/63597932/101203241-64137f80-3638-11eb-98b7-ebdc95a39533.png)
+
 
 ## Caseflow Dispatch
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
@@ -123,6 +125,7 @@ Also note that the `request_issues` table's `id` is referenced by the `end_produ
 
   <br/>[<img src="https://user-images.githubusercontent.com/55255674/101051408-14a35580-354b-11eb-97c4-3ce3950babda.png" width=800>](https://user-images.githubusercontent.com/55255674/101051408-14a35580-354b-11eb-97c4-3ce3950babda.png)
 
+
 ## Caseflow Hearings
 * [Caseflow Hearings](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings)
 * [Hearings tables diagram](https://dbdiagram.io/d/5f98b2073a78976d7b796fa2)
@@ -164,6 +167,7 @@ In the diagram below you can see the following relationships between various hea
 * The `hearings` and `legacy_hearings` table's `id` corresponds with the `hearings_tasks_assocations` and `virtual_hearings` table's `hearing_id`.
 * The `hearings` and `legacy_hearings` table's `hearing_day_id` corresponds with the `hearing_days` table's `id`.
 * The `hearings_tasks_assocations` table's hearing_task_id corresponds with the `tasks` table's `id`.
+
 <br/>[<img src="https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png">](https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png)
 
 
@@ -179,7 +183,6 @@ In the diagram below you can see the following relationships between various hea
 ### Appeals
 Queue is the portion of Caseflow users utilize when an appeal has reached the [Decision](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md#decision-phase) phase and is ready to be reviewed by judges and attorneys for processing. Queue services both AMA and Legacy appeals, the behavior of each varying slightly. One of the main differences is that AMAs are contained within Caseflow whereas much of the data for Legacy appeals is extracted from [VACOLS](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema).
 
-
 ### Tasks
 User interaction with specific appeals is dependent on the type of task on the appeal that's been assigned to them. For instance, a [`JudgeAssignTask`](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/JudgeAssignTask_User.md) is given to a judge so that they may assign an [`AttorneyTask`](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/AttorneyTask_User.md) to an attorney on their team to draft a decision.
 
@@ -189,13 +192,13 @@ A more thorough breakdown of Queue tasks can be found in the Decision phase port
 Users can be added to organizations so that we can control the types of permissions and task action options alotted to them.  For instance, [`JudgeTeams`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/organizations/judge_team.rb) are comprised of a judge along with their team of attorneys.  This allows the judge to assign cases to these individuals in the same flow mentioned in the Task description.   
 
 ### Relationships
-
 In the following diagram, you can see that an `id` on an AMA or Legacy appeal will correspond with the `appeal_id` on a task created on that appeal.  
 
 An `assigned_by_id` or `assigned_to_id` will correspond with the `id` of the user who has either assigned or been assigned a task
 
 Finally, `organization_users` is representative of a users relationship to a particular type of organization.  Therefore the users table's `id` will correspond with the `user_id` and the organizations table's `id` will correspond with the `organization_id`. 
   <br/>[<img src="https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png">](https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png)
+
 
 ## Caseflow Reader
 * [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) and [Reader Backend](https://github.com/department-of-veterans-affairs/caseflow/wiki/Reader-Backend)
@@ -221,8 +224,6 @@ To track which document a comment/annotation is created for, the `id` from the `
 To track when a document has been viewed by a user we have the `document_views` table, the `id` from the `documents` table corresponds with the `document_id` in the `document_views` table, and the `user_id` refers to the `id` in the `users` table.
 
 <br/>[<img src="https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png" height="600">](https://user-images.githubusercontent.com/55255674/97455894-54509f00-1906-11eb-8104-b409bc4d777a.png)
-
-
 
 # By workflow
 
