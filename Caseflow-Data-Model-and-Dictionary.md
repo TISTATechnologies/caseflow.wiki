@@ -222,7 +222,7 @@ With the incorporation of virtual hearings, the logic to retrieve the hearing re
 >
 
 ### Legacy Hearings
-Legacy Hearings... Added here are additional information on the [VACOLS Schema](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema) and the related [Caseflow VACOLS models](https://github.com/department-of-veterans-affairs/caseflow/tree/master/app/models/vacols).
+Legacy Hearings are hearings for cases that originated inside of VACOLS.  On a judge's Hearing Worksheet, they can edit Legacy hearing issues directly on the workbook page (for AMA cases, they would need to go to the Case Details page). 
 
 ### Task
 All appeals on the hearing docket have a series of tasks that can be divided into five groups.  Here is a brief summary of what those are, full description can be found [here](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings#hearings-task-model).
