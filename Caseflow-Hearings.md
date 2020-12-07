@@ -298,3 +298,74 @@ Caseflow users should be able to:
 * Find virtual-eligible Veterans in a scheduling queue
 * Schedule a virtual hearing for a Veteran who has a requested virtual for their hearing type
 * Convert a hearing to virtual for any Veteran who had previously opted for another hearing type
+
+### Hearing Request Type
+> 
+With the incorporation of virtual hearings, the logic to retrieve the hearing request type is complex -- [here is why](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/117#issuecomment-621331588).
+> 
+> #### Unscheduled hearings
+> 
+> A case waiting for a hearing to be scheduled will have an _open_ [`ScheduleHearingTask`](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/ScheduleHearingTask_Organization.md), meaning the `status` field of the task record should be `assigned`, `in_progress`, or `on_hold`. 
+>
+> For AMA cases, Caseflow does not know the hearing request type until it is scheduled by the Hearing Coordinator.
+> 
+> ##### Schedule Veterans page
+> 
+> As user BVASYELLOW, go to [Schedule Veterans demo page](https://www.caseflowdemo.com/hearings/schedule/assign?tab=amaAssignHearingsTab&regional_office_key=RO17&page=1).
+> 
+> From the Regional Office dropdown, Hearing Coordinator selects an RO or Central, which determines the hearing type (either `Video` or `Central`). Select an unscheduled case to go to the Case Details page; select "Schedule Veteran" action; and choose another hearing type (such as `Virtual`) if desired by Appellant.
+> 
+> ##### Case Details page
+> 
+> For unscheduled AMA appeals, the hearing type in the Case Details page will show as `Video` or `Central` depending on the Veteran’s closest Regional Office (`closest_regional_office`), which is stored in the `appeals` table. This `closest_regional_office` is set by a hourly job that geomatches the veteran address against the available ROs. 
+> 
+> For an AMA case:
+> * If the appellant’s closest regional office is `C` (Central Office), the hearing type defaults to `Central`.
+> * If the appellant’s closest regional office is `ROxx` (e.g., RO01), the hearing type defaults to `Video`.
+> * If the appellant’s closest regional office is null , then hearing request type is not shown -- [appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/0324c07738bcfc62ca997e8850965bc27243f498/app/models/appeal.rb#L517).
+> 
+> For a Legacy case -- [legacy_appeal.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/ecd819c09696ceba80e1597231d6a3c48bcc01b1/app/models/legacy_appeal.rb#L437-L447):
+> * If `legacy_appeals.changed_request_type` is not `null`, then the Case Details page shows this value. **Note:** This is set only when the previous requested hearing type is travel board and a ChangeHearingRequestTypeTask is created (by a hearing coordinator in the Case Details page) - [ChangeHearingRequestTypeTask code](https://github.com/department-of-veterans-affairs/caseflow/blob/98ba90d1b07af8f2e71c18d37d6e143888445817/app/models/tasks/change_hearing_request_type_task.rb#L89). The new hearing type would be video or virtual. 
+> * Otherwise VACOLS is queried for the `hearing_request_type` (`VACOLS::Case::HEARING_REQUEST_TYPES[case_record.bfhr]` [appeal_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/aec6a6a130402ca04a9330adbc60a70547af9005/app/repositories/appeal_repository.rb#L210-L213) and [case.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/4065f138db5d862731f892d9dbff86dd0be46d9c/app/models/vacols/case.rb#L84-L90))
+>   * If VACOLS returns `2` (aka `travel_board`) and `case_record.bfdocind == "V"` (`.video_hearing_requested` is true), then the Case Details page shows `Video`.
+>   * If VACOLS returns `2` (aka `travel_board`) and `case_record.bfdocind != "V"` (`.video_hearing_requested` is false), then the Case Details page shows `Travel`.
+>   * IF VACOLS returns `1` (aka `central_office`), then the case details page shows `Central`
+>   * If VACOLS returns `5` (aka `none`), then the Case Details page does not show a hearing type.
+>   * Rails code for exploration
+>   ```ruby
+>   sql="LEFT JOIN legacy_appeals ON legacy_appeals.id=tasks.appeal_id"
+>   tasks=ScheduleHearingTask.joins(sql).active.where(appeal_type: :LegacyAppeal).where("legacy_appeals.closest_regional_office IS NULL").first(10)
+>   tasks.map{|t| [t.appeal.closest_regional_office, t.appeal.hearing_request_type, t.appeal.video_hearing_requested, t.appeal.vacols_id, t.appeal.id]}
+>   ```
+> 
+> #### Scheduled hearings
+> For an AMA case:
+> Once a hearing is scheduled, check the `hearings` record associated with the completed `ScheduleHearingTask` via the `hearing_task_associations` table. 
+> * The hearing request type is `virtual` if there is a `virtual_hearings` record associated the `hearings` record and the `request_cancelled` field on the virtual hearing record is set to `false`. If it is `true`, then the virtual hearing was cancelled, and the hearing type is determined by the the associated `hearing_days` record -- see next bullet.
+> * Otherwise, use the `request_type` value (`video` or `central`) of the associated `hearing_days` record.
+> * Note: Caseflow does not currently support `travel` hearing types for AMA cases. 
+> 
+> For a Legacy case:
+> * VACOLS is queried
+>   * `legacy_hearings#request_type` = current value of `HEARSCHED.HEARING_TYPE` in VACOLS; 'R', 'T', 'V', 'C' [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/689300c737ae8799f23c4731d09a378db5321cea/app/models/vacols/case_hearing.rb#L22-L27) 
+> * Notes
+>   * `legacy_hearings.original_vacols_request_type` = the original request type of the hearing in VACOLS; the value of `HEARSCHED.HEARING_TYPE` before type was changed to `virtual`
+> 
+> ##### Hearing Disposition
+> Scheduled hearings can have a disposition of `nil`, `held`, `no_show`, `cancelled` or `postponed.` A hearing with `nil` disposition means that the hearing is scheduled for future date and the disposition has not been set yet. A hearing with `held` disposition would indicate that it's a completed hearing.
+> * For an AMA case, 
+>   * this is a field (`disposition`) on `hearings`
+> * For a Legacy Case, 
+>   * this is a field (`hearing_disp`) that we write to and read from in VACOLS 
+>   * `legacy_hearings#disposition` = current value of `HEARSCHED.HEARING_DISP` in VACOLS; 'H', 'C', 'P', 'N' ([hearing_repository.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/dc0f11dd0415ee4e9d5569b0e70341342a257eb7/app/repositories/hearing_repository.rb#L199) and [case_hearing.rb](https://github.com/department-of-veterans-affairs/caseflow/blob/dc0f11dd0415ee4e9d5569b0e70341342a257eb7/app/models/vacols/case_hearing.rb#L31))
+> 
+> #### Virtual hearing
+> Once a virtual hearing is scheduled, the associated record in `hearing_days` is not changed because a record in the `hearing_days` table represents the whole day, which consists of different types of hearings (e.g., video and virtual). In other words, many hearing types are associated with that `hearing_days` record, so `hearing_days.request_type` should not be changed. This is an artifact of how the virtual hearings feature was introduced into Caseflow, i.e., as a conversion of video hearings into virtual hearings.
+> 
+> [`virtual_hearings`, `virtual_hearing_establishments`, and `sent_hearing_email_events` table descriptions](https://github.com/department-of-veterans-affairs/caseflow/issues/14067#issuecomment-620792309)
+> 
+>  
+> #### Travel Board hearing
+> Caseflow does not support Travel Board hearing type for AMA appeals.
+> 
+> For Legacy appeals, if a Travel Board is requested, then `Travel` will be displayed but travel board hearings are not scheduled in Caseflow. Recently, we've allowed users to convert the hearing type of travel board requested appeals to `Virtual` which allows them to schedule former travel board requested appeals for virtual hearings if requested by Appellant.
