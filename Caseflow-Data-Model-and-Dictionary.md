@@ -82,10 +82,10 @@ In the diagram below you can see that every `FileDownload` will store a `manifes
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
 * [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
 
-Caseflow Dispatch exists to create [EndProducts](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproduct) in VBMS from completed cases in VACOLS. 
+Caseflow Dispatch exists to create [EndProducts](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproduct) in VBMS from completed cases in VACOLS. Users of Dispatch, VBA Appeals Management Office (AMO) employees, are presented with VACOLS cases that have received a decision and need to be routed to the correct VBA entity to update a Veteran's benefits. 
 
 ### LegacyAppeals
-As mentioned above, Dispatch works with non-AMA appeals that have been opted in
+Dispatch handles cases that originated in VACOLS and have been opted-in to an AMA DecisionReview, which the `LegacyAppeals` table stores in Caseflow. A [description](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Data-Model-and-Dictionary#legacyappeals) can be found above in the Certification section
 
 ### DispatchTasks
 
