@@ -78,8 +78,18 @@ In the diagram below you can see that every `FileDownload` will store a `manifes
 
 
 ## Caseflow Dispatch
+* [Caseflow Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Dispatch)
 * [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)
 * [Dispatch tables diagram](https://dbdiagram.io/d/5f790ba03a78976d7b763c6d)
+
+Caseflow Dispatch exists to create [EndProducts](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproduct) in VBMS from completed cases in VACOLS. 
+
+### LegacyAppeals
+As mentioned above, Dispatch works with non-AMA appeals that have been opted in
+
+### DispatchTasks
+
+### Users  
 
 <br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/18618189/101195511-85bb3980-362d-11eb-91e4-7013d62502c3.png">
 
