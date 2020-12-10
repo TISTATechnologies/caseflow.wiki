@@ -53,3 +53,5 @@ If you want more immediate email notifications from Jira, create [an auto-forwar
 ## On Jira's website
 
 * Quickly navigate and edit a field - If you want to edit a single field of the ticket without clicking edit and scrolling, hit `.` , start to type out the field, hit enter, and type in your value!
+
+_See more keyboard shortcuts here: https://jira.atlassian.com/secure/ViewKeyboardShortcuts!default.jspa_
