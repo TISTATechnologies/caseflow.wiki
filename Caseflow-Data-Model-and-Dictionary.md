@@ -33,7 +33,7 @@ Once an Appeal has been certified, the information on a Form8 form will be sent 
 * `power_of_attorney` information pulled from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 
 ### LegacyAppeals
-[LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#legacyappeal) are non-AMA appeals but can be opted-in to an AMA [DecisionReview](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#decisionreview) during the Intake process, which is what this table represents in Caseflow. 
+The [LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#legacyappeal) table stores records of non-AMA appeals, originated in VACOLS, that have been opted-in to an AMA [DecisionReview](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#decisionreview) during the Intake process. 
 * `changed_request_type` is either the value of `R` representing a virtual hearing or `V` representing a video hearing. Those are the only two options when updating a hearing request
 * `vbms_id` is either the Veteran's file number + "C" or the veteran's SSN + "S"
 
@@ -85,13 +85,13 @@ In the diagram below you can see that every `FileDownload` will store a `manifes
 Caseflow Dispatch exists to create [EndProducts](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#endproduct) in VBMS from completed cases in VACOLS. Users of Dispatch, VBA Appeals Management Office (AMO) employees, are presented with VACOLS cases that have received a decision and need to be routed to the correct VBA entity to update a Veteran's benefits. 
 
 ### LegacyAppeals
-Dispatch handles cases that originated in VACOLS and have been opted-in to an AMA DecisionReview, which the `LegacyAppeals` table stores in Caseflow. A [description](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Data-Model-and-Dictionary#legacyappeals) can be found above in the Certification section
+The LegacyAppeals table is utilized by numerous Caseflow products. A [description](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Data-Model-and-Dictionary#legacyappeals) can be found above in the Certification section. 
 
 ### DispatchTasks
 
 ### Users  
 
-<br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/18618189/101195511-85bb3980-362d-11eb-91e4-7013d62502c3.png">
+<br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/63597932/101794518-f56d7080-3ad4-11eb-978a-82005eee0e0f.png">
 
 
 ## Caseflow Intake
