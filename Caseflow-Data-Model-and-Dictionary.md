@@ -96,7 +96,7 @@ Caseflow [tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki
 * `css_id`: A unique identifier for VA employees or contractors
 
 ### Relationships
-In the diagram below, you will see that the `dispatch_tasks` tables stores the `id` of the `user` assigned to the task as well as the `id` of the `legacy_appeal`. The `legacy_appeals` tables does not store any `dispatch_task` `ids` because each appeal can have many tasks
+In the diagram below, you will see that the `dispatch_tasks` tables stores the `id` of the `user` assigned to the task as well as the `id` of the `legacy_appeal`. The `legacy_appeals` tables does not store any `dispatch_task` `ids` because each appeal can have many `dispatch_tasks`.
 
 <br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/63597932/101812556-80586600-3ae9-11eb-9589-88286404a346.png">
 
