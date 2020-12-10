@@ -151,13 +151,13 @@ Also note that the `request_issues` table's `id` is referenced by the `end_produ
 
 ### Hearings
 >
-Veterans have the option to have a hearing with Veterans Law Judge (VLJ) as part of the appeals process. At these hearings, a VLJ meets with a veteran or representative to go over the case. It is not a defense but a chance for a Veteran to provide additional details. After a hearing is conducted, the recordings are sent to the transcription office, and then entered into VBMS.
+Veterans have the option to have a hearing with a Veterans Law Judge (VLJ) as part of the appeals process. At these hearings, a VLJ meets with a veteran or representative to go over the case. It is not a defense but a chance for a Veteran to provide additional details. After a hearing is conducted, the recordings are sent to the transcription office, and then entered into VBMS.
 >
 There are four types of hearings:
 * Central Hearing: An in-person hearing at BVA's central office (425 I st.)
 * Video Hearing: A hearing over video conference conducted between a regional office or alternate hearing location and central office
 * Virtual Hearing: a hearing over video conference conducted between any location (sometimes the representative's office) and central office
-* Travel Board: An in person hearing where judge travels to regional office. These are not currently supported by Caseflow and are handled in VACOLS. If Caseflow serves Travel Board hearings it will be only through converting them to video or virtual hearings.
+* Travel Board: An in person hearing where the VLJ travels to the regional office. These are not currently supported by Caseflow and are handled in VACOLS. If Caseflow serves Travel Board hearings it will be only through converting them to video or virtual hearings.
 
 ### Hearing Days
 >
