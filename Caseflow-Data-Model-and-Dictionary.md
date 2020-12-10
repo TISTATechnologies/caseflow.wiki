@@ -38,7 +38,7 @@ The [LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/w
 * `vbms_id` is either the Veteran's file number + "C" or the veteran's SSN + "S"
 
 ### CertificationCancellations
-The CertificationCancellation table stores instances of cancelled certifications.
+The CertificationCancellations table stores instances of cancelled certifications.
 * `cancellation_reason` can be one of the following:
    * `VBMS and VACOLS dates didn't match and couldn't be changed`
    * `Missing document could not be found`
