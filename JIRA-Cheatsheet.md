@@ -49,3 +49,7 @@ and the PR shows as "MERGED":
 
 ## Getting email notifications from Jira
 If you want more immediate email notifications from Jira, create [an auto-forward rule in Outlook](https://support.microsoft.com/en-us/office/use-rules-to-automatically-forward-messages-45aa9664-4911-4f96-9663-ece42816d746) for your va.gov email account.
+
+## On Jira's website
+
+* Quickly navigate and edit a field - If you want to edit a single field of the ticket without clicking edit and scrolling, hit `.` , start to type out the field, hit enter, and type in your value!
