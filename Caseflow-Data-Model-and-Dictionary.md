@@ -91,12 +91,14 @@ The LegacyAppeals table is utilized by numerous Caseflow products. A [descriptio
 Caseflow [tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks) designate what action needs to be taken on an appeal and who is responsible for taking said action. There are a wide variety of tasks across Caseflow products, with different paradigms and behaviors. The Dispatch::Tasks table currently only stores `EstablishClaim` task records.
 
 ### Users
-[Caseflow users](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/roles/role-overview.md) are distinguished by their role, with different roles having different permissions and thus different capabilities made available to them.  
+[Caseflow users](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/roles/role-overview.md) are distinguished by their role, with different roles having different permissions and thus different capabilities made available to them. 
+* `roles`: All of the user's roles
+* `css_id`: A unique identifier for VA employees or contractors
 
 ### Relationships
-In the diagram below, you will see that the `dispatch_tasks` tables stores the `id` of the `user` assigned to the task as well as the `id` of the `legacy_appeal`. 
+In the diagram below, you will see that the `dispatch_tasks` tables stores the `id` of the `user` assigned to the task as well as the `id` of the `legacy_appeal`. The `legacy_appeals` tables does not store any `dispatch_task` `ids` because each appeal can have many tasks
 
-<br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/63597932/101794518-f56d7080-3ad4-11eb-978a-82005eee0e0f.png">
+<br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/63597932/101812556-80586600-3ae9-11eb-9589-88286404a346.png">
 
 
 ## Caseflow Intake
