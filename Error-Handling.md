@@ -60,7 +60,20 @@ There are several different error formats that the backend will respond with to 
 - [Example](https://github.com/department-of-veterans-affairs/caseflow/blob/4446d1d19bcfcddc2c27b984e54b8accb20e2fdf/app/controllers/hearings/hearing_day_controller.rb#L172): `errors: [title, details]`
 - [Example](https://github.com/department-of-veterans-affairs/caseflow/blob/4446d1d19bcfcddc2c27b984e54b8accb20e2fdf/app/controllers/hearings/hearing_day_controller.rb#L185): `errors: [title, detail, status]`
 
-There are a few cases where the endpoint is not responding with an error, but rather returning a valid response with the errors attached to the body [see this example](https://github.com/department-of-veterans-affairs/caseflow/blob/4446d1d19bcfcddc2c27b984e54b8accb20e2fdf/app/controllers/hearings/schedule_periods_controller.rb#L78). This causes the handling of these errors to be treated differently (as can be seen [here](https://github.com/department-of-veterans-affairs/caseflow/blob/4446d1d19bcfcddc2c27b984e54b8accb20e2fdf/client/app/hearings/containers/BuildScheduleUploadContainer.jsx#L104))
+There are a few cases where the endpoint is not responding with an error, but rather returning a valid response with the errors attached to the body [see this example](https://github.com/department-of-veterans-affairs/caseflow/blob/4446d1d19bcfcddc2c27b984e54b8accb20e2fdf/app/controllers/hearings/schedule_periods_controller.rb#L78). This causes the handling of these errors to be treated differently (as can be seen [here](https://github.com/department-of-veterans-affairs/caseflow/blob/4446d1d19bcfcddc2c27b984e54b8accb20e2fdf/client/app/hearings/containers/BuildScheduleUploadContainer.jsx#L104)). In order to correctly send error messages to the frontend that will trigger the catch block and not just be attached to the body is as follows:
+
+```ruby
+# Status must be at the same level as json
+render(
+  json: {
+    errors: [
+      title: String,
+      details: String
+    ]
+  },
+  status: Symbol
+)
+```
 
 Due to these inconsistencies the frontend code is handling the errors in different ways depending on which endpoint is being accessed. Additionally, because there is not uniformity in the formatting, in many cases the frontend is ignoring the returned error entirely and returning a custom error (see [this example](https://github.com/department-of-veterans-affairs/caseflow/blob/4446d1d19bcfcddc2c27b984e54b8accb20e2fdf/client/app/hearings/containers/BuildScheduleUploadContainer.jsx#L117))
 
