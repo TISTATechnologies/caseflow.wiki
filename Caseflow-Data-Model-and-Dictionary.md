@@ -35,7 +35,7 @@ Once an Appeal has been certified, the information on a Form8 form will be sent 
 ### LegacyAppeals
 The [LegacyAppeals](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#legacyappeal) table stores records of non-AMA appeals, appeals which originated in VACOLS, that have been opted-in to an AMA [DecisionReview](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Data-Model#decisionreview) during the Intake process. 
 * `changed_request_type` is either the value of `R` representing a virtual hearing or `V` representing a video hearing. Those are the only two options when updating a hearing request
-* `vbms_id` is either the Veteran's file number + "C" or the veteran's SSN + "S"
+* `vbms_id` is either the Veteran's file number + "C" or the Veteran's SSN + "S"
 
 ### CertificationCancellations
 The CertificationCancellations table stores instances of cancelled certifications.
@@ -47,7 +47,7 @@ The CertificationCancellations table stores instances of cancelled certification
 ### Relationships
 In the diagram below you will see the `certifications` table's `id` is stored on the `certification_cancellations` table as well as the `form8s` table. 
 
-The `form8s` table connects with the `certifications` table through the `certification_date`, `representative_name`, `representative_type`, and `vacols_id`, which also connects it with the `legacy_appeals` table. It is connected with a veteran by storing the `veteran_file_number`. 
+The `form8s` table connects with the `certifications` table through the `certification_date`, `representative_name`, `representative_type`, and `vacols_id`, which also connects it with the `legacy_appeals` table. It is connected with a Veteran by storing the `veteran_file_number`. 
 
 <br/>[<img src=https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png width=800>](https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png)
 
@@ -64,7 +64,7 @@ When mentioning a Veteran's files in EE, those can vary between PDFs, TIFFs, and
 As mentioned above, the purpose of EE is to allow users to download all of a Veteran's files at once. The reasoning for this is to reduce the need for the user to select and download files individually. A `Manifest` represents the collection of all of a Veteran's files and consists of a `ManifestSource` for each file, pointing to its source. 
 
 ### ManifestSources
-The sources for files made available for download in EE are [VBMS](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/VA-API-services#vbms) and [Virtual VA(VVA)](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/VA-API-services#vva). A `ManifestSource` groups a set of `Records` to allow all of a Veteran's files to be downloaded at the same time. 
+The sources for files made available for download in EE are [VBMS](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/VA-API-services#vbms) and [Virtual VA (VVA)](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/VA-API-services#vva). A `ManifestSource` groups a set of `Records` to allow all of a Veteran's files to be downloaded at the same time. 
 * `name`: Either "VBMS" or "VVA"
 * `status`: Stores whether a `Record` was successfully added to a `Manifest`
 
@@ -123,7 +123,7 @@ Class diagram of relevant terminology:
    * `direct_review` - No new evidence and not requesting a hearing 
    * `evidence_submission` - New evidence but not requesting a hearing
    * `hearing` - Submit new evidence and want to testify before a VLJ
-* `poa_participant_id`: Power of Attorney (POA) is connected to legacy appeals in VACOLS and veterans in BGS. Since this model represents AMA appeals, we are getting this data from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
+* `poa_participant_id`: Power of Attorney (POA) is connected to legacy appeals in VACOLS and Veterans in BGS. Since this model represents AMA appeals, we are getting this data from [BGS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why)
 * `veteran_is_not_claimant`: A claimant on an appeal does not have to be the Veteran. It can be a spouse, child, or even an attorney.
 
 ### Claim Reviews (i.e., HigherLevelReviews and SupplementalClaims)
@@ -172,7 +172,7 @@ All appeals on the hearing docket have a series of tasks that can be divided int
 * Initial tasks - these include creating a `HearingTask` with a child `ScheduleHearingTask`. For AMA cases, the initial hearing tasks are created as a children of the `DistributionTask` after intake. For Legacy cases, a geomatching job finds all appeals in VACOLS that are ready to be scheduled and creates a hearing task tree as a child of the `RootTask`.
 * Schedule Veteran tasks - schedule hearing tasks are shown on the assign hearings page (see this [page](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings#hearings-pages-overview). A coordinator can block scheduling by adding a `HearingAdminActionTask` and can also withdraw the hearing.  After scheduling, a `AssignHearingDispositionTask` and a new hearing is created and that hearing is associated to the `HearingTask` with an `HearingTaskAssociation`.
 * Assign a Disposition - Postponing cancels the current hearing task and recreates the initial hearing task tree. If a coordinator or judge changes the hearing's disposition on the daily docket, the `HearingDispositionChangeJob` finds all appeals with hearings in the last 24 hours and creates a `AssignHearingDispositionTask` and completes the task based on the disposition.  No-show hearings are given a `NoShowHearingTask`.
-* Transcription/Evidence submission - After a disposition is assigned, AMA appeals must complete a `TranscriptionTask` and an `EvidenceSubmissionWindowTask`. The evidence task gives the veteran an additional 90 days to submit evidence before the case is distributed.
+* Transcription/Evidence submission - After a disposition is assigned, AMA appeals must complete a `TranscriptionTask` and an `EvidenceSubmissionWindowTask`. The evidence task gives the Veteran an additional 90 days to submit evidence before the case is distributed.
 * Case Distribution - When all other hearing tasks are completed, a case is ready for distribution to judge because its `DistributionTask` is moved from on_hold to assigned (AMA cases) or the case is in case storage location 81 (legacy cases). See also [automatic case distribution](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution).
 
 ### Virtual hearing
