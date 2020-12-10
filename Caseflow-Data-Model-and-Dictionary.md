@@ -88,8 +88,13 @@ Caseflow Dispatch exists to create [EndProducts](https://github.com/department-o
 The LegacyAppeals table is utilized by numerous Caseflow products. A [description](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Data-Model-and-Dictionary#legacyappeals) can be found above in the Certification section. 
 
 ### DispatchTasks
+Caseflow [tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks) designate what action needs to be taken on an appeal and who is responsible for taking said action. There are a wide variety of tasks across Caseflow products, with different paradigms and behaviors. The Dispatch::Tasks table currently only stores `EstablishClaim` task records.
 
-### Users  
+### Users
+[Caseflow users](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/roles/role-overview.md) are distinguished by their role, with different roles having different permissions and thus different capabilities made available to them.  
+
+### Relationships
+In the diagram below, you will see that the `dispatch_tasks` tables stores the `id` of the `user` assigned to the task as well as the `id` of the `legacy_appeal`. 
 
 <br/><img width="756" alt="Screen Shot 2020-12-04 at 12 32 06 PM" src="https://user-images.githubusercontent.com/63597932/101794518-f56d7080-3ad4-11eb-978a-82005eee0e0f.png">
 
