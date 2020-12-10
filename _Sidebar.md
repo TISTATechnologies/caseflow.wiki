@@ -29,6 +29,7 @@
 * [[Caseflow-Team]]
   * [[Bat Team]]
   * [Technical Documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Technical-Documentation)
+    * [[Error Handling]]
   * [Backend Patterns](./Backend-Pattern--META-Home)
   * [Flaky Tests](./Backend-Process-Flaky-Tests)
   * [[Code Quality]]
