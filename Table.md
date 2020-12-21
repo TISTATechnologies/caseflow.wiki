@@ -61,3 +61,7 @@ Document ID | | x | | |
 Evaluation of waiting / assigned (x days ago, date assigned) | | x |  | x | 
 Due date | x | | | |
 Assigned from an attorney | | x | | |
+
+## Tasks
+
+These cases are paginated on the back end. This means the initial request to load a user's queue will only pull and show the first 15 tasks in their assigned tab based on the standard case sort order (high priority first, then oldest). Any subsequent navigation to other tabs, filtering, or sorting of tasks will make requests to the back end for these appeals to keep the initial load time of queues down.
