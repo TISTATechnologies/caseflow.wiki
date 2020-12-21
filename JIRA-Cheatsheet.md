@@ -13,7 +13,7 @@ Things you can do with Smart Commit
 * transition issues to any status defined in the _project's workflow_
 * (irrelevant) record time tracking information against issues
 
-Smart Commit operates on all git branches, not just the main `master` branch.
+Smart Commit operates on all git branches, not just the main `master` branch. Although it seems a GitHub pull request is needed for Jira to see the commit messages(?)
 
 ### Example workflow
 Given a Jira ticket workflow like this: 
@@ -26,7 +26,8 @@ Given a Jira ticket workflow like this:
    - Regarding the workflow transition name `in-progress`, [process-issues-with-smart-commits](https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/) states: "The Smart Commit only considers the part of a transition name before the first space. So, for a transition name such as `finish work`, then specifying `#finish` is sufficient. You must use hyphens to replace spaces when ambiguity can arise over transition names, for example: `#finish-work`".
    - TODO: If we [set up a trigger](https://confluence.atlassian.com/adminjiraserver075/configuring-workflow-triggers-935391509.html), then the assignee could be automatically updated to the commenter.
 1. `git push` your latest branch so that Jira can know about the latest commit.
-1. Add a Jira comment with a link to the PR: `git commit --allow-empty -m "CASEFLOW-106 #comment Associated PR: https://github.com/department-of-veterans-affairs/caseflow/pull/15631"`. Note there should already be a link to the PR in Jira's "Development" sidebar.
+1. Create a GitHub pull request
+1. If desired, add a Jira comment with a link to the PR: `git commit --allow-empty -m "CASEFLOW-106 #comment Associated PR: https://github.com/department-of-veterans-affairs/caseflow/pull/15631"`. Note there should already be a link to the PR in Jira's "Development" sidebar.
    - It could take about 30 minutes for Jira to recognize the commit messages and update the "Development" sidebar, which shows the commits that contain the Jira ticket ID, along with branches and PRs associated with the commit messages:
 <br/>[<img src="https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png" width="400">](https://user-images.githubusercontent.com/55255674/100263797-93790c80-2f13-11eb-9619-a8e5d7c90492.png)
    - Unlike GitHub, you'll have to refresh your browser to get updates to the Jira page.
