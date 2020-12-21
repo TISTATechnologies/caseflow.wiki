@@ -1,5 +1,5 @@
 ## What are Caseflow organizations?
-Organizations are how Caseflow groups members of various BVA (and beyond!) teams. Since members of the same team have similar responsibilities and levels of access, we are able to use organization membership as a form of access control. And since an appeal must visit multiple teams at the Board before being dispatched, we are able to use organizations to address members of those Board teams without the application code having to know explicitly who those individual members are.
+Organizations are how Caseflow groups members of various BVA (and beyond!) teams. Since members of the same team have similar responsibilities and levels of access, we are able to use organization membership as a form of access control. And since an appeal must visit multiple teams at the Board before being dispatched, we are able to use organizations to address members of those Board teams without the application code having to know explicitly who those individual members are. Organizing caseflow users into teams also allows similar tasks to be bulk assigned to individual users by admins of that organization.
 
 ### How do I add somebody to an existing organization?
 ![image](https://user-images.githubusercontent.com/32683958/60031152-2dc78780-9672-11e9-8ed5-2b37b50fb1cf.png)
