@@ -24,6 +24,7 @@ Given a Jira ticket workflow like this:
 1. Update Jira ticket's status to "IN PROGRESS": `git commit --allow-empty -m "CASEFLOW-106 #in-progress starting on this ticket"`
    - The `--allow-empty` argument enables creating a git commit without any file changes.
    - Regarding the workflow transition name `in-progress`, [process-issues-with-smart-commits](https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/) states: "The Smart Commit only considers the part of a transition name before the first space. So, for a transition name such as `finish work`, then specifying `#finish` is sufficient. You must use hyphens to replace spaces when ambiguity can arise over transition names, for example: `#finish-work`".
+   - Gotcha: The transition name in the commit message must match the label in the Workflow dropdown of the Jira ticket. For example, if the dropdown shows a "Start Work" option, the commit message must include `#start-work` even though the desired status name is "In Progress".
    - TODO: If we [set up a trigger](https://confluence.atlassian.com/adminjiraserver075/configuring-workflow-triggers-935391509.html), then the assignee could be automatically updated to the commenter.
 1. `git push` your latest branch so that Jira can know about the latest commit.
 1. Create a GitHub pull request
