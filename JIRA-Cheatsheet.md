@@ -21,7 +21,7 @@ Given a Jira ticket workflow like this:
 <br/>we can update the Jira ticket status and add comments without going to Jira:
 
 1. Create your feature branch (and eventually a GitHub PR) to work on Jira ticket [`CASEFLOW-106`](https://vajira.max.gov/browse/CASEFLOW-106)
-1. Update Jira ticket's status to "IN PROGRESS": `git commit --allow-empty -m "CASEFLOW-106 #in-progress starting on this ticket"`
+1. Update Jira ticket's status to "IN PROGRESS" and also add a comment: `git commit --allow-empty -m "CASEFLOW-106 #in-progress #comment Starting on this ticket"`
    - The `--allow-empty` argument enables creating a git commit without any file changes.
    - Regarding the workflow transition name `in-progress`, [process-issues-with-smart-commits](https://support.atlassian.com/jira-software-cloud/docs/process-issues-with-smart-commits/) states: "The Smart Commit only considers the part of a transition name before the first space. So, for a transition name such as `finish work`, then specifying `#finish` is sufficient. You must use hyphens to replace spaces when ambiguity can arise over transition names, for example: `#finish-work`".
    - Gotcha: The transition name in the commit message must match the label in the Workflow dropdown of the Jira ticket. For example, if the dropdown shows a "Start Work" option, the commit message must include `#start-work` even though the desired status name is "In Progress".
@@ -35,6 +35,26 @@ Given a Jira ticket workflow like this:
 1. `git push` your latest branch so that Jira can know about the latest commit.
 1. `git commit --allow-empty -m "CASEFLOW-106 #in-code-review PR is ready for review"`
 1. `git push` your latest branch so that Jira can know about the latest commit.
+
+You could write a script that does something like the following:
+```bash
+JIRA_TICKET=CASEFLOW-106
+BRANCH_SUFFIX=my-cool-feature
+
+git checkout -b ${JIRA_TICKET#*-}-${BRANCH_SUFFIX}
+git commit --allow-empty -m "${JIRA_TICKET} #in-progress #comment Starting on this ticket"
+git push
+
+# Use gh CLI tool (https://github.com/cli/cli) to create a PR
+gh pr create --web --title "${JIRA_TICKET} #done ${BRANCH_SUFFIX} [${JIRA_TICKET}](https://vajira.max.gov/browse/${JIRA_TICKET})"
+# Then, manually edit the PR title and description in the browser.
+```
+
+Once the PR is ready for review:
+```
+git commit --allow-empty -m "${JIRA_TICKET} #in-code-review PR is ready for review"
+git push
+```
 
 ## Closing the Jira ticket automatically once PR merges
 
