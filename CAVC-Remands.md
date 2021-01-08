@@ -11,10 +11,10 @@ CAVC Cases are considered to be high priority in caseflow. These cases are marks
 
 ## Supported Remand Subtypes
 1. JMR (Joint Motion for Remand) - All of the decisions on the original appeal are being remanded
-2. JMPR (Joint Motion Partial Remand) - Some of the decisions on the original appeal are being remanded
+1. JMPR (Joint Motion Partial Remand) - Some of the decisions on the original appeal are being remanded
+1. MDR (Memorandum Decision on Remand) - The appeal is being remanded, but the Court has not returned the mandate to the Board yet. 
 
 ## Future Work
-1. Supporting MDR CAVC Remands
 1. Supporting CAVC Straight Reversals
 1. Supporting CAVC Death Dismissals
 1. Supporting subsequent extension requests
