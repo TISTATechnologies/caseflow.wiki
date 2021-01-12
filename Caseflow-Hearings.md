@@ -308,6 +308,8 @@ With the incorporation of virtual hearings, the logic to retrieve the hearing re
 > A case waiting for a hearing to be scheduled will have an _open_ [`ScheduleHearingTask`](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/ScheduleHearingTask_Organization.md), meaning the `status` field of the task record should be `assigned`, `in_progress`, or `on_hold`. 
 >
 > For AMA cases, Caseflow does not know the hearing request type until it is scheduled by the Hearing Coordinator.
+>
+> For legacy cases, a `ScheduleHearingTask` is created by [HearingTaskTreeInitializer](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/hearing_task_tree_initializer.rb#L55) and it is triggered by existence of some VACOLS fields `bfhr: "1", bfcurloc: "57"` or `bfhr: "2", bfdocind: "V", bfcurloc: "57"` ([cases_that_need_hearings](https://github.com/department-of-veterans-affairs/caseflow/blob/e212f0927d568bfecdc7e616a5777c9d406fa905/app/services/hearing_task_tree_initializer.rb#L67)).  For VACOLS cases that do not have any hearing information, the hourly job `FetchHearingLocationsForVeteransJob` finds all legacy appeals that need `ScheduleHearingTask`.
 > 
 > ##### Schedule Veterans page
 > 
