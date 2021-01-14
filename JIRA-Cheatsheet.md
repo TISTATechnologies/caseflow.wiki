@@ -36,6 +36,7 @@ Given a Jira ticket workflow like this:
 1. `git commit --allow-empty -m "CASEFLOW-106 #in-code-review PR is ready for review"`
 1. `git push` your latest branch so that Jira can know about the latest commit.
 
+#### Automation
 You could write a script that does something like the following:
 ```bash
 JIRA_TICKET=CASEFLOW-106
