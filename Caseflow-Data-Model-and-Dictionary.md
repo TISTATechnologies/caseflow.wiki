@@ -26,11 +26,11 @@ Also check out [[Caseflow Database Schema Documentation]].
 
 ### Certifications
 Caseflow Certification ensures accurate Veteran and appeal information are transferred from the Veterans Benefits Administration (VBA) to the Board of Veterans Appeals (BVA). The Certifications table facilitates this process by ensuring necessary documentation has been submitted with an Appeal and is consistent between [VBMS](https://github.com/department-of-veterans-affairs/caseflow/wiki/Data%3A-where-and-why) and [VACOLS](https://github.com/department-of-veterans-affairs/caseflow/wiki/VACOLS-DB-Schema). Caseflow Certification is also responsible for verifying the veteran's representation and hearings request are accurate and ready to be sent to the Board. 
-* poa_correct_in_bgs
-* poa_correct_in_vbms
-* nod_matching
-* soc_matching
-* already_certified
+* `poa_correct_in_bgs`
+* `poa_correct_in_vbms`
+* `nod_matching`
+* `soc_matching`
+* `already_certified`
 
 ### Form8s
 Once an Appeal has been certified, the information on a Form8 form will be sent to the Board and the representation and hearing information will be updated in VACOLS accordingly.
