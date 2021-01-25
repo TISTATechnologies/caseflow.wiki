@@ -60,6 +60,7 @@ Caseflow eFolder Express (EE) serves the specific role of allowing users to bulk
 
 ### Records
 When mentioning a Veteran's files in EE, those can vary between PDFs, TIFFs, and IMGs. The Records table exists to store references to these files
+
  
 ### Manifests
 As mentioned above, the purpose of EE is to allow users to download all of a Veteran's files at once. The reasoning for this is to reduce the need for the user to select and download files individually. A `Manifest` represents the collection of all of a Veteran's files and consists of a `ManifestSource` for each file, pointing to its source. 
