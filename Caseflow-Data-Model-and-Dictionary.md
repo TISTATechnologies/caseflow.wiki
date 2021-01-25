@@ -189,7 +189,7 @@ In the diagram below you can see the following relationships between various hea
 * The `hearings` and `legacy_hearings` table's `hearing_day_id` corresponds with the `hearing_days` table's `id`.
 * The `hearings_tasks_assocations` table's hearing_task_id corresponds with the `tasks` table's `id`.
 
-<br/>[<img src="https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png">](https://user-images.githubusercontent.com/55255674/97455675-19e70200-1906-11eb-9005-d5d66d4968a2.png)
+<br/>[<img src="https://user-images.githubusercontent.com/63597932/105734269-760af380-5f00-11eb-8766-cc8fea5ba437.png">](https://user-images.githubusercontent.com/63597932/105734269-760af380-5f00-11eb-8766-cc8fea5ba437.png)
 
 
 ## Caseflow Queue
