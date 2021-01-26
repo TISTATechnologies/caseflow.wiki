@@ -52,6 +52,7 @@ The CertificationCancellations table stores instances of cancelled certification
    * `VBMS and VACOLS dates didn't match and couldn't be changed`
    * `Missing document could not be found`
    * `Pending FOIA request`
+   * `Other`
 
 ### Relationships
 In the diagram below you will see the `certifications` table's `id` is stored on the `certification_cancellations` table as well as the `form8s` table. 
