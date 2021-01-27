@@ -2,7 +2,7 @@
 
 ## Overview
 
-[Knapsack Pro](https://knapsackpro.com/dashboard) is an integration Caseflow is using with CircleCI. It was introduced to reduce the runtime of the test suite in CircleCI
+[Knapsack Pro](https://knapsackpro.com/dashboard) is an integration Caseflow is using with CircleCI. It was introduced to reduce the runtime of the test suite in CircleCI.
 
 ## Access
 
