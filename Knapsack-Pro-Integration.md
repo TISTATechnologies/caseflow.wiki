@@ -4,6 +4,8 @@
 
 [Knapsack Pro](https://knapsackpro.com/dashboard) is an integration Caseflow is using with CircleCI. It was introduced to reduce the runtime of the test suite in CircleCI.
 
+- [PR to integrate Knapsack Pro with CircleCI](https://github.com/department-of-veterans-affairs/caseflow/pull/15254)
+
 ## Access
 
 The credentials for Knapsack Pro are stored in the `Shared` vault in the DSVA 1Password.
