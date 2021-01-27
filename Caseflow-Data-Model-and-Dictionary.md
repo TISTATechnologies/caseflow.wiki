@@ -240,7 +240,7 @@ Finally, `organization_users` is representative of a users relationship to a par
 ### Documents
 [Caseflow Reader](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Reader) allows users to access all of the documents related to the Veteran for an appeal. Users first interact with a *document list* page which presents a list of the documents.  Upon selection of a particular document, they are redirected to the *document view* page where they can view and interact with the document. Documents are populated by [eFolder](https://github.com/department-of-veterans-affairs/caseflow-efolder#caseflow---efolder-express), which retrieves them from two upstream dependencies: VBMS & VVA -- see [Reader Backend](https://github.com/department-of-veterans-affairs/caseflow/wiki/Reader-Backend) for details.  
 
-### Annotations/Comments
+### Annotations
 On the document view page, users have the ability to add comments to documents via the "Add a comment" button.  A comment is stored in the `annotations` table.  Once a comment is created, it can be edited, shared via a link or deleted. In addition, comments can be seen on the document list page under the "Comment" column for the related document and also by selecting the "Comments" button which shows all comments.
 
 ### Tags
