@@ -170,7 +170,7 @@ There are four types of hearings:
 * Virtual Hearing: a hearing over video conference conducted between any location (sometimes the representative's office) and central office
 * Travel Board: An in person hearing where the VLJ travels to the regional office. These are not currently supported by Caseflow and are handled in VACOLS. If Caseflow serves Travel Board hearings it will be only through converting them to video or virtual hearings.
 
-### Hearing Days
+### HearingDays
 >
 A `HearingDay` organizes `Hearings` and `LegacyHearings` by regional office and hearing room.
 * A hearing day is assigned to one judge, although hearing coordinators have the ability to override the hearing day's judge on the [Hearings table](https://github.com/department-of-veterans-affairs/caseflow/blob/622210e52cff4b468385b2396bf4ca105546a04b/db/schema.rb#L628) or in [VACOLS](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/repositories/hearing_repository.rb#L177) by editing the [hearing details](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings#for-hearing-coordinators).
@@ -180,7 +180,7 @@ A `HearingDay` organizes `Hearings` and `LegacyHearings` by regional office and 
 * `judge_id`
 * `scheduled_for`
 
-### Legacy Hearings
+### LegacyHearings
 Legacy Hearings are hearings for cases that originated inside of VACOLS.  On a judge's Hearing Worksheet, they can edit Legacy hearing issues directly on the workbook page (for AMA cases, they would need to go to the Case Details page). 
 
 ### Task
@@ -191,7 +191,7 @@ All appeals on the hearing docket have a series of tasks that can be divided int
 * Transcription/Evidence submission - After a disposition is assigned, AMA appeals must complete a `TranscriptionTask` and an `EvidenceSubmissionWindowTask`. The evidence task gives the Veteran an additional 90 days to submit evidence before the case is distributed.
 * Case Distribution - When all other hearing tasks are completed, a case is ready for distribution to judge because its `DistributionTask` is moved from on_hold to assigned (AMA cases) or the case is in case storage location 81 (legacy cases). See also [automatic case distribution](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution).
 
-### Virtual hearing
+### VirtualHearings
 Once a virtual hearing is scheduled, the associated record in `hearing_days` is not changed because a record in the `hearing_days` table represents the whole day. In other words, many hearing types are associated with that `hearing_days` record, so `hearing_days.request_type` should not be changed. This is an artifact of how the virtual hearings feature was introduced into Caseflow, i.e., as a conversion of video hearings into virtual hearings.
  
 [`virtual_hearings`, `virtual_hearing_establishments`, and `sent_hearing_email_events` table descriptions](https://github.com/department-of-veterans-affairs/caseflow/issues/14067#issuecomment-620792309)
@@ -247,7 +247,7 @@ On the document view page, users have the ability to add comments to documents v
 ### Tags
 Tags can be added by the user to further label and categorize documents based on issues that they identify.  On the document view page, users may create a tag within the sidebar under the "Issue tags" dropdown section. Once a tag is created, it is saved (in the `tags` table) so that it is available for use on other documents.  Tags can also be deleted by the user.
 
-### Document views
+### DocumentViews
 Caseflow keeps track of when a user has viewed a document so the user is aware of which ones they have already opened.  To do this, documents in the document list are initially shown in bold text, however once a user has viewed a document, the text will no longer be bold. 
 
 ### Relationships
