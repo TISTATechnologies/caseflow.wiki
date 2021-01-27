@@ -18,3 +18,5 @@ I would recommend that any admin for the Knapsack Pro integration create their o
 ## Integration with CircleCI
 
 Knapsack Pro integrates with CircleCI using a secret API key. The API key is provided as an environment variable for Caseflow in the [project settings on CircleCI](https://app.circleci.com/settings/project/github/department-of-veterans-affairs/caseflow/environment-variables?return-to=https%3A%2F%2Fapp.circleci.com%2Fpipelines%2Fgithub%2Fdepartment-of-veterans-affairs%2Fcaseflow).
+
+The [CircleCI configuration for Caseflow](https://github.com/department-of-veterans-affairs/caseflow/blob/master/.circleci/config.yml) is configured to run RSpec with Knapsack Pro in the `RSpec via knapsack_pro Queue Mode` step.
