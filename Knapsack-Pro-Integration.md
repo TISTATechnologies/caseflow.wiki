@@ -13,7 +13,7 @@ In there you should find the credentials for the
   - DSVA Appeals Knapsack Pro Admin Account
   - Knapsack Pro API Token
 
-I would recommend that any admin for the Knapsack Pro integration create their own separate account, and be added to Caseflow project. They should be able to manage everything from that separate account, but can also have access revoked if necessary.
+I would recommend that any admin for the Knapsack Pro integration create their own separate account, and be added to Caseflow project using the DSVA Appeals account. They should be able to manage everything from that separate account, but can also have access revoked if necessary.
 
 ## Integration with CircleCI
 
