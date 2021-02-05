@@ -14,12 +14,15 @@ At these hearings, a VLJ meets with a veteran or representative to go over the c
 
 #### Dispositions
 
+*See [HEARING_DISPOSITION_TYPES.json](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/HEARING_DISPOSITION_TYPES.json)*
+
 | Disposition | Description |
 |:---:|----|
 | Held | Veteran attends hearing |
 | Cancelled | Veteran cancels hearing and no hearing will be held |
 | Postponed | Veteran postpones hearing to a later date|
 | No Show | Veteran does not show up for hearing and could reschedule or cancel |
+| [Scheduled in Error](https://github.com/department-of-veterans-affairs/caseflow/pull/15857) | Hearing was scheduled in error and needs to be corrected |
 
 > ℹ️
 > A hearing can be "withdrawn" before it is scheduled. From an engineering perspective, "withdrawing" and "canceling" a hearing are the same. A coordinator may, however, consider them different actions. 
@@ -275,9 +278,9 @@ The [`FindHearingLocationsForVeteransJob`](https://github.com/department-of-vete
 > Prior to AMA, a veteran would be assigned to whatever regional office they initially filed their paperwork with. This is the `bfregoff` column on a `VACOLS::Case`
 
 > ℹ️
-> There have been a lot of questions around whether geomatching should only happen within the veteran's state or regardless of state. The current implementation finds the closest regional office regardless of state
+> ~There have been a lot of questions around whether geomatching should only happen within the veteran's state or regardless of state. The current implementation finds the closest regional office regardless of state~
 >
-> *Update (February 5, 2021)*: This is no longer true. Geomatching only will happen within the veteran's state
+> **Update (February 5, 2021)**: This is no longer true. Geomatching only will happen within the veteran's state
 
 ### The Hearing Schedule and The Daily Docket
 
