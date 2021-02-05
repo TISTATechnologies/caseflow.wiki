@@ -2,25 +2,35 @@
 
 ## Description
 
-What is a it?
-When should it be used?
+Jobs are responsible for doing asynchronous work in Caseflow.
 
 ### Location
 
-  * Where in Caseflow?
+  * `app/jobs`
+
+Also, jobs that are triggered on an interval should be declared in:
+
+https://github.com/department-of-veterans-affairs/appeals-lambdas/blob/master/async-jobs-trigger/serverless.yml
 
 ## Best Practices
 
-If any?
+Checklist:
+
+- Inherit from `ApplicationJob`
+- Ensure `application_attr` and `queue_with_priority` are set. These are needed for the async job trigger to start your job, and are also used to tag Datadog metrics
+- Define a `perform` method
+- Ensure you set the `RequestStore[:current_user]` if parts of your job depend on that being set
+- Ensure that you are handling errors and retry if necessary
 
 ## Tradeoffs
 
-Optional -- Are there other patterns we could use instead of this? Which cases should
-we use this pattern instead?
+Jobs are good for things that take a long time to do or for when we need to interact with an unreliable external service ([Asyncable models can help with this problem](https://github.com/department-of-veterans-affairs/caseflow/wiki/Asyncable-Models)). There is some overhead to setting them up, so don't rely on them too much to do really simple tasks.
 
 ## Resources
 
 ### Examples in Caseflow
+
+- [PR to add job to send hearing reminder emails](https://github.com/department-of-veterans-affairs/caseflow/pull/15581)
 
 ### Additional Reading
 
