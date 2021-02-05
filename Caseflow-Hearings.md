@@ -276,7 +276,8 @@ The [`FindHearingLocationsForVeteransJob`](https://github.com/department-of-vete
 
 > ℹ️
 > There have been a lot of questions around whether geomatching should only happen within the veteran's state or regardless of state. The current implementation finds the closest regional office regardless of state
-> Update (February 5, 2021): This is no longer true. Geomatching only will happen within the veteran's state
+>
+> *Update (February 5, 2021)*: This is no longer true. Geomatching only will happen within the veteran's state
 
 ### The Hearing Schedule and The Daily Docket
 
