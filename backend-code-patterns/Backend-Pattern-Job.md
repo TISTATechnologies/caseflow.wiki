@@ -21,10 +21,10 @@ Checklist:
 - Define a `perform` method
 - Ensure you set the `RequestStore[:current_user]` if parts of your job depend on that being set
 - Ensure that you are handling errors and retry if necessary
-- For jobs triggered on an interval:
+- *For jobs triggered on an interval:*
   - Add job to [`serverless.yml`](https://github.com/department-of-veterans-affairs/appeals-lambdas/blob/master/async-jobs-trigger/serverless.yml) for jobs triggered on an interval. **Note: You have to add to the end of the list here otherwise the job won't be detected**
   - Add job to [`SUPPORTED_JOBS` in `jobs_controller.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/controllers/api/v1/jobs_controller.rb#L5)
-- For jobs triggered on-demand:
+- *For jobs triggered on-demand:*
   - The class that is triggering your job should inherit from `RunAsyncable`
   - Use the [`perform_later_or_now`](https://github.com/department-of-veterans-affairs/caseflow/blob/4b0f5258b79b2cbcfbe1128b2ac08af5e3b8c524/app/models/hearings/forms/base_hearing_update_form.rb#L146). This method will launch async jobs inline in dev.
 
