@@ -26,7 +26,7 @@ Checklist:
   - Add job to [`SUPPORTED_JOBS` in `jobs_controller.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/controllers/api/v1/jobs_controller.rb#L5)
 - *For jobs triggered on-demand:*
   - The class that is triggering your job should inherit from `RunAsyncable`
-  - Use the [`perform_later_or_now`](https://github.com/department-of-veterans-affairs/caseflow/blob/4b0f5258b79b2cbcfbe1128b2ac08af5e3b8c524/app/models/hearings/forms/base_hearing_update_form.rb#L146). This method will launch async jobs inline in dev.
+  - Use the [`perform_later_or_now`](https://github.com/department-of-veterans-affairs/caseflow/blob/4b0f5258b79b2cbcfbe1128b2ac08af5e3b8c524/app/models/hearings/forms/base_hearing_update_form.rb#L146) helper method. This method will launch async jobs inline in dev.
 
 ## Tradeoffs
 
