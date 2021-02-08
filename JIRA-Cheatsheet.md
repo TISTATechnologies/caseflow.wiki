@@ -6,6 +6,7 @@ Below are results from [experimenting with our Jira's GitHub integration](https:
 
 1. Check your email address: in your caseflow directory, run `git config user.email`
 1. If needed, updated it: `git config user.email "email@example.com"` or edit `.git/config` ([more details](https://docs.github.com/en/free-pro-team@latest/github/setting-up-and-managing-your-github-user-account/setting-your-commit-email-address))
+1. Uncheck "Keep my email addresses private" in your GitHub account settings ([Settings > Email](https://github.com/settings/emails)). This is explained in the "gotchas" below.
 
 ## Using Smart Commit commands
 Things you can do with Smart Commit
