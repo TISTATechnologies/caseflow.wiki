@@ -24,6 +24,9 @@ Checklist:
 - For jobs triggered on an interval:
   - Add job to [`serverless.yml`](https://github.com/department-of-veterans-affairs/appeals-lambdas/blob/master/async-jobs-trigger/serverless.yml) for jobs triggered on an interval. **Note: You have to add to the end of the list here otherwise the job won't be detected**
   - Add job to [`SUPPORTED_JOBS` in `jobs_controller.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/controllers/api/v1/jobs_controller.rb#L5)
+- For jobs triggered on-demand:
+  - The class that is triggering your job should inherit from `RunAsyncable`
+  - Use the [`perform_later_or_now`](https://github.com/department-of-veterans-affairs/caseflow/blob/4b0f5258b79b2cbcfbe1128b2ac08af5e3b8c524/app/models/hearings/forms/base_hearing_update_form.rb#L146). This method will launch async jobs inline in dev.
 
 ## Tradeoffs
 
@@ -34,10 +37,11 @@ Jobs are good for things that take a long time to do or for when we need to inte
 ### Examples in Caseflow
 
 - [PR to add job to send hearing reminder emails](https://github.com/department-of-veterans-affairs/caseflow/pull/15581)
+- [Example of  a job with multiple retry scenarios](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/virtual_hearings/create_conference_job.rb)
 
 ### Additional Reading
 
-  * [How to setup a Caseflow Cron Job](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/How-to-Create-a-Caseflow-cron-job)
+  * [How to setup a Caseflow Cron Job](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Caseflow-Cron-Jobs)
   * [Asyncable Models for Tracking Job Status](https://github.com/department-of-veterans-affairs/caseflow/wiki/Asyncable-Models)
 
 ### Related Patterns
