@@ -38,6 +38,7 @@ Jobs are good for things that take a long time to do or for when we need to inte
 
 - [PR to add job to send hearing reminder emails](https://github.com/department-of-veterans-affairs/caseflow/pull/15581)
 - [Example of  a job with multiple retry scenarios](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/virtual_hearings/create_conference_job.rb)
+- [Example of a starting a job with `perform_later_or_now`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/hearings/forms/base_hearing_update_form.rb#L146)
 
 ### Additional Reading
 
