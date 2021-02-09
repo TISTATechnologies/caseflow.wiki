@@ -24,3 +24,9 @@ CAVC Cases are considered to be high priority in caseflow. These cases are marks
 
 ## Future Work
 1. Supporting subsequent extension requests
+
+## Organization
+
+CAVC work is completed by users belonging to the [CavcLitigationSupport](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/models/organizations/cavc_litigation_support.rb) team.  There are two types of users for this organization: admins & non-admins.
+
+Currently the only difference between the two user user types is that admins have a team management page and the ability to bulk assign tasks.  There is no difference when it comes to the ability to complete task actions.
