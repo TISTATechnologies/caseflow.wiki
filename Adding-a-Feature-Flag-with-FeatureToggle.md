@@ -70,6 +70,10 @@ appeal_viz||
 attorney_fees||
 automatic_ramp_rollback||
 bgs_forward_proxy||
+cavc_remand | Controls the JMR & JMPR CAVC Remand flow access | [JMR/JMPR CAVC Remand Entry](https://vajira.max.gov/projects/CASEFLOW/issues/CASEFLOW-1?filter=allopenissues) & [JMR/JMPR Task & Routing Logic](https://vajira.max.gov/projects/CASEFLOW/issues/CASEFLOW-103?filter=allopenissues) | :dolphin: Echo | Dec 2020 | Feb 16, 2021 
+mdr_cavc_remand | Controls the MDR CAVC Remand flow access. Requires `cavc_remand` enabled |  | :dolphin: Echo | Jan 2021 |
+reversal_cavc_remand | Controls the Straight Reversal CAVC Remand flow access. Requires `cavc_remand` enabled | | :dolphin: Echo | Jan 2021 |
+dismissal_cavc_remand | Controls the Death Dismissal CAVC Remand flow access. Requires `cavc_remand` enabled | | :dolphin: Echo | Jan 2021 |
 contestable_rating_decisions||
 correct_claim_reviews||
 covid_timeliness_exemption||
