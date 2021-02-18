@@ -9,7 +9,9 @@ In general, we should prefer to apply component-specific styles in order to:
 - avoid collisions in class names
 - bring greater clarity to which styles apply to which components
 
-### CSS Modules
+Traditionally, Caseflow has used the [`glamor` library](https://github.com/threepointone/glamor) to do CSS-in-JS styling. This library has ceased active development, so we will need to find a replacement. However, until that decision is made, it makes sense to continue using it.
+
+<!-- ### CSS Modules
 For component-specific styling, it is preferred to use [CSS modules](https://github.com/css-modules/css-modules). Caseflow's Webpack config is set up so that all one needs to do to use them is to put `.module` in the filename and import the file into your component.
 
 #### Example of component-specific styling
@@ -36,4 +38,4 @@ MyComponent.propTypes = {
   title: PropTypes.string,
   subhead: PropTypes.string
 }
-```
+``` -->
