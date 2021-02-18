@@ -40,9 +40,11 @@ Writing tests for React components is more complicated. We need to ensure that, 
 
 The [React docs](https://reactjs.org/docs/testing.html) give a good overview of basic principles and best practices.
 
+#### Which Testing Library?
+
 Historically, the [Enzyme](https://enzymejs.github.io/enzyme/) library from Airbnb was the utility often used for testing React components. It provides ways to render just a portion of your component tree, select one or more elements, and act upon them. We have a number of tests in our Caseflow code base that use Enzyme. If you see any references to `mount` or `shallow`, that's a good sign these tests utilize Enzyme.
 
-In more recent times, the official recommendation of the React team is to utilize [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React components. The primary reason is a difference in philosophy between the two libraries. 
+In more recent times, the [official recommendation](https://reactjs.org/docs/testing.html#tools) of the React team is to utilize [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React components. The primary reason is a [difference in philosophy](https://testing-library.com/docs/react-testing-library/migrate-from-enzyme#why-should-i-use-the-react-testing-library) between the two libraries. 
 
 While Enzyme focuses on testing the _implementation_ of components (e.g. selecting elements by their `id` or type, for instance), React Testing Library guides one to test components in ways that mimic how a _user_ might interact with them. So for instance, instead of selecting an element by its HTML tag, you might select it by its accessibility role.
 
