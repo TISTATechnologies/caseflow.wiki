@@ -5,7 +5,7 @@ Accessibility is imperative to keep in mind when developing Caseflow.  Staying i
 Although there are many screenreaders in existence, we are concerned mainly with two on Caseflow - JAWS and VoiceOver. JAWS is predominantly utilized on GFEs and is used to conduct 508 compliance audits.  VoiceOver is the default screenreader for MacOS and therefore what the majority of developers on the project will utilize while developing. Below are links to guides detailing the keyboard commands for each:
 * [**VoiceOver**](https://dequeuniversity.com/screenreaders/voiceover-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/voiceover-osx-guide.pdf)
 * [**JAWS**](https://dequeuniversity.com/screenreaders/jaws-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/jaws-guide.pdf)
-
+* [Instructions](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Engineering/accessibility-jaws-setup.md) for setting up JAWS on macOS
 ### A11y Resources
 * [A11y Developer Guide](https://www.accessibility-developer-guide.com/)
 * [W3C resources](https://www.w3.org/WAI/roles/)
