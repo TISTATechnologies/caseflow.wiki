@@ -66,7 +66,7 @@ Walkthrough:
 
 ## An Appeal's Collection of Tasks - Created order (more properly, this is a task graph)
 Newest lens! For any given appeal, shows what tasks were created before and after the other
-Documented in the [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/README.md) Deep Dive.  
+Documented in the [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/README.md) Deep Dive.  
 Gives insight into real production task creation order, and can help reveal behavior.  
 More in Part 4! BLUF: team echo is super psyched about this.
 
@@ -174,7 +174,7 @@ We've begun keeping a [Bat Team FAQ](https://github.com/department-of-veterans-a
 
 # Part 4: Interesting Info & Questions raised by the Data Driven Documentation
 
-The [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/29c7288bfb030d385f21f4ce0bf6b33cc5fc28af/Project%20Folders/Tasks/tasktrees/README.md)
+The [Data-Driven Documentation of Task Trees](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/README.md)
 
 This is the first time we have the tree structures built _from reality_ as opposed to from theory of behavior in the code! We can actually see what our trees look like, what weird edge cases are happening, and refer to these docs on bat team to clarify "how odd is this task tree I'm looking at here?"
 
