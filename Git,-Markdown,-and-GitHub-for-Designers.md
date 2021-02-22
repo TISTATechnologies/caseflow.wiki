@@ -12,10 +12,10 @@ Git solves these problems as a Version Control System (VCS). There are [a lot of
 Save points in Git are called `commits`. You select which changes you want to save (on a per line basis) and add a note (a `commit message`). From here you can keep working and if you ever have an issue, you can always return back to the point you committed.
 
 ### Branches
-You can think of branches as lines of work. Git starts with one called `master` that you can think of as the trunk. From there if you create a new branch, it remembers all the work from the master branch and you can work on new features, adding commits without affecting the master branch. This lets developers work in parallel on different efforts.
+You can think of branches as lines of work. Git starts with one called `main` that you can think of as the trunk. From there if you create a new branch, it remembers all the work from the main branch and you can work on new features, adding commits without affecting the main branch. This lets developers work in parallel on different efforts.
 
 ### Merging
-When a feature is done, developers combine their branch into the master branch via a `merge`. This is a special commit that combines the changes on your branch with any on the master branch, saving them to the master branch. You also have the option to do a `commit message` on a merge, which you should do!  You may also see this combining of branches called `squash and merge` or `rebase`. The distinctions here don't matter for your purposes.
+When a feature is done, developers combine their branch into the main branch via a `merge`. This is a special commit that combines the changes on your branch with any on the main branch, saving them to the main branch. You also have the option to do a `commit message` on a merge, which you should do!  You may also see this combining of branches called `squash and merge` or `rebase`. The distinctions here don't matter for your purposes.
 
 The vast majority of the time, Git is smart enough to do these merges automatically. Sometimes, if two developers touched the **same** line in the **same** file, or **moved and edited** the same file, you can get a `merge conflict`. When this happens the later developer just opens the indicated file, looks are the two different changes, and sorts out the final input. Sometimes they check with the other developer if the changes aren't obvious.
 
@@ -49,15 +49,15 @@ GitHub solves _two_ problems for developers:
 
 ### Central workspace
 
-Git doesn't _require_ one main reference point, but it works a lot better if everyone agrees that _this server_ has the primary copy. For us, GitHub is that main point of reference. We handle all the merges into master here.
+Git doesn't _require_ one main reference point, but it works a lot better if everyone agrees that _this server_ has the primary copy. For us, GitHub is that main point of reference. We handle all the merges into main here.
 
 ### Pull Requests
 
-These are an innovation GitHub created where you can review all the changes prior to doing a git `merge` into the master branch. 
+These are an innovation GitHub created where you can review all the changes prior to doing a git `merge` into the main branch. 
 
 #### Why are they called that
 
-In git you `push` things to other servers. But that's a bit rude to do if you don't have a review of your changes yet! So the `pull request` is a middle step where you've pushed your code to GitHub, and you're asking another person to review and then finish the merge by _pulling_ your code into master on GitHub.
+In git you `push` things to other servers. But that's a bit rude to do if you don't have a review of your changes yet! So the `pull request` is a middle step where you've pushed your code to GitHub, and you're asking another person to review and then finish the merge by _pulling_ your code into main on GitHub.
 
 # What does this have to do with me, a Designer/Researcher?
 ## Git
@@ -131,15 +131,15 @@ A final note: Be extra kind and considerate on reviews. It can be very hard to r
 
 ### Merging a Pull Request
 
-After you've gotten all the feedback wanted or needed on a PR, you need to merge it into the master branch! Head to the `Conversation` tab and scroll to the bottom.
+After you've gotten all the feedback wanted or needed on a PR, you need to merge it into the main branch! Head to the `Conversation` tab and scroll to the bottom.
 
 #### Getting your branch up to date
 
-If you see the message `This branch is out-of-date with the base branch` and a button labelled `Update branch`, that means other folks have changed the master branch since you split off from it. Go ahead and hit that button. If you get any result other than that alert disappearing, ask a developer for help! Most likely you'll just need to resolve you and another designer changing the same file.
+If you see the message `This branch is out-of-date with the base branch` and a button labelled `Update branch`, that means other folks have changed the main branch since you split off from it. Go ahead and hit that button. If you get any result other than that alert disappearing, ask a developer for help! Most likely you'll just need to resolve you and another designer changing the same file.
 
 #### Merge!
 
-Everyone on board and your branch up to date? Hurray! Hit the `Merge pull request` button. Add a short, informative message here and hit the final button. You're done! The pull request will mark itself as merged. You can delete your branch as prompted (as the changes are now in master) and close out any related issue.
+Everyone on board and your branch up to date? Hurray! Hit the `Merge pull request` button. Add a short, informative message here and hit the final button. You're done! The pull request will mark itself as merged. You can delete your branch as prompted (as the changes are now in main) and close out any related issue.
 
 ### Additional References
 
