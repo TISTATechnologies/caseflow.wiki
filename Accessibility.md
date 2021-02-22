@@ -1,6 +1,4 @@
-# Accessibility
-
-### Overview of this page
+## Overview
 Accessibility is imperative to keep in mind when developing Caseflow.  Staying in line with [508 compliance](https://www.section508.gov/) is crucial in delivering the best possible experience for our a11y users.  This page is to serve as a resource for collecting all things a11y related i.e. development guidelines, testing tools, screenreader documentation etc. 
 
 ### Screenreaders
