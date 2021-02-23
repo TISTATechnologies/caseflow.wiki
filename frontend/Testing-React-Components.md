@@ -34,4 +34,4 @@ test('has correct welcome text', () => {
 
 This ultimately encourages writing tests that ensure that the user experience is covered (even for users using screen reader), but the exact under-the-hood implementations aren't what is important (and in fact can be changed without changing the user experience or breaking your tests).
 
-[< JS Testing Overview](Frontend-Jest-Testing.md)
+[< JS Testing Overview](Frontend-Jest-Testing)

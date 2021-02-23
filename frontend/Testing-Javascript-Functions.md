@@ -25,4 +25,4 @@ describe('birdOnIt', () => {
 })
 ```
 
-[< JS Testing Overview](Frontend-Jest-Testing.md)
+[< JS Testing Overview](Frontend-Jest-Testing)
