@@ -108,6 +108,24 @@ CI=true bundle exec rspec `cat rspec_testfiles.txt`
 
 Hopefully, you can get the same failures. If you can't reproduce using the same specs in the same order, then your life got harder. This means it is something specific to the CI environment (timing, OS, ghosts in the machine).
 
+### Check Knapsack Pro for Test Order
+I don't believe you need to do the 'binary search' section below since we recently added Knapsack pro.
+
+If you go into CircleCI for and find the failing test, you should see something like the following information in the terminal. This info includes:
+- Directions on how to run the same subset of tests in the same order in dev.
+- A list of the files that are tested.
+
+```
+D, [2021-03-02T16:42:42.288202 #840] DEBUG -- : [knapsack_pro] POST https://api.knapsackpro.com/v1/queues/queue
+D, [2021-03-02T16:42:42.288288 #840] DEBUG -- : [knapsack_pro] API request UUID: 6f6b1959-bb02-4156-a30a-8f3411e6fed2
+D, [2021-03-02T16:42:42.288319 #840] DEBUG -- : [knapsack_pro] API response:
+D, [2021-03-02T16:42:42.288371 #840] DEBUG -- : [knapsack_pro] {"queue_name"=>"1783:edd88486c51be049a6c2b31c7b627c02", "build_subset_id"=>nil, "test_files"=>[{"path"=>"spec/feature/hearings/change_hearing_disposition_spec.rb", "time_execution"=>169.1206240653992}, {"path"=>"spec/models/distribution_spec.rb", "time_execution"=>161.0852148532867}]}`
+I, [2021-03-02T16:42:42.288472 #840]  INFO -- : [knapsack_pro] To retry in development the subset of tests fetched from API queue please run below command on your machine. If you use --order random then remember to add proper --seed 123 that you will find at the end of rspec command.
+I, [2021-03-02T16:42:42.288514 #840]  INFO -- : [knapsack_pro] bundle exec rspec --format documentation --no-color --format RspecJunitFormatter --out tmp/rspec.xml  --default-path spec "spec/feature/hearings/change_hearing_disposition_spec.rb" "spec/models/distribution_spec.rb"
+D, [2021-03-02T16:42:43.709751 #840] DEBUG -- : [knapsack_pro] Test suite time execution queue recording enabled.
+Run options: include {:focus=>true}
+```
+
 ### Binary search your way to victory
 
 You can try the [rspec --bisect feature](https://relishapp.com/rspec/rspec-core/docs/command-line/bisect) which is ideal when you are running random order of tests.
