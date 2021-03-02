@@ -33,6 +33,7 @@ Although there are many screenreaders in existence, we are concerned mainly with
 * [**VoiceOver**](https://dequeuniversity.com/screenreaders/voiceover-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/voiceover-osx-guide.pdf)
 * [**JAWS**](https://dequeuniversity.com/screenreaders/jaws-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/jaws-guide.pdf)
 * [Instructions](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Engineering/accessibility-jaws-setup.md) for setting up JAWS on macOS
+* [Instructions](https://github.com/department-of-veterans-affairs/caseflow/wiki/JAWS-setup-on-GFE-or-CAG-Citrix) for getting JAWS installed on your GFE/CAG/Citrix
 
 ## Resources and support
 - [VA's Section 508 Office resources](http://vaww.section508.va.gov/SECTION508/index.asp)
