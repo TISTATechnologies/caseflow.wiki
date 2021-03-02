@@ -47,15 +47,18 @@ Although there are many screenreaders in existence, we are concerned mainly with
 - [Udacity training course](https://www.udacity.com/course/web-accessibility--ud891)
 - [A11y Weekly email newsletter](https://a11yweekly.com/)
 - [DeQue University](https://dequeuniversity.com/)
+### React accessibility
+- [React a11y docs](https://reactjs.org/docs/accessibility.html)
+- [Mozilla React a11y](https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks/React_accessibility)
 ### JAWS
 - [Freedom Scientific's Surf's Up JAWS training](https://www.freedomscientific.com/SurfsUp/_Surfs_Up_Start_H) 
 - The VA's Section 508 office can offer training for five or more participants. 
 ### Additional a11y Resources
-* [Digital a11y cheatsheets](https://www.digitala11y.com/accessibility-cheat-sheets/)
-* [A11y Developer Guide](https://www.accessibility-developer-guide.com/)
-* [W3C resources](https://www.w3.org/WAI/roles/)
-* [A11y Project resources](https://www.a11yproject.com/resources/)
-* [Google a11y guide](https://developers.google.com/web/fundamentals/accessibility)
-* [Mozilla a11y page](https://developer.mozilla.org/en-US/docs/Web/Accessibility)
-* [Axe rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)
-* [Caseflow epic for 508 testing](https://github.com/department-of-veterans-affairs/caseflow/issues/12884)
+- [Digital a11y cheatsheets](https://www.digitala11y.com/accessibility-cheat-sheets/)
+- [A11y Developer Guide](https://www.accessibility-developer-guide.com/)
+- [W3C resources](https://www.w3.org/WAI/roles/)
+- [A11y Project resources](https://www.a11yproject.com/resources/)
+- [Google a11y guide](https://developers.google.com/web/fundamentals/accessibility)
+- [Mozilla a11y page](https://developer.mozilla.org/en-US/docs/Web/Accessibility)
+- [Axe rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)
+- [Caseflow epic for 508 testing](https://github.com/department-of-veterans-affairs/caseflow/issues/12884)
