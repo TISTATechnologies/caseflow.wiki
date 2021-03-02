@@ -34,4 +34,8 @@ test('has correct welcome text', () => {
 
 This ultimately encourages writing tests that ensure that the user experience is covered (even for users using screen reader), but the exact under-the-hood implementations aren't what is important (and in fact can be changed without changing the user experience or breaking your tests).
 
+Here's a few articles on refactoring Jest tests written with Enzyme to use React Testing Library
+* [React Testing Library docs](https://testing-library.com/docs/react-testing-library/migrate-from-enzyme/)
+* [Medium article "How to use React Testing Library to rewrite an Enzyme Component test"](https://medium.com/flatiron-labs/refactoring-an-enzyme-component-test-to-use-react-testing-library-f5c36da6716f)
+
 [< JS Testing Overview](Frontend-Jest-Testing)
