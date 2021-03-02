@@ -51,6 +51,7 @@ Although there are many screenreaders in existence, we are concerned mainly with
 - [Freedom Scientific's Surf's Up JAWS training](https://www.freedomscientific.com/SurfsUp/_Surfs_Up_Start_H) 
 - The VA's Section 508 office can offer training for five or more participants. 
 ### Additional a11y Resources
+* [Digital a11y cheatsheets](https://www.digitala11y.com/accessibility-cheat-sheets/)
 * [A11y Developer Guide](https://www.accessibility-developer-guide.com/)
 * [W3C resources](https://www.w3.org/WAI/roles/)
 * [A11y Project resources](https://www.a11yproject.com/resources/)
