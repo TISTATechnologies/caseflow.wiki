@@ -42,6 +42,7 @@
   * [[Controller Schemas]]
 * [[Frontend Best Practices]]
   * [[Version 2.0]]
+* [[Accessibility]]
 * How-To
   * [[Debugging Tips]]
   * [[Adding a Feature Flag with FeatureToggle]]
