@@ -45,6 +45,8 @@ export const MyComponent = () => {
 ### Validation with Yup
 Using the form management library becomes particularly useful when coupled with a validation schema. [Yup](https://github.com/jquense/yup) is a library that allows us to build validation schemata, and it integrates really easily with `react-hook-form`.
 
+Note that validation for React Hook forms is async and expectations during testing need to be wrapped in a `waitFor` ([example](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/test/app/intake/components/addClaimants/AddClaimantForm.test.js#L77-L79))
+
 #### Basic Integration of React Hook Form & Yup
 
 ```jsx
