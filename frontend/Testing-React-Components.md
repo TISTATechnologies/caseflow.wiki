@@ -8,6 +8,32 @@ The [React docs](https://reactjs.org/docs/testing.html) give a good overview of 
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) — Library for rendering and interacting with component tree / DOM
 - [jest-axe](https://github.com/nickcolley/jest-axe) — a11y testing
 
+## Snapshot Testing
+A good rule of thumb is to add an automated snapshot test for every possible different rendering scenario for a component.
+
+This can be done with a few lines of code:
+```js
+it('renders correctly', () => {
+  const { container } = render(<MyComponent />);
+
+  expect(container).toMatchSnapshot();
+});
+
+```
+
+## Accessibility Testing
+Much like with snapshots, it is a good rule to add an automated a11y test for every possible different rendering scenario for a component. This can be done fairly simply with this sort of structure:
+```js
+it('passes a11y', async () => {
+  const { container } = render(<MyComponent />);
+
+  const results = await axe(container);
+
+  expect(results).toHaveNoViolations();
+});
+
+```
+
 ### React Testing Library vs Enzyme
 
 Historically, the [Enzyme](https://enzymejs.github.io/enzyme/) library from Airbnb was the utility often used for testing React components. It provides ways to render just a portion of your component tree, select one or more elements, and act upon them. We have a number of tests in our Caseflow code base that use Enzyme. If you see any references to `mount` or `shallow`, that's a good sign these tests utilize Enzyme.
