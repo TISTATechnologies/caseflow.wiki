@@ -8,6 +8,8 @@ The [React docs](https://reactjs.org/docs/testing.html) give a good overview of 
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) — Library for rendering and interacting with component tree / DOM
 - [jest-axe](https://github.com/nickcolley/jest-axe) — a11y testing
 
+---
+
 ## Snapshot Testing
 A good rule of thumb is to add an automated snapshot test for every possible different rendering scenario for a component.
 
@@ -24,6 +26,8 @@ it('renders correctly', () => {
 ## Accessibility Testing
 Much like with snapshots, it is a good rule to add an automated a11y test for every possible different rendering scenario for a component. This can be done fairly simply with this sort of structure:
 ```js
+import { axe } from 'jest-axe';
+
 it('passes a11y', async () => {
   const { container } = render(<MyComponent />);
 
@@ -33,6 +37,10 @@ it('passes a11y', async () => {
 });
 
 ```
+
+## 
+
+---
 
 ### React Testing Library vs Enzyme
 
