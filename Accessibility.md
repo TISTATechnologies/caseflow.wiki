@@ -32,6 +32,7 @@ Automated accessibility testing can catch up to 40 percent of problems on websit
 Although there are many screenreaders in existence, we are concerned mainly with two on Caseflow - JAWS and VoiceOver. JAWS is predominantly utilized on GFEs and is used to conduct 508 compliance audits.  VoiceOver is the default screenreader for MacOS and therefore what the majority of developers on the project will utilize while developing. Below are links to guides detailing the keyboard commands for each:
 * [**VoiceOver**](https://dequeuniversity.com/screenreaders/voiceover-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/voiceover-osx-guide.pdf)
 * [**JAWS**](https://dequeuniversity.com/screenreaders/jaws-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/jaws-guide.pdf)
+* [Convenient JAWS Setup for Caseflow Developers](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Engineering/accessibility-jaws-setup.md) for setting up a VM, enabling JAWS there to look at your local dev environment.
 * [Instructions](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Engineering/accessibility-jaws-setup.md) for setting up JAWS on macOS
 * [Instructions](https://github.com/department-of-veterans-affairs/caseflow/wiki/JAWS-setup-on-GFE-or-CAG-Citrix) for getting JAWS installed on your GFE/CAG/Citrix
 
