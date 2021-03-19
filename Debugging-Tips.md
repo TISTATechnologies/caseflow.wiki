@@ -158,3 +158,5 @@ app.get '/logout'
 ## Get tasks for a Legacy Appeal
 
 Certain tasks for legacy appeals are not saved to Caseflow's database. They are transient tasks and are created in memory based on VACOLS data using `LegacyWorkQueue.tasks_by_appeal_id(vacols_id)`. The transient tasks are defined in `app/models/legacy_tasks/`.
+
+To get the appeal's assignment history, `pp appeal.location_history.map(&:summary)`.
