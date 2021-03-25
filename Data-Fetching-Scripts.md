@@ -10,6 +10,7 @@ Steps:
 Pitfalls:
 1. If a request issue has more than one matching_rating_issue, let's flag it for now, this script only processes those with one
 
+<details>
 ```ruby
 ris_all=RequestIssue.where.not(decision_sync_submitted_at: nil, contention_reference_id: nil, end_product_establishment_id: nil, decision_review_type: "Appeal").where(decision_sync_processed_at: nil, benefit_type: ["compensation", "pension"], closed_status: nil, is_unidentified: nil, nonrating_issue_category: nil).order("id"); 0
 
@@ -89,3 +90,4 @@ def create_decision_issue_with_disposition(request_issue, rating_issue, disposit
     end_product_last_action_date: request_issue.end_product_establishment.last_action_date
   )
 end
+</details>
