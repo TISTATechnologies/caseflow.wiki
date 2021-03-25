@@ -10,6 +10,7 @@
       * [Task Actions](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-task-actions)
       * [Timed Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-timed-tasks)
       * [Blocking Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-blocking-tasks)
+      * [[Task Tree Render]]
     * [[Automatic task distribution]]
     * [[AMA Dispatch]]
     * [[Table]]
@@ -51,5 +52,6 @@
   * [[Fixing task trees]]
   * [[Investigating and diagnosing issues]]
   * [[Data and Metric Request Workflow]]
+  * [[Exporting and Importing Appeals]]
 * Technical Talks
   * [2019-12 WW Task Trees](https://github.com/department-of-veterans-affairs/caseflow/wiki/2019-12-04-Wisdom-Wednesday---Tasks-and-their-Trees)
