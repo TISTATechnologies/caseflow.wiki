@@ -1,4 +1,4 @@
-# Rating issues missing a disposition but with a matching rating issue
+### Rating issues missing a disposition but with a matching rating issue
 
 This script looks for rating issues that are missing a disposition, but has a matching rating issue, so that we can start to try to backfill the disposition.
 
