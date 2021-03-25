@@ -1,0 +1,51 @@
+Want to replicate sanitized real cases in your dev or test environment?  If so, an initial implementation of this capability is in PR #15976. There's still more associated records (e.g., AttorneyCaseReview, EPEs, HLR, SC) and associated data from external sources (e.g., BGS, VACOLS) to include in the export.
+
+As a developer or Bat Team member, you may want to recreate sanitized instances of prod data into your testing environment so that you can experiment with realistic data.
+- The data can be imported as part of the setup for individual RSpec tests.
+- The data can be manually imported into the dev DB in the Rails console.
+- The data can be imported to be part of development environment's seed data so that it is available in everyone's dev and demo environments.
+
+## Exporting
+
+### Via the Browser
+
+Courtesy of PR #16039, an appeal can be exported using the browser by navigating to `/export/appeals/<uuid|vacols_id>.json`, e.g., `http://localhost:3000/export/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401.json`. Review the sanitized JSON content to double-check there are no sensitive values, then save the file for importing.
+Note: you must be logged in as a "System Admin" (see PR for details).
+
+Navigating to `/export/appeals/<uuid|vacols_id>` will provide other useful features. Clicking on the blue 'Help' text provides some explanation:
+   - Append `?show_pii`to the URL like this: `http://localhost:3000/export/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401?show_pii` or click on the link
+   - Customize task tree columns like this: `http://localhost:3000/export/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401?fields=id,status,updated_at,CLO_DATE` or click on the link for an example
+   - Click on the `json` link to show the JSON file contents, which can then be examined for PII and then saved locally for importing.
+
+Appeal type|Browser
+---|---
+AMA appeal | ![image](https://user-images.githubusercontent.com/55255674/112224053-c3ea6200-8bf8-11eb-903b-2ee5405a12a7.png)
+Legacy appeal | ![image](https://user-images.githubusercontent.com/55255674/112227334-7d4b3680-8bfd-11eb-8ed5-d9f1b1a70df3.png)
+
+### Via Rails console
+
+```ruby
+# Maximize the verbosity to see what the exporter is sanitizing
+sje=SanitizedJsonExporter.new(appeal, verbosity: 5) 
+
+# Save to a file that is accessible by a non-root user like /tmp
+sje.save('/tmp/stuck-appeal-21.json', purpose: 'to diagnose stuck appeal')
+```
+
+Now, copy that file locally so it can be imported:
+```bash
+cd to/your/caseflow
+INSTANCE=i-06b8441957026bb62
+scp $INSTANCE:'/tmp/stuck-appeal-21.json' .
+```
+
+## Importing
+
+In your local Rails console or RSpec:
+```ruby
+# Maximize verbosity to see what the importer is doing
+sji = SanitizedJsonImporter.from_file('stuck-appeal-21.json', verbosity: 5)
+sji.import
+```
+
+
