@@ -1,15 +1,19 @@
-Want to replicate sanitized real cases in your dev or test environment?  If so, an initial implementation of this capability is in PR #15976. There's still more associated records (e.g., AttorneyCaseReview, EPEs, HLR, SC) and associated data from external sources (e.g., BGS, VACOLS) to include in the export, but it currently works for tasks, issues, and hearings -- see `SanitizedJsonConfiguration` for details.
+Want to replicate sanitized real cases in your dev or test environment?  If so, an initial implementation of this capability is in [PR #15976](https://github.com/department-of-veterans-affairs/caseflow/pull/15976). There's still more associated records (e.g., AttorneyCaseReview, EPEs, HLR, SC) and associated data from external sources (e.g., BGS, VACOLS) to include in the export, but it currently works for tasks, issues, and hearings -- see `SanitizedJsonConfiguration` for details.
 
 As a developer or Bat Team member, you may want to recreate sanitized instances of prod data into your testing environment so that you can experiment with realistic data.
 - The data can be imported as part of the setup for individual RSpec tests.
 - The data can be manually imported into the dev DB in the Rails console.
 - The data can be imported to be part of development environment's seed data so that it is available in everyone's dev and demo environments.
 
+Example wins:
+- Used the exporter to replicate an appeal locally to [investigate a duplicate task problem](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/174#issuecomment-806741114). The appeal can be immediately fixed in prod, while I diagnose the problem locally.
+
+
 ## Exporting
 
 ### Via the Browser
 
-Courtesy of PR #16039, an appeal can be exported using the browser by navigating to `/export/appeals/<uuid|vacols_id>.json`, e.g., `http://localhost:3000/export/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401.json`. Review the sanitized JSON content to double-check there are no sensitive values, then save the file for importing.
+Courtesy of [PR #16039](https://github.com/department-of-veterans-affairs/caseflow/pull/16039#), an appeal can be exported using the browser by navigating to `/export/appeals/<uuid|vacols_id>.json`, e.g., `http://localhost:3000/export/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401.json`. Review the sanitized JSON content to double-check there are no sensitive values, then save the file for importing.
 Note: you must be logged in as a "System Admin" (see PR for details).
 
 Navigating to `/export/appeals/<uuid|vacols_id>` will provide other useful features. Clicking on the blue 'Help' text provides some explanation:
