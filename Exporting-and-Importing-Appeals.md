@@ -1,4 +1,4 @@
-Want to replicate sanitized real cases in your dev or test environment?  If so, an initial implementation of this capability is in PR #15976. There's still more associated records (e.g., AttorneyCaseReview, EPEs, HLR, SC) and associated data from external sources (e.g., BGS, VACOLS) to include in the export.
+Want to replicate sanitized real cases in your dev or test environment?  If so, an initial implementation of this capability is in PR #15976. There's still more associated records (e.g., AttorneyCaseReview, EPEs, HLR, SC) and associated data from external sources (e.g., BGS, VACOLS) to include in the export, but it currently works for tasks, issues, and hearings -- see `SanitizedJsonConfiguration` for details.
 
 As a developer or Bat Team member, you may want to recreate sanitized instances of prod data into your testing environment so that you can experiment with realistic data.
 - The data can be imported as part of the setup for individual RSpec tests.
@@ -48,4 +48,13 @@ sji = SanitizedJsonImporter.from_file('stuck-appeal-21.json', verbosity: 5)
 sji.import
 ```
 
+## Including More Associated Records
+
+To include more associated records in the exported JSON, modify `SanitizedJsonConfiguration` and possibly `SanitizationTransforms`.
+
+1. Add the ActiveRecord class to the `@configuration` that enumerates the `sanitize_fields` to be transformed by `SanitizationTransforms` and the `retrieval` command to retrieve associates records of that class. Note that the retrieval commands are run according to the order listed in the `@configuration` hash.
+2. For each field/column listed in `sanitize_fields`, ensure that one of the methods in `SanitizationTransforms` will return a non-nil value, which will be used as the new value to replace the original sensitive value in the exported JSON.  Note that the same original values  will be transformed to the same new value for consistency, except when `save_mapped_value?` returns `false`.
+3. The `track_imported_ids` boolean tells the importer to track the new record `id`s as it is importing and creating records. This is useful when one record references another records using a polymorphic association. Note that `@reassociate_types` may also need to be updated.
+4. For certain unique records or singletons, `find_existing_record` may need to be updated.
+5. Add RSpec tests with records having non-nil values to ensure exporting and importing works.
 
