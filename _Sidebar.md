@@ -37,6 +37,7 @@
   * [[FACOLS]], [[VACOLS DB Schema]]
   * [[Asyncable Models]]
   * [[Data: where and why]]
+  * [[Data Fetching Scripts]]
   * [[Caseflow Data Model and Dictionary]]
   * [User Access Permissions](https://github.com/department-of-veterans-affairs/caseflow/wiki/User-access-permissions-in-Caseflow)
   * [[Controller Schemas]]
