@@ -90,3 +90,27 @@ def create_decision_issue_with_disposition(request_issue, rating_issue, disposit
   )
 end
 ```
+
+### Failed Decision Issue Syncing
+
+This script looks for request issues that have not completed decision issue syncing. 
+
+```ruby
+ris_all=RequestIssue.expired_without_processing.order("id"); 0
+
+# Choose a batch to start with
+ris=ris_all[1001..2000]; 0
+
+snippets = [
+"Rating::NilRatingProfileListError",
+"RequestIssue::ErrorCreatingDecisionIssue",
+"RequestIssue::NoAssociatedRating"
+]
+
+
+report = ris.map do |ri|
+error = ri.send(ri.class.error_column)
+error_category = snippets.find{|snippet| error&.match?(snippet)}
+[ri.id, ri.end_product_establishment&.reference_id, ri.end_product_establishment&.synced_status, error_category, ri.end_product_establishment&.last_synced_at&.to_s, ri.contention_reference_id, ri.bgs_contention&.orig_source_type_code, ri.decision_issues.count]
+end
+```
