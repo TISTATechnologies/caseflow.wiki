@@ -91,6 +91,8 @@ def create_decision_issue_with_disposition(request_issue, rating_issue, disposit
 end
 ```
 
+***
+
 ### Failed Decision Issue Syncing
 
 This script looks for request issues that have not completed decision issue syncing. 
