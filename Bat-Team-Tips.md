@@ -73,8 +73,8 @@ Search on:
 
 ### Find expertise
 * Ask Tech Lead of relevant team/product: 
-  * Echo (Queue, Reader): Hunter
-  * Foxtrot (Intake, Decision Reviews): Sally 
+  * Echo (Queue, Reader): JC
+  * Foxtrot (Intake, Decision Reviews): Yang 
   * Tango (Hearings): Tomas
 * Ask Engineering Lead: Alisa
 
