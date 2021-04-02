@@ -83,7 +83,7 @@ Search on:
 When we investigate a Sentry alert, we typically do the following.
 
 ### Inspect the Sentry alert
-* Remember to enable [socks proxy](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Configure-socks-proxy) `sockson <mfa_pin>`. See [utility scripts](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/New-Hires#configure-the-appeals-utility-scripts) and 
+* **Remember to enable [socks proxy](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Configure-socks-proxy) `sockson <mfa_pin>`**. See [utility scripts](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/New-Hires#configure-the-appeals-utility-scripts) and 
 * Click on the alert link in Slack which loads `https://sentry.ds.va.gov/department-of-veterans-affairs/caseflow/issues/...` in a browser
 * Click the Comments tab to check for any previous work or ticket reference
 * Click the Events tab to check for frequency and/or patterns
