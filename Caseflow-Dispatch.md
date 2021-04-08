@@ -22,8 +22,11 @@ Next at Review Decision the user is prompted to review a document (open question
 In the default routing path, the user then reviews their selection before creating the end product. 
 [todo, screenshot stage3]
 
-Some Special Issues may trigger alernative routes
+Some Special Issues may trigger alternative routes
 [todo, screenshots alt_routes]
+
+Supervisors (like css_id: "AMCASURL") can view pending claims at https://appeals.cf.ds.va.gov/dispatch/work-assignments
+This page has links to other reports.
 
 ### Special Issues Alternate Routing
 
