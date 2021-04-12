@@ -4,6 +4,7 @@
     * [[Intake Permissions]]
     * [[Intake Data Model]]
     * [[Intake Structure Renderer]]
+    * [[Active Record Queries]]
   * [[Caseflow Queue]]
     * [[Automatic case distribution]]
     * [[Tasks]]
