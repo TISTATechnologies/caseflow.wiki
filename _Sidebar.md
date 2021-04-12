@@ -4,7 +4,6 @@
     * [[Intake Permissions]]
     * [[Intake Data Model]]
     * [[Intake Structure Renderer]]
-    * [[Active Record Queries]]
   * [[Caseflow Queue]]
     * [[Automatic case distribution]]
     * [[Tasks]]
@@ -24,6 +23,7 @@
   * [[Appeal Status API]]
   * [[Caseflow Dispatch]]
     * [Front-End Architecture](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Dispatch-Frontend)
+  * [[Active Record Queries Resource]]
 * [[Caseflow demo users]]
   * [[Admins in Caseflow]]
 * Background
