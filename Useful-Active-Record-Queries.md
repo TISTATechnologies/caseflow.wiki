@@ -1,0 +1,1 @@
+Here is a consolidated guide resource for Active Record Queries
