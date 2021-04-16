@@ -1,0 +1,20 @@
+Oftentimes, developers, product, and training alike will find themselves needing something specific to test&mdash;maybe a case to dispatch, or an AOD appeal? Fear not: this document seeks to answer those questions!
+
+## An appeal which has been dispatched
+
+### In the UI
+1. Log in as a Dispatch user like `BVAGWHITE`
+2. Go to their queue and click on the "Completed" tab. [CaseflowDemo.com link](https://www.caseflowdemo.com/queue?tab=completed_person&page=1)
+3. Pick a case
+
+### In the Rails console
+```ruby
+original_appeal = FactoryBot.create(:appeal, :dispatched,
+  associated_judge: JudgeTeam.first.judge,
+  associated_attorney: JudgeTeam.first.attorneys.first);
+FactoryBot.create_list(:request_issue, 2, :rating, :with_rating_decision_issue,
+  decision_review: original_appeal,
+  veteran_participant_id: Veteran.first.participant_id
+);
+original_appeal.uuid
+```
