@@ -3,7 +3,7 @@ Oftentimes, developers, product, and training alike will find themselves needing
 ## An appeal which has been dispatched
 
 ### In the UI
-1. Log in as a Dispatch user like `BVAGWHITE`
+1. Log in as a [BVA Dispatch user](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch) like `BVAGWHITE`
 2. Go to their queue and click on the "Completed" tab. [CaseflowDemo.com link](https://www.caseflowdemo.com/queue?tab=completed_person&page=1)
 3. Pick a case and copy the link
 
