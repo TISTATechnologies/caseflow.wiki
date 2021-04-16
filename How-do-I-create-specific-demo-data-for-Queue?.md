@@ -5,7 +5,7 @@ Oftentimes, developers, product, and training alike will find themselves needing
 ### In the UI
 1. Log in as a Dispatch user like `BVAGWHITE`
 2. Go to their queue and click on the "Completed" tab. [CaseflowDemo.com link](https://www.caseflowdemo.com/queue?tab=completed_person&page=1)
-3. Pick a case
+3. Pick a case and copy the link
 
 ### In the Rails console
 ```ruby
