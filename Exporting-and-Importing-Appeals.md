@@ -47,6 +47,11 @@ scp $INSTANCE:'/tmp/stuck-appeal-21.json' .
 
 In your local Rails console or RSpec:
 ```ruby
+require "helpers/sanitized_json_configuration.rb"
+require "helpers/sanitized_json_importer.rb"
+
+...
+
 # Maximize verbosity to see what the importer is doing
 sji = SanitizedJsonImporter.from_file('stuck-appeal-21.json', verbosity: 5)
 sji.import
