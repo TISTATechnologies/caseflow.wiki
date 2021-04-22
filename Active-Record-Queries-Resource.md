@@ -10,3 +10,13 @@ uuid  = "" # Add uuid here
 appeal = Appeal.find_by(uuid: uuid)
 appeal.treee # Prints out appeal tree
 ```
+
+## **Factories**
+### **Invoking a factory locally**
+<details> <summary>Code snippet</summary>
+
+```ruby
+FactoryBot.create(:NAME_OF_FACTORY)
+#example 
+FactoryBot.create(:bgs_attorney)
+```
