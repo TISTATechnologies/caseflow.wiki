@@ -10,6 +10,7 @@ uuid  = "" # Add uuid here
 appeal = Appeal.find_by(uuid: uuid)
 appeal.treee # Prints out appeal tree
 ```
+</details>
 
 ## **Factories**
 ### **Invoking a factory locally**
