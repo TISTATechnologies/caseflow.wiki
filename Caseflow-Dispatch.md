@@ -8,6 +8,7 @@
 ### System Architecture
 
 Caseflow Dispatch is the code that handles taking completed cases from VACOLS and creating End Products in VBMS. It sits at the same application level as Caseflow Hearings or Caseflow Queue. 
+* [[Caseflow Dispatch Frontend]]
 
 ### Process
 
