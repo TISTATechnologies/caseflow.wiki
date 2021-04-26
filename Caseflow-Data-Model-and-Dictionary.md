@@ -111,7 +111,7 @@ Caseflow [tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki
 ### Relationships
 In the diagram below, you will see that the `dispatch_tasks` tables stores the `id` of the `user` assigned to the task as well as the `id` of the `legacy_appeal`. The `legacy_appeals` tables does not store any `dispatch_task` `ids` because each appeal can have many `dispatch_tasks`.
 
-<br/>[<img src="https://user-images.githubusercontent.com/63597932/101812556-80586600-3ae9-11eb-9589-88286404a346.png" width=800>](https://user-images.githubusercontent.com/63597932/101812556-80586600-3ae9-11eb-9589-88286404a346.png)
+<br/>[<img src="https://user-images.githubusercontent.com/63597932/116123231-c2e1a000-a690-11eb-9097-a8f48d223a0b.png" width=800>](https://user-images.githubusercontent.com/63597932/116123231-c2e1a000-a690-11eb-9097-a8f48d223a0b.png
 
 
 ## Caseflow Intake
