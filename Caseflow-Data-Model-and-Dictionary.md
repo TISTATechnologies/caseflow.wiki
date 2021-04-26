@@ -232,7 +232,7 @@ In the following diagram, you can see that an `id` on an AMA or Legacy appeal wi
 An `assigned_by_id` or `assigned_to_id` will correspond with the `id` of the user who has either assigned or been assigned a task
 
 Finally, `organization_users` is representative of a users relationship to a particular type of organization.  Therefore the users table's `id` will correspond with the `user_id` and the organizations table's `id` will correspond with the `organization_id`. 
-  <br/>[<img src="https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png">](https://user-images.githubusercontent.com/55255674/97456273-b3aeaf00-1906-11eb-8d4c-6e8bebc77e36.png)
+  <br/>[<img src="https://user-images.githubusercontent.com/63597932/116122858-4c44a280-a690-11eb-8198-666b0c23a82e.png">](https://user-images.githubusercontent.com/63597932/116122858-4c44a280-a690-11eb-8198-666b0c23a82e.png)
 
 
 ## Caseflow Reader
