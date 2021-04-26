@@ -153,7 +153,7 @@ In the diagram below you can see that the `appeals`, `supplemental_claims`, and 
 
 Also note that the `request_issues` table's `id` is referenced by the `end_product_establishments` table. The `end_product_establishments` table's `source_type` is the same as the `request_issues` table's `decision_review_type`.
 
-  <br/>[<img src="https://user-images.githubusercontent.com/63597932/105898565-982b7100-5fe7-11eb-80ed-7c2e6bbe4c94.png" width=800>](https://user-images.githubusercontent.com/63597932/105898565-982b7100-5fe7-11eb-80ed-7c2e6bbe4c94.png)
+  <br/>[<img src="https://user-images.githubusercontent.com/63597932/116121937-223eb080-a68f-11eb-9625-fa9cca7c9201.png" width=800>](https://user-images.githubusercontent.com/63597932/116121937-223eb080-a68f-11eb-9625-fa9cca7c9201.png)
 
 
 ## Caseflow Hearings
