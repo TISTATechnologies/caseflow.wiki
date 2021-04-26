@@ -6,7 +6,7 @@ As a developer or Bat Team member, you may want to recreate sanitized instances 
 - The data can be imported to be part of development environment's seed data so that it is available in everyone's dev and demo environments.
 
 Example wins:
-- Used the exporter to replicate an appeal locally to [investigate a duplicate task problem](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/174#issuecomment-806741114). The appeal can be immediately fixed in prod, while I diagnose the problem locally.
+- Used the exporter to replicate an appeal locally to [investigate a duplicate task problem](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/174#issuecomment-806741114). The appeal can be immediately fixed in prod, while I diagnose the problem locally using an RSpec created in [PR #16154](https://github.com/department-of-veterans-affairs/caseflow/pull/16154).
 
 
 ## Exporting
@@ -56,6 +56,8 @@ require "helpers/sanitized_json_importer.rb"
 sji = SanitizedJsonImporter.from_file('stuck-appeal-21.json', verbosity: 5)
 sji.import
 ```
+
+Example: [this RSpec in PR #16154](https://github.com/department-of-veterans-affairs/caseflow/pull/16154/files#diff-32f8e77368b6c52e32f935a186df6cc0b7ed9c900e02b641aa0e4483ec935b8cR36)
 
 ## Including More Associated Records
 
