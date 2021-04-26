@@ -59,7 +59,7 @@ In the diagram below you will see the `certifications` table's `id` is stored on
 
 The `form8s` table connects with the `certifications` table through the `certification_date`, `representative_name`, `representative_type`, and `vacols_id`, which also connects it with the `legacy_appeals` table. It is connected with a Veteran by storing the `veteran_file_number`. 
 
-<br/>[<img src=https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png width=800>](https://user-images.githubusercontent.com/63597932/101089410-1db01900-3583-11eb-8578-f3574e101d14.png)
+<br/>[<img src=https://user-images.githubusercontent.com/63597932/116123748-6468f180-a691-11eb-86bd-9dc6012f7be9.png>](https://user-images.githubusercontent.com/63597932/116123748-6468f180-a691-11eb-86bd-9dc6012f7be9.png)
 
 
 ## eFolder Express
