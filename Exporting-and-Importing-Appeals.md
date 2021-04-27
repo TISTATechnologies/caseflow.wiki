@@ -7,6 +7,7 @@ As a developer or Bat Team member, you may want to recreate sanitized instances 
 
 Example wins:
 - Used the exporter to replicate an appeal locally to [investigate a duplicate task problem](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/174#issuecomment-806741114). The appeal can be immediately fixed in prod, while I diagnose the problem locally using an RSpec created in [PR #16154](https://github.com/department-of-veterans-affairs/caseflow/pull/16154).
+- [[PROD FIX] Restore decision doc on dispatched appeal #16176](https://github.com/department-of-veterans-affairs/caseflow/pull/16176)
 
 
 ## Exporting
@@ -35,6 +36,8 @@ sje=SanitizedJsonExporter.new(appeal, verbosity: 5)
 # Save to a file that is accessible by a non-root user like /tmp
 sje.save('/tmp/stuck-appeal-21.json', purpose: 'to diagnose stuck appeal')
 ```
+
+Open the file and ensure that there is no PII or sensitive data.
 
 Now, copy that file locally so it can be imported:
 ```bash
