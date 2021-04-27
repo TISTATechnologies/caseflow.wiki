@@ -60,6 +60,37 @@ For legacy appeals, the appeal must meet the following conditions to be consider
 1. The appeal must not have any open blocking vacols diaries (`tskdcls` is null (diary is open) and `tskactcd` is one of 'EXT', 'HCL', or 'POA' of any associated vacols diary record (diary is a blocking diary type))
 1. The appeal must not have any open blocking vacols mail (`mlcompdate` is null (mail task is open) and `mltype` is NOT one of '02', '05', '08', or '13' of any associated vacols mail record (mail task is a blocking distribution type))
 
+```ruby
+appeal = LegacyAppeal.find_by(vacols_id: 3856200)
+
+VACOLS::CaseDocket.priority_ready_appeal_vacols_ids.include? appeal.vacols_id
+=> false
+# Appeal is considered either not ready or not priority
+
+appeal.aod?
+=> true
+# Is priority
+
+appeal.location_code
+=> "81"
+# Appeal is in case storage, one of the conditions for "ready to distribute"
+
+VACOLS::Case.find_by(bfkey: appeal.vacols_id).bfmpro
+=> "ACT"
+# Appeal is active, one of the conditions for "ready to distribute"
+
+VACOLS::Case.find_by(bfkey: appeal.vacols_id).bfbox
+=> nil
+# Case does not belong to a special team, one of the conditions for "ready to distribute"
+
+VACOLS::Note.where(tsktknm: appeal.vacols_id, tskdcls: nil, tskactcd: ['EXT', 'HCL', 'POA']).count
+=> 0
+# No blocking diary items in vacols, one of the conditions for "ready to distribute"
+
+VACOLS::Mail.where(mlfolder: appeal.vacols_id, mlcompdate: nil).pluck(:mltype)
+=> ["07"]
+# There is an open blocking mail item in vacols, meaning this case is not ready to distribute
+```
 
 # AMA dockets
 
