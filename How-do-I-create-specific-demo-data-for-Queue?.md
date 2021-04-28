@@ -1,5 +1,8 @@
 Oftentimes, developers, product, and training alike will find themselves needing something specific to test&mdash;maybe a case to dispatch, or an AOD appeal? Fear not: this document seeks to answer those questions!
 
+## Some features you may want to use:
+* **Add a substitute appellant**: Enable the `recognized_granted_substitution_after_dd` feature flag, log in as a Clerk of the Board user, and then visit an appeal which has been dispatched.
+
 ## An appeal which has been dispatched
 
 ### In the UI
