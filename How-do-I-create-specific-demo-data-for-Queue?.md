@@ -1,7 +1,7 @@
 Oftentimes, developers, product, and training alike will find themselves needing something specific to test&mdash;maybe a case to dispatch, or an AOD appeal? Fear not: this document seeks to answer those questions!
 
 ## Some features you may want to use:
-* **Add a substitute appellant**: Enable the `recognized_granted_substitution_after_dd` feature flag, log in as a Clerk of the Board user, and then visit an appeal which has been dispatched.
+* **Add a substitute appellant**: Enable the `recognized_granted_substitution_after_dd` feature flag, log in as a Clerk of the Board user ("Clark Bard" in dev), and then visit [an appeal which has been dispatched](#an-appeal-which-has-been-dispatched).
 
 ## An appeal which has been dispatched
 
@@ -19,5 +19,6 @@ FactoryBot.create_list(:request_issue, 2, :rating, :with_rating_decision_issue,
   decision_review: original_appeal,
   veteran_participant_id: Veteran.first.participant_id
 );
+# Then go to /queue/appeals/THIS_UUID_BELOW
 original_appeal.uuid
 ```
