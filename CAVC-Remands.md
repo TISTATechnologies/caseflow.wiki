@@ -1,8 +1,10 @@
 # Summary
 
-After a decision has been drafted at the Board and the appellant believes the Board erred in it's decision, the appellant has the option to appeal that decision with the United States Court of Appeals for Veterans Claims (CAVC). CAVC then reviews the Board's decision. CAVC's review is based on the record before the agency and arguments of the parties, which are presented in written brief. CAVC does not review new evidence. 
+After a decision has been drafted at the Board and the appellant believes the Board erred in it's decision, the appellant has the option to appeal that decision with the United States Court of Appeals for Veterans Claims (CAVC). CAVC then reviews the Board's decision. CAVC's review is based on the record before the agency and arguments of the parties, which are presented in written brief. CAVC does not review new evidence. When CAVC sends its findings back, this is known as a remand.
 
-When an AMA CAVC remand is processed in caseflow, a new appeal stream off of the original is created with the type `Court Remand`. This appeal shares the same docket number as the original appeal. A `CavcTask` is immediately created to handle all CAVC-related tasks that need to be completed before the case can be sent to distribution. 
+Caseflow allows entry/creation of CAVC remands only for AMA appeals. Legacy (non-AMA) appeals can also be remanded from CAVC and are supported, but they are not entered through Caseflow's UI.
+
+When an AMA CAVC remand is processed in Caseflow, a new appeal stream off of the original is created with the type `Court Remand`. This appeal shares the same docket number as the original appeal. A `CavcTask` is immediately created to handle all CAVC-related tasks that need to be completed before the case can be sent to distribution. 
 
 Typically for CAVC Remands (i.e., JMR and JMPR subtypes), the first task that the CAVC Litigation Support team is the `SendCavcRemandProcessedLetterTask`. Once this letter has been sent to the veteran, the CAVC lit support team can mark this task complete, which puts the case on hold for 90 days while waiting for a response by opening a `CavcRemandProcessedLetterResponseWindowTask`. Once the veteran responds with how to proceed with the case, the CAVC Litigation Support team can send the case to appropriate branches or teams, grant an extension request, or send the case directly to distribution.
 
@@ -13,14 +15,14 @@ For decisions of type Straight Reversal and Death Dismissal, if the mandate (i.e
 CAVC Cases are considered to be high priority in caseflow. These cases are marks with red lettering in users' queues and case details and are treated as [high priority when distributing cases to judges](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution#priority).
 
 ## Supported CAVC Decision Types
-1. Remand - When a case is remanded by CAVC, it means the VA has made errors in its decision that require the case to be sent back to the Board and corrected. There are a few types of remands detailed in the next section.
-2. Straight Reversal - When a case is remanded by CAVC due to CAVC's mandate to reverse the Board's decision on the appeal.
-3. Death Dismissal - When a case is remanded by CAVC due to death of the Veteran.
+1. **Remand** - When a case is remanded by CAVC, it means the VA has made errors in its decision that require the case to be sent back to the Board and corrected. There are a few types of remands detailed in the next section.
+2. **Straight Reversal** - When a case is remanded by CAVC due to CAVC's mandate to reverse the Board's decision on the appeal.
+3. **Death Dismissal** - When a case is remanded by CAVC due to death of the Veteran.
 
 ## Supported Remand Subtypes
-1. JMR (Joint Motion for Remand) - All of the decisions on the original appeal are being remanded
-1. JMPR (Joint Motion Partial Remand) - Some of the decisions on the original appeal are being remanded
-1. MDR (Memorandum Decision on Remand) - The appeal is being remanded, but the Court has not returned the mandate to the Board yet. 
+1. **JMR (Joint Motion for Remand)** - All of the decisions on the original appeal are being remanded
+1. **JMPR (Joint Motion Partial Remand)** - Some of the decisions on the original appeal are being remanded
+1. **MDR (Memorandum Decision on Remand)** - The appeal is being remanded, but the Court has not returned the mandate to the Board yet. 
 
 ## Future Work
 1. Supporting subsequent extension requests
