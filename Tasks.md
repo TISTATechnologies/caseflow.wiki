@@ -28,6 +28,13 @@ Tasks are how Caseflow records who has responsibility for taking action on an ap
   * Note that `Task.open_statuses` is implemented as `active_statuses.concat([Constants.TASK_STATUSES.on_hold])`, which corresponds with `task.open?` as long as no other status values are added.
   * When a status is "active" we expect properties of the task to change. When a task is not "active" we expect that properties of the task will not change.
 
+### Cancellation reason
+There are many reasons why a task might be `cancelled`. `cancellation_reason` provides a means to identify a reason for a task's most recent `cancelled` status. Usually a `cancelled` status is a final state for a task, so we wouldn't expect it to change again. The `cancellation_reason` can be cleared for a task if the task ever gets uncancelled, and a new reason can be added, should it be cancelled for a different reason. Supplemental information from users for `cancellation_reason` can be stored in `instructions`. Possible values for `cancellation_reason` are detailed here (see also `task.rb: enum cancellation_reason`):
+
+|`cancellation_reason` value|Description|
+|---------------------------|-----------|
+|`poa_change`|IHP tasks are cancelled when there is a change of POA for an appeal. The IHP task for the original POA gets cancelled and a new IHP task is opened for the new POA.|
+
 ### How do tasks map to the appeals process?
 * For further description, see [this slide deck](https://docs.google.com/presentation/d/1Cc84GH7giWHTNxUe3zixH7O-QT77STlptYfud9X8P1Y).
 * Also check out this generated [Task Tree documentation](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/README.md)
