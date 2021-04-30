@@ -2,9 +2,18 @@ Here is a consolidated guide resource for Active Record Queries
 
 ## **Rails Console**
 UAT
-Prod
+```
+ssm certification uat auto
+sudo su -c "source /opt/caseflow-certification/caseflow-certification_env.sh; cd /opt/caseflow-certification/src; bin/rails c"
+```
 
-Demo
+Prod
+```
+ssm certification prod auto
+sudo su -c "source /opt/caseflow-certification/caseflow-certification_env.sh; cd /opt/caseflow-certification/src; bin/rails c"
+```
+
+
 ***
 
 
