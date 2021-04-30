@@ -21,3 +21,9 @@ FactoryBot.create(:NAME_OF_FACTORY)
 #example 
 FactoryBot.create(:bgs_attorney)
 ```
+</details>
+
+
+## **Intake Queries**
+
+See [Intake Bat Team Training](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Batteam-Training#upstream-errors)
