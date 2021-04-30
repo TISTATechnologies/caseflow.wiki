@@ -1,5 +1,13 @@
 Here is a consolidated guide resource for Active Record Queries
 
+## **Rails Console**
+UAT
+Prod
+
+Demo
+***
+
+
 ## **Appeals**
 ### **View appeal tree**
 <details> <summary>Code snippet</summary>
