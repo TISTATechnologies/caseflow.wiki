@@ -29,6 +29,28 @@ appeal.treee # Prints out appeal tree
 ```
 </details>
 
+### **Post-decision motions**
+
+All vacate streams for an appeal have the same docket number. Therefore, to find the post-decision motions related to that docket number:
+
+<details><summary>Code snippet</summary>
+
+```ruby
+appeal = Appeal.find_by_uuid(uuid)
+PostDecisionMotion.where(appeal: Appeal.where(stream_docket_number: appeal.docket_number).all)
+```
+</details>
+
+Alternatively, if you know you have the original appeal and specifically want post-decision motions started from that appeal:
+
+<details><summary>Code snippet</summary>
+
+```ruby
+appeal = Appeal.find_by_uuid(uuid)
+PostDecisionMotion.where(task: appeal.tasks)
+```
+</details>
+
 ## **Factories**
 ### **Invoking a factory locally**
 <details> <summary>Code snippet</summary>
