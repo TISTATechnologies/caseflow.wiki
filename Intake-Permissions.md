@@ -22,7 +22,7 @@ Users with the Mail Intake role can:
 
 **Withdrawing issues**
 
-In order to withdraw an issue, the user either needs to be at a regional office (their station is not NWQ or VACO), or they need to be a member of the BvaIntake (Case Reviews) organization.
+In order to withdraw an issue, the user either needs to be at a regional office (their station is not NWQ or VACO), or they need to be a member of the CaseReview organization.
 
 # Admins
 Users who are a System Admin, or have the Admin Intake role can do the same as a Mail Intake user, plus the following:
