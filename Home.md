@@ -69,3 +69,9 @@ Go to www.caseflowdemo.com (Caseflow demo site) and try various [Caseflow users]
 - Board data / Tableau team
 - VA.gov (Appeals Status)
 - Lighthouse API team 
+
+## Working Groups
+In addition to sprint teams, we have a few special-interest groups that Caseflowers participate in. They include:
+* [[Backend Working Group]]
+* Data Working Group
+* Front-end Working Group
