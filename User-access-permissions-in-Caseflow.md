@@ -1,7 +1,5 @@
 **About:** This document captures the current state of access permissions patterns (aka user authorizations) in Caseflow. 
 
-**Last updated:** 1/2/2020 by Alisa Nguyen
-
 **Intended audience:** Caseflow team members
 
 # Background
@@ -39,6 +37,8 @@ CSEM function | High-level functionality
 Global Admin | Everything + impersonating users
 System Admin | Everything
 Download eFolder | eFolder Express
+Mail Intake | Create a new intake, add/remove issues. [See more](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Permissions#mail-intake-role)
+Admin Intake | Everything Mail Intake can do and view submitted jobs and view a non-compensation or pension organization's queue. [See more](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Permissions#admins)
 Establish Claim | Caseflow Dispatch flow
 ManageClaimEstablishme | Caseflow Dispatch flow + manager view + Missing Decisions report
 Certify Appeal | Caseflow Certification
