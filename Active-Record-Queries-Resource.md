@@ -51,6 +51,16 @@ PostDecisionMotion.where(task: appeal.tasks)
 ```
 </details>
 
+## **Legacy appeals**
+### **Searching VACOLS by docket number**
+<details> <summary>Code snippet</summary>
+
+```ruby
+cases = VACOLS::Case.joins(:folder).where("folder.tinum": docket_number)
+vacols_ids = cases.map(&:id)
+legacy_appeals = LegacyAppeal.where(vacols_id: vacols_ids)
+```
+
 ## **Factories**
 ### **Invoking a factory locally**
 <details> <summary>Code snippet</summary>
