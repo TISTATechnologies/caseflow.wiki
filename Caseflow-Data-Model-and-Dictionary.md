@@ -272,6 +272,9 @@ To track when a document has been viewed by a user we have the `document_views` 
 * JudgeCaseReview, AttorneyCaseReview
 * [JudgeTeam Checkout tables diagram](https://dbdiagram.io/d/5f790c8f3a78976d7b763c75)
 
+## Motion-To-Vacate workflow
+* A PostDecisionMotion record is created with these possible [`dispositions`](https://github.com/department-of-veterans-affairs/caseflow/blob/a7af6b0742413eaa137e6e04e592e960ce136e6d/app/models/post_decision_motion.rb#L15-L21), the `vacated_decision_issue_ids` (which reference DecisionIssue records), and a `task_id` (which references a Task record, which is associated to an appeal).
+
 ## Docket Switch workflow (for AMA appeals)
 * A DocketSwitch record is created with these possible [`dispositions`](https://github.com/department-of-veterans-affairs/caseflow/blob/1c0cf3417ebc050bee6045a7443a4660dbcd081b/app/models/docket_switch.rb#L15-L19) and list of `granted_request_issue_ids` (which reference RequestIssue records).
 * Each DocketSwitch record references the original and new appeals via `old_docket_stream_id` and `new_docket_stream_id` respectively.
@@ -292,6 +295,7 @@ To track when a document has been viewed by a user we have the `document_views` 
 * Each AppellantSubstitution record references the source and new appeals via `source_appeal_id` and `target_appeal_id` respectively.
   * Both appeals have the same docket number and request issues, but different appellant.
   * The two appeals can have different tasks, etc.
+
 
 ## Appeals caching
 (TBD)
