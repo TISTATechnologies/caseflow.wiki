@@ -35,7 +35,7 @@ Resources:
 CSEM function | High-level functionality
 ---|---
 Global Admin | Everything + impersonating users
-System Admin | Everything
+Software Engineer System Admin | Everything
 Download eFolder | eFolder Express
 Mail Intake | Create a new intake, add/remove issues. [See more](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Permissions#mail-intake-role)
 Admin Intake | Everything Mail Intake can do and view submitted jobs and view a non-compensation or pension organization's queue. [See more](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Permissions#admins)
