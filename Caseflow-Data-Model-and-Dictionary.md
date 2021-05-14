@@ -79,8 +79,8 @@ The sources for files made available for download in EE are [VBMS](https://githu
 * `name`: Either "VBMS" or "VVA"
 * `status`: Stores whether a `Record` was successfully added to a `Manifest`
 
-### FilesDownloads
-When a user searches for the Veteran they are looking for in EE, they are presented with a view of all files available for download. The FilesDownloads table stores each time a user downloads all of a Veteran's files.
+### FileDownloads
+When a user searches for the Veteran they are looking for in EE, they are presented with a view of all files available for download. The FileDownloads table stores each time a user downloads all of a Veteran's files.
 
 ### Relationships
 In the diagram below you can see that every `FileDownload` will store a `manifest_id`, as well as every `ManifestSource`. This makes sense given the fact that a `Manifest` is a collection of `ManifestSources`, with each `ManifestSource` containing a `Record`. The files indirectly referenced by a `Manifest` can be downloaded as many times as needed. 
@@ -307,4 +307,20 @@ To track when a document has been viewed by a user we have the `document_views` 
 
 ## Case Details page
 
-(TBD)
+### Power of Attorney
+* [[Power of Attorney (POA)]]
+
+Trace of POA lookup for LegacyAppeal
+* First set `RequestStore.store[:application] == "queue"` because [POA lookup is different for different Caseflow apps](https://github.com/department-of-veterans-affairs/caseflow/blob/fde62ed5fe0a7410d2ed2cb8ff990f782d4455dd/app/models/legacy_appeal_representative.rb#L73-L78)
+* Calling `LegacyAppeal#representative_name` calls `LegacyAppealRepresentative#representative_name`, which calls `PowerOfAttorney#bgs_representative_name`, which first looks in Caseflow and if needed queries BGS by using `BgsPowerOfAttorney` as follows:
+  * `fetch_bgs_power_of_attorney || BgsPowerOfAttorney.new(file_number: file_number)`
+    * `fetch_bgs_power_of_attorney` calls `fetch_bgs_power_of_attorney_by_file_number || fetch_bgs_power_of_attorney_by_claimant_participant_id`
+    * `file_number` is the Veteran's file number -- [`#veteran_file_number`](https://github.com/department-of-veterans-affairs/caseflow/blob/58de93b39814b28a24c7a44f10f22b8ebfb82bfd/app/models/legacy_appeal.rb#L754-L771)
+      * calls `sanitized_vbms_id` but if `veteran ||= VeteranFinder.find_best_match(sanitized_vbms_id)`, then uses `veteran.file_number`
+      * `sanitized_vbms_id` calls `LegacyAppeal.veteran_file_number_from_bfcorlid(vbms_id)`
+    * `claimant_participant_id` comes from `LegacyAppeal#claimant_participant_id`, which
+      * checks `appellant_ssn` (from VACOLS `case_record.correspondent.ssn`), then looks up Person `Person.find_or_create_by_ssn(appellant_ssn)` for their `participant_id`.
+
+
+
+
