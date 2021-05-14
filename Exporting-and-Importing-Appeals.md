@@ -44,6 +44,7 @@ Now, copy that file locally so it can be imported:
 ```bash
 cd to/your/caseflow
 INSTANCE=i-06b8441957026bb62
+# you may need to `mfa` prior to this step
 scp $INSTANCE:'/tmp/stuck-appeal-21.json' .
 ```
 
