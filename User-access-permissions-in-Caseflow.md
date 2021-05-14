@@ -42,10 +42,10 @@ Admin Intake | Everything Mail Intake can do and view submitted jobs and view a 
 Establish Claim | Caseflow Dispatch flow
 ManageClaimEstablishme | Caseflow Dispatch flow + manager view + Missing Decisions report
 Certify Appeal | Caseflow Certification
-Edit HearSched | View and edit Hearing Schedule
-Build HearSched | Build Hearing Schedule
-RO ViewHearSched | RO view of Hearing Schedule
-Hearing Prep | Caseflow Hearings - Hearing Prep functionality (Daily docket, Hearing worksheet)
+Edit HearSched | For Hearing Management Branch employees to schedule hearings
+Build HearSched | For Hearing Management Branch operations and leadership to <ul><li>Bulk build hearing days</li><li>Add individual hearing days</li><li>Upload VLJ assignments</li></ul>
+RO ViewHearSched | For users that need a read-only view of the hearing schedule and daily docket
+Hearing Prep | For users that need to edit hearing worksheets (VLJs, attorneys)
 VSO | VSO/private attorney/agent view of hearing schedule, VSO/private attorney/agent view of queue
 Case Details | Search --> Case Details
 Reader | Reader, Queue, Search, Case Details
