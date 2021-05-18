@@ -142,8 +142,8 @@ When switching to a `Hearing` docket, a `Hearing` task will be automatically cre
 ## Tasks ineligible to switch dockets
 Tasks listed below are ineligible to switch dockets. All other tasks will default to switching dockets but the user granting the request can remove these tasks from switching in the UI
   - Open tasks with children
-  - `RootTask` - New RootTask created for new appeal stream
-  - `DistributionTask` - New DistributionTask created for new appeal stream
+  - `RootTask` - Newly created for new appeal stream
+  - `DistributionTask` - Newly created for new appeal stream
   - `EvidenceSubmissionWindowTask` & children
   - `HearingTask` & children
   - `DocketSwitch` tasks - New `DocketSwitchGrantedTask` created for new appeal stream 
