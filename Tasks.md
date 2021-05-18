@@ -129,7 +129,13 @@ In Queue, User tasks do not block their matching parent Organization Task. Rathe
 Organizations tasks are used by Organization admin users to track the appeal as it is under control of their org. They also give the admin users access to reassign or cancel that user task, as appropriate.
 User tasks are assigned to individual users within the org to track to actual work of the case.
 
-### Docket Switch Task Behavior
+### Docket Switch Tasks
+
+
+#### Task Behavior
+The docket switch flow begins with the creation of a `DocketSwitchMailTask` by a user at the Clerk of the Board. The task gets assigned to that same user whereupon they will send the request to switch appeals to a VLJ. Sending the request to a judge updates the status of the `DocketSwitchMailTask` to `completed`, closes out the parent `DocketSwitchMailTask` assigned to the Organization with the same status, and creates a `DocketSwitchRulingTask`. Once the VLJ decides to either grant or deny the request to switch dockets, that in turn will create either a `DocketSwitchGrantedTask` or `DocketSwitchDeniedTask`. These are the final tasks within the docket switch task flow. 
+
+#### Task Creation
 
 Upon switching an appeal to a different docket type, and in turn creating a new appeal stream, the task creation process largely mimics when intaking a new appeal. All new appeals will have a `RootTask` and `DistributionTask` with a status of `on_hold`. The new appeal will also have a `DocketSwitchGrantedTask` with a status of `complete` which is shown in the Case Timeline and requires no action. 
 
