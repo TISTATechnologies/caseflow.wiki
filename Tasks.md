@@ -139,7 +139,7 @@ When switching to an `EvidenceSubmission` docket, an `EvidenceSubmissionWindowTa
 
 When switching to a `Hearing` docket, a `Hearing` task will be automatically created as a child of the `DistributionTask` and a `ScheduleHearingTask` will be automatically created as a child of the `Hearing` task. Once these tasks are completed by scheduling and holding a hearing, the appeal will be ready for distribution to a VLJ.
 
-## Tasks ineligible to switch dockets
+#### Tasks ineligible to switch dockets
 Tasks listed below are ineligible to switch dockets. All other tasks will default to switching dockets but the user granting the request can remove these tasks from switching in the UI
   - Open tasks with children
   - `RootTask` - Newly created for new appeal stream
