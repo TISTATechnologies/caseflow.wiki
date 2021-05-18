@@ -127,4 +127,23 @@ Hearing Tasks follow general blocking, but may have different flow within the He
 
 In Queue, User tasks do not block their matching parent Organization Task. Rather, the pair tend to complete at the same time. 
 Organizations tasks are used by Organization admin users to track the appeal as it is under control of their org. They also give the admin users access to reassign or cancel that user task, as appropriate.
-User tasks are assigned to individual users within the org to track to actual work of the case. 
+User tasks are assigned to individual users within the org to track to actual work of the case.
+
+### Docket Switch Task Behavior
+
+Upon switching an appeal to a different docket type, and in turn creating a new appeal stream, the task creation process largely mimics when intaking a new appeal. All new appeals will have a `RootTask` and `DistributionTask` with a status of `on_hold`. The new appeal will also have a `DocketSwitchGrantedTask` with a status of `complete` which is shown in the Case Timeline and requires no action. 
+
+When switching to a `DirectReview` docket, an `InformalHearingPresentation` task will be created as a child of the `DistributionTask` if the appellant has a VSO representing them and that VSO is configured to perform IHPs. 
+
+When switching to an `EvidenceSubmission` docket, an `EvidenceSubmissionWindowTask` will be automatically created as a child of the `DistributionTask` and with a status of `assigned`. This task signifies the 90-day window during which an appellant may submit additional evidence before the appeal gets distributed to a VLJ. An `InformalHearingPresentation` task will also be created as a child of the `DistributionTask` after the 90-day evidence submission window is complete if the appellant has a VSO representing them and that VSO is configured to perform IHPs. 
+
+When switching to a `Hearing` docket, a `Hearing` task will be automatically created as a child of the `DistributionTask` and a `ScheduleHearingTask` will be automatically created as a child of the `Hearing` task. Once these tasks are completed by scheduling and holding a hearing, the appeal will be ready for distribution to a VLJ.
+
+## Tasks ineligible to switch dockets
+Tasks listed below are ineligible to switch dockets. All other tasks will default to switching dockets but the user granting the request can remove these tasks from switching in the UI
+  - Open tasks with children
+  - `RootTask` - New RootTask created for new appeal stream
+  - `DistributionTask` - New DistributionTask created for new appeal stream
+  - `EvidenceSubmissionWindowTask` & children
+  - `HearingTask` & children
+  - `DocketSwitch` tasks - New `DocketSwitchGrantedTask` created for new appeal stream 
