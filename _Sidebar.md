@@ -12,6 +12,7 @@
       * [Blocking Tasks](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#what-are-blocking-tasks)
       * [[Task Tree Render]]
       * [Task Phases](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md)
+      * [Docket Switch Task Behavior](https://github.com/department-of-veterans-affairs/caseflow/wiki/Tasks#docket-switch-task-behavior)
     * [[Automatic task distribution]]
     * [[AMA Dispatch]]
     * [[Table]]
