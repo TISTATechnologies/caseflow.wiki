@@ -1,3 +1,6 @@
+The Docket Switch feature was rolled out at the beginning of 2021 and allows for appeals to switch docket types after submission of a 10182 form and up until an appeal is dispatched. 
+
+
 ### Tasks
 
 
