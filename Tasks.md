@@ -135,7 +135,7 @@ User tasks are assigned to individual users within the org to track to actual wo
 #### Task Behavior
 The docket switch flow begins with the creation of a `DocketSwitchMailTask` by a user at the Clerk of the Board. The task gets assigned to that same user whereupon they will send the request to switch appeals to a VLJ. Sending the request to a judge closes the `DocketSwitchMailTask` with a status of `completed`, closes the parent `DocketSwitchMailTask` assigned to the Organization as well, and creates a `DocketSwitchRulingTask`. Once the VLJ decides to either grant or deny the request to switch dockets, that in turn will create either a `DocketSwitchGrantedTask` or `DocketSwitchDeniedTask` and close the `DocketSwitchRulingTask` with a status of `completed`. These are the final tasks within the docket switch task flow. 
 
-Docket Switch Granted Task Tree
+##### Docket Switch Granted Task Tree
 ```
 Appeal 1627 (D 210505-1627 Original) ── │ ID   │ STATUS    │ ASGN_BY     │ ASGN_TO         │ UPDATED_AT              │
 └── RootTask                            │ 7013 │ cancelled │             │ Bva             │ 2021-05-19 14:42:17 UTC │
@@ -145,6 +145,19 @@ Appeal 1627 (D 210505-1627 Original) ── │ ID   │ STATUS    │ ASGN_BY  
     └── DocketSwitchRulingTask          │ 7017 │ completed │ COB_USER    │ BVAAABSHIRE     │ 2021-05-19 14:46:30 UTC │
         └── DocketSwitchGrantedTask     │ 7018 │ completed │ BVAAABSHIRE │ ClerkOfTheBoard │ 2021-05-19 14:46:30 UTC │
             └── DocketSwitchGrantedTask │ 7019 │ completed │ BVAAABSHIRE │ COB_USER        │ 2021-05-19 14:46:31 UTC │
+```
+##### Docket Switch Denied Task Tree
+```
+Appeal 1 (E 210517-1 Original) ──────────── │ ID   │ STATUS      │ ASGN_BY     │ ASGN_TO         │ UPDATED_AT              │
+└── RootTask                                │ 1    │ on_hold     │             │ Bva             │ 2021-05-18 12:50:09 UTC │
+    ├── InformalHearingPresentationTask     │ 2    │ on_hold     │             │ Vso             │ 2021-05-18 12:50:09 UTC │
+    │   └── InformalHearingPresentationTask │ 4    │ assigned    │ BILLIE_VSO  │ BILLIE_VSO      │ 2021-05-18 12:50:09 UTC │
+    ├── TrackVeteranTask                    │ 3    │ in_progress │ CSS_ID4     │ Vso             │ 2021-05-18 12:50:09 UTC │
+    ├── DocketSwitchMailTask                │ 7024 │ completed   │             │ ClerkOfTheBoard │ 2021-05-19 14:48:56 UTC │
+    │   └── DocketSwitchMailTask            │ 7025 │ completed   │ COB_USER    │ COB_USER        │ 2021-05-19 14:48:56 UTC │
+    └── DocketSwitchRulingTask              │ 7026 │ completed   │ COB_USER    │ BVAAABSHIRE     │ 2021-05-19 14:51:18 UTC │
+        └── DocketSwitchDeniedTask          │ 7027 │ completed   │ BVAAABSHIRE │ ClerkOfTheBoard │ 2021-05-19 14:51:18 UTC │
+            └── DocketSwitchDeniedTask      │ 7028 │ completed   │ BVAAABSHIRE │ COB_USER        │ 2021-05-19 14:51:18 UTC
 ```
 #### Task Creation
 
