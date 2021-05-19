@@ -1,7 +1,7 @@
 The Docket Switch feature went live for Clerk of the Board users at the beginning of 2021 and allows for appeals to switch docket types after submission of their 10182 form to BVA and up until providing evidence or testimony. The request to switch dockets is initiated by submitting another 10182 form and must be done either within one year of the decision that is being appealed **OR** 60 days from the date in which the initial 10182 is submitted, whichever provides the veteran more time. 
 
 
-### Tasks
+A docket switch request can be fully granted, partially granted, or denied. Fully granted means all request issues submitted during intake will switch dockets on the new appeal stream and the old appeal stream will be closed. Partially granted is when only some of the request issues are switching dockets and those issues that are not being switched will remain on the original appeal. Denied means the appeal will not switch dockets and it will remain active in its original docket.
 
 
 #### Task Behavior
