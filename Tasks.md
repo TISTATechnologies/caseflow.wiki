@@ -135,6 +135,17 @@ User tasks are assigned to individual users within the org to track to actual wo
 #### Task Behavior
 The docket switch flow begins with the creation of a `DocketSwitchMailTask` by a user at the Clerk of the Board. The task gets assigned to that same user whereupon they will send the request to switch appeals to a VLJ. Sending the request to a judge closes the `DocketSwitchMailTask` with a status of `completed`, closes the parent `DocketSwitchMailTask` assigned to the Organization as well, and creates a `DocketSwitchRulingTask`. Once the VLJ decides to either grant or deny the request to switch dockets, that in turn will create either a `DocketSwitchGrantedTask` or `DocketSwitchDeniedTask` and close the `DocketSwitchRulingTask` with a status of `completed`. These are the final tasks within the docket switch task flow. 
 
+Docket Switch Granted Task Tree
+```
+Appeal 1627 (D 210505-1627 Original) ── │ ID   │ STATUS    │ ASGN_BY     │ ASGN_TO         │ UPDATED_AT              │
+└── RootTask                            │ 7013 │ cancelled │             │ Bva             │ 2021-05-19 14:42:17 UTC │
+    ├── DistributionTask                │ 7014 │ cancelled │             │ Bva             │ 2021-05-19 14:42:17 UTC │
+    ├── DocketSwitchMailTask            │ 7015 │ completed │             │ ClerkOfTheBoard │ 2021-05-19 14:43:19 UTC │
+    │   └── DocketSwitchMailTask        │ 7016 │ completed │ COB_USER    │ COB_USER        │ 2021-05-19 14:43:18 UTC │
+    └── DocketSwitchRulingTask          │ 7017 │ completed │ COB_USER    │ BVAAABSHIRE     │ 2021-05-19 14:46:30 UTC │
+        └── DocketSwitchGrantedTask     │ 7018 │ completed │ BVAAABSHIRE │ ClerkOfTheBoard │ 2021-05-19 14:46:30 UTC │
+            └── DocketSwitchGrantedTask │ 7019 │ completed │ BVAAABSHIRE │ COB_USER        │ 2021-05-19 14:46:31 UTC │
+```
 #### Task Creation
 
 Upon switching an appeal to a different docket type, and in turn creating a new appeal stream, the task creation process largely mimics when intaking a new appeal. All new appeals will have a `RootTask` and `DistributionTask` with a status of `on_hold`. The new appeal will also have a `DocketSwitchGrantedTask` with a status of `complete` which is shown in the Case Timeline and requires no action. 
