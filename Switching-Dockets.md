@@ -1,4 +1,4 @@
-The Docket Switch feature was rolled out at the beginning of 2021 and allows for appeals to switch docket types after submission of a 10182 form and up until an appeal is dispatched. 
+The Docket Switch feature went live for Clerk of the Board users at the beginning of 2021 and allows for appeals to switch docket types after submission of their 10182 form to BVA and up until providing evidence or testimony. The request to switch dockets is initiated by submitting another 10182 form and must be done either within one year of the decision that is being appealed **OR** 60 days from the date in which the initial 10182 is submitted, whichever provides the veteran more time. 
 
 
 ### Tasks
