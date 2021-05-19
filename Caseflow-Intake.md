@@ -68,6 +68,8 @@ After an intake is completed, it moves onto other processes where decisions are 
 
 [[Editing, removing or withdrawing a decision review|editing-a-decision-review]]
 
+[[Switching Dockets]]
+
 [[Deciding issues for lines of business]]
 
 [[Processing decisions]] - what does Caseflow do after issues are decided
