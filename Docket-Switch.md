@@ -5,7 +5,7 @@ A docket switch request can be fully granted, partially granted, or denied by a 
 
 
 #### Task Behavior
-The docket switch flow begins with the creation of a `DocketSwitchMailTask` by a user at the Clerk of the Board. The task gets assigned to that same user whereupon they will send the request to switch dockets to a VLJ. Sending the request to a judge closes the `DocketSwitchMailTask` with a status of `completed`, closes the parent `DocketSwitchMailTask` assigned to the Organization as well, and creates a `DocketSwitchRulingTask`. Once the VLJ decides to either grant or deny the request to switch dockets, that in turn will create either a `DocketSwitchGrantedTask` or `DocketSwitchDeniedTask` and close the `DocketSwitchRulingTask` with a status of `completed`. These are the final tasks within the docket switch task flow. 
+The docket switch flow begins with the creation of a `DocketSwitchMailTask` by a user at the Clerk of the Board. The task gets assigned to that same user whereupon they will send the request to switch dockets to a VLJ. Sending the request to a judge closes the `DocketSwitchMailTask` with a status of `completed`, closes the parent `DocketSwitchMailTask` assigned to the Organization as well, and creates a `DocketSwitchRulingTask` assigned to a VLJ. Once the VLJ decides to either grant or deny the request to switch dockets, that in turn will create either a `DocketSwitchGrantedTask` or `DocketSwitchDeniedTask` assigned back to the Clerk of the Board to take action finalizing the request and close the `DocketSwitchRulingTask` with a status of `completed`. 
 
 ##### Docket Switch Granted Task Tree
 ```
