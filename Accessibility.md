@@ -23,12 +23,16 @@ Low | This issue causes minimal impact for users with disabilities. This may be 
 
 ## Automated and manual testing
 
-Automated accessibility testing can catch up to 40 percent of problems on websites. In order to catch most errors, Caseflow team members need to perform two quick manual tests –
+Automated accessibility testing can catch up to 40 percent of problems on websites. See resources below:
+- [Axe rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)
+- [Jest-Axe documentation](https://github.com/nickcolley/jest-axe)
+
+In order to catch most errors, Caseflow team members need to perform two quick manual tests:
 
 1. Keyboard testing
 2. Screenreader testing
 
-### Screenreaders
+### Manual Testing with Screenreaders
 Although there are many screenreaders in existence, we are concerned mainly with two on Caseflow - JAWS and VoiceOver. JAWS is predominantly utilized on GFEs and is used to conduct 508 compliance audits.  VoiceOver is the default screenreader for MacOS and therefore what the majority of developers on the project will utilize while developing. Below are links to guides detailing the keyboard commands for each:
 * [**VoiceOver**](https://dequeuniversity.com/screenreaders/voiceover-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/voiceover-osx-guide.pdf)
 * [**JAWS**](https://dequeuniversity.com/screenreaders/jaws-keyboard-shortcuts) [(PDF version)](https://dequeuniversity.com/assets/pdf/screenreaders/jaws-guide.pdf)
@@ -56,10 +60,8 @@ Although there are many screenreaders in existence, we are concerned mainly with
 - The VA's Section 508 office can offer training for five or more participants. 
 ### Additional a11y Resources
 - [Digital a11y cheatsheets](https://www.digitala11y.com/accessibility-cheat-sheets/)
-- [A11y Developer Guide](https://www.accessibility-developer-guide.com/)
-- [W3C resources](https://www.w3.org/WAI/roles/)
+- [Accessibility Developer Guide](https://www.accessibility-developer-guide.com/) - gives examples of bad practices
+- [W3C resources](https://www.w3.org/WAI/roles/) ([link to ARIA practices](https://www.w3.org/TR/wai-aria-practices))
 - [A11y Project resources](https://www.a11yproject.com/resources/)
 - [Google a11y guide](https://developers.google.com/web/fundamentals/accessibility)
 - [Mozilla a11y page](https://developer.mozilla.org/en-US/docs/Web/Accessibility)
-- [Axe rule descriptions](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md)
-- [Caseflow epic for 508 testing](https://github.com/department-of-veterans-affairs/caseflow/issues/12884)
