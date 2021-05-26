@@ -40,6 +40,8 @@ sje.save('/tmp/stuck-appeal-21.json', purpose: 'to diagnose stuck appeal')
 
 Open the file and ensure that there is no PII or sensitive data -- [PII Handbook](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/pii-handbook.md).
 
+Before disconnecting, make sure you have the instance ID. If you haven't already noted it, you can fetch it with `curl http://169.254.169.254/latest/meta-data/instance-id`.
+
 Now, copy that file locally so it can be imported:
 ```bash
 cd to/your/caseflow
