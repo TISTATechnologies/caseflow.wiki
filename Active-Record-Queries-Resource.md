@@ -61,6 +61,8 @@ vacols_ids = cases.map(&:id)
 legacy_appeals = LegacyAppeal.where(vacols_id: vacols_ids)
 ```
 
+</details>
+
 ## **Factories**
 ### **Invoking a factory locally**
 <details> <summary>Code snippet</summary>
@@ -71,6 +73,23 @@ FactoryBot.create(:NAME_OF_FACTORY)
 FactoryBot.create(:bgs_attorney)
 ```
 </details>
+
+## **Users**
+### **Finding a Caseflow user**
+<details> <summary>Code snippet</summary>
+
+If you know the user's CSS ID, this find-by method takes care of the upper-casing:
+```ruby
+User.find_by_css_id("bvaaabshire")
+```
+
+If you only know their name, and perhaps aren't sure of their formal first name, use `LIKE` or case-insensitive `ILIKE` to get a list of possible matches:
+```ruby
+User.where("full_name ILIKE '% abshire'")
+User.where("full_name ILIKE 'jo% smith'")
+```
+</details>
+
 
 
 ## **Intake Queries**
