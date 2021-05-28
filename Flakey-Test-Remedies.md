@@ -80,34 +80,6 @@ describe Appeal, :all_dbs do
 
 ## Debugging flakey tests
 
-Often we see flakey tests on CircleCI that are hard to duplicate locally. I have developed my own approach to debugging. I'll describe it here:
-
-### Identify the failing CI node
-
-You can spot it in the CI page, it's the red colored numbered box.
-
-![CircleCI node error](images/circleci-failure-artifacts.png)
-
-### Download the rspec_testfiles.txt
-
-Click on the "Artifacts" link. Locate the list of files for your failing node, and locate `rspec_testfiles.txt`.
-
-This is the list of specific test files that were run on the failing node, in the order they were run.
-
-Download this file to your local Caseflow directory.
-
-![CircleCI testfiles artifact](images/circleci-rspec-testfiles-link.png)
-
-### Run the testfiles locally
-
-```
-CI=true bundle exec rspec `cat rspec_testfiles.txt`
-```
-
-### Failures? Good!
-
-Hopefully, you can get the same failures. If you can't reproduce using the same specs in the same order, then your life got harder. This means it is something specific to the CI environment (timing, OS, ghosts in the machine).
-
 ### Check Knapsack Pro for Test Order
 I don't believe you need to do the 'binary search' section below since we recently added Knapsack pro.
 
