@@ -104,27 +104,19 @@ You can try the [rspec --bisect feature](https://relishapp.com/rspec/rspec-core/
 
 Otherwise, if you are running a predictable order of tests, assuming you can duplicate the errors, you want to apply a [binary search](https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/binary-search) pattern (which is essentially what `rspec --bisect` does for you).
 
-Protip: I have the perl commands below aliased in my `.bashrc` as `splitspace` and `joinspace` so my commands are shorter.
-
 #### Identify the first failing spec file
 
-Look at the rspec output from the previous run.
+Access the xml output, `rspec.xml`, from the node that failed.  Download the xml and parse it with nokogiri to extract an ordered list of the test files.  Below is an example.
 
-#### Create a newline-separated list from `rspec_testfiles.txt`
+````
+doc = Nokogiri::XML(File.read("rspec.xml"))
+testcases = doc.xpath("//testcase")
+result = testcases.collect {|c| c["file"]  }
+deduped = result.uniq
+deduped.join(" ")
+````
 
-```
-perl -n -e 's/\ /\n/g; print' < rspec_testfiles.txt > rspec_testfiles.txt-newline
-```
-
-#### Comment out half the spec file lines prior to the failure
-
-Prepend each line with `#`. Most text editors make this a quick search/replace.
-
-#### Re-run the test using the new filelist
-
-```
-CI=true bundle exec rspec `perl -n -e 's/\n/ /; next if /#/; print' < rspec_testfiles.txt-newline`
-```
+Comment out half the spec filenames prior to the failure.  Then, re-run the tests using the new filelist.
 
 #### Each time you get a failure, repeat the process
 
