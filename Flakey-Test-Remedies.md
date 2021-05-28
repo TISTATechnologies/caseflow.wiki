@@ -136,7 +136,7 @@ Now you know the file(s) that caused the flake. You'll have to inspect each one 
 
 ## Use ensure_stable to re-run a test 
 
-In trying to replicate a flake or test if a flake fix is working, you may want to try wrapping the test with [`ensure_stable`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/spec/rails_helper.rb#L81) to run it many times.
+In trying to replicate a flake or test if a flake fix is working, you may want to try wrapping the test with [`ensure_stable`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/spec/rails_helper.rb#L101) to run it many times.
 
 ## OS-dependencies
 
