@@ -1,8 +1,8 @@
 [See an archive of hearing planning/research docs here](https://github.com/department-of-veterans-affairs/appeals-team/tree/master/Project%20Folders/Caseflow%20Projects/Hearings)
 
-## What is a Hearing?
+## What is a Board hearing?
 
-Hearings are one of the largest backlogs in the Appeal process due to the number of requests and the logistics of conducting them. There are four types of hearings conducted by the Board of Veteran Affairs (travel, in person, video hearings, and virtual hearings). The common recommendation outside of a central office one-on-one from the VA is for video hearings.
+Hearings are one of the largest backlogs in the appeal process due to the number of requests and the logistics of conducting them. There are four types of hearings conducted by the Board of Veterans' Appeals (travel, in person, video hearings, and virtual hearings). The common recommendation outside of a central office one-on-one from the VA is for video hearings.
 
 At these hearings, a VLJ meets with a veteran or representative to go over the case. It is **not** a defense but a chance for a Veteran to provide additional details. After a hearing is conducted, the recordings are sent to the transcription office, and then entered into VBMS.
 
