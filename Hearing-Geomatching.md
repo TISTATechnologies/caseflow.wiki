@@ -8,3 +8,6 @@ Caseflow Hearings conducts a process known as "geomatching" to match appeals wit
 * Veterans with an address in the Philippines will be geo-matched to the Manila regional office.
 * Any other Veteran with an overseas address will not be geo-matched automatically and will instead have a task generated for the Hearing Management Branch operations team to handle manually. There is [an open, un-prioritized request to geo-match overseas and APO addresses](https://vajira.max.gov/browse/CASEFLOW-221).
 * Geo-matching across state lines was introduced in August 2019 [(#11063)](https://github.com/department-of-veterans-affairs/caseflow/issues/11063) and was stopped in July 2020 [(#14519)](https://github.com/department-of-veterans-affairs/caseflow/issues/14519).
+
+## Relevant code
+* https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator.rb
