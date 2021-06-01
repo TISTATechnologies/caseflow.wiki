@@ -10,4 +10,7 @@ Caseflow Hearings conducts a process known as "geomatching" to match appeals wit
 * Geo-matching across state lines was introduced in August 2019 [(#11063)](https://github.com/department-of-veterans-affairs/caseflow/issues/11063) and was stopped in July 2020 [(#14519)](https://github.com/department-of-veterans-affairs/caseflow/issues/14519).
 
 ## Relevant code
+* https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/hearings/geomatch_and_cache_appeal_job.rb
+* https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/geomatch_service.rb
 * https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/va_dot_gov_address_validator.rb
+* https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/fetch_hearing_locations_for_veterans_job.rb
