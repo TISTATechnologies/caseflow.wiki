@@ -267,20 +267,7 @@ After a disposition is assigned, AMA appeals must complete a `TranscriptionTask`
 When all above hearing tasks are completed, a case is ready for distribution to judge because its `DistributionTask` is moved from `on_hold` to `assigned` (AMA cases) or the case is in case storage location `81` (legacy cases). See also [automatic case distribution](https://github.com/department-of-veterans-affairs/caseflow/wiki/Automatic-Case-Distribution). 
 
 ### Geomatching
-
-A video hearing can be held at a regional office or any VA facility with video equipment. Each regional office has a [list of facilities](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/REGIONAL_OFFICE_INFORMATION.json) ("alternate hearing locations") that they are able to send veterans to for hearings. All veterans with an open `ScheduleHearingTask` are assigned to the regional office with the closest hearing location.
-
-Geomatching finds the veteran's distance to every regional office in their state and picks the closest one. Then, it locates all of the nearby facilities and calculates the distance from each one using the [VA.gov API](./Hearings-VA-dot-gov-Integration). Each facility is presented to the hearing coordinator when they are scheduling the veteran's hearing.
-
-The [`FindHearingLocationsForVeteransJob`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/jobs/fetch_hearing_locations_for_veterans_job.rb) is scheduled hourly and uses 2 [external services](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/services/external_api/va_dot_gov_service.rb): **Vet360** for geocoding the veteran's address and **VA Facilities API** to find distance to facilities. If we are unable to geocode a veteran's address, the schedule hearing task is automatically given either a `ForeignVeteran` for `VerifyAddress` [HearingAdminActionTask](#2-schedule-veteran). Distances to the veteran's assigned regional office and its alternate locations are stored in the `available_hearing_locations` table which is used to populate the hearing locations dropdown. If available hearing locations are not stored prior to a coordinator attempting to schedule a veteran, the veteran is [geomatched in real time](https://github.com/department-of-veterans-affairs/caseflow/blob/dc23a997793fa0989480b884429857755498c165/app/controllers/hearings_controller.rb#L45-L58).
-
-> ℹ️
-> Prior to AMA, a veteran would be assigned to whatever regional office they initially filed their paperwork with. This is the `bfregoff` column on a `VACOLS::Case`
-
-> ℹ️
-> ~There have been a lot of questions around whether geomatching should only happen within the veteran's state or regardless of state. The current implementation finds the closest regional office regardless of state~
->
-> **Update (February 5, 2021)**: This is no longer true. Geomatching only will happen within the veteran's state
+See [Hearing Geomatching](https://github.com/department-of-veterans-affairs/caseflow/wiki/Hearing-Geomatching)
 
 ### The Hearing Schedule and The Daily Docket
 
