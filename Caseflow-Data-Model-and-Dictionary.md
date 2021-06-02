@@ -294,6 +294,7 @@ To track when a document has been viewed by a user we have the `document_views` 
 * An AppellantSubstitution record is created with [details for creating the new appeal](https://github.com/department-of-veterans-affairs/caseflow/blob/13f4fdaee95342d392ec5b7a96b87d7b364232ea/db/schema.rb#L131-L141).
 * Each AppellantSubstitution record references the source and new appeals via `source_appeal_id` and `target_appeal_id` respectively.
   * Both appeals have the same docket type, docket number, and request issues, but different appellant.
+  * The request issues on the source appeal has associated decision issues with `death_dismissal` dispositions.
   * The two appeals can have different tasks, etc.
 
 
