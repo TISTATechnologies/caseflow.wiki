@@ -124,7 +124,7 @@ The binary search pattern means you keep commenting out half the active lines in
 
 ### When you've identified the culprit, debug and repeat
 
-Now you know the file(s) that caused the flake. You'll have to inspect each one to try and see what might trigger the bug. Often it's databases not being cleaned up, or global variables being set (things like `FeatureToggle` or `RequestStore` are often culprits).
+Now you know the file(s) that caused the flake. You'll have to inspect each one to try and see what might trigger the bug. Often it's databases not being cleaned up, or global variables being set (things like `FeatureToggle` or `RequestStore` are often culprits).  Also, `skip_callback` will [persist to other specs](https://stackoverflow.com/questions/8751175/skip-callbacks-on-factory-girl-and-rspec) if it is run in a spec.  To ensure that `skip_callback` doesn't have undesired effects, try using a `before` and `after` block for `skip_callback` and `set_callback`.
 
 ## Use ensure_stable to re-run a test 
 
