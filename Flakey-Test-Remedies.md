@@ -51,6 +51,27 @@ More details described in [this StackOverflow answer](https://stackoverflow.com/
 
 More [here](https://stackoverflow.com/questions/16617052/rails-rspec-before-all-vs-before-each/16617391#16617391)
 
+## Use `skip_callback` and `set_callback` in a before and after block
+`skip_callback` will [persist to other specs](https://stackoverflow.com/questions/8751175/skip-callbacks-on-factory-girl-and-rspec) if it is run in a spec, as seen below.
+````
+      scenario "BGS stuff is happening" do
+        BgsPowerOfAttorney.skip_callback(:foo, :before, :bar!)
+      end
+````
+
+  To ensure that `skip_callback` doesn't have undesired effects, try using a `before` and `after` block for `skip_callback` and `set_callback`.  Below includes an example of this set-up.
+
+````
+     before do
+        BgsPowerOfAttorney.skip_callback(:foo, :before, :bar!)
+     end
+     after do
+        BgsPowerOfAttorney.set_callback(:foo, :before, :bar!)
+     end
+````
+
+
+
 ## Using `let!` outside context
 
 We should be wary of `let!(:foo)` outside of any context scoping, particularly at the start of a file. That means the factory will _always_ be instantiated.
@@ -124,7 +145,7 @@ The binary search pattern means you keep commenting out half the active lines in
 
 ### When you've identified the culprit, debug and repeat
 
-Now you know the file(s) that caused the flake. You'll have to inspect each one to try and see what might trigger the bug. Often it's databases not being cleaned up, or global variables being set (things like `FeatureToggle` or `RequestStore` are often culprits).  Also, `skip_callback` will [persist to other specs](https://stackoverflow.com/questions/8751175/skip-callbacks-on-factory-girl-and-rspec) if it is run in a spec.  To ensure that `skip_callback` doesn't have undesired effects, try using a `before` and `after` block for `skip_callback` and `set_callback`.
+Now you know the file(s) that caused the flake. You'll have to inspect each one to try and see what might trigger the bug. Often it's databases not being cleaned up, or global variables being set (things like `FeatureToggle` or `RequestStore` are often culprits).
 
 ## Use ensure_stable to re-run a test 
 
