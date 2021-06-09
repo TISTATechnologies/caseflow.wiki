@@ -21,6 +21,7 @@
   * [[Caseflow Reader]]
   * [[Caseflow Hearings]]
     * [[Hearing Geomatching]]
+    * [[Hearing Structure Renderer]]
   * [[Caseflow APIs]]
   * [[Appeal Status API]]
   * [[Caseflow Dispatch]]
