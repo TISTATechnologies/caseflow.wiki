@@ -1,0 +1,1 @@
+In Caseflow, certain [[VSOs]] are able to write an **Informal Hearing Presentation**, or an IHP. An IHP is a written statement submitted in lieu of a court hearing.
