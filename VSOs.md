@@ -5,7 +5,7 @@ Veterans Service Organizations have the following overall goals:
 - Representing Veterans who have elected a hearing at their hearing.
 
 There are two groups of VSOs: National and Field (state/county).
-- National VSOs write and submit Informal Hearing Presentations (IHPs) for Veterans who have not elected a hearing. Veteran Service Organizations (VSOs) currently access their appeals work in VACOLS. They also have access to the Veteran's claims folder in VBMS.
+- National VSOs write and submit [[Informal Hearing Presentations (IHPs)]] for Veterans who have not elected a hearing. Veteran Service Organizations (VSOs) currently access their appeals work in VACOLS. They also have access to the Veteran's claims folder in VBMS.
 - Field VSOs currently have a read only view of VACOLS, so that will continue with Caseflow.
 
 Under AMA, they will still be writing IHPs. The Board does not need to wait for an IHP to be submitted, though it currently tends to wait. 
