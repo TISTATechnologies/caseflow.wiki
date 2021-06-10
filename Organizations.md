@@ -31,7 +31,7 @@ In order to create an organization that maps directly to a specific Board team a
 * **CavcLitigationSupport** - For Litigation Support team members who only works on CAVC cases -- see [#15278](https://github.com/department-of-veterans-affairs/caseflow/issues/15278)
 * **ClerkOfTheBoard** - A team of a VLJ and attorneys who support the Intake team with intaking AMA appeals and handle complex workflows such as switching dockets or editing NOD dates.
 * **Colocated** - now called "VLJ Support". Veteran Law Judge support staff.
-* **FieldVso** - VSO which does _not_ write IHP.
+* **FieldVso** - VSO which does _not_ write [[IHP|Informal Hearing Presentations (IHPs)]].
 * **HearingAdmin** - 
 * **HearingsManagement** - responsible for scheduling hearings
 * **JudgeTeam** - Judge and attorneys.
