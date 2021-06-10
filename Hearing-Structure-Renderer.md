@@ -33,6 +33,7 @@ The breadcrumbs section at the end of the output provides broader context for th
 
 ## Implementation
 Same core implementation as [IntakeRender](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Structure-Renderer#implemention)
+[Pull Request](https://github.com/department-of-veterans-affairs/caseflow/pull/16315)
 
 ### A note about printing `/` using the Tree gem
 - We intentionally did not include any strings with `/` in them (URLs for example)  because the `Tree` gem is implemented for printing directory structure and it interprets any strings with `/` as folder or file paths. Underneath the hood, `TTY::Tree::Node` is [initialized](https://github.com/piotrmurach/tty-tree/blob/0685b123a3ab37a1c13de2f9830e5dc15395e013/lib/tty/tree/node.rb#L42) with each given string and it uses `Pathname` to interpret the string as a file path and saves only the basename of the path as the node's name. Based on that, when the tree is printed, it [prints only the basename](https://github.com/piotrmurach/tty-tree/blob/master/lib/tty/tree/directory_renderer.rb#L41). For example, if given the string `hearings/12/details`, it would only print `details.`
