@@ -1,17 +1,16 @@
 [Active Record Associations](https://guides.rubyonrails.org/association_basics.html) do not technically require foreign keys constraints to be added to a database, however there are [great advantages](https://thoughtbot.com/blog/referential-integrity-with-foreign-keys):
-- Protect data from accidental deletion
+- Protects data from accidental deletion
 - Enforces referential integrity of rspecs and data in UAT (i.e., more realistic data)
-- [Caseflow Database Schema Documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Database-Schema-Documentation) can be automatically updated and will be more consistent with Rails' associations. 
-- Other DB analysis tools can leverage the foreign keys.
+- Enables automatically updating [Caseflow Database Schema Documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Database-Schema-Documentation), which will then be more consistent with Rails' associations.
+- Other DB analysis tools can make use of the foreign keys.
 
 Other references:
 * Ticket [#14732](https://github.com/department-of-veterans-affairs/caseflow/issues/14732)
 * [HackMD notes](https://hackmd.io/wum2LtUfSHC-1o6-peBseQ?edit)
-* Backups of deleted orphaned records: JSON files at [s3://dsva-appeals-caseflow-prod/orphaned\_db\_records/](s3://dsva-appeals-caseflow-prod/orphaned_db_records/) directory in S3
-* [example PR](https://github.com/department-of-veterans-affairs/caseflow/pull/15383#issuecomment-705173743)
+* Backups of deleted orphaned records are in [S3://dsva-appeals-caseflow-prod/orphaned_db_records/](https://console.amazonaws-us-gov.com/s3/buckets/dsva-appeals-caseflow-prod?region=us-gov-west-1&prefix=orphaned_db_records/)
 
-The PR template reminds developers to run `make check-fks`, which uses the `gem 'immigrant'` (PR #16333), to identify missing foreign keys.
-If a foreign key is not appropriate, add to `config/initializers/immigrant.rb` and re-run `make check-fks` to check that the association is not listed as missing.
+The PR template reminds developers to run `make check-fks`, which uses the `immigrant` gem (PR #16333), to identify missing foreign keys.
+If a foreign key is not desired, add to `config/initializers/immigrant.rb` and re-run `make check-fks` to check that the association is not listed as missing.
 
 ## For Non-polymorphic associations
 Using this in a migration:
@@ -43,5 +42,4 @@ Create the index separately:
 add_index :table1, [:table3_type, :table3_id], algorithm: :concurrently, name: "index_..._id"
 ```
 
-
-
+For more details, see [example PR](https://github.com/department-of-veterans-affairs/caseflow/pull/15383#issuecomment-705173743).
