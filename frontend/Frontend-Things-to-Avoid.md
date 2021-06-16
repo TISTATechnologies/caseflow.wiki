@@ -33,3 +33,8 @@ const myVal3 = obj1?.prop1?.deeplyNestedVal
 
 ### Avoid Using Glamor for CSS Styles
 In the past, many Caseflow components used [Glamor](https://github.com/threepointone/glamor) to apply styling. This is a CSS-in-JS solution that allows for styles to be applied to components without the chance of conflicting class names. While it currently still works, Glamor largely has not had an update for 3+ years, and one can better accomplish the goal of conflict-free component-specific styles by using [CSS Modules](https://github.com/department-of-veterans-affairs/caseflow/wiki/Styling#css-modules).
+
+### New Date()
+When creating a date object from a date string that is passed from the backend, avoid using `new Date(dateString)`.  Instead, [use `parseISO(dateString)`](https://date-fns.org/v2.22.1/docs/parseISO).  
+Using `new Date(dateString)` could introduce an off by one error due to timezone issues.  We store dates on the backend in UTC, but `new Date(dateString)` will interpret that as UTC midnight in local time.  For the Western Hemisphere, that will always be off by one.
+If you need to display the date object as a string, [use `formatISO(dateObject, { representation: 'date' });`](https://date-fns.org/v2.22.1/docs/formatISO)
