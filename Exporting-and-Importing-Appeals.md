@@ -9,6 +9,7 @@ Example wins:
 - Used the exporter to replicate an appeal locally to [investigate a duplicate task problem](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/174#issuecomment-806741114). The appeal can be immediately fixed in prod, while I diagnose the problem locally using an RSpec created in [PR #16154](https://github.com/department-of-veterans-affairs/caseflow/pull/16154).
 - [[PROD FIX] Restore decision doc on dispatched appeal #16176](https://github.com/department-of-veterans-affairs/caseflow/pull/16176)
 - [Replicate bug in production: Case Movement user cannot reassign task #16206](https://github.com/department-of-veterans-affairs/caseflow/pull/16206)
+- [RSpec to replicate duplicate JudgeAssignTasks problem #16382](https://github.com/department-of-veterans-affairs/caseflow/pull/16382)
 
 
 ## Exporting
