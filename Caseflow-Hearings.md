@@ -1,31 +1,41 @@
 [See an archive of hearing planning/research docs here](https://github.com/department-of-veterans-affairs/appeals-team/tree/master/Project%20Folders/Caseflow%20Projects/Hearings)
 
-## What is a Board hearing?
+## About Board hearings
 
-Hearings are one of the largest backlogs in the appeal process due to the number of requests and the logistics of conducting them. There are four types of hearings conducted by the Board of Veterans' Appeals (travel, in person, video hearings, and virtual hearings). The common recommendation outside of a central office one-on-one from the VA is for video hearings.
+When a Veteran submits an appeal of a benefits decision to the Board Veterans' Appeals, they have the option to request a hearing with a Veterans Law Judge (VLJ) to provide testimony and submit new evidence in support of their appeal. The VLJ is an expert in Veterans law, and is bound by something called a duty to assist. The VLJ's role is not to cross-examine Veterans; their job is to understand the existing evidence and help Veterans understand what they need to do to prove their claim. (See [What to expect at your Board hearing](https://www.va.gov/disability/file-an-appeal/board-of-veterans-appeals/#find-out-what-to-expect-at-you) for more information)
 
-At these hearings, a VLJ meets with a veteran or representative to go over the case. It is **not** a defense but a chance for a Veteran to provide additional details. After a hearing is conducted, the recordings are sent to the transcription office, and then entered into VBMS.
+Veterans can be assisted by a representative, who must be a VA-accredited attorney, claims agent, or someone from a Veterans Service Organization (VSO). [View and search accredited representatives](https://www.va.gov/ogc/accreditation.asp) on the VA Office of General Counsel webpage.
 
-#### Types of Hearings
- - **Central Hearing:** An in-person hearing at BVA's central office (425 I st.)
- - **Video Hearing:** A hearing over video conference conducted between a regional office or alternate hearing location and central office 
- - **Virtual Hearing:** a hearing over video conference conducted between any location (sometimes the representative's office) and central office
- - **Travel Board:** An in person hearing where judge travels to regional office. These are not currently supported by Caseflow and are handled in VACOLS. If Caseflow serves Travel Board hearings it will be only through converting them to video or virtual hearings.
+After a hearing is conducted, the recordings are sent to the transcription office, and then entered into VBMS.
 
-#### Dispositions
+### Hearing formats
+There are four hearing formats conducted by the Board:
+ - **Virtual Tele-Hearing (VTH):** the Veteran, the  Veteran’s representative (if any) and witnesses (if any) attend the hearing via video conference from any location and using their own devices, like laptops or even mobile phones. The participants may be in the same location or different locations. The judge presides over the hearing via video conference.
+ - **Video hearing (also known as a Regional Office (RO) hearing):** the Veteran, the  Veteran’s representative (if any) and witnesses (if any) attend the hearing in a  hearing room at a VA regional office or VA satellite location. The judge presides  over the hearing via video conference. 
+- **Central Office (CO) hearing:** the Veteran, the  Veteran’s representative (if any), and witnesses (if any) attend the hearing in a hearing room at the Board’s headquarters in Washington, DC. The judge presides over the hearing in person.
+ - **Travel Board hearing:** the Veteran, the  Veteran’s representative (if any), and witnesses (if any) attend the hearing in a  hearing room at a VA regional office. The judge presides over the hearing in  person by traveling to the regional office. 
+     - _Travel Board hearings are available only for appeals in the Legacy appeal  stream. Scheduling Travel Board hearings is currently handled in VACOLS and is not  supported by Caseflow. However, unscheduled Travel Board hearings can be converted to other hearing formats in Caseflow._
+
+### Hearing dispositions
 
 *See [HEARING_DISPOSITION_TYPES.json](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/HEARING_DISPOSITION_TYPES.json)*
 
+After a hearing is scheduled, it receives one of the following dispositions. These determine how Caseflow routes the appeal next.
+
 | Disposition | Description |
 |:---:|----|
-| Held | Veteran attends hearing |
-| Cancelled | Veteran cancels hearing and no hearing will be held |
-| Postponed | Veteran postpones hearing to a later date|
-| No Show | Veteran does not show up for hearing and could reschedule or cancel |
-| [Scheduled in Error](https://github.com/department-of-veterans-affairs/caseflow/pull/15857) | Hearing was scheduled in error and needs to be corrected |
+| Held | Veteran attends their hearing |
+| Cancelled | Veteran withdraws their hearing and no hearing will be held|
+| Postponed | Veteran postpones their hearing to a later date|
+| No Show | Veteran does not show up for their hearing and could reschedule or withdraw |
+| [Scheduled in Error](https://github.com/department-of-veterans-affairs/caseflow/pull/15857) | Hearing was removed from the docket in Caseflow to correct a scheduling error. This disposition was introduced in February 2021. |
 
-> ℹ️
-> A hearing can be "withdrawn" before it is scheduled. From an engineering perspective, "withdrawing" and "canceling" a hearing are the same. A coordinator may, however, consider them different actions. 
+> ℹ️ Note — A hearing can be "withdrawn" before it is scheduled. From a Caseflow engineering perspective, "withdrawing" and "cancelling" a hearing are the same. However, Hearing Coordinators and Judges may consider these words to denote different actions. 
+
+## Caseflow Hearings users
+- Hearing Coordinators
+- Veterans Law Judges
+- Representatives
 
 ### Hearings Pages Overview
 
