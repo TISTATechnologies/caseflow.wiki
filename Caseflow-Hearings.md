@@ -32,10 +32,6 @@ After a hearing is scheduled, it receives one of the following dispositions. The
 
 > ℹ️ Note — A hearing can be "withdrawn" before it is scheduled. From a Caseflow engineering perspective, "withdrawing" and "cancelling" a hearing are the same. However, Hearing Coordinators and Judges may consider these words to denote different actions. 
 
-## Caseflow Hearings users
-- Hearing Coordinators
-- Veterans Law Judges
-- Representatives
 
 ### Hearings Pages Overview
 
