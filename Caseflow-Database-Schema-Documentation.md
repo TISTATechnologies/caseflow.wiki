@@ -51,9 +51,9 @@ Notable observations:
 - `Task` can be `assigned_to` a `User` or `Organization`, as indicated by the `assigned_to_type` column.
 - The nodes labeled `decision_review_type`, `review_type`, and `decision_review_remanded_type` are synonyms. The naming difference is an artifact of different column names for the associations.
 
-[<img src=https://user-images.githubusercontent.com/55255674/122134842-0640cb00-ce05-11eb-8a48-af13ab312f35.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/yoom/identify_table_associations/docs/schema/caseflow-belongs_to_erd.svg)
+[<img src=https://user-images.githubusercontent.com/55255674/123107619-528c9c00-d3ff-11eb-9e45-65752acb91c0.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/yoom/identify_table_associations/docs/schema/caseflow-belongs_to_erd.svg)
 
 ### Caseflow ERD with Subclasses
 This next diagram combines the above two diagrams.
 
-[<img src=https://user-images.githubusercontent.com/55255674/122134900-1eb0e580-ce05-11eb-9f0f-1b152183a8b5.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/yoom/identify_table_associations/docs/schema/caseflow-belongs_to_erd-subclasses.svg)
+[<img src=https://user-images.githubusercontent.com/55255674/123108029-abf4cb00-d3ff-11eb-913b-ef7e5e67938c.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/yoom/identify_table_associations/docs/schema/caseflow-belongs_to_erd-subclasses.svg)
