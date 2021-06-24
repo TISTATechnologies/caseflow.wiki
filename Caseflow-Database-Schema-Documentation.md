@@ -35,7 +35,7 @@ Notable observations:
 - There are many Tasks and some are grouped under an abstract class. For example, the `ColocatedTask` abstract class groups many `*ColocatedTask`s. Similarly, there are abstract classes `JudgeTask`, `AttorneyTask`, `MailTask`, and `HearingAdminActionTask`.
 - `Vso`, `FieldVso`, and `PrivateBar` are types of `Representative`s, which is a subclass of `Organization`.
 
-[<img src=https://user-images.githubusercontent.com/55255674/122134779-e90bfc80-ce04-11eb-8e96-855d60d7a567.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/yoom/identify_table_associations/docs/schema/caseflow-subclasses.svg)
+[<img src=https://user-images.githubusercontent.com/55255674/122134779-e90bfc80-ce04-11eb-8e96-855d60d7a567.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/master/docs/schema/caseflow-subclasses.svg)
 
 ### Caseflow ERD
 This next diagram is an Entity-Relationship Diagram (ERD), showing how ActiveRecord classes are associated with each other via some `*_id` column (e.g., foreign keys). The column name can be inferred from the edge label between two nodes. For example, a `Hearing` record is associated with a `HearingDay` via the `hearings.hearing_day_id` column -- in the DB, there is a foreign key constraint from the `hearings` table to the `hearing_days` table. 
@@ -61,9 +61,9 @@ Notable observations:
 - `Task` can be `assigned_to` a `User` or `Organization`, as indicated by the `assigned_to_type` column.
 - The nodes labeled `decision_review_type`, `review_type`, and `decision_review_remanded_type` are synonyms. The naming difference is an artifact of different column names for the associations.
 
-[<img src=https://user-images.githubusercontent.com/55255674/123107619-528c9c00-d3ff-11eb-9e45-65752acb91c0.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/yoom/identify_table_associations/docs/schema/caseflow-belongs_to_erd.svg)
+[<img src=https://user-images.githubusercontent.com/55255674/123107619-528c9c00-d3ff-11eb-9e45-65752acb91c0.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/master/docs/schema/caseflow-belongs_to_erd.svg)
 
 ### Caseflow ERD with Subclasses
 This next diagram combines the above two diagrams.
 
-[<img src=https://user-images.githubusercontent.com/55255674/123108029-abf4cb00-d3ff-11eb-913b-ef7e5e67938c.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/yoom/identify_table_associations/docs/schema/caseflow-belongs_to_erd-subclasses.svg)
+[<img src=https://user-images.githubusercontent.com/55255674/123108029-abf4cb00-d3ff-11eb-913b-ef7e5e67938c.png>](https://raw.githubusercontent.com/department-of-veterans-affairs/caseflow/master/docs/schema/caseflow-belongs_to_erd-subclasses.svg)
