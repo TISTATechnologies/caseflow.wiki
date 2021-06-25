@@ -16,13 +16,10 @@ Example wins:
 
 ### Via the Browser
 
-Courtesy of [PR #16310](https://github.com/department-of-veterans-affairs/caseflow/pull/16310#), an appeal can be exported using the browser by navigating to `/explain/appeals/<uuid>.json`, e.g., `http://localhost:3000/explain/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401.json`. Review the sanitized JSON content to double-check there are no sensitive values, then save the file for importing.
+Courtesy of [PR #16310](https://github.com/department-of-veterans-affairs/caseflow/pull/16310#), an appeal can be exported using the browser by navigating to `/explain/appeals/<uuid>.json`, e.g., `http://localhost:3000/explain/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401.json`. Examine the JSON to ensure that there is no PII or sensitive data -- [PII Handbook](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/pii-handbook.md), then save the file for importing.
 Note: you must be logged in as a "System Admin" (see PR for details).
 
-Navigating to `/explain/appeals/<uuid>` will provide other useful features. Clicking on the blue 'Help' text provides some explanation:
-   - Append `?show_pii`to the URL like this: `http://localhost:3000/explain/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401?show_pii` or click on the link
-   - Customize task tree columns like this: `http://localhost:3000/explain/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401?fields=id,status,updated_at,CLO_DATE` or click on the link for an example
-   - Click on the `json` link to show the JSON file contents, which can then be examined for PII and then saved locally for importing. Examine the JSON to ensure that there is no PII or sensitive data -- [PII Handbook](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/pii-handbook.md).
+Alternatively, navigate to `/explain/appeals/<uuid>` to see other useful visualizations of the appeal. Click on the blue 'sanitized json export' link to show the JSON file contents, which can then be examined for PII and then saved locally for importing.
 
 (The URLs in the screenshots are obsolete -- `export` should be `explain`.)
 Appeal type|Browser
