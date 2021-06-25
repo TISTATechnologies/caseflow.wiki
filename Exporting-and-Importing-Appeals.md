@@ -30,6 +30,8 @@ Legacy appeal | ![image](https://user-images.githubusercontent.com/55255674/1122
 
 ### Via Rails console
 
+SSM into a prod instance and note the instance ID -- you'll use it later to transfer the exported file.
+
 ```ruby
 # Maximize the verbosity to see what the exporter is sanitizing
 sje=SanitizedJsonExporter.new(appeal, verbosity: 5) 
@@ -40,13 +42,13 @@ sje.save('/tmp/stuck-appeal-21.json', purpose: 'to diagnose stuck appeal')
 
 Open the file and ensure that there is no PII or sensitive data -- [PII Handbook](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/pii-handbook.md).
 
-Before disconnecting, make sure you have the instance ID. If you haven't already noted it, you can fetch it with `curl http://169.254.169.254/latest/meta-data/instance-id`.
+Before disconnecting, make sure you have the instance ID. If you haven't already noted it, you can fetch it with `curl http://169.254.169.254/latest/meta-data/instance-id` while still logged into the instance.
 
 Now, copy that file locally so it can be imported:
 ```bash
 cd to/your/caseflow
 INSTANCE=i-06b8441957026bb62
-# you may need to mfa prior to this step
+# mfasocks must be active
 scp $INSTANCE:'/tmp/stuck-appeal-21.json' .
 ```
 
