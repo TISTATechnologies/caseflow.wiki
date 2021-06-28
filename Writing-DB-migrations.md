@@ -33,3 +33,10 @@ class ReferenceLegacyIssueInLegacyIssueOptins < Caseflow::Migration
   end
 end
 ```
+
+## Comments should be updated with a migration
+The PR checklist for `Database Changes` includes an action item, `Column comments updated`.  If you update the comments for a column, **do not** edit the comments in `schema.rb` directly.  Instead, use a migration to update the column comments.
+  
+Editing the schema directly without a migration will cause other developers' schemas to get out of sync.
+
+Here is [an example of a migration](https://github.com/department-of-veterans-affairs/caseflow/blob/master/db/migrate/20210506161524_add_receipt_date_comment_to_docket_switches.rb) to update a column's comments.
