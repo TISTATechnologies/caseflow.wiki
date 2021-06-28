@@ -9,6 +9,8 @@ Also note that there are some jobs that report to the sprint team's Slack channe
 Examine each appeal's task tree and assess if the appeal would be stuck, i.e., there are no active tasks.
 Historically, these problems result from Bat Team support tickets, so find the ticket and gather some understanding on what the intended state of the appeal should be. If unsure, ask for help -- don't assume.
 
+If the root cause is from Caseflow code, let the respective sprint team know ASAP. There may be some edge case that was not considered for a recent PR.
+
 ```ruby
 appeals=AppealsWithNoTasksOrAllTasksOnHoldQuery.new.call
 appeals.count  # this should match with the number reported in the Slack message
