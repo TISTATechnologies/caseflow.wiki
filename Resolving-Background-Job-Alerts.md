@@ -34,7 +34,9 @@ Related links:
 
 ## TasksAssignedToInactiveUsers
 
-Check if the user is listed in [Reassign Tasks for Inactive Accounts Part 3 #16275](https://github.com/department-of-veterans-affairs/caseflow/issues/16275) and remind Echo to address the inactive user.
+Check if the user is listed in [Reassign Tasks for Inactive Accounts Part 3 #16275](https://github.com/department-of-veterans-affairs/caseflow/issues/16275) and remind Echo to address the inactive user. If the user is not listed, let Echo know.
+Instructions for distributed appeals (i.e., appeals where the `DistributionTask` is `completed`) are provided in https://github.com/department-of-veterans-affairs/caseflow/issues/16275#issuecomment-847141197.
 
-Instructions are provided in https://github.com/department-of-veterans-affairs/caseflow/issues/16275#issuecomment-847141197.
+If the tasks are related to hearings (which are usually create before an appeal is distributed), let Tango know.
+
 
