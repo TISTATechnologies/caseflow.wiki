@@ -112,4 +112,4 @@ See [this code](https://github.com/department-of-veterans-affairs/caseflow/blob/
 
 ## Additional Resources
 
-  * [VSO Overview Documentation](./VSO)
+  * [VSO Overview Documentation](./VSOs)
