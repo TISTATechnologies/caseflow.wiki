@@ -13,9 +13,7 @@ Historically, these problems result from Bat Team support tickets, so find the t
 appeals=AppealsWithNoTasksOrAllTasksOnHoldQuery.new.call
 appeals.count  # this should match with the number reported in the Slack message
 
-appeals[0].uuid
-=> "749d17f5-c885-44f9-bc92-fb76918b4abb"
-# Search for a URL with this UUID in #appeals-batteam; the associate Bat Team ticket provides useful context
+appeals[0].uuid # Search for a URL with this UUID in #appeals-batteam; the associate Bat Team ticket provides useful context
 
 # Examine the task tree and determine what needs to be fixed based on the intended state of the appeal
 appeals[0].treee
