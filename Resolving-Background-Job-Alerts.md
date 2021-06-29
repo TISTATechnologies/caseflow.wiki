@@ -39,4 +39,4 @@ Instructions for distributed appeals (i.e., appeals where the `DistributionTask`
 
 If the tasks are related to hearings (which are usually create before an appeal is distributed), let Tango know.
 
-
+[This Metabase table](https://query.prod.appeals.va.gov/question/250) lists tasks assigned to inactive users.
