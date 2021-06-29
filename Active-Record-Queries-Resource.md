@@ -1,4 +1,5 @@
-Here is a consolidated guide resource for Active Record Queries
+Here is a consolidated guide resource for Active Record Queries.
+Also check out [[Rails Console Code Snippets]].
 
 ## **Rails Console**
 UAT
