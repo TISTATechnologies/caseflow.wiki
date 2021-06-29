@@ -40,3 +40,24 @@ Instructions for distributed appeals (i.e., appeals where the `DistributionTask`
 If the tasks are related to hearings (which are usually create before an appeal is distributed), let Tango know.
 
 [This Metabase table](https://query.prod.appeals.va.gov/question/250) lists tasks assigned to inactive users.
+
+## OpenTasksWithClosedAtChecker
+
+[Prior investigation](https://dsva.slack.com/archives/CN3FQR4A1/p1617194678021200?thread_ts=1617186238.019000&cid=CN3FQR4A1)
+
+```ruby
+tasks=Task.open.where.not(closed_at: nil)
+# Review them one at a time
+tasks[0].tasks
+...
+
+# Get some stats regarding the parent tasks
+cp = Task.open.joins(:parent).includes(:parent).where.not(parents_tasks: { closed_at: nil })
+cp.group(:type).count
+
+# Identify patterns (see "Prior investigation" link above) and fix them
+# Document patterns on this wiki page
+
+# Only if you're confident, fix all of them at once:
+tasks_to_fix.update_all(closed_at: nil)
+```
