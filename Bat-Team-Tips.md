@@ -25,8 +25,11 @@ When we get a support issue in the #appeals-batteam Slack channel, we typically 
 * Browse to the URL relevant to the problem provided by the Support Team
 
 ### Locate the appeal in Rails console 
-* [ssm](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/SSM-and-Proxy) into a production machine: `ssm certification prod auto`
-  * `sudo su -c "source /opt/caseflow-certification/caseflow-certification_env.sh; cd /opt/caseflow-certification/src; bin/rails c"`
+* [ssm](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/SSM-and-Proxy) into a production machine:
+```bash 
+ssm certification prod auto`
+sudo su -c "source /opt/caseflow-certification/caseflow-certification_env.sh; cd /opt/caseflow-certification/src; bin/rails c"
+```
 * Get the appeal/case id from the URL if possible 
   * URL format for queue is `https://appeals.cf.ds.va.gov/queue/appeals/<vacols_id or appeal_uuid>`
 * Retrieve an AMA appeal
