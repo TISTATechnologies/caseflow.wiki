@@ -21,11 +21,10 @@ appeals[0].uuid # Search for a URL with this UUID in #appeals-batteam; the assoc
 appeals[0].treee
 ```
 
-One possible solution is to make the `on_hold` task to be `assigned`: `Task.find(task_id).assigned!`
+Note that currently for appeals with an unrecognized appellant, we prevent the creation of dispatch tasks so the Board does not send out a letter -- [Slack](https://dsva.slack.com/archives/CN3FQR4A1/p1625060156040700?thread_ts=1625049333.039300&cid=CN3FQR4A1). Foxtrot plans to implement workflows to unblock these appeals. Do not try to fix these appeals.
 
-Another solution may be to cancel the task.
-
-Prior fixes:
+Otherwise, one possible solution is to make the `on_hold` task to be `assigned`: `Task.find(task_id).assigned!`
+Another solution may be to cancel the task. Prior fixes:
 * https://dsva.slack.com/archives/CN3FQR4A1/p1624876324034000
 * https://dsva.slack.com/archives/CN3FQR4A1/p1617099918013700
 
