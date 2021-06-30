@@ -42,7 +42,8 @@ If the tasks are related to hearings (which are usually create before an appeal 
 
 ## OpenTasksWithClosedAtChecker
 
-[Prior investigation](https://dsva.slack.com/archives/CN3FQR4A1/p1617194678021200?thread_ts=1617186238.019000&cid=CN3FQR4A1)
+[Prior investigation](https://dsva.slack.com/archives/CN3FQR4A1/p1617194678021200?thread_ts=1617186238.019000&cid=CN3FQR4A1). 
+Also see [Clean up open tasks with closed parents #13438](https://github.com/department-of-veterans-affairs/caseflow/issues/13438).
 
 ```ruby
 tasks=Task.open.where.not(closed_at: nil)
