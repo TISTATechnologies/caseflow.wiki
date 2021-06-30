@@ -28,7 +28,7 @@ Benefits:
 * creates columns with correct types (e.g., `bigint table2_id`)
 * automatically add indexes and `add_foreign_key`
 
-See PR #16440 for another way to `add_reference` that uses different column names.
+See [PR #16440](https://github.com/department-of-veterans-affairs/caseflow/pull/16440) for another way to `add_reference` that uses different column names.
 
 ## For Polymorphic associations
 [Polymorphic associations](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations) require two columns (`*_id` and `*_type`), so a DB foreign key cannot be added.
