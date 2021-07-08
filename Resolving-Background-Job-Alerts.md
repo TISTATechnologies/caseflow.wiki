@@ -17,11 +17,14 @@ appeals.count  # this should match with the number reported in the Slack message
 
 appeals[0].uuid # Search for a URL with this UUID in #appeals-batteam; the associate Bat Team ticket provides useful context
 
+appeals.first.appellant # Determine if this is due to an unrecognized appellant. If so, see note below.
+=> #<OtherClaimant id: 12345, ...
+
 # Examine the task tree and determine what needs to be fixed based on the intended state of the appeal
 appeals[0].treee
 ```
 
-Note that currently for appeals with an unrecognized appellant, we prevent the creation of dispatch tasks so the Board does not send out a letter -- [Slack](https://dsva.slack.com/archives/CN3FQR4A1/p1625060156040700?thread_ts=1625049333.039300&cid=CN3FQR4A1). Foxtrot plans to implement workflows to unblock these appeals. Do not try to fix these appeals.
+Note: Currently for appeals with an unrecognized appellant, we prevent the creation of dispatch tasks so the Board does not send out a letter -- [Slack](https://dsva.slack.com/archives/CN3FQR4A1/p1625060156040700?thread_ts=1625049333.039300&cid=CN3FQR4A1). Foxtrot plans to implement workflows to unblock these appeals. Do not try to fix these appeals.
 
 Otherwise, one possible solution is to make the `on_hold` task to be `assigned`: `Task.find(task_id).assigned!`
 Another solution may be to cancel the task. Prior fixes:
