@@ -22,7 +22,7 @@
   * [[Caseflow Hearings]]
     * [[Hearing Geomatching]]
     * [[Hearing Structure Renderer]]
-    * [[Hearing task trees]]
+    * [[Hearings Task Trees]]
   * [[Caseflow APIs]]
   * [[Appeal Status API]]
   * [[Caseflow Dispatch]]
