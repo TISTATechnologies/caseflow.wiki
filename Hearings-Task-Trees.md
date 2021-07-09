@@ -1,4 +1,3 @@
-# Hearing task trees
 **Disclaimer**: There are exceptions to all of these cases in the data. The visualizations and descriptions below are meant to be illustrative, not exhaustive.
 
 
