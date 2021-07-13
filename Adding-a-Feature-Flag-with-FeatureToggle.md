@@ -23,6 +23,13 @@
  
  `FeatureToggle.disable!(:bar, users: ["CSS_ID_1", "CSS_ID_2"])`
 
+### Only use `current_user` for a feature flag where `current_user` is in scope
+
+Depending on where the feature flag is used in the backend, the `current_user` method may or may not be in scope.  However, because the `StubbableUser` module includes a `current_user` [method](https://github.com/department-of-veterans-affairs/caseflow/blob/master/spec/support/stubbable_user.rb#L76), tests will pass even if `current_user` is used out of scope.  As a result, incorrectly using `current_user` for the user parameter of a feature toggle could introduce a bug that won’t break tests.
+
+To avoid this situation, be sure to only use `current_user` where it is in scope.  To test the scenario where `current_user` is out of scope, you can mock the `current_user` method to throw an error.
+
+
 ## Meta
 ### Development Environment
 Set all FeatureFlags to active in dev
