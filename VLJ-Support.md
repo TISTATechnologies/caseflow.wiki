@@ -1,5 +1,5 @@
 ## Background
-VLJ Support Staff complete administrative actions assigned to them by attorneys. Administrative actions include things like hearing clarifications, POA clarifications, IHP requests, etc
+VLJ (Veterans Law Judge) Support Staff complete administrative actions assigned to them by attorneys. Administrative actions include things like hearing clarifications, POA clarifications, IHP requests, etc
 
 Attorneys currently assign cases to co-located using VACOLS, assigning cases to Team 1 / location 11 or Team 2 / location 12. Then, they send an email to a shared inbox with instructions for the administrative action. 
 
