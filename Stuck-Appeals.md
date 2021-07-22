@@ -41,7 +41,7 @@ Questions to consider:
 
 #### Hearing is withdrawn
 
-If appeal is in a hearing docket and the hearing is withdrawn, then the appeal be cancelled. [ref](https://github.com/department-of-veterans-affairs/caseflow/wi
+If appeal is in a hearing docket and the hearing is withdrawn, then the appeal be cancelled. [ref](https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Hearings#dispositions)
 
 ### StuckVirtualHearingsChecker
 
@@ -242,4 +242,8 @@ Symptom: Sentry alert
 <details><summary>Examples</summary>
 
 ### Can't upload decision doc (from IDT) to VBMS
+* https://dsva.slack.com/archives/CD5DAQNCU/p1626363377032700
+  * https://vajira.max.gov/browse/CASEFLOW-1954
+* https://dsva.slack.com/archives/CD5DAQNCU/p1626442562040200
+
 </details>
