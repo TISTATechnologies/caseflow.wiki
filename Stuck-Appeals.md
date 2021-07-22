@@ -32,7 +32,8 @@ Questions to consider:
 ### Actions causing appeal to be cancelled
 
 #### Removing all issues on an appeal causes appeal to be canceled
--   not considered stuck, if action was intentional.
+
+-   Not considered stuck if action was intentional.
 -   TODO: review code for similar scenarios where Caseflow automatically cancels or closes an appeal or RootTask like these:    
     ```ruby
     app/workflows/ama_appeal_dispatch.rb:74:    dispatch_task.root_task.update!(status: Constants.TASK_STATUSES.completed)
@@ -53,6 +54,7 @@ If stuck for too long, then Tango is notified for manual intervention
   - cause: user acts on a dispatched appeal, e.g., MailTask, TrackVeteranTask (maybe a new POA is assigned?)
 
 ### TasksAssignedToInactiveUsers (lack of UI for self-service)
+
   - cause: assignee becomes inactive
     - pattern: task assigned to inactive user
     - solution: https://github.com/department-of-veterans-affairs/caseflow/wiki/Resolving-Background-Job-Alerts#tasksassignedtoinactiveusers
@@ -60,7 +62,7 @@ If stuck for too long, then Tango is notified for manual intervention
 ](https://dsva.slack.com/archives/C3EAF3Q15/p1624901529219700)
   - [Ensure original tasks are cancelled during bulk reassignment](https://github.com/department-of-veterans-affairs/caseflow/issues/14600#)#14600
 
-https://query.prod.appeals.va.gov/question/250
+See [Metabase query results](https://query.prod.appeals.va.gov/question/250)
 -   Need UI allows another user to reassign task
 -   Rely on users to know which tasks to reassign (i.e. all tasks assigned to inactive user)
     - [Create job to check for inactive users that are the task assignee or assigner](https://github.com/department-of-veterans-affairs/caseflow/issues/15269#)#15269
@@ -68,7 +70,7 @@ https://query.prod.appeals.va.gov/question/250
 
 ### No updates in N days (lack of user action)
 
-Alert us to investigate specific reasons for stuck appeals
+TODO: Create a job or dashboard to alerts us to diagnose potentially stuck appeals
 
 - (Ticket [Determine the max number of days an appeal should be without activity #15272](https://github.com/department-of-veterans-affairs/caseflow/issues/15272)) To determine a good value for N, get statistics for the length of time since last update (using the latest task `updated_at` or appeal `updated_at`) for active appeals.
 
@@ -116,6 +118,7 @@ tt.open.where.not(assigned_to_id: tt.default_assignee.id).map(&:assigned_to).map
 </details>
 
 ### Odd task tree
+
 Ticket  [Appeals with unusual task tree structures #15271](https://github.com/department-of-veterans-affairs/caseflow/issues/15271)) What are other unexpected task trees that could occur? Should we create a ticket where we can add appeals with unusual tree structures?
 
 
@@ -131,9 +134,9 @@ Based on [MailTasks in prod](https://github.com/department-of-veterans-affairs/a
 
 
 ### Appeals without active task
+
 * https://query.prod.appeals.va.gov/question/252
-* [some potentially stuck appeals that are not covered by existing stuck-appeal checkers
-](https://dsva.slack.com/archives/CJL810329/p1626451183101000)
+* [some potentially stuck appeals that are not covered by existing stuck-appeal checkers](https://dsva.slack.com/archives/CJL810329/p1626451183101000)
 * [https://vajira.max.gov/browse/CASEFLOW-1981](https://vajira.max.gov/browse/CASEFLOW-1981)
 
 
@@ -178,13 +181,20 @@ Based on [MailTasks in prod](https://github.com/department-of-veterans-affairs/a
 
 ### Buggy task tree
 
+Check https://github.com/department-of-veterans-affairs/caseflow/issues/15271
+
 #### Duplicate tasks
+
 -   Job to check for duplicate tasks, i.e. tasks of the same type (and same parent task?) and assigned to the same user. Appeal will be stuck if the assignee closes only one of them. Motivated by "\[Epic\] Prevent duplicate TranslationTasks for an appeal"  [\[Epic\] Prevent duplicate TranslationTasks for an appeal #11176](https://github.com/department-of-veterans-affairs/caseflow/issues/11176) and a recent user-caused duplication  [Appeal with two Assign Tasks dsva-vacols#145](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/145).
     -   TODO: (Ticket  [Add validation checks where we expect only one open task #15220](https://github.com/department-of-veterans-affairs/caseflow/issues/15220)) Add validation in our code where we expect only 1 open task for certain task types.
 
 (may not be worth the effort since user should see 2 tasks in their queue and can cancel one of them to unstuck the appeal; job might be useful for detecting bugs)
 
-### Appeals without active task (will be fixed with EngineeringTask)
+### Intentionally Blocked Appeals without active task
+
+Blocked appeals for unrecognized appellant will be addressed with new `EngineeringTask`
+- Add code to create EngineeringTask to Unrecognized Appellant appeals that are ready for dispatch
+- In prod, add EngineeringTask to ~15 Unrecognized Appellant appeals that have been blocked from dispatch
 
 
 ### StuckAppealsChecker > AppealsWithNoTasksOrAllTasksOnHoldQuery
@@ -242,6 +252,7 @@ Symptom: Sentry alert
 <details><summary>Examples</summary>
 
 ### Can't upload decision doc (from IDT) to VBMS
+
 * https://dsva.slack.com/archives/CD5DAQNCU/p1626363377032700
   * https://vajira.max.gov/browse/CASEFLOW-1954
 * https://dsva.slack.com/archives/CD5DAQNCU/p1626442562040200
