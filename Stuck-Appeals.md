@@ -9,58 +9,237 @@ Causes and typical solutions:
 * **Due to a bug** -- These are usually quickly identified and quickly fixed. A solution for reducing bugs is outside the scope of this topic.
 * **Due to external data service** -- An unexpected change in external data may result in a stuck appeal. Caseflow should validate such data at the interface boundary and log errors for assessment, possibly presenting error details to the user so they can address the problem with the external data service.
 
-To streamline investigation into stuck appeals, the following sections describe instances for each cause with the intent of reducing investigation ramp-up time and collecting all possible scenarios for stuck appeals.
+To streamline investigation into stuck appeals, the following sections describe instances for each cause with the intent of (1) reducing investigation ramp-up time and (2) collecting all possible scenarios for stuck appeals to improve how we address them.
+
+Questions to consider:
+* How do we know when we have sufficient coverage of all stuck-appeal scenarios?
+* What is left after we start with all appeals, remove known good appeals, and remove known bad appeals?
+
+<details><summary>Resource material</summary>
+
+* [Sep 2020 detection summary](https://github.com/department-of-veterans-affairs/caseflow/issues/14307#issuecomment-690817765)
+* https://github.com/department-of-veterans-affairs/caseflow/wiki/Resolving-Background-Job-Alerts
+* https://vajira.max.gov/browse/CASEFLOW-1850
+* https://hackmd.io/UVDSSMJGRxiQuem5eRlcqw
+* https://github.com/department-of-veterans-affairs/caseflow/issues/14307
+* https://github.com/department-of-veterans-affairs/caseflow/issues/15121
+</details>
 
 ---
 ## Due to user action
-Typical solution: update UI or user training
-
+<details><summary>Typical solution: update UI or user training</summary>
 
 ### Actions causing appeal to be cancelled
 
+#### Removing all issues on an appeal causes appeal to be canceled
+-   not considered stuck, if action was intentional.
+-   TODO: review code for similar scenarios where Caseflow automatically cancels or closes an appeal or RootTask like these:    
+    ```ruby
+    app/workflows/ama_appeal_dispatch.rb:74:    dispatch_task.root_task.update!(status: Constants.TASK_STATUSES.completed)
+    app/workflows/legacy_appeal_dispatch.rb:37:    @appeal.root_task.update!(status: Constants.TASK_STATUSES.completed)
+    ```
+
+#### Hearing is withdrawn
+
+If appeal is in a hearing docket and the hearing is withdrawn, then the appeal be cancelled. [ref](https://github.com/department-of-veterans-affairs/caseflow/wi
+
 ### StuckVirtualHearingsChecker
+
+If stuck for too long, then Tango is notified for manual intervention
 
 ### StuckAppealsChecker > AppealsWithClosedRootTaskOpenChildrenQuery (user acts on a dispatched appeal)
 
+  - Provides a count of appeals that might not be closed.
+  - cause: user acts on a dispatched appeal, e.g., MailTask, TrackVeteranTask (maybe a new POA is assigned?)
+
 ### TasksAssignedToInactiveUsers (lack of UI for self-service)
+  - cause: assignee becomes inactive
+    - pattern: task assigned to inactive user
+    - solution: https://github.com/department-of-veterans-affairs/caseflow/wiki/Resolving-Background-Job-Alerts#tasksassignedtoinactiveusers
+  - [hearing-related tasks assigned to inactive users
+](https://dsva.slack.com/archives/C3EAF3Q15/p1624901529219700)
+  - [Ensure original tasks are cancelled during bulk reassignment](https://github.com/department-of-veterans-affairs/caseflow/issues/14600#)#14600
+
+https://query.prod.appeals.va.gov/question/250
+-   Need UI allows another user to reassign task
+-   Rely on users to know which tasks to reassign (i.e. all tasks assigned to inactive user)
+    - [Create job to check for inactive users that are the task assignee or assigner](https://github.com/department-of-veterans-affairs/caseflow/issues/15269#)#15269
+      > Instead of a job, we can monitor the tasks in Metabase -- see [https://query.prod.appeals.va.gov/dashboard/15](https://query.prod.appeals.va.gov/dashboard/15), specifically [https://query.prod.appeals.va.gov/question/122](https://query.prod.appeals.va.gov/question/122) and [https://query.prod.appeals.va.gov/question/123](https://query.prod.appeals.va.gov/question/123), which resulted from [#15410](https://github.com/department-of-veterans-affairs/caseflow/issues/15410).
+
+### No updates in N days (lack of user action)
+
+Alert us to investigate specific reasons for stuck appeals
+
+- (Ticket [Determine the max number of days an appeal should be without activity #15272](https://github.com/department-of-veterans-affairs/caseflow/issues/15272)) To determine a good value for N, get statistics for the length of time since last update (using the latest task `updated_at` or appeal `updated_at`) for active appeals.
+
+
+</details>
 
 ---
 ## Due to manual modification
-Typical solution: engineer training and documentation
+<details><summary>Typical solution: engineer training and documentation</summary>
 
 
 ### Unexpected task assignment
 
+-   For org-tasks (those assigned to orgs) with a `def self.default_assignee`, get periodic statistics on tasks that aren't assigned to the `default_assignee`.
+    -   Tasks that define `default_assignee`: many `*MailTask`s, `ColocatedTask`, `FoiaColocatedTask`, `MissingHearingTranscriptsColocatedTask`, `ScheduleHearingColocatedTask`, and `TranslationColocatedTask`
+
+<details><summary>Investigation</summary>
+        
+```ruby
+# Ignoring MailTasks for now
+tts=%w[ ColocatedTask FoiaColocatedTask MissingHearingTranscriptsColocatedTask ScheduleHearingColocatedTask TranslationColocatedTask]
+tts.map{|tt| [tt, tt.constantize.default_assignee.name]}
+=> [["ColocatedTask", "VLJ Support Staff"],
+ ["FoiaColocatedTask", "Privacy Team"],
+ ["MissingHearingTranscriptsColocatedTask", "Transcription"],
+ ["ScheduleHearingColocatedTask", "Hearings Management"],
+ ["TranslationColocatedTask", "Translation"]]
+
+tts.map{|tt| [tt, tt.constantize.open.where.not(assigned_to_id: tt.constantize.default_assignee.id).count]}
+=> [["ColocatedTask", 5153],
+ ["FoiaColocatedTask", 0],
+ ["MissingHearingTranscriptsColocatedTask", 0],
+ ["ScheduleHearingColocatedTask", 3],
+ ["TranslationColocatedTask", 0]]
+
+# Let's examine one of them
+tt=ScheduleHearingColocatedTask
+# what organizations do the assignees belong to?
+tt.open.where.not(assigned_to_id: tt.default_assignee.id).map(&:assigned_to).map{|u| u.organizations.pluck(:name)}
+=> [["Hearings Management", "Transcription", "Hearing Admin"],
+ ["Hearings Management", "Transcription", "Hearing Admin"],
+ ["Hearings Management", "Transcription", "Hearing Admin", "Case Movement Team"]]
+# Good. They are all in the "Hearings Management" org (aka ScheduleHearingColocatedTask.default_assignee)
+```
+</details>
+
 ### Odd task tree
+Ticket  [Appeals with unusual task tree structures #15271](https://github.com/department-of-veterans-affairs/caseflow/issues/15271)) What are other unexpected task trees that could occur? Should we create a ticket where we can add appeals with unusual tree structures?
+
+
+#### MailTasks
+
+[Investigate odd mail task trees](https://github.com/department-of-veterans-affairs/caseflow/issues/13269#)#13269
+> We don't expect colocated org tasks to be children of a colocated user's task
+> Concern is with reporting and these tasks possibly not closing correctly when complete.
+
+**MailTasks assignee**
+
+Based on [MailTasks in prod](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md#mailtasks), 3 MailTasks (i.e., AppealWithdrawalMailTask, PrivacyActRequestMailTask, ClearAndUnmistakeableErrorMailTask) are assigned to orgs only - Why do they not have child user tasks? What task actions are available and do they make sense?
+
 
 ### Appeals without active task
+* https://query.prod.appeals.va.gov/question/252
+* [some potentially stuck appeals that are not covered by existing stuck-appeal checkers
+](https://dsva.slack.com/archives/CJL810329/p1626451183101000)
+* [https://vajira.max.gov/browse/CASEFLOW-1981](https://vajira.max.gov/browse/CASEFLOW-1981)
+
 
 ### OpenTasksWithClosedParents
 
+  - [Clean up open tasks with closed parents #13438](https://github.com/department-of-veterans-affairs/caseflow/issues/13438#)
+  - most are legacy appeals 
+    - cause: [location 99](https://github.com/department-of-veterans-affairs/caseflow/issues/13438#issuecomment-660136795)
+    - solution: check with the Board and close tasks those that are indeed closed
+  - MailTasks
+    - See "Odd Task Trees > MailTasks" section above before applying solution
+    - cause: Board gets mail for dispatched appeal
+    - solution: filter these out from alert
+  - TrackVeteranTask
+    - cause: maybe a new POA is assigned after appeal dispatch?
+    - solution: filter out? cancel task?
+  - mostly HearingTask with closed RootTask
+    - 156 are legacy appeals; 18 are AMA
+    - [(2) clean up open hearing tasks with closed parents on legacy appeals](https://github.com/department-of-veterans-affairs/caseflow/issues/14703#)#14703
+    - [diagnose open HearingTasks on closed appeals](https://github.com/department-of-veterans-affairs/caseflow/issues/14748#) #14748
+    - cause: ?
+  - NoShowHearingTask, NoShowHearingTask=>255,
+    - LegacyAppeal: 250, AMA Appeal: 4
+    - follow up with Tango on the Hearing related ones
+  - new IHPTask?
+    - cause: ?
+  - many single-occurrence problems
+    - cause: ?
+  - PrivacyActTask / FoiaColocatedTask / PreRoutingFoiaColocatedTask
+    - cause: FOIA requests? May be false positives.
+  - possible cause: user
+  - VeteranRecordRequest
+    - cause: (from Peter Karman 6-24-2020 in https://github.com/department-of-veterans-affairs/caseflow/issues/13438#issuecomment-649027986): A VeteranRecordRequest is typically closed by the BusinessLine assigned to it and that happens outside of Queue.
+  - ...
+
+</details>
+
 ---
 ## Due to bug
-Typical solution: update code
+<details><summary>Typical solution: update code</summary>
 
 
-### Odd task tree
+### Buggy task tree
+
+#### Duplicate tasks
+-   Job to check for duplicate tasks, i.e. tasks of the same type (and same parent task?) and assigned to the same user. Appeal will be stuck if the assignee closes only one of them. Motivated by "\[Epic\] Prevent duplicate TranslationTasks for an appeal"  [\[Epic\] Prevent duplicate TranslationTasks for an appeal #11176](https://github.com/department-of-veterans-affairs/caseflow/issues/11176) and a recent user-caused duplication  [Appeal with two Assign Tasks dsva-vacols#145](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/145).
+    -   TODO: (Ticket  [Add validation checks where we expect only one open task #15220](https://github.com/department-of-veterans-affairs/caseflow/issues/15220)) Add validation in our code where we expect only 1 open task for certain task types.
+
+(may not be worth the effort since user should see 2 tasks in their queue and can cancel one of them to unstuck the appeal; job might be useful for detecting bugs)
 
 ### Appeals without active task (will be fixed with EngineeringTask)
-#
+
+
 ### StuckAppealsChecker > AppealsWithNoTasksOrAllTasksOnHoldQuery
 
+  - cause: unrecognized appellant
+    - pattern: lack of BvaDispatchTask after JudgeDecisionReviewTask is completed
+  - cause: task is on_hold instead of assigned or cancelled
+    - pattern: [Cancel-IHP-Task](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#Cancel-IHP-Task)
+  - `TrackVeteranTask`, `EvidenceSubmissionWindowTask`, and `TimedHoldTask` can be on-hold without active children tasks. Since these reside under `RootTask`, the `RootTask` can be on-hold without active children as well.
 
 ### PendingIncompleteAndUncancelledTaskTimersChecker
 
+[Handle EvidenceSubmissionWindowTasks with last\_submitted\_at edge cases](https://github.com/department-of-veterans-affairs/caseflow/issues/15245#)#15245
+
+> On occasion, we receive [an alert](https://dsva.slack.com/archives/CN3FQR4A1/p1599819898019300) that there are task timers that should have been completed but have not been processed.
+
 ### StuckAppealsChecker > AppealsWithClosedRootTaskOpenChildrenQuery (bug in the IHP Task creation code)
+
+  - cause: bug in the IHP Task creation code
+    - solution: Team Victor is going to handle the data clean-up and has pulled the ticket into their current sprint.
+
+</details>
 
 ---
 ## Due to (external) VACOLS
+<details><summary>Examples</summary>
 
 ### UntrackedLegacyAppealsChecker
+finds "legacy appeals charged to CASEFLOW in VACOLS with no active Caseflow tasks".
+
+### RedistributedCase::CannotRedistribute
+Symptom: Sentry alert
+
+Sometimes a legacy appeal needs to be redistributed but it can't because there are open tasks (excluding TrackVeteranTask and RootTask).
+https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#redistributedcasecannotredistribute-sentry-alert
+
+### TypeError: app/establishClaim/util/index
+Symptom: Sentry alert
+
+-   [TypeError: app/establishClaim/util/index](https://dsva.slack.com/archives/CAP9C43E2/p1597320651000500) -
+    -   due to [Legacy Appeal missing a veteran](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#legacy-appeal-missing-a-veteran)
+        -   due to "a claimant (such as the veteran's spouse or child)'s ID is listed \[in VACOLS case record\] instead, which causes problems when searching for the veteran".
+
+### VACOLS::Case::InvalidLocationError
+Symptom: Sentry alert
+
+-   [VACOLS::Case::InvalidLocationError](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#vacolscaseinvalidlocationerror-mixed-up-css_ids)
+    -   "occurs when Caseflow cannot find the user-selected assignee in VACOLS due to a mix-up in CSS_IDs"
+      -   Dashboard created (Ticket  [Create job to check for users that cannot be found in VACOLS #15268](https://github.com/department-of-veterans-affairs/caseflow/issues/15268)) Create job to check for users that cannot be found in VACOLS (possibly due to a change made in VACOLS)
+    -   occurs rarely but will stall appeal processing.
+
+</details>
 
 ## Due to (external) VBMS
+<details><summary>Examples</summary>
 
 ### Can't upload decision doc (from IDT) to VBMS
-
-
-
+</details>
