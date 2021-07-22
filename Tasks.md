@@ -62,6 +62,14 @@ When the task tree cannot be restored to the correct state by actions available 
 ## What are Timed Tasks?
 Tasks indicate that an action needs to be performed by somebody or some automated process. In addition to tasks that indicate some action needs to be taken by a person or some other active system, sometimes an appeal just needs to wait for some time to pass, so we created the [timed task mechanism](https://github.com/department-of-veterans-affairs/caseflow/wiki/Timed-Tasks) as a way to satisfy that need.
 
+## What are Engineering Tasks?
+
+An `EngineeringTask` is used to keep Caseflow users aware of engineering work (including long-term Bat Team work) on an appeal, reduce false positives when checking for stuck appeals, and enable more accurate time-keeping when reporting on Caseflow users' time spent on an appeal. For motivating factors, see the `EngineeringTask` Tech Spec #16445. For usage examples, see [the associated RSpec](https://github.com/department-of-veterans-affairs/caseflow/blob/master/spec/models/tasks/engineering_task_spec.rb).
+
+The `EngineeringTask` is assigned to a specific engineer when possible; otherwise it is assigned to the Caseflow user (`User.system_user`).
+One use case is to create a child `EngineeringTask` to block a parent task (e.g., `BvaDispatchTask`) when the complete workflow is not yet implemented (e.g., Unrecognized Appellant work).
+
+
 ## What are Blocking Tasks?
 ### What Blocking Means
 
