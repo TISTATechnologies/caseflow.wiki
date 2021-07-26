@@ -17,6 +17,16 @@ When we want to define exceptions to those rules we place special comments in th
 in our code we would like to avoid. The `.reek.yml` file allows us to define which rules
 and exceptions we allow.
 
+### simplecov
+
+We rely on [SimpleCov](https://github.com/simplecov-ruby/simplecov) for reporting on test coverage in CircleCI. It's worth noting that SimpleCov only reports on files which are loaded while running tests; it not a static analysis tool. The main Caseflow README has [a section on troubleshooting locally](https://github.com/department-of-veterans-affairs/caseflow/blob/ed0a3fcf3f565167329be37d7652046f5465ccbd/README.md#test-coverage) in a single file.
+
+The file [.simplecov](https://github.com/department-of-veterans-affairs/caseflow/blob/master/.simplecov) stores configuration for SimpleCov, including a list of of paths which are excluded from coverage via the `add_filter` section. It may be prudent to periodically review this list and look for and unnecessary omissions.
+
+The [ci.rake](https://github.com/department-of-veterans-affairs/caseflow/blob/master/lib/tasks/ci.rake) file is used to execute coverage on CircleCI. It's important to note that, with 12 parallel runners, the `coverage/index.html` file in Artifacts will only show coverage encountered in those particular tests, and is thus very often an incomplete view. The `circleci_verify_code_coverage` task merges coverage standards from each into a `coverage/combined/index.html` file (usually on Parallel Run 0). This is the only one that makes sense to view, as it's the composite of coverage from the 12 workers. This file may not be written if the test run fails.
+
+As defined in the top of ci.rake, we require 90% test coverage. Tests with lower coverage will fail CI. It is possible to exclude bits of code from simplecov by wrapping it with [nocov](https://github.com/simplecov-ruby/simplecov#ignoringskipping-code) tokens, but this is generally discouraged without discussion of the implications.
+
 ## Process
 
 We automatically run Rubocop and Reek via the [Code Climate](https://codeclimate.com/github/department-of-veterans-affairs/caseflow/) tool. Every PR is evaluated by Code Climate and must pass before being merged.
