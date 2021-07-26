@@ -1,5 +1,3 @@
-# Code Quality
-
 The Caseflow application has evolved rapidly since 2016. We are continually striving to
 improve the quality and consistency of the code in order to reduce bugs and improve
 our ability to deliver features. Quality code is readable code.
