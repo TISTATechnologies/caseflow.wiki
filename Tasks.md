@@ -157,16 +157,15 @@ Appeal 1639 (D 210726-1639 Original) ────── │ ID   │ STATUS    �
 ```
 ##### Docket Switch Denied Task Tree
 ```
-Appeal 1 (E 210517-1 Original) ──────────── │ ID   │ STATUS      │ ASGN_BY     │ ASGN_TO         │ UPDATED_AT              │
-└── RootTask                                │ 1    │ on_hold     │             │ Bva             │ 2021-05-18 12:50:09 UTC │
-    ├── InformalHearingPresentationTask     │ 2    │ on_hold     │             │ Vso             │ 2021-05-18 12:50:09 UTC │
-    │   └── InformalHearingPresentationTask │ 4    │ assigned    │ BILLIE_VSO  │ BILLIE_VSO      │ 2021-05-18 12:50:09 UTC │
-    ├── TrackVeteranTask                    │ 3    │ in_progress │ CSS_ID4     │ Vso             │ 2021-05-18 12:50:09 UTC │
-    ├── DocketSwitchMailTask                │ 7024 │ completed   │             │ ClerkOfTheBoard │ 2021-05-19 14:48:56 UTC │
-    │   └── DocketSwitchMailTask            │ 7025 │ completed   │ COB_USER    │ COB_USER        │ 2021-05-19 14:48:56 UTC │
-    └── DocketSwitchRulingTask              │ 7026 │ completed   │ COB_USER    │ BVAAABSHIRE     │ 2021-05-19 14:51:18 UTC │
-        └── DocketSwitchDeniedTask          │ 7027 │ completed   │ BVAAABSHIRE │ ClerkOfTheBoard │ 2021-05-19 14:51:18 UTC │
-            └── DocketSwitchDeniedTask      │ 7028 │ completed   │ BVAAABSHIRE │ COB_USER        │ 2021-05-19 14:51:18 UTC
+Appeal 1640 (E 210726-1639 Original) ───── │ ID   │ STATUS    │ ASGN_BY     │ ASGN_TO         │ UPDATED_AT              │
+└── RootTask                               │ 6883 │ on_hold   │             │ Bva             │ 2021-07-27 17:43:28 UTC │
+    ├── DistributionTask                   │ 6884 │ on_hold   │             │ Bva             │ 2021-07-27 17:43:28 UTC │
+    │   ├── EvidenceSubmissionWindowTask   │ 6885 │ assigned  │             │ MailTeam        │ 2021-07-27 17:43:28 UTC │
+    │   ├── DocketSwitchMailTask           │ 6887 │ completed │             │ ClerkOfTheBoard │ 2021-07-27 17:45:37 UTC │
+    │   │   └── DocketSwitchMailTask       │ 6888 │ completed │ COB_USER    │ COB_USER        │ 2021-07-27 17:45:37 UTC │
+    │   └── DocketSwitchRulingTask         │ 6889 │ completed │ COB_USER    │ BVAAABSHIRE     │ 2021-07-27 17:49:06 UTC │
+    │       └── DocketSwitchDeniedTask     │ 6890 │ completed │ BVAAABSHIRE │ ClerkOfTheBoard │ 2021-07-27 17:49:05 UTC │
+    │           └── DocketSwitchDeniedTask │ 6891 │ completed │ BVAAABSHIRE │ COB_USER        │ 2021-07-27 17:49:06 UTC │
 ```
 #### Task Creation
 
