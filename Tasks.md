@@ -145,14 +145,15 @@ The docket switch flow begins with the creation of a `DocketSwitchMailTask` by a
 
 ##### Docket Switch Granted Task Tree
 ```
-Appeal 1627 (D 210505-1627 Original) ── │ ID   │ STATUS    │ ASGN_BY     │ ASGN_TO         │ UPDATED_AT              │
-└── RootTask                            │ 7013 │ cancelled │             │ Bva             │ 2021-05-19 14:42:17 UTC │
-    ├── DistributionTask                │ 7014 │ cancelled │             │ Bva             │ 2021-05-19 14:42:17 UTC │
-    ├── DocketSwitchMailTask            │ 7015 │ completed │             │ ClerkOfTheBoard │ 2021-05-19 14:43:19 UTC │
-    │   └── DocketSwitchMailTask        │ 7016 │ completed │ COB_USER    │ COB_USER        │ 2021-05-19 14:43:18 UTC │
-    └── DocketSwitchRulingTask          │ 7017 │ completed │ COB_USER    │ BVAAABSHIRE     │ 2021-05-19 14:46:30 UTC │
-        └── DocketSwitchGrantedTask     │ 7018 │ completed │ BVAAABSHIRE │ ClerkOfTheBoard │ 2021-05-19 14:46:30 UTC │
-            └── DocketSwitchGrantedTask │ 7019 │ completed │ BVAAABSHIRE │ COB_USER        │ 2021-05-19 14:46:31 UTC │
+Appeal 1639 (D 210726-1639 Original) ────── │ ID   │ STATUS    │ ASGN_BY     │ ASGN_TO         │ UPDATED_AT              │
+└── RootTask                                │ 6876 │ cancelled │             │ Bva             │ 2021-07-27 17:39:06 UTC │
+    └── DistributionTask                    │ 6877 │ cancelled │             │ Bva             │ 2021-07-27 17:43:28 UTC │
+        ├── DocketSwitchMailTask            │ 6878 │ completed │             │ ClerkOfTheBoard │ 2021-07-27 17:40:40 UTC │
+        │   └── DocketSwitchMailTask        │ 6879 │ completed │ COB_USER    │ COB_USER        │ 2021-07-27 17:40:40 UTC │
+        └── DocketSwitchRulingTask          │ 6880 │ completed │ COB_USER    │ BVAAABSHIRE     │ 2021-07-27 17:43:28 UTC │
+            └── DocketSwitchGrantedTask     │ 6881 │ completed │ BVAAABSHIRE │ ClerkOfTheBoard │ 2021-07-27 17:43:28 UTC │
+                └── DocketSwitchGrantedTask │ 6882 │ completed │ BVAAABSHIRE │ COB_USER        │ 2021-07-27 17:43:29 UTC │
+                                            └────────────────────────────────────────────────────────────────────────────┘
 ```
 ##### Docket Switch Denied Task Tree
 ```
