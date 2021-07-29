@@ -59,3 +59,14 @@ rbenv install
 gem install bundler -v 2.2.19
 make install
 ```
+
+## Steps needed to get the continer used in Caseflow Demo working
+1. Update the base image to ruby:2.7.3-slim
+2. The default version's of `bundler` and `rake` were in conflict with the `Gemfile.lock` and needed to be changed in the Dockerfile
+   * Install the `bundler` version used in `Gemfile.lock`
+   * Rake 13.0.1 is already installed, so we're uninstalling it and letting bundler install rake later.
+
+```bash
+gem install bundler:$(cat Gemfile.lock | tail -1 | tr -d " ")
+gem uninstall -i /usr/local/lib/ruby/gems/2.7.0 rake
+```
