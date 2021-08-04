@@ -11,7 +11,7 @@ Causes and typical solutions:
 
 To streamline investigation into stuck appeals, the following sections describe instances for each cause with the intent of (1) reducing investigation ramp-up time and (2) collecting all possible scenarios for stuck appeals to improve how we address them.
 
-TODO: Add to [Stuck Appeals Metabase dashboard](https://query.prod.appeals.va.gov/collection/90).
+TODO: Add to [Stuck Appeals Metabase dashboard](https://query.prod.appeals.va.gov/dashboard/40).
 
 Questions to consider:
 * How do we know when we have sufficient coverage of all stuck-appeal scenarios?
