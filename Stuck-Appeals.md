@@ -173,40 +173,50 @@ TODO: [Clean up open tasks with closed parents #13438](https://github.com/depart
 
 ### Buggy task tree
 
-Check https://github.com/department-of-veterans-affairs/caseflow/issues/15271
+TODO: Check [Appeals with unusual task tree structures #15271](https://github.com/department-of-veterans-affairs/caseflow/issues/15271). Some result from manual modification, while others may be cause by buggy code that wasn't tested under certain scenarios.
 
 #### Duplicate tasks
 
--   Job to check for duplicate tasks, i.e. tasks of the same type (and same parent task?) and assigned to the same user. Appeal will be stuck if the assignee closes only one of them. Motivated by "\[Epic\] Prevent duplicate TranslationTasks for an appeal"  [\[Epic\] Prevent duplicate TranslationTasks for an appeal #11176](https://github.com/department-of-veterans-affairs/caseflow/issues/11176) and a recent user-caused duplication  [Appeal with two Assign Tasks dsva-vacols#145](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/145).
-    -   TODO: (Ticket  [Add validation checks where we expect only one open task #15220](https://github.com/department-of-veterans-affairs/caseflow/issues/15220)) Add validation in our code where we expect only 1 open task for certain task types.
+-   TODO: Create job to check for duplicate tasks, i.e. tasks of the same type (and same parent task?) and possibly assigned to the same user. 
+    - cause: An appeal will be stuck if the assignee closes only one of them (if the same user is assigned to both tasks, the remaining open task will remain in their queue, which they may not access). If the user sees duplicate tasks in their queue, they can cancel all-but-one of them to prevent stuck appeals. A job might be useful for detecting bugs that create duplicate tasks.
+    - The need for this job is motivated by [\[Epic\] Prevent duplicate TranslationTasks for an appeal #11176](https://github.com/department-of-veterans-affairs/caseflow/issues/11176) and a recent user-caused duplication [Appeal with two Assign Tasks dsva-vacols#145](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/145) (which is addressed in the next bullet). 
+-   TODO: (Ticket [Add validation checks where we expect only one open task #15220](https://github.com/department-of-veterans-affairs/caseflow/issues/15220)) The [Board has confirmed certain task types](https://dsva.slack.com/archives/CJL810329/p1627665078017800?thread_ts=1627572358.342500&cid=CJL810329)).
 
-(may not be worth the effort since user should see 2 tasks in their queue and can cancel one of them to unstuck the appeal; job might be useful for detecting bugs)
 
 ### Intentionally Blocked Appeals without active task
 
-Blocked appeals for unrecognized appellant will be addressed with new `EngineeringTask`
-- Add code to create EngineeringTask to Unrecognized Appellant appeals that are ready for dispatch
-- In prod, add EngineeringTask to ~15 Unrecognized Appellant appeals that have been blocked from dispatch
+TODO: Blocked appeals for unrecognized appellant can be addressed with the new [`EngineeringTask`](https://github.com/department-of-veterans-affairs/caseflow/pull/16505).
+- Add code to create `EngineeringTask` to Unrecognized Appellant appeals that are ready for dispatch
+- In prod, add `EngineeringTask` to ~15 Unrecognized Appellant appeals that have been blocked from dispatch
 
 
 ### StuckAppealsChecker > AppealsWithNoTasksOrAllTasksOnHoldQuery
 
+This job alerts on appeals lacking active tasks. There are several possible causes:
   - cause: unrecognized appellant
-    - pattern: lack of BvaDispatchTask after JudgeDecisionReviewTask is completed
-  - cause: task is on_hold instead of assigned or cancelled
-    - pattern: [Cancel-IHP-Task](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#Cancel-IHP-Task)
+    - pattern: lack of `BvaDispatchTask` after `JudgeDecisionReviewTask` is completed
+    - solution: TODO: create `EngineeringTask` to Unrecognized Appellant appeals that are ready for dispatch -- see section above
+  - cause: task is `on_hold` instead of `assigned` or `cancelled`
+    - pattern: artifact of Bat Team solving [Cancel-IHP-Task](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#Cancel-IHP-Task)
+    - solution: TODO: identify the root cause and fix it
   - `TrackVeteranTask`, `EvidenceSubmissionWindowTask`, and `TimedHoldTask` can be on-hold without active children tasks. Since these reside under `RootTask`, the `RootTask` can be on-hold without active children as well.
+    - solution: TODO: update the job to ignore these task types
 
 ### PendingIncompleteAndUncancelledTaskTimersChecker
 
-[Handle EvidenceSubmissionWindowTasks with last\_submitted\_at edge cases](https://github.com/department-of-veterans-affairs/caseflow/issues/15245#)#15245
+We haven't seen any alerts from this since Nov 2020. This section is left for future reference in case similar bugs pop up in the future.
+
+From [Handle EvidenceSubmissionWindowTasks with last\_submitted\_at edge cases #15245](https://github.com/department-of-veterans-affairs/caseflow/issues/15245)
 
 > On occasion, we receive [an alert](https://dsva.slack.com/archives/CN3FQR4A1/p1599819898019300) that there are task timers that should have been completed but have not been processed.
+
+Solved by PR [Handle edge cases for EvidenceSubmissionWindowTasks #15598](https://github.com/department-of-veterans-affairs/caseflow/pull/15598).
 
 ### StuckAppealsChecker > AppealsWithClosedRootTaskOpenChildrenQuery (bug in the IHP Task creation code)
 
   - cause: bug in the IHP Task creation code
-    - solution: Team Victor is going to handle the data clean-up and has pulled the ticket into their current sprint.
+    - solution: TODO: Team Victor will handle the data clean-up and investigate [IHPT open after root task closed
+#14451](https://github.com/department-of-veterans-affairs/caseflow/issues/14451).
 
 </details>
 
