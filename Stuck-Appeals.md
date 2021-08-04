@@ -225,28 +225,29 @@ Solved by PR [Handle edge cases for EvidenceSubmissionWindowTasks #15598](https:
 <details><summary>Examples</summary>
 
 ### UntrackedLegacyAppealsChecker
-finds "legacy appeals charged to CASEFLOW in VACOLS with no active Caseflow tasks".
+finds "legacy appeals charged to CASEFLOW in VACOLS with no active Caseflow tasks"
 
 ### RedistributedCase::CannotRedistribute
 Symptom: Sentry alert
 
-Sometimes a legacy appeal needs to be redistributed but it can't because there are open tasks (excluding TrackVeteranTask and RootTask).
-https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#redistributedcasecannotredistribute-sentry-alert
+- cause: Sometimes a legacy appeal needs to be redistributed but it can't because there are open tasks (excluding TrackVeteranTask and RootTask).
+- Solution: [Bat Team Quick Ref](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#redistributedcasecannotredistribute-sentry-alert)
 
 ### TypeError: app/establishClaim/util/index
 Symptom: Sentry alert
 
 -   [TypeError: app/establishClaim/util/index](https://dsva.slack.com/archives/CAP9C43E2/p1597320651000500) -
-    -   due to [Legacy Appeal missing a veteran](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#legacy-appeal-missing-a-veteran)
+    -   cause & solution: [Legacy Appeal missing a veteran](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#legacy-appeal-missing-a-veteran)
         -   due to "a claimant (such as the veteran's spouse or child)'s ID is listed \[in VACOLS case record\] instead, which causes problems when searching for the veteran".
 
 ### VACOLS::Case::InvalidLocationError
 Symptom: Sentry alert
 
 -   [VACOLS::Case::InvalidLocationError](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#vacolscaseinvalidlocationerror-mixed-up-css_ids)
-    -   "occurs when Caseflow cannot find the user-selected assignee in VACOLS due to a mix-up in CSS_IDs"
-      -   Dashboard created (Ticket  [Create job to check for users that cannot be found in VACOLS #15268](https://github.com/department-of-veterans-affairs/caseflow/issues/15268)) Create job to check for users that cannot be found in VACOLS (possibly due to a change made in VACOLS)
-    -   occurs rarely but will stall appeal processing.
+    -   cause: "occurs when Caseflow cannot find the user-selected assignee in VACOLS due to a mix-up in CSS_IDs"
+    -   To monitor this problem, [Metabase dashboard #17](https://query.prod.appeals.va.gov/dashboard/17) was created (as a result of [Create job to check for users that cannot be found in VACOLS #15268](https://github.com/department-of-veterans-affairs/caseflow/issues/15268)) 
+    -   TODO: Create job to check for users that cannot be found in VACOLS (possibly due to a change made in VACOLS)
+    -   Occurs rarely but will stall appeal processing
 
 </details>
 
@@ -255,8 +256,10 @@ Symptom: Sentry alert
 
 ### Can't upload decision doc (from IDT) to VBMS
 
-* https://dsva.slack.com/archives/CD5DAQNCU/p1626363377032700
-  * https://vajira.max.gov/browse/CASEFLOW-1954
-* https://dsva.slack.com/archives/CD5DAQNCU/p1626442562040200
+This blocks the appeal from progressing.
+
+* Appeal was outcoded successfully but the file didn't get uploaded after 2 days -- [Slack thread](https://dsva.slack.com/archives/CD5DAQNCU/p1626363377032700)
+  * TODO: Ticket [Prevent outcode success when file number should not be SSN](https://vajira.max.gov/browse/CASEFLOW-1954)
+* To better triage, [Sentry alerts were updated to add more context](https://dsva.slack.com/archives/CD5DAQNCU/p1627479018046500)
 
 </details>
