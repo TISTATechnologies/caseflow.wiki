@@ -78,7 +78,7 @@ If stuck for too long, then this job will notify Tango for manual intervention.
 
 ### Unexpected task assignment
 
--   For org-tasks (those assigned to orgs) with a `def self.default_assignee`, get periodic statistics on tasks that aren't assigned to the `default_assignee`.
+-   TODO: For org-tasks (those assigned to orgs) with a `def self.default_assignee`, get statistics on tasks that aren't assigned to the `default_assignee`. Assess if there are any problems and maybe create a Metabase chart to monitor any trends or anomalies.
     -   Tasks that define `default_assignee`: many `*MailTask`s, `ColocatedTask`, `FoiaColocatedTask`, `MissingHearingTranscriptsColocatedTask`, `ScheduleHearingColocatedTask`, and `TranslationColocatedTask`
 
 <details><summary>Investigation</summary>
@@ -113,58 +113,56 @@ tt.open.where.not(assigned_to_id: tt.default_assignee.id).map(&:assigned_to).map
 
 ### Odd task tree
 
-Ticket  [Appeals with unusual task tree structures #15271](https://github.com/department-of-veterans-affairs/caseflow/issues/15271)) What are other unexpected task trees that could occur? Should we create a ticket where we can add appeals with unusual tree structures?
-
+TODO: Ticket [Appeals with unusual task tree structures #15271](https://github.com/department-of-veterans-affairs/caseflow/issues/15271)) - investigate and fix and/or create tickets to fix the root cause. The following subsections describe specific problems.
 
 #### MailTasks
 
-[Investigate odd mail task trees](https://github.com/department-of-veterans-affairs/caseflow/issues/13269#)#13269
+TODO: [Investigate odd mail task trees #13269](https://github.com/department-of-veterans-affairs/caseflow/issues/13269)
 > We don't expect colocated org tasks to be children of a colocated user's task
 > Concern is with reporting and these tasks possibly not closing correctly when complete.
 
 **MailTasks assignee**
 
-Based on [MailTasks in prod](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md#mailtasks), 3 MailTasks (i.e., AppealWithdrawalMailTask, PrivacyActRequestMailTask, ClearAndUnmistakeableErrorMailTask) are assigned to orgs only - Why do they not have child user tasks? What task actions are available and do they make sense?
+TODO: Based on [MailTasks in prod](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md#mailtasks), 3 MailTasks (i.e., AppealWithdrawalMailTask, PrivacyActRequestMailTask, ClearAndUnmistakeableErrorMailTask) are assigned to orgs only - Why do they not have child user tasks? What task actions are available and do they make sense? Are they stuck?
 
 
 ### Appeals without active task
 
-* https://query.prod.appeals.va.gov/question/252
-* [some potentially stuck appeals that are not covered by existing stuck-appeal checkers](https://dsva.slack.com/archives/CJL810329/p1626451183101000)
-* [https://vajira.max.gov/browse/CASEFLOW-1981](https://vajira.max.gov/browse/CASEFLOW-1981)
+* TODO: [Metabase chart - Appeals without active task](https://query.prod.appeals.va.gov/question/252)
+* TODO: [some potentially stuck appeals that are not covered by existing stuck-appeal checkers](https://dsva.slack.com/archives/CJL810329/p1626451183101000) - ticket [https://vajira.max.gov/browse/CASEFLOW-1981](https://vajira.max.gov/browse/CASEFLOW-1981)
 
 
 ### OpenTasksWithClosedParents
 
-  - [Clean up open tasks with closed parents #13438](https://github.com/department-of-veterans-affairs/caseflow/issues/13438#)
+TODO: [Clean up open tasks with closed parents #13438](https://github.com/department-of-veterans-affairs/caseflow/issues/13438)
   - most are legacy appeals 
     - cause: [location 99](https://github.com/department-of-veterans-affairs/caseflow/issues/13438#issuecomment-660136795)
     - solution: check with the Board and close tasks those that are indeed closed
-  - MailTasks
+  - `MailTasks`
     - See "Odd Task Trees > MailTasks" section above before applying solution
-    - cause: Board gets mail for dispatched appeal
-    - solution: filter these out from alert
-  - TrackVeteranTask
+    - cause: Board processes mail for a dispatched appeal
+    - possible solution: filter these out from alert -- like in [PR #16500](https://github.com/department-of-veterans-affairs/caseflow/pull/16500)
+  - `TrackVeteranTask`
     - cause: maybe a new POA is assigned after appeal dispatch?
-    - solution: filter out? cancel task?
-  - mostly HearingTask with closed RootTask
+    - possible solution: filter out? cancel task? Check with Team Victor
+  - mostly `HearingTask` with closed RootTask
     - 156 are legacy appeals; 18 are AMA
-    - [(2) clean up open hearing tasks with closed parents on legacy appeals](https://github.com/department-of-veterans-affairs/caseflow/issues/14703#)#14703
-    - [diagnose open HearingTasks on closed appeals](https://github.com/department-of-veterans-affairs/caseflow/issues/14748#) #14748
-    - cause: ?
+    - [clean up open hearing tasks with closed parents on legacy appeals #14703](https://github.com/department-of-veterans-affairs/caseflow/issues/14703)
+    - [diagnose open HearingTasks on closed appeals #14748](https://github.com/department-of-veterans-affairs/caseflow/issues/14748)
+    - cause: ? -- ask Team Tango for help.
   - NoShowHearingTask, NoShowHearingTask=>255,
     - LegacyAppeal: 250, AMA Appeal: 4
-    - follow up with Tango on the Hearing related ones
-  - new IHPTask?
-    - cause: ?
-  - many single-occurrence problems
+    - follow up with Tango on the Hearing-related tasks; some of these may overlap with Inactive users (see section above)
+  - new InformalHearingPresentationTask?
+    - cause: ? -- may be related to a POA change. Check with Team Victor
+  - many single-occurrence problems for certain task types
     - cause: ?
   - PrivacyActTask / FoiaColocatedTask / PreRoutingFoiaColocatedTask
     - cause: FOIA requests? May be false positives.
-  - possible cause: user
+    - possible solution: If these are valid, update the job to ignore these task types
   - VeteranRecordRequest
     - cause: (from Peter Karman 6-24-2020 in https://github.com/department-of-veterans-affairs/caseflow/issues/13438#issuecomment-649027986): A VeteranRecordRequest is typically closed by the BusinessLine assigned to it and that happens outside of Queue.
-  - ...
+    - solution: If these are valid, update the job to ignore this task types
 
 </details>
 
