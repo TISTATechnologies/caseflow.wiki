@@ -232,6 +232,7 @@ Symptom: Sentry alert
 
 - cause: Sometimes a legacy appeal needs to be redistributed but it can't because there are open tasks (excluding TrackVeteranTask and RootTask).
 - Solution: [Bat Team Quick Ref](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#redistributedcasecannotredistribute-sentry-alert)
+- TODO: Recheck the status of appeals for this related ticket [Investigate priority legacy cases that have been stuck at ready to distribute #14597](https://github.com/department-of-veterans-affairs/caseflow/issues/14597)
 
 ### TypeError: app/establishClaim/util/index
 Symptom: Sentry alert
