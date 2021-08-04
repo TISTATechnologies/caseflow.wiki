@@ -32,9 +32,11 @@ Questions to consider:
 ### Actions causing appeal to be cancelled
 
 #### Removing all issues on an appeal causes appeal to be canceled
+Cancelling an appeal causes the RootTask to be cancelled.
 
--   Not considered stuck if action was intentional.
--   TODO: review code for similar scenarios where Caseflow automatically cancels or closes an appeal or RootTask like these:    
+-   The appeal is not considered stuck if action was unintentional.
+-   The remedy is outline in [Bat Team Quick Ref](https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#uncancel-an-appeal-accidentally-closed-by-closing-last-issue).
+-   Other scenarios where Caseflow automatically cancels or closes an appeal or `RootTask`:
     ```ruby
     app/workflows/ama_appeal_dispatch.rb:74:    dispatch_task.root_task.update!(status: Constants.TASK_STATUSES.completed)
     app/workflows/legacy_appeal_dispatch.rb:37:    @appeal.root_task.update!(status: Constants.TASK_STATUSES.completed)
@@ -46,41 +48,33 @@ If appeal is in a hearing docket and the hearing is withdrawn, then the appeal b
 
 ### StuckVirtualHearingsChecker
 
-If stuck for too long, then Tango is notified for manual intervention
+If stuck for too long, then this job will notify Tango for manual intervention.
 
 ### StuckAppealsChecker > AppealsWithClosedRootTaskOpenChildrenQuery (user acts on a dispatched appeal)
 
-  - Provides a count of appeals that might not be closed.
-  - cause: user acts on a dispatched appeal, e.g., MailTask, TrackVeteranTask (maybe a new POA is assigned?)
+  - This job provides a count of appeals that might not be closed based on open children tasks under a closed `RootTask`.
+  - Likely cause: A user acts on a dispatched appeal, e.g., MailTask, TrackVeteranTask (maybe a new POA is assigned?), 
+    which could be a valid action. TODO: If the action is valid, the job should be updated to ignore certain task types (e.g., [PR #16500](https://github.com/department-of-veterans-affairs/caseflow/pull/16500)).
 
 ### TasksAssignedToInactiveUsers (lack of UI for self-service)
 
-  - cause: assignee becomes inactive
-    - pattern: task assigned to inactive user
-    - solution: https://github.com/department-of-veterans-affairs/caseflow/wiki/Resolving-Background-Job-Alerts#tasksassignedtoinactiveusers
-  - [hearing-related tasks assigned to inactive users
-](https://dsva.slack.com/archives/C3EAF3Q15/p1624901529219700)
-  - [Ensure original tasks are cancelled during bulk reassignment](https://github.com/department-of-veterans-affairs/caseflow/issues/14600#)#14600
-
-See [Metabase query results](https://query.prod.appeals.va.gov/question/250)
--   Need UI allows another user to reassign task
--   Rely on users to know which tasks to reassign (i.e. all tasks assigned to inactive user)
-    - [Create job to check for inactive users that are the task assignee or assigner](https://github.com/department-of-veterans-affairs/caseflow/issues/15269#)#15269
-      > Instead of a job, we can monitor the tasks in Metabase -- see [https://query.prod.appeals.va.gov/dashboard/15](https://query.prod.appeals.va.gov/dashboard/15), specifically [https://query.prod.appeals.va.gov/question/122](https://query.prod.appeals.va.gov/question/122) and [https://query.prod.appeals.va.gov/question/123](https://query.prod.appeals.va.gov/question/123), which resulted from [#15410](https://github.com/department-of-veterans-affairs/caseflow/issues/15410).
+  - Likely cause: A user who is assigned to a task becomes inactive.
+    - We have a manual process of handling inactive users -- see https://github.com/department-of-veterans-affairs/caseflow/wiki/Resolving-Background-Job-Alerts#tasksassignedtoinactiveusers.
+    - In addition to the `TasksAssignedToInactiveUsersChecker` job, we can monitor the tasks in Metabase -- [Metabase chart showing Tasks assigned to Inactive Users](https://query.prod.appeals.va.gov/question/250) and also [Task counts assigned to/by Inactive users](https://query.prod.appeals.va.gov/question/122) and [Tasks assigned to/by Inactive users](https://query.prod.appeals.va.gov/question/123).
+  - There are [hearing-related tasks assigned to inactive users](https://dsva.slack.com/archives/C3EAF3Q15/p1624901529219700). Contact Tango to address them.
+  - TODO: [Ensure original tasks are cancelled during bulk reassignment #14600](https://github.com/department-of-veterans-affairs/caseflow/issues/14600)
+  - TODO: Caseflow needs a UI that allows a user to reassign task. This relies on users to know which tasks to reassign (i.e. all tasks assigned to inactive user).
 
 ### No updates in N days (lack of user action)
 
-TODO: Create a job or dashboard to alerts us to diagnose potentially stuck appeals
-
-- (Ticket [Determine the max number of days an appeal should be without activity #15272](https://github.com/department-of-veterans-affairs/caseflow/issues/15272)) To determine a good value for N, get statistics for the length of time since last update (using the latest task `updated_at` or appeal `updated_at`) for active appeals.
-
+- TODO: Create a job or dashboard to alerts us to diagnose potentially stuck appeals. See ticket [Determine the max number of days an appeal should be without activity #15272](https://github.com/department-of-veterans-affairs/caseflow/issues/15272).
 
 </details>
 
 ---
 ## Due to manual modification
-<details><summary>Typical solution: engineer training and documentation</summary>
 
+<details><summary>Typical solution: engineer training and documentation</summary>
 
 ### Unexpected task assignment
 
