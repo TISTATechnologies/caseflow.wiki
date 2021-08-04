@@ -61,5 +61,6 @@
   * [[Exporting and Importing Appeals]]
   * [[Record associations and Foreign Keys]]
   * [[Upgrading Ruby]]
+  * [[Stuck Appeals]]
 * Technical Talks
   * [2019-12 WW Task Trees](https://github.com/department-of-veterans-affairs/caseflow/wiki/2019-12-04-Wisdom-Wednesday---Tasks-and-their-Trees)
