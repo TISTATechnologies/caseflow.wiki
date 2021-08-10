@@ -186,5 +186,5 @@ Tasks listed below are ineligible to switch dockets. All other tasks will defaul
   - `HearingTask` & children
   - `DocketSwitch` tasks - New `DocketSwitchGrantedTask` created for new appeal stream 
 
-#### Tasks that should have only one open at a time
+### Tasks that should have only one open at a time
 There are certain task types that an appeal should have only one open instance of at a time.  Team Echo is currently working with the board to confirm which task types have these restrictions.  For an evolving list, please see this github [comment](https://github.com/department-of-veterans-affairs/caseflow/issues/15220#issuecomment-896194415).
