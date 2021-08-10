@@ -19,7 +19,7 @@ table1.references :table2, null: false, index: true, foreign_key: true, comment:
 ```
 will do something like the following automatically:
 ```ruby
-table1.integer :table2_id, null: false, comment: "references associated record in table2"
+table1.bigint :table2_id, null: false, comment: "references associated record in table2"
 table1.index ["table2_id"]
 add_foreign_key "table1", "table2", column: "table2_id"
 ```
