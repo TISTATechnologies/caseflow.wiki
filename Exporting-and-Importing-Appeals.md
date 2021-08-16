@@ -17,16 +17,9 @@ Example wins:
 ### Via the Browser
 
 Courtesy of [PR #16310](https://github.com/department-of-veterans-affairs/caseflow/pull/16310#), an appeal can be exported using the browser by navigating to `/explain/appeals/<uuid>.json`, e.g., `http://localhost:3000/explain/appeals/31927be1-8447-44c4-ad66-8b73ae8bf401.json`. Examine the JSON to ensure that there is no PII or sensitive data -- [PII Handbook](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/pii-handbook.md), then save the file for importing.
-Note: you must be logged in as a "System Admin" (see https://github.com/department-of-veterans-affairs/caseflow/wiki/Explain-page-for-Appeals).
+Note: you must be logged in as a "System Admin".
 
-Alternatively, navigate to `/explain/appeals/<uuid>` to see other useful visualizations of the appeal. Click on the blue 'sanitized json export' link to show the JSON file contents, which can then be examined for PII and then saved locally for importing.
-
-(The URLs in the screenshots are obsolete -- `export` should be `explain`.)
-Appeal type|Browser
----|---
-AMA appeal | ![image](https://user-images.githubusercontent.com/55255674/112224053-c3ea6200-8bf8-11eb-903b-2ee5405a12a7.png)
-Legacy appeal | ![image](https://user-images.githubusercontent.com/55255674/112227334-7d4b3680-8bfd-11eb-8ed5-d9f1b1a70df3.png)
-
+Alternatively, navigate to `/explain/appeals/<uuid>` to see other useful visualizations of the appeal -- see https://github.com/department-of-veterans-affairs/caseflow/wiki/Explain-page-for-Appeals. Click on the blue 'sanitized json export' link to show the JSON file contents, which can then be examined for PII and then saved locally for importing.
 
 ### Via Rails console
 
