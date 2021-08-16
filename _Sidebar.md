@@ -59,6 +59,7 @@
   * [[Investigating and diagnosing issues]]
   * [[Data and Metric Request Workflow]]
   * [[Exporting and Importing Appeals]]
+  * [[Explain page for Appeals]]
   * [[Record associations and Foreign Keys]]
   * [[Upgrading Ruby]]
   * [[Stuck Appeals]]
