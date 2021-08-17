@@ -3,9 +3,9 @@ Caseflow has an `explain` page for administrative users, specifically those in t
 There is no link from any Caseflow page to the Explain page. The Explain page for any appeal is accessed by replacing `queue` in the Case Details URL with `explain`, so the URL syntax is `https://appeals.cf.ds.va.gov/explain/appeals/<uuid>`. The page was implemented for AMA appeals; legacy appeals should also work but the presented data may be limited.
 
 The Explain page contains the following:
-* Tree renderers: presents a tree view of the tasks, intake entities, and hearing entities
+* Tree renderers: presents a tree view of the tasks, intake entities, and hearing entities. For more info about the task tree, see https://github.com/department-of-veterans-affairs/dsva-vacols/issues/166.
 * Timeline Chart: presents a timeline of activity for the appeal
-* Network Graph: presents an ERD (entity-relationship diagram) to reveal associated data
+* Network Graph: presents an ERD (entity-relationship diagram) to reveal associated data. For more info about Caseflow's database schema, check out the ERDs at https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Database-Schema-Documentation.
 * Narrative Table: presents the activity associated with an appeal when investigating a problem, such as task assignments/cancellations, hearing type changes, and request issues modifications
 * `sanitized json export`: for engineers -- see https://github.com/department-of-veterans-affairs/caseflow/wiki/Exporting-and-Importing-Appeals#exporting
 
