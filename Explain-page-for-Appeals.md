@@ -1,6 +1,6 @@
 Caseflow has an `explain` page for administrative users, specifically those in the `CaseflowSupport` and `BoardProductOwners` organizations and Caseflow engineers. The page reveals the underlying data for an appeal and presents it using various visualizations, towards the goal of _data democracy_ (making data available to more users regardless of technical know-how) and _data self-service_ (empowering users to investigate problems themselves). The visualizations facilitate quick understanding of an appeal and reveal associated data that users may not be aware of.
 
-There is no link from any Caseflow page to the Explain page. The Explain page for any appeal is accessed by replacing `queue` in the Case Details URL with `explain`, so the URL syntax is `https://appeals.cf.ds.va.gov/explain/appeals/<uuid>`. The page was implemented for AMA appeals; legacy appeals should also work but the available data may be limited.
+There is no link from any Caseflow page to the Explain page. The Explain page for any appeal is accessed by replacing `queue` in the Case Details URL with `explain`, so the URL syntax is `https://appeals.cf.ds.va.gov/explain/appeals/<uuid>`. The page was implemented for AMA appeals; legacy appeals should also work but the presented data may be limited.
 
 The Explain page contains the following:
 * Tree renderers: presents a tree view of the tasks, intake entities, and hearing entities
