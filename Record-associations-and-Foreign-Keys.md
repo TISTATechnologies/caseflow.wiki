@@ -38,7 +38,7 @@ See [PR #16440](https://github.com/department-of-veterans-affairs/caseflow/pull/
 t.references :table3, null: true, polymorphic: true, index: false, comment: "polymorphic association to table3"
 ```
 
-Create the index separately:
+Create the index separately (note the [column ordering](https://stackoverflow.com/questions/42213096/order-of-multi-column-index-in-rails-polymorphic-association)):
 ```ruby
 # Adding index separately as strong_migrations suggests
 add_index :table1, [:table3_type, :table3_id], algorithm: :concurrently, name: "index_..._id"
