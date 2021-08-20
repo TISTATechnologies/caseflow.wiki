@@ -40,7 +40,7 @@ Download eFolder | eFolder Express
 Mail Intake | Create a new intake, add/remove issues. [See more](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Permissions#mail-intake-role)
 Admin Intake | Everything Mail Intake can do and view submitted jobs and view a non-compensation or pension organization's queue. [See more](https://github.com/department-of-veterans-affairs/caseflow/wiki/Intake-Permissions#admins)
 Establish Claim | Caseflow Dispatch flow
-ManageClaimEstablishme | Caseflow Dispatch flow + manager view + Missing Decisions report
+Manage Claim Establishment or "Manage Claims Establishme" | Caseflow Dispatch flow + manager view + Missing Decisions report
 Certify Appeal | Caseflow Certification
 Edit HearSched | For Hearing Management Branch employees to schedule hearings
 Build HearSched | For Hearing Management Branch operations and leadership to <ul><li>Bulk build hearing days</li><li>Add individual hearing days</li><li>Upload VLJ assignments</li></ul>
@@ -49,6 +49,7 @@ Hearing Prep | For users that need to edit hearing worksheets (VLJs, attorneys)
 VSO | VSO/private attorney/agent view of hearing schedule, VSO/private attorney/agent view of queue
 Case Details | Search --> Case Details
 Reader | Reader, Queue, Search, Case Details
+DRO, RVSR, VSR | **Unused** in the application but still granted by CSEM (can be discovered by searching for all granted roles in the Rails console: `User.all.pluck(:roles).flatten.uniq.compact.sort`)
 
 [CSUM functions](https://github.com/department-of-veterans-affairs/appeals-deployment/blob/master/ansible/vars/functions-config.yml)
 
