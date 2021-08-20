@@ -31,7 +31,7 @@ Benefits:
 See [PR #16440](https://github.com/department-of-veterans-affairs/caseflow/pull/16440) for another way to `add_reference` that uses different column names.
 
 ## For Polymorphic associations
-[Polymorphic associations](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations) require two columns (`*_id` and `*_type`), so a DB foreign key cannot be added.
+[Polymorphic associations](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations) require two columns (`*_id` and `*_type`) and potentially refer to different tables, so a DB foreign key constraint cannot be added.
 
 `strong_migrations` warns to create the index separately, so set 'index: false' here
 ```ruby
