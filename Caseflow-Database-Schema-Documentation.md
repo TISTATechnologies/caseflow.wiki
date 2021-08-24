@@ -43,6 +43,7 @@ Notable observations:
 - `Vso`, `FieldVso`, and `PrivateBar` are types of `Representative`s, which is a subclass of `Organization`.
 
 [<img src=https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-subclasses.png>](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-subclasses.svg)
+[caseflow-subclasses.dot](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-subclasses.dot)
 
 ### Caseflow ERD
 This next diagram is an Entity-Relationship Diagram (ERD), showing how ActiveRecord classes are associated with each other via some `*_id` column (e.g., foreign keys). The column name can be inferred from the edge label between two nodes. For example, a `Hearing` record is associated with a `HearingDay` via the `hearings.hearing_day_id` column -- in the DB, there is a foreign key constraint from the `hearings` table to the `hearing_days` table. 
@@ -69,8 +70,10 @@ Notable observations:
 - The nodes labeled `decision_review_type`, `review_type`, and `decision_review_remanded_type` are synonyms. The naming difference is an artifact of different column names for the associations.
 
 [<img src=https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd.png>](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd.svg)
+[caseflow-belongs_to_erd.dot](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd.dot)
 
 ### Caseflow ERD with Subclasses
 This next diagram combines the above two diagrams.
 
 [<img src=https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd-subclasses.png>](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd-subclasses.svg)
+[caseflow-belongs_to_erd-subclasses.dot](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd-subclasses.dot)
