@@ -6,7 +6,7 @@ In addition to these proactive task actions, sometimes an appeal just needs to w
 
 ## Why do we need timed tasks?
 
-The VLJ support staff may send some correspondence to a Veteran's attorney requesting some response within 30 days. In order to record this waiting period and remove the case from that employees active task queue we create a task to indicate that the appeal is "on hold". Caseflow users place tasks on hold, specifying some number of days for the hold, and after that many days have elapsed the task that was placed on hold is returned to their active queue.
+The VLJ support staff may send correspondence to a Veteran's attorney requesting a response within 30 days. In order to record this waiting period and remove the case from that employees active task queue we create a task to indicate that the appeal is "on hold". Caseflow users place tasks on hold, specifying some number of days for the hold, and after that many days have elapsed the task that was placed on hold is returned to their active queue.
 
 ## How do timed tasks work?
 
