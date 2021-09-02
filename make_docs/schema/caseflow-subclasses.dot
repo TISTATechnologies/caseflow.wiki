@@ -418,6 +418,12 @@ digraph subclasses {
 		];
 	Task -> PreDocketTask	[color="#000099",
 		style=dotted];
+	AssessDocumentationTask	[fillcolor="#00ff00",
+		label=AssessDocumentationTask,
+		style=filled,
+		];
+	Task -> AssessDocumentationTask	[color="#000099",
+		style=dotted];
 	VhaDocumentSearchTask	[fillcolor="#00ff00",
 		label=VhaDocumentSearchTask,
 		style=filled,
@@ -480,12 +486,6 @@ digraph subclasses {
 		style=filled,
 		];
 	Task -> MdrTask	[color="#000099",
-		style=dotted];
-	AssessDocumentationTask	[fillcolor="#00ff00",
-		label=AssessDocumentationTask,
-		style=filled,
-		];
-	Task -> AssessDocumentationTask	[color="#000099",
 		style=dotted];
 	PoaClarificationColocatedTask	[fillcolor="#00ff00",
 		label=PoaClarificationColocatedTask,

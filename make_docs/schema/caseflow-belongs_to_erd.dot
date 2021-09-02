@@ -1,5 +1,5 @@
 digraph belongs_to_erd {
-	graph [bb="0,0,2348.9,3768",
+	graph [bb="0,0,2889.7,3677",
 		rankdir=LR
 	];
 	node [label="\N"];
@@ -467,6 +467,12 @@ digraph belongs_to_erd {
 	AvailableHearingLocations -> appeal_type	[label=appeal,
 		];
 	AvailableHearingLocations -> Veteran	[label=veteran,
+		];
+	SentHearingAdminEmailEvent	[fillcolor="#66ccff",
+		label=SentHearingAdminEmailEvent,
+		style=filled,
+		];
+	SentHearingAdminEmailEvent -> SentHearingEmailEvent	[label=sent_hearing_email_event,
 		];
 	Transcription	[fillcolor="#66ccff",
 		label=Transcription,
