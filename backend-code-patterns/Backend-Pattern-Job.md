@@ -16,11 +16,14 @@ https://github.com/department-of-veterans-affairs/appeals-lambdas/blob/master/as
 
 Checklist:
 
+**Prior to Deployment**
 - Inherit from `ApplicationJob`
 - Ensure `application_attr` and `queue_with_priority` are set. These are needed for the async job trigger to start your job, and are also used to tag Datadog metrics
 - Define a `perform` method
 - Ensure you set the `RequestStore[:current_user]` if parts of your job depend on that being set
 - Ensure that you are handling errors and retry if necessary
+
+**After Deployment**
 - *For jobs triggered on an interval:*
   - Add job to [`serverless.yml`](https://github.com/department-of-veterans-affairs/appeals-lambdas/blob/master/async-jobs-trigger/serverless.yml) for jobs triggered on an interval. **Note: You have to add to the end of the list here otherwise the job won't be detected**
   - Add job to [`SUPPORTED_JOBS` in `jobs_controller.rb`](https://github.com/department-of-veterans-affairs/caseflow/blob/master/app/controllers/api/v1/jobs_controller.rb#L5)
