@@ -822,7 +822,7 @@ organizations,ama_only_request,boolean,,,,,,whether a JudgeTeam should only get 
 organizations,created_at,datetime,,,,,,
 organizations,id,integer (8) PK,x,x,,,,
 organizations,name,string ∗,x,,,,,
-organizations,participant_id,string,,,,,,Organizations BGS partipant id
+organizations,participant_id,string U,,,,x,x,Organizations BGS partipant id
 organizations,role,string,,,,,,"Role users in organization must have, if present"
 organizations,status,string,,,,,x,"Whether organization is active, inactive, or in some other Status."
 organizations,status_updated_at,datetime,,,,,,Track when organization status last changed.
