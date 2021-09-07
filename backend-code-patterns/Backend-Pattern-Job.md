@@ -36,7 +36,7 @@ Choose one of the following options or both of the options below to enable the j
 
 ## Tradeoffs
 
-Jobs are good for things that take a long time to do or for when we need to interact with an unreliable external service ([Asyncable models can help with this problem](https://github.com/department-of-veterans-affairs/caseflow/wiki/Asyncable-Models)). There is some overhead to setting them up, so don't rely on them too much to do simple tasks.
+Jobs are good for things that take a long time to do or for when we need to interact with an unreliable external service ([Asyncable models can help with this problem](https://github.com/department-of-veterans-affairs/caseflow/wiki/Asyncable-Models)). There is some overhead to setting them up, so don't rely on them too much to do really simple tasks.
 
 ## Resources
 
