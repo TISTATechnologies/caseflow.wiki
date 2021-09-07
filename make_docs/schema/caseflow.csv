@@ -1162,7 +1162,7 @@ unrecognized_party_details,updated_at,datetime ∗,x,,,,,
 unrecognized_party_details,zip,string ∗,x,,,,,
 users,,,,,,,,Authenticated Caseflow users
 users,created_at,datetime,,,,,,
-users,css_id,string ∗,x,,,,,
+users,css_id,string ∗,x,,,,x,
 users,efolder_documents_fetched_at,datetime,,,,,,Date when efolder documents were cached in s3 for this user
 users,email,string,,,,,,
 users,full_name,string,,,,,,
