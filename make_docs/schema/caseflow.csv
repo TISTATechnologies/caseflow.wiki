@@ -923,7 +923,7 @@ remand_reasons,updated_at,datetime ∗,x,,,,x,
 request_decision_issues,,,,,,,,Join table for the has and belongs to many to many relationship between request issues and decision issues.
 request_decision_issues,created_at,datetime ∗,x,,,,,Automatic timestamp when row was created.
 request_decision_issues,decision_issue_id,integer FK,,,x,,x,The ID of the decision issue.
-request_decision_issues,deleted_at,datetime,,,,,,
+request_decision_issues,deleted_at,datetime,,,,,x,
 request_decision_issues,id,integer (8) PK,x,x,,,,
 request_decision_issues,request_issue_id,integer FK,,,x,,x,The ID of the request issue.
 request_decision_issues,updated_at,datetime ∗,x,,,,x,Automatically populated when the record is updated.
