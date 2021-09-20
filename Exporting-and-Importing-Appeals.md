@@ -30,7 +30,7 @@ SSM into a prod instance and note the instance ID -- you'll use it later to tran
 sje=SanitizedJsonExporter.new(appeal, verbosity: 5) 
 
 # Save to a file that is accessible by a non-root user like /tmp
-sje.save('/tmp/stuck-appeal-21.json', purpose: 'to diagnose stuck appeal')
+sje.save("/tmp/appeal-#{appeal.id}.json", purpose: 'to diagnose stuck appeal')
 ```
 
 Open the file and ensure that there is no PII or sensitive data -- [PII Handbook](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/caseflow-team/0-how-we-work/pii-handbook.md).
