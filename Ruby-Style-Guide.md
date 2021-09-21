@@ -1,0 +1,55 @@
+_This document is a work in progress._
+
+## General principles
+
+This document does not seek to lay out a rigid, all-encompassing style guide. Instead, Caseflowers build on existing best practices such as [Shopify's Ruby Style Guide](https://ruby-style-guide.shopify.dev/). This document seeks to further expand on some best practices.
+
+In general,
+* We try to follow community norms and the style of the existing code by default, and
+* We use [[code quality]] tools like rubocop and reek to enforce those standards, but
+* We are willing to deviate from standards when [necessary](https://en.wikipedia.org/wiki/Necessity_(criminal_law)) to produce better code.
+
+## Special circumstances
+
+### The straw that broke the camel's back
+
+From time to time, you will make a very minor change which ends up pushing something over a limit with a tool like rubocop. For example, you might add one line to an existing method, only to find that the method was already at the maximum line length.
+
+In general, you're encouraged to roll your sleeves up and leave the code better than you found it. You might be making a minor change and realize that fixing the new warning or error requires substantially more work, but you're the one who's in the code and has an understanding of what needs to be changed, so you're in the perfect place to fix it. (Plus, the next person is going to see your name in `git blame`!)
+
+Every once in a blue moon, this may not be practical. For example, adding a small bugfix may lead you to realize that the relevant section of code needs to be entirely rearchitected. Or perhaps you're addressing a bug causing an outage. In these cases, _although it's not preferred_, it might be best to file a followup story describing what needs to be done. But don't just chuck it in the backlog to ignore: consider leaving a comment in the code linking to the ticket, and bubbling up to your team or the relevant feature owner that followup work is needed to keep the code maintainable.
+
+### Reek:FeatureEnvy
+
+We use [reek](https://github.com/troessner/reek) for scanning for code smells. One of the issues commonly encountered is [Feature Envy](https://refactoring.guru/smells/feature-envy), in which a method accesses another class's attributes more often than that of the class it belongs to. The linked page provides a good overview.
+
+#### When to listen
+
+When encountering this smell, it's a good idea to consider whether reek has a point. For example, a nine-line method in the DecisionReviewsController had deep knowledge of how to tell whether a BusinessLine had any appeals with active request issues. While it wasn't obvious where this code _did_ belong, it didn't feel particularly pertinent to decision reviews; it was there only because other code in the controller needed to know that.
+
+The [inappropriate intimacy](https://refactoring.guru/smells/inappropriate-intimacy) smell (not reek-specific), where classes have intimate knowledge of the internals of other classes, is a related sign that the boundaries of classes have been blurred.
+
+In these cases, it's an indicator that the code you've written might belong somewhere else, such as on the class being referenced.
+
+Ask yourself:
+* Does this code logically belong in this class?
+* Would this code be simpler if it (or part of it) was moved to the class it references?
+* Is this method trying to do too much? Should it be broken up into smaller methods?
+
+#### When and how to ignore it
+
+Like Swiss cheese, a smell isn't always indicative of a bad thing. The FeatureEnvy smell comes up a lot on our project and is often deemed to be a false alarm. We have chosen to leave it enabled because it does sometimes catch issues, but there are also a lot of legitimate reasons to ignore it.
+
+If you've reviewed the above and believe your code belongs exactly where you put it, you should feel empowered to override the warning by adding a tag to the method, e.g.:
+
+```ruby
+  # :reek:FeatureEnvy
+  def tagged_hash?(hash)
+    hash[:metric] && hash[:value]
+  end
+```
+
+There are also [a large number of methods](https://github.com/department-of-veterans-affairs/caseflow/blob/cdd3a2a8221c36a567497eed5d6ba265cfb49d45/.reek.yml#L71) overriding this in `.reek.yml`. Using a tag on the method is preferred over adding it to the YAML file for clarity's sake. (mattw: This is solely personal opinion. Is this something the group agrees on?)
+
+## Default scopes
+TK, but tl;dr, don't
