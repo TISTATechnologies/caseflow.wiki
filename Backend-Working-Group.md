@@ -3,6 +3,7 @@ The Backend Working Group focuses on our CI and test framework, and Ruby / Ruby 
 ## Useful resources
 * [[Backend Pattern  META Home]] - Documenting some of the patterns used in Caseflow
 * [[Code Quality]] - This page is somewhat dated, but the information is still accurate.
+* [[Ruby Style Guide]] - A work in progress
 
 ### Updates
 * [[Updating Rails]]
