@@ -1,6 +1,6 @@
 # Summary
 
-After a decision has been drafted at the Board and the appellant believes the Board erred in it's decision, the appellant has the option to appeal that decision with the United States Court of Appeals for Veterans Claims (CAVC). CAVC then reviews the Board's decision. CAVC's review is based on the record before the agency and arguments of the parties, which are presented in written brief. CAVC does not review new evidence. When CAVC sends its findings back, this is known as a remand.
+After a decision has been drafted at the Board and the appellant believes the Board erred in its decision, the appellant has the option to appeal that decision with the United States Court of Appeals for Veterans Claims (CAVC). CAVC then reviews the Board's decision. CAVC's review is based on the record before the agency and arguments of the parties, which are presented in written brief. CAVC does not review new evidence. When CAVC sends its findings back, this is known as a remand.
 
 Caseflow allows entry/creation of CAVC remands only for AMA appeals. Legacy (non-AMA) appeals can also be remanded from CAVC and are supported, but they are not entered through Caseflow's UI.
 
