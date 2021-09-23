@@ -1,3 +1,7 @@
+Please go to the updated page: https://department-of-veterans-affairs.github.io/caseflow/task_trees/schema.html
+
+
+# --- Deprecated ---
 This page is a resource to understand Caseflow's database.
 
 ## Manual documentation
