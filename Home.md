@@ -75,3 +75,6 @@ In addition to sprint teams, we have a few special-interest groups that Caseflow
 * [[Backend Working Group]]
 * Data Working Group
 * Front-end Working Group
+
+## Additional documentation
+Additional documentation with improved formatting that automatically updates can be found on our [Github pages site](https://department-of-veterans-affairs.github.io/caseflow/).
