@@ -1,3 +1,8 @@
+Please go to the updated page: https://department-of-veterans-affairs.github.io/caseflow/task_trees/data-model.html
+
+
+# --- Deprecated ---
+
 This page provides information about Caseflow's data model, data dictionary, and resources to help understand Caseflow's database contents ([terminology](https://dataedo.com/blog/data-model-data-dictionary-database-schema-erd) and [example data-dictionaries](https://www.usgs.gov/products/data-and-tools/data-management/data-dictionaries)).
 The main audience are Caseflow engineers, BVA's Reporting Team, those who know SQL, and onboarders.
 
