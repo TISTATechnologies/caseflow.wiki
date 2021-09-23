@@ -2,6 +2,8 @@ Please go to the updated page: https://department-of-veterans-affairs.github.io/
 
 
 # --- Deprecated ---
+<details><summary>Deprecated</summary>
+
 This page is a resource to understand Caseflow's database.
 
 ## Manual documentation
@@ -81,3 +83,5 @@ This next diagram combines the above two diagrams.
 
 [<img src=https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd-subclasses.png>](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd-subclasses.svg)
 [caseflow-belongs_to_erd-subclasses.dot](https://raw.githubusercontent.com/wiki/department-of-veterans-affairs/caseflow/make_docs/schema/caseflow-belongs_to_erd-subclasses.dot)
+
+</details>
