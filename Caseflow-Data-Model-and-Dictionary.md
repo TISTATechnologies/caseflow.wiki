@@ -2,7 +2,7 @@ Please go to the updated page: https://department-of-veterans-affairs.github.io/
 
 
 # --- Deprecated ---
-
+<details><summary>Deprecated</summary>
 This page provides information about Caseflow's data model, data dictionary, and resources to help understand Caseflow's database contents ([terminology](https://dataedo.com/blog/data-model-data-dictionary-database-schema-erd) and [example data-dictionaries](https://www.usgs.gov/products/data-and-tools/data-management/data-dictionaries)).
 The main audience are Caseflow engineers, BVA's Reporting Team, those who know SQL, and onboarders.
 
@@ -327,6 +327,4 @@ Trace of POA lookup for LegacyAppeal
     * `claimant_participant_id` comes from `LegacyAppeal#claimant_participant_id`, which
       * checks `appellant_ssn` (from VACOLS `case_record.correspondent.ssn`), then looks up Person `Person.find_or_create_by_ssn(appellant_ssn)` for their `participant_id`.
 
-
-
-
+</details>
