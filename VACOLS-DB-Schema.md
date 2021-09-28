@@ -1,3 +1,8 @@
+Use these updated pages instead:
+* https://department-of-veterans-affairs.github.io/caseflow/task_trees/schema/vacols.html
+* https://department-of-veterans-affairs.github.io/caseflow/task_trees/schema/vacols_schema.html
+
+<details><summary>--- DEPRECATED ---</summary>
 This page documents the VACOLS DB and its schema.
 * VACOLS is the source of truth for Legacy Appeals.
 * [VACOLS GitHub repo](https://github.com/department-of-veterans-affairs/VACOLS/tree/master/docs)
@@ -134,3 +139,4 @@ specific Full Grant (no time limit on Partial/Remands)
 
 BRIEFF.BFREGOFF and BFCURLOC, PRIORLOC.LOCDIN and LOCDOUT, ASSIGN.TSKRQACT will be
 updated by Dispatch must be validated
+</details>
