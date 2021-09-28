@@ -11,7 +11,7 @@ Causes and typical solutions:
 
 To streamline investigation into stuck appeals, the following sections describe instances for each cause with the intent of (1) reducing investigation ramp-up time and (2) collecting all possible scenarios for stuck appeals to improve how we address them.
 
-TODO: Add to [Stuck Appeals Metabase dashboard](https://query.prod.appeals.va.gov/dashboard/40).
+See [Stuck Appeals Metabase dashboard](https://query.prod.appeals.va.gov/dashboard/40) for appeals that may be stuck or haven't seen recent activity.
 
 Questions to consider:
 * How do we know when we have sufficient coverage of all stuck-appeal scenarios?
@@ -68,8 +68,9 @@ If stuck for too long, then this job will notify Tango for manual intervention.
   - TODO: Caseflow needs a UI that allows a user to reassign task. This relies on users to know which tasks to reassign (i.e. all tasks assigned to inactive user).
 
 ### No updates in N days (lack of user action)
-
-- TODO: Create a job or dashboard to alerts us to diagnose potentially stuck appeals. See ticket [Determine the max number of days an appeal should be without activity #15272](https://github.com/department-of-veterans-affairs/caseflow/issues/15272).
+See [Stuck Appeal dashboard](https://query.prod.appeals.va.gov/dashboard/40-stuck-appeals), specifically:
+- https://query.prod.appeals.va.gov/question/302-appeals-without-recent-activity
+- https://query.prod.appeals.va.gov/question/307-appeals-without-recent-activity-excluding-schedule-hearing-related-tasks
 
 </details>
 
