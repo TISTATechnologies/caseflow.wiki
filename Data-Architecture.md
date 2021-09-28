@@ -326,9 +326,3 @@ The polymorphic naming convention is to pair `*_type` and `*_id` suffixes on two
 For example, the `end_product_establishments` table has `source_id` and `source_type` columns. The `source_type` value might be (among others) "HigherLevelReview" or "SupplementalClaim". These model names correspond to the "higher_level_reviews" and "supplemental_claims" tables, respectively. So if you found a `end_product_establishments` record with `source_id` of "101" and a `source_type` of "SupplementalClaim" you would expect to find an associated `supplemental_claims` record with `id` of "101".
 
 Do not confuse the `*_type` polymorphic pattern with the [Single Table Inheritance](https://api.rubyonrails.org/classes/ActiveRecord/Inheritance.html) (STI) pattern. They both use the word "type" in the column name, but STI lacks the corresponding `*_id` column.
-
-### Definitions
-
-The [Caseflow transactional schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/schema/caseflow.csv).
-
-The [Caseflow ODS schema](https://github.com/department-of-veterans-affairs/caseflow/blob/master/docs/schema/etl.csv).
