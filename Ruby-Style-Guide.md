@@ -52,4 +52,13 @@ If you've reviewed the above and believe your code belongs exactly where you put
 There are also [a large number of methods](https://github.com/department-of-veterans-affairs/caseflow/blob/cdd3a2a8221c36a567497eed5d6ba265cfb49d45/.reek.yml#L71) overriding this in `.reek.yml`. Using a tag on the method is preferred over adding it to the YAML file for clarity's sake. (mattw: This is solely personal opinion. Is this something the group agrees on?)
 
 ## Default scopes
-TK, but tl;dr, don't
+
+BLUF: Stay clear away from `default_scope` if you ever want to refer to records excluded by the default scope.
+
+[Why is Ruby on Rails' `default_scope` bad?](https://piechowski.io/post/why-is-default-scope-bad-rails/)
+
+* `default_scope` is used by `Organization`, `DecisionIssue`, and `RequestDecisionIssue`
+  - It is appropriately used by `DecisionIssue` and `RequestDecisionIssue` for soft-deleting records.
+  - However problems occur for `Organization`. Tasks can refer to inactive organizations, which results in a nil or erroneous `task.assigned_to` -- see a remedy in PR #16769.
+* `acts_as_paranoid` is also used to soft-delete records. It [uses `default_scope`](https://github.com/ActsAsParanoid/acts_as_paranoid/blob/cf7c83f083fc87147ba272b380c2b28469a704a8/lib/acts_as_paranoid.rb#L49).
+  - `acts_as_paranoid` is used by `hearing_day.rb` and `worksheet_issue.rb` -- see remedy in PR #16789.
