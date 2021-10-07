@@ -51,7 +51,21 @@ If you've reviewed the above and believe your code belongs exactly where you put
 
 There are also [a large number of methods](https://github.com/department-of-veterans-affairs/caseflow/blob/cdd3a2a8221c36a567497eed5d6ba265cfb49d45/.reek.yml#L71) overriding this in `.reek.yml`. Using a tag on the method is preferred over adding it to the YAML file for clarity's sake. (mattw: This is solely personal opinion. Is this something the group agrees on?)
 
-## Default scopes
+## ActiveRecord Scopes
+Caseflow makes use of [ActiveRecord scopes](https://guides.rubyonrails.org/active_record_querying.html#scopes) for many of its database queries. They are effectively syntactic sugar [for class methods](http://blog.plataformatec.com.br/2013/02/active-record-scopes-vs-class-methods/).
+
+In general:
+* Prefer implementing a scope over a one-line method for simple queries
+* Avoid regularly chaining scopes (more below)
+* Avoid using default_scope (more below)
+
+### Chained scopes
+
+While not strictly verboten, in general chained scopes are a sign that the calling class might know more about the internals of the calling class than it needs to. As argued in [this blog post](https://craftingruby.com/posts/2015/06/24/say-no-to_chained-scopes.html), consider replacing them with something more direct.
+
+At least in earlier Rails versions, chaining scopes affecting the same column(s) led to unexpected results, which also argues for creating more direct scopes.
+
+### Default scopes
 
 BLUF: Stay clear away from `default_scope` if you ever want to refer to records excluded by the default scope.
 
