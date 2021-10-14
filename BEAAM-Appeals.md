@@ -3,3 +3,73 @@ The [Board’s Early Applicability of Appeals Modernization program](https://www
 See [Tech Spec: Improve handling of BEAAM Appeals](https://github.com/department-of-veterans-affairs/caseflow/issues/16508).
 
 A list of BEAAM appeals are [listed in this unmerged PR](https://github.com/department-of-veterans-affairs/caseflow/pull/8733/files) and recently discussed in [here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/230#issuecomment-943519012).
+Decision document data is [listed here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-654855540).
+
+Appeals 31 and 38 were backfilled upon the Board's request: https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-657755102.
+
+```ruby
+BEAAM_CASE_IDS = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 50, 51, 53].freeze
+appeals = Appeal.where(id: BEAAM_CASE_IDS);
+appeals.map{|a| [a.id, a.intake.completed_at, a.request_issues.count, a.decision_issues.count, a.decision_document&.citation_number]}.sort
+=> [
+ [25, Tue, 31 Jul 2018 14:16:04 EDT -04:00, 1, 0, nil],
+ [26, Fri, 03 Aug 2018 14:22:30 EDT -04:00, 2, 0, nil],
+ [27, Fri, 03 Aug 2018 14:40:35 EDT -04:00, 2, 0, nil],
+ [28, Fri, 03 Aug 2018 14:51:46 EDT -04:00, 1, 0, nil],
+ [29, Mon, 06 Aug 2018 10:17:31 EDT -04:00, 3, 0, nil],
+ [30, Mon, 06 Aug 2018 10:23:21 EDT -04:00, 1, 0, nil],
+ [31, Mon, 06 Aug 2018 10:30:16 EDT -04:00, 1, 1, "18900015"],
+ [32, Mon, 06 Aug 2018 10:32:23 EDT -04:00, 1, 0, nil],
+ [33, Mon, 06 Aug 2018 10:35:13 EDT -04:00, 1, 0, nil],
+ [34, Mon, 06 Aug 2018 10:38:17 EDT -04:00, 3, 0, nil],
+ [36, Mon, 06 Aug 2018 10:41:31 EDT -04:00, 1, 0, nil],
+ [37, Mon, 06 Aug 2018 10:49:17 EDT -04:00, 5, 0, nil],
+ [38, Mon, 06 Aug 2018 10:55:46 EDT -04:00, 1, 2, "18900021"],
+ [39, Mon, 06 Aug 2018 10:58:01 EDT -04:00, 4, 4, nil],
+ [40, Mon, 06 Aug 2018 11:00:18 EDT -04:00, 1, 0, nil],
+ [41, Mon, 06 Aug 2018 11:01:52 EDT -04:00, 1, 0, nil],
+ [42, Mon, 06 Aug 2018 11:03:22 EDT -04:00, 1, 0, nil],
+ [43, Mon, 06 Aug 2018 11:08:29 EDT -04:00, 5, 0, nil],
+ [44, Mon, 06 Aug 2018 11:22:55 EDT -04:00, 5, 0, nil],
+ [45, Mon, 06 Aug 2018 11:26:17 EDT -04:00, 4, 0, nil],
+ [46, Tue, 07 Aug 2018 08:25:17 EDT -04:00, 3, 0, nil],
+ [50, Tue, 07 Aug 2018 15:01:02 EDT -04:00, 7, 0, nil],
+ [51, Tue, 07 Aug 2018 15:08:18 EDT -04:00, 1, 0, nil],
+ [53, Wed, 08 Aug 2018 13:36:58 EDT -04:00, 4, 0, nil]]
+
+appeals.map{|a| [a.id, a.tasks.pluck(:type,:status)]}.sort
+=> [[25, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [26, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [27, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [28, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [29, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [30, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [31,
+  [["JudgeDecisionReviewTask", "completed"],
+   ["BvaDispatchTask", "completed"],
+   ["BvaDispatchTask", "completed"],
+   ["TrackVeteranTask", "completed"],
+   ["RootTask", "completed"]]],
+ [32, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [33, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [34, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [36, [["RootTask", "completed"]]],
+ [37, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [38,
+  [["AttorneyTask", "completed"],
+   ["JudgeDecisionReviewTask", "completed"],
+   ["BvaDispatchTask", "completed"],
+   ["BvaDispatchTask", "completed"],
+   ["RootTask", "completed"]]],
+ [39, [["AttorneyTask", "completed"], ["JudgeDecisionReviewTask", "completed"], ["BvaDispatchTask", "completed"], ["RootTask", "completed"]]],
+ [40, [["RootTask", "completed"]]],
+ [41, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [42, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [43, [["RootTask", "completed"]]],
+ [44, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [45, [["RootTask", "completed"]]],
+ [46, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [50, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [51, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [53, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]]]
+```
