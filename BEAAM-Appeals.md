@@ -5,7 +5,8 @@ See [Tech Spec: Improve handling of BEAAM Appeals](https://github.com/department
 A list of BEAAM appeals are [listed in this unmerged PR](https://github.com/department-of-veterans-affairs/caseflow/pull/8733/files) and recently discussed in [here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/230#issuecomment-943519012).
 Decision document data is [listed here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-654855540).
 
-Appeals 31 and 38 were backfilled upon the Board's request: https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-657755102.
+* Appeals 31 and 38 were backfilled upon [the Board's request #118](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-657755102)
+* Appeal 39 was partially backfilled due to [this request #203](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/203).
 
 ```ruby
 BEAAM_CASE_IDS = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 50, 51, 53].freeze
