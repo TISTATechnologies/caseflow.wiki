@@ -7,7 +7,7 @@ PR #16853 enables Distinguishing BEAAM appeals programmatically.
 
 * Appeals 31 and 38 were backfilled upon [the Board's request #118](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-657755102).
 * Appeal 39 was backfilled due to [this request #203](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/203).
-* The decision documents for the other BEAAM appeals were backfilled [here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-943789432) based on decision document data [listed here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-654855540). 
+* The decision documents and dispatch tasks for the other BEAAM appeals were backfilled [here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-943789432) based on decision document data [listed here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/118#issuecomment-654855540). 
   - `BvaDispatchTask` was created so that an appeal reports a 'dispatched' status.
   - Judge and Attorney tasks were not created because the judge decision-drafting attorney are needed.
   - DecisionIssues were not created because they need to be extracted and confirmed.
@@ -44,7 +44,8 @@ appeals.map{|a| [a.id, a.intake.completed_at, a.request_issues.count, a.decision
  [53, Wed, 08 Aug 2018 13:36:58 EDT -04:00, 4, 0, "18900027"]]
 
 appeals.map{|a| [a.id, appeal.status.status, a.tasks.pluck(:type,:status)]}.sort
-=> [[25, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+=> [
+ [25, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [26, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [27, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [28, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
