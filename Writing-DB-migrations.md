@@ -1,4 +1,5 @@
 Some rules for writing migrations.
+Also check out [[Record associations and Foreign Keys]].
 
 ## Index creation should go in its own migration file
 
