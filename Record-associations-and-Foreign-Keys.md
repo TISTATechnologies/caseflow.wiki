@@ -12,6 +12,8 @@ Other references:
 The PR template reminds developers to run `make check-fks`, which uses the `immigrant` gem (PR #16333), to identify missing foreign keys.
 If a foreign key is not desired, add to `config/initializers/immigrant.rb` and re-run `make check-fks` to check that the association is not listed as missing.
 
+Remember to add a `belongs_to` for your foreign key association to your Rails model. This will enable the [schema diagrams](https://department-of-veterans-affairs.github.io/caseflow/task_trees/schema/schema_diagrams) to be automatically updated.
+
 ## For Non-polymorphic associations
 Using this in a migration:
 ```ruby
