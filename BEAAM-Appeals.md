@@ -11,6 +11,7 @@ PR #16853 enables Distinguishing BEAAM appeals programmatically.
   - `BvaDispatchTask` was created so that an appeal reports a 'dispatched' status.
   - Judge and Attorney tasks were not created because the judge decision-drafting attorney are needed.
   - DecisionIssues were not created because they need to be extracted and confirmed.
+  - Appeal 41 was backfilled [here](https://github.com/department-of-veterans-affairs/dsva-vacols/issues/230#issuecomment-944311264)
 
 
 ```ruby
@@ -33,7 +34,7 @@ appeals.map{|a| [a.id, a.intake.completed_at, a.request_issues.count, a.decision
  [38, Mon, 06 Aug 2018 10:55:46 EDT -04:00, 1, 2, "18900021"],
  [39, Mon, 06 Aug 2018 10:58:01 EDT -04:00, 4, 4, "18900029"],
  [40, Mon, 06 Aug 2018 11:00:18 EDT -04:00, 1, 0, "18900030"],
- [41, Mon, 06 Aug 2018 11:01:52 EDT -04:00, 1, 0, nil],
+ [41, Mon, 06 Aug 2018 11:01:52 EDT -04:00, 1, 0, "18900001"],
  [42, Mon, 06 Aug 2018 11:03:22 EDT -04:00, 1, 0, "18900008"],
  [43, Mon, 06 Aug 2018 11:08:29 EDT -04:00, 5, 0, "18900031"],
  [44, Mon, 06 Aug 2018 11:22:55 EDT -04:00, 5, 0, "18900003"],
@@ -44,8 +45,7 @@ appeals.map{|a| [a.id, a.intake.completed_at, a.request_issues.count, a.decision
  [53, Wed, 08 Aug 2018 13:36:58 EDT -04:00, 4, 0, "18900027"]]
 
 appeals.map{|a| [a.id, appeal.status.status, a.tasks.pluck(:type,:status)]}.sort
-=> [
- [25, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+=> [[25, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [26, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [27, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [28, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
@@ -64,7 +64,7 @@ appeals.map{|a| [a.id, appeal.status.status, a.tasks.pluck(:type,:status)]}.sort
   [["AttorneyTask", "completed"], ["JudgeDecisionReviewTask", "completed"], ["BvaDispatchTask", "completed"], ["BvaDispatchTask", "completed"], ["RootTask", "completed"]]],
  [39, :dispatched, [["AttorneyTask", "completed"], ["JudgeDecisionReviewTask", "completed"], ["BvaDispatchTask", "completed"], ["RootTask", "completed"]]],
  [40, :dispatched, [["BvaDispatchTask", "completed"], ["RootTask", "completed"]]],
- [41, :dispatched, [["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
+ [41, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [42, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [43, :dispatched, [["BvaDispatchTask", "completed"], ["RootTask", "completed"]]],
  [44, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
