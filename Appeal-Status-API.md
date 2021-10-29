@@ -5,7 +5,7 @@ referred to as decision reviews in Caseflow. Appeal Status API was updated to su
 
 Appeal Status API will return the legacy appeals and decision reviews associated with the Veteran and the data describing it's state. The exception to this is remanded supplemental claims. Those are not returned as a separate claim and instead their state information is included in the original HLR or Appeal.
 
-Remanded supplememental claims are created for an HLR when there is a DTA error and are created for an Appeal when a decision is remanded. 
+Remanded supplemental claims are created for an HLR when there is a DTA error and are created for an Appeal when a decision is remanded. 
 
 # API Schema
 https://developer.va.gov/explore/appeals/docs/appeals?version=current
