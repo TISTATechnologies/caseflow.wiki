@@ -15,8 +15,9 @@ PR #16853 enables Distinguishing BEAAM appeals programmatically.
 
 
 ```ruby
-BEAAM_CASE_IDS = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 50, 51, 53].freeze
-appeals = Appeal.where(id: BEAAM_CASE_IDS);
+BeaamAppealConcern::BEAAM_CASE_IDS
+=> [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 50, 51, 53]
+appeals = Appeal.where(id: BeaamAppealConcern::BEAAM_CASE_IDS);
 appeals.map{|a| [a.id, a.intake.completed_at, a.request_issues.count, a.decision_issues.count, a.decision_document&.citation_number]}.sort
 => [
  [25, Tue, 31 Jul 2018 14:16:04 EDT -04:00, 1, 0, "18900013"],
@@ -44,7 +45,7 @@ appeals.map{|a| [a.id, a.intake.completed_at, a.request_issues.count, a.decision
  [51, Tue, 07 Aug 2018 15:08:18 EDT -04:00, 1, 0, "18900002"],
  [53, Wed, 08 Aug 2018 13:36:58 EDT -04:00, 4, 0, "18900027"]]
 
-appeals.map{|a| [a.id, appeal.status.status, a.tasks.pluck(:type,:status)]}.sort
+appeals.map{|a| [a.id, a.status.status, a.tasks.pluck(:type,:status)]}.sort
 => [[25, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [26, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
  [27, :dispatched, [["BvaDispatchTask", "completed"], ["InformalHearingPresentationTask", "completed"], ["RootTask", "completed"]]],
