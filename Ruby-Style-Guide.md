@@ -80,7 +80,7 @@ BLUF: Stay clear away from `default_scope` if you ever want to refer to records 
 ## Tests
 ### Avoid comparing counts or array lengths
 
-Code that relies on lengths is complicated to debug. Consider, for example:
+Tests which assert the length of arrays can be complicated to debug. Consider, for example:
 
 ```ruby
 it "returns the right number of items" do
