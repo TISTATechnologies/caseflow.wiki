@@ -76,3 +76,45 @@ BLUF: Stay clear away from `default_scope` if you ever want to refer to records 
   - However problems occur for `Organization`. Tasks can refer to inactive organizations, which results in a nil or erroneous `task.assigned_to` -- see a remedy in PR #16769.
 * `acts_as_paranoid` is also used to soft-delete records. It [uses `default_scope`](https://github.com/ActsAsParanoid/acts_as_paranoid/blob/cf7c83f083fc87147ba272b380c2b28469a704a8/lib/acts_as_paranoid.rb#L49).
   - `acts_as_paranoid` is used by `hearing_day.rb` and `worksheet_issue.rb` -- see remedy in PR #16789.
+
+## Tests
+### Avoid comparing counts or array lengths
+
+Code that relies on lengths is complicated to debug. Consider, for example:
+
+```ruby
+it "returns the right number of items" do
+  expect(subject.length).to eq 5
+end
+```
+
+If it returns 4 instead, how will you debug?
+
+Worse, it can mask bugs. Consider the following (hypothetical) method and test:
+
+```
+def positive_numbers(numbers)
+  numbers.select {|n| n < 0 }
+end
+
+...
+
+it "returns only positive numbers" do
+  test_numbers = [-1, -2, 3, 4]
+  expect(subject.count).to eq(2)
+end
+```
+
+The test will pass, but it shouldn't! `positive_numbers` is only returning negative numbers.
+
+It is so much better to test something more specific, e.g.:
+
+```
+it "returns only positive numbers" do
+  positive_numbers = [3, 4]
+  negative_numbers = [-1, -2]
+  expect(subject(positive_numbers + negative_numbers).to match_array(positive_numbers)
+end
+```
+
+Now you are testing the specific output, and if the test fails, you'll get a helpful diff of the unexpected results.
