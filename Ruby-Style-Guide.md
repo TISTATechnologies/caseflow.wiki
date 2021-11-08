@@ -92,7 +92,7 @@ If it returns 4 instead, how will you debug?
 
 Worse, it can mask bugs. Consider the following (hypothetical) method and test:
 
-```
+```ruby
 def positive_numbers(numbers)
   numbers.select {|n| n < 0 }
 end
@@ -109,7 +109,7 @@ The test will pass, but it shouldn't! `positive_numbers` is only returning negat
 
 It is so much better to test something more specific, e.g.:
 
-```
+```ruby
 it "returns only positive numbers" do
   positive_numbers = [3, 4]
   negative_numbers = [-1, -2]
