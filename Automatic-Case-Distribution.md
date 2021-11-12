@@ -164,6 +164,23 @@ In an effort to get priority cases to judges without waiting for them to request
 
 To ensure some judges are not distributed more than others, we first distribute all priority cases that are tied to a judge (non-genpop) to that respective judge. We then look at the number of cases all eligible judges have received in the last month (including the ones just distributed), calculate a target number for each judge that would get us as close to even as possible, and distribute the remaining ready priority genpop appeals based on that calculation. The board is in charge of manually handling any cases that cannot be distributed due to the associated judge being unable to receive cases (they have left the board, they are no longer a judge, they are on vacation, etc).
 
+# Lever Consolidation
+Starting with sprint PI9.S4, Team Echo began to consolidate the "levers" that control distribution in one json file.  Previously, the levers were defined as constants throughout the codebase.
+Here is a list of the consolidated levers (current 11/12/21)
+
+- alternative_batch_size
+- batch_size_per_attorney
+- days_before_goal_due_for_distribution
+- direct_docket_time_goal
+- hearing_case_affinity_days
+- maximum_direct_review_proportion
+- minimum_legacy_proportion
+- nod_adjustment
+
+## Notes on the Different Levers
+- The sum of `minimum_legacy_proportion` and `maximum_direct_review_proportion` cannot exceed 1.
+- A note about `nod_adjustment`: When counting the total number of appeals on the legacy docket for purposes of docket balancing, we include NOD-stage appeals at a discount reflecting the likelihood that they will advance to a Form 9.
+
 # Further reading
 [Presentation with cute robots describing how Automatic Case Distribution works](https://github.com/department-of-veterans-affairs/caseflow/files/2971837/2018-11-14.Automatic.Case.Distribution.UPDATED.pdf)
 [Jupyter Notebooks](https://github.com/department-of-veterans-affairs/docketeer)
