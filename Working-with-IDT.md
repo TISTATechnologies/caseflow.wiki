@@ -29,6 +29,21 @@ token = keys.find { |k| cli.get(k) == user.css_id }
 
 If `token` ends up being nil, that means the user has not successfully authenticated to IDT yet.
 
+**Calculating token age and expiration**
+
+To determine when a token will expire:
+
+```ruby
+Time.zone.now + cli.ttl(token).seconds
+```
+
+This also reveals when the token was activated, assuming the TTL value has not changed in the code.
+
+```ruby
+Time.zone.now + cli.ttl(token).seconds - Idt::Token::TOKEN_VALIDITY_IN_SECONDS.seconds
+```
+
+
 **Pre-loading tokens for users**
 
 Sometimes it is helpful to manually assign preset IDT tokens to user accounts. For example, when doing integration testing against IDT in UAT or demo environments, the usual authentication process is cumbersome and can be bypassed.
