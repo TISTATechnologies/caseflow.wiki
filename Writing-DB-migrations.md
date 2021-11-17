@@ -35,6 +35,8 @@ class ReferenceLegacyIssueInLegacyIssueOptins < Caseflow::Migration
 end
 ```
 
+In addition to increasing the timeout, `Caseflow::Migration` also [creates the indexes concurrent](https://thoughtbot.com/blog/how-to-create-postgres-indexes-concurrently-in) if using the `add_safe_index` method, which allows most activity against the table to continue while the index is being created, limiting production impact.
+
 ## Comments should be updated with a migration
 The PR checklist for `Database Changes` includes an action item, `Column comments updated`.  If you update the comments for a column, **do not** edit the comments in `schema.rb` directly.  Instead, use a migration to update the column comments.
   
