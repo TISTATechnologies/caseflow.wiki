@@ -7,6 +7,7 @@ If you don't have the `uuid` (for AMA appeals) or `vacols_id` (for legacy appeal
 - for legacy appeals: `https://appeals.cf.ds.va.gov/explain/appeals/legacy-<id>`
 
 The Explain page contains the following:
+* links the appeal's Case Details page and related appeals
 * Tree renderers: presents a tree view of the tasks, intake entities, and hearing entities. For more info about the task tree, see https://github.com/department-of-veterans-affairs/dsva-vacols/issues/166.
 * Timeline Chart: presents a timeline of activity for the appeal
 * Network Graph: presents an ERD (entity-relationship diagram) to reveal associated data. For more info about Caseflow's database schema, check out the ERDs at https://github.com/department-of-veterans-affairs/caseflow/wiki/Caseflow-Database-Schema-Documentation.
