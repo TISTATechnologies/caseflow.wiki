@@ -165,17 +165,22 @@ In an effort to get priority cases to judges without waiting for them to request
 To ensure some judges are not distributed more than others, we first distribute all priority cases that are tied to a judge (non-genpop) to that respective judge. We then look at the number of cases all eligible judges have received in the last month (including the ones just distributed), calculate a target number for each judge that would get us as close to even as possible, and distribute the remaining ready priority genpop appeals based on that calculation. The board is in charge of manually handling any cases that cannot be distributed due to the associated judge being unable to receive cases (they have left the board, they are no longer a judge, they are on vacation, etc).
 
 # Lever Consolidation
-Starting with sprint PI9.S4, Team Echo began to consolidate the "levers" that control distribution in one json file.  Previously, the levers were defined as constants throughout the codebase.
+Starting with sprint PI9.S4, Team Echo began to consolidate the "levers" that control distribution in [one json file](https://github.com/department-of-veterans-affairs/caseflow/blob/master/client/constants/DISTRIBUTION.json).  Previously, the levers were defined as constants throughout the codebase.
+
 Here is a list of the consolidated levers (current 11/12/21)
 
-- alternative_batch_size
-- batch_size_per_attorney
-- days_before_goal_due_for_distribution
-- direct_docket_time_goal
-- hearing_case_affinity_days
-- maximum_direct_review_proportion
-- minimum_legacy_proportion
-- nod_adjustment
+| Lever                                   | Description |
+| --------------------------------------- | ----------- |
+| `alternative_batch_size`                | |
+| `batch_size_per_attorney`               | |
+| `cavc_affinity_days`                    | (WIP) How many days a case should stick with the judge who authored a decision which came back from CAVC (see [CASEFLOW-1936](https://vajira.max.gov/browse/CASEFLOW-1936)) |
+| `days_before_goal_due_for_distribution` | |
+| `direct_docket_time_goal`               | |
+| `hearing_case_affinity_days`            | How many days a case should stick with the judge who held a hearing (see [CASEFLOW-1928](https://vajira.max.gov/browse/CASEFLOW-1928)) |
+| `maximum_direct_review_proportion`      | |
+| `minimum_legacy_proportion`             | |
+| `nod_adjustment`                        | |
+
 
 ## Notes on the Different Levers
 - The sum of `minimum_legacy_proportion` and `maximum_direct_review_proportion` cannot exceed 1.
