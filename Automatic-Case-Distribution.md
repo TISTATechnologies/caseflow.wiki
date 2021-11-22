@@ -19,7 +19,7 @@ A docket is a line. We can generally think of a docket like a first-in, first-ou
 
 If an appellant is suffering a serious illness, in financial distress, or for another sufficient cause, their appeal can be Advanced on the Docket, or prioritized. If the appellant is older than 75, their appeal is automatically AOD; otherwise, they must file a motion requesting this status.
 
-Board decisions can be appealed to the Court of Appeals for Veterans Claims. If CAVC disagrees with the Board's decision, they will remand it back to the Board for another decision. These post-CAVC remands are also prioritized.
+Board decisions can be appealed to the Court of Appeals for Veterans Claims. If CAVC disagrees with the Board's decision, they will [[remand|CAVC Remands]] it back to the Board for another decision. These post-CAVC remands are also prioritized.
 
 There is no differentiation between the various reasons for prioritizing cases. All priority cases are prioritized equally.
 
