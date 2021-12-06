@@ -59,7 +59,7 @@ You may occasionally run into an error like `Docket#appeals is controlled by arg
 
 You can read more about it [here](https://www.rubydoc.info/gems/reek/3.0.0/Reek/Smells/ControlParameter). It's raised when a parameter we pass into a method controls which code path the method takes. It's a smell that "our" code and the method we're calling are too tightly coupled, and/or that, if we're (slightly indirectly) telling it which code path to take, perhaps those two paths should be separate methods.
 
-In the case of the example error about the argument 'ready', the method being called raises an exception unless we pass `ready: false`. A fix in this case would be easy: raise the exception ourselves, rather than calling a method we know will fail.
+In the case of the example error about the argument 'ready', the method being called raises an exception if we pass `ready: false`. A fix in this case would be easy: raise the exception ourselves, rather than calling a method where we have all the information to know that it will fail.
 
 In general, if you run afoul of this check, you should seriously consider whether your code can be rewritten to avoid it. It may be helpful to take a step back and look more broadly at what is happening, or to tag in a friend for a set of fresh eyes. If you and a buddy are convinced the error isn't warranted, there is prior art in `.reek.yml` for overriding that check for a method. (*Please* do not add new cases of whole-class overrides in any event, though!)
 
