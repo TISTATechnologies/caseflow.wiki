@@ -396,6 +396,38 @@ Some model attributes are renamed to shield a consumer of the Decision Review AP
 
 # _other APIs / endpoints_
 
+### VACOLS 
+* Stands for Veterans Appeals Control and Location System (or Service)
+* Is an Oracle database with cURL ability via a Powerbuilder application that stores files related to current appeals which is stored in VA systems (non-cloud)
+* There are a total of 3 Powerbuilder applications that interact with VACOLS
+* Goal is to deprecate VACOLS in 2 - 3 yrs
+* Queue is designed to replace the VACOLS UI and support both legacy (pre-AMA) and new (RAMP - Rapid Appeals Modernization Program or AMA - Appeals Modernization Act) appeals
+* Intake is designed to process AMA appeals and will not touch VACOLS, only operating in the AWS environment
+### VBMS 
+* Stands for Veterans Benefits Management System
+* VBMS stores all documents that a veteran provides to support an appeal and is stored in VA systems as well as tracks the state of appeals and end product
+* Maintained by Booz Allen Hamilton
+Caseflow Reader is built to deprecate the VBMS UI
+* Reader connects to eFolder Express which currently queries VBMS for documents and stores them in Amazon S3
+* Goal is to eventually move all of VBMS to the Amazon cloud
+### BGS 
+* Stands for Benefits Gateway Services
+* Is an API for the VA’s corpDB
+* Stores all Veteran contact info
+* VBMS is dependent on BGS and when BGS goes down, the other services may go down as well
+* BGS outages affect all regional VA offices
+* Only operates during working hours (8am - 5pm)
+### VVA 
+* Stands for Virtual VA (legacy content manager)
+* Goes down frequently, does not operate between 7pm - 8am or weekends
+* Caseflow connects to VVA via eFolder Express
+### Redshift DB
+* Amazon DB storing up to a petabyte designed for analytics services
+* The Redshift DB will replicate VACOLS, Caseflow & efolder Express
+* Provides a way to efficiently run SQL queries and run reports
+* Also allows for joins across the other databases
+* The only source it does not currently connect to is BGS
+
 ## docs
 
 The Decision Review API is documented in:
