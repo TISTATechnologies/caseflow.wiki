@@ -21,6 +21,8 @@ Every once in a blue moon, this may not be practical. For example, adding a smal
 
 ### Reek:FeatureEnvy
 
+(These reek issues are a candidate for pulling out into another article)
+
 We use [reek](https://github.com/troessner/reek) for scanning for code smells. One of the issues commonly encountered is [Feature Envy](https://refactoring.guru/smells/feature-envy), in which a method accesses another class's attributes more often than that of the class it belongs to. The linked page provides a good overview.
 
 #### When to listen
@@ -50,6 +52,16 @@ If you've reviewed the above and believe your code belongs exactly where you put
 ```
 
 There are also [a large number of methods](https://github.com/department-of-veterans-affairs/caseflow/blob/cdd3a2a8221c36a567497eed5d6ba265cfb49d45/.reek.yml#L71) overriding this in `.reek.yml`. Using a tag on the method is preferred over adding it to the YAML file for clarity's sake. (mattw: This is solely personal opinion. Is this something the group agrees on?)
+
+### Reek: ControlParameter
+
+You may occasionally run into an error like `Docket#appeals is controlled by argument 'ready'`.
+
+You can read more about it [here](https://www.rubydoc.info/gems/reek/3.0.0/Reek/Smells/ControlParameter). It's raised when a parameter we pass into a method controls which code path the method takes. It's a smell that "our" code and the method we're calling are too tightly coupled, and/or that, if we're (slightly indirectly) telling it which code path to take, perhaps those two paths should be separate methods.
+
+In the case of the example error about the argument 'ready', the method being called raises an exception unless we pass `ready: false`. A fix in this case would be easy: raise the exception ourselves, rather than calling a method we know will fail.
+
+In general, if you run afoul of this check, you should seriously consider whether your code can be rewritten to avoid it. It may be helpful to take a step back and look more broadly at what is happening, or to tag in a friend for a set of fresh eyes. If you and a buddy are convinced the error isn't warranted, there is prior art in `.reek.yml` for overriding that check for a method. (*Please* do not add new cases of whole-class overrides in any event, though!)
 
 ## ActiveRecord Scopes
 Caseflow makes use of [ActiveRecord scopes](https://guides.rubyonrails.org/active_record_querying.html#scopes) for many of its database queries. They are effectively syntactic sugar [for class methods](http://blog.plataformatec.com.br/2013/02/active-record-scopes-vs-class-methods/).
