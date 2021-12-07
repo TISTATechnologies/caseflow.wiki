@@ -24,3 +24,18 @@ eFolder is maintained and deployed like Caseflow, but sees little new developmen
 
 Caseflow and eFolder are separate applications, but are somewhat interconnected and are both Rails apps we maintain.
 
+## "gems used, and so on"
+
+[RubyGems](https://rubygems.org/) is analogous to Perl's CPAN or Node's npm: it's the central source for ruby plugins/libraries.
+
+In Ruby, [Gemfile](https://github.com/department-of-veterans-affairs/caseflow/blob/master/Gemfile) is a list of gems required by the application. Environment-specific groups can be assembled, e.g., stuff to only run in development.
+
+We use [Bundler](https://bundler.io/) to manage local, per-project sets of gems. (Rather than using a system-wide installation.) (Think virtualenv for Python, kinda.) N.B. that (1) Bundler is, itself, a gem, and (2) The gem is called bundle*r*, but the command line tools are `bundle ...`.
+
+After running `bundle install` or `bundle update` locally, [Gemfile.lock](https://github.com/department-of-veterans-affairs/caseflow/blob/master/Gemfile.lock) is written, articulating exact versions and the dependencies between packages.
+
+## Other stuff
+* ActiveRecord
+* Convention over configuration
+* Test sutie
+* Rails magic/metaprogramming; method_missing as an example
