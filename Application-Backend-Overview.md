@@ -80,3 +80,20 @@ It also shields us from DB-specific behavior:
 ```
 
 ## Test suite
+* We aspire to have our tests produce readable output
+* We aspire to have our tests serve as secondary documentation of how our code is meant to work
+* We enforce 90% code coverage requirements
+* [Some documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Backend-Pattern-Test) on our tests
+* [rspec](https://rspec.info/) is the test suite we use
+
+### readable output
+```
+    distribute_appeals for CAVC
+      when the cavc remand is within affinity (< 21 days)
+        is distributed only to the issuing judge
+      when the cavc remand is outside of affinity (>= 21 days)
+        when genpop: not_genpop is set
+          is not distributed because it is now genpop
+        when genpop is not 'not_genpop' (i.e., is genpop)
+          is distributed to the first available judge
+```
