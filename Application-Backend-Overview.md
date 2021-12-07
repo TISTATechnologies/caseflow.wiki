@@ -1,5 +1,7 @@
 _This page was initially assembled for an overview session with new engineers coming on board. It almost certainly touches on material covered elsewhere. Please feel free to edit, add links, etc. and make this a living document._
 
+Slack thread surveying participant's prior knowledge: https://dsva.slack.com/archives/C02NHLSJM3M/p1638904699102600
+
 The presentation asked us to focus on:
 
 > Explore how the application handles requests, patterns in the Rails app, gems used, and so on.
@@ -97,3 +99,10 @@ It also shields us from DB-specific behavior:
         when genpop is not 'not_genpop' (i.e., is genpop)
           is distributed to the first available judge
 ```
+
+## Miscellany
+* There's a wiki page for the [[Backend Working Group]]
+* We have a small, informal [[Ruby Style Guide]]
+* I have some strong opinions about wikis I want to impart on you:
+  * [WP:BOLD](https://en.wikipedia.org/wiki/Wikipedia:Be_bold) -- The Caseflow wiki (not to mention Google Docs used in meetings) is meant to be a living document, not authoritative documentation. It's not just OK to edit it; it's welcomed!
+  * The wiki shouldn't just cover deep technical workings; it should start with a basic overview. Before explaining how we distribute [[CAVC Remands]], we try to answer "What _is_ a CAVC remand?" Often, wiki page authors are the developers who want to jot down technical notes for others and the more basic overview gets missed. Y'all are likely in a great place to help fix this.
