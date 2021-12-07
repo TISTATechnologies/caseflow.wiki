@@ -106,3 +106,4 @@ It also shields us from DB-specific behavior:
 * I have some strong opinions about wikis I want to impart on you:
   * [WP:BOLD](https://en.wikipedia.org/wiki/Wikipedia:Be_bold) -- The Caseflow wiki (not to mention Google Docs used in meetings) is meant to be a living document, not authoritative documentation. It's not just OK to edit it; it's welcomed!
   * The wiki shouldn't just cover deep technical workings; it should start with a basic overview. Before explaining how we distribute [[CAVC Remands]], we try to answer "What _is_ a CAVC remand?" Often, wiki page authors are the developers who want to jot down technical notes for others and the more basic overview gets missed. Y'all are likely in a great place to help fix this.
+  * Wiki pages should link to other wiki pages when possible.
