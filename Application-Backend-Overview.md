@@ -123,4 +123,7 @@ Some helpful resources:
   * [WP:BOLD](https://en.wikipedia.org/wiki/Wikipedia:Be_bold) -- The Caseflow wiki (not to mention Google Docs used in meetings) is meant to be a living document, not authoritative documentation. It's not just OK to edit it; it's welcomed!
   * The wiki shouldn't just cover deep technical workings; pages should start with a basic overview. Before explaining how we distribute [[CAVC Remands]], we try to answer "What _is_ a CAVC remand?" Often, wiki page authors are the developers who want to jot down technical notes for others and the more basic overview gets missed. Y'all are likely in a great place to help fix this.
   * Wiki pages should link to other wiki pages when possible.
-* There is *so* much history in DSVA Slack. If you get stuck on a weird error, try searching Slack history.
+
+### Customs I plan to take with me after Caseflow
+* We make extensive use of Slack, linking to threads from other threads, and generally documenting decisions and weird errors. We can link to Slack threads from documentation and postmortems. There's a _lot_ of knowledge there if you search for it.
+* We put a lot of work into our PRs having a good test plan, background, and, when code is pushed up, comments on why we approached things the way we did. Reviewers will leave commentary, including sometimes just praise / words of encouragement. `git blame` on a confusing section of code and linking back to the PR will often turn up excellent background on why changes were made.
