@@ -86,7 +86,7 @@ It also shields us from DB-specific behavior:
 * [Some documentation](https://github.com/department-of-veterans-affairs/caseflow/wiki/Backend-Pattern-Test) on our tests
 * [rspec](https://rspec.info/) is the test suite we use
 
-### readable output
+### readable output and secondary documentation
 ```
     distribute_appeals for CAVC
       when the cavc remand is within affinity (< 21 days)
