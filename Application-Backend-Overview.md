@@ -70,4 +70,13 @@ The [Rails Doctrine](https://rubyonrails.org/doctrine/) consists of nine items (
 
 (This is not PII. We use [faker](https://github.com/faker-ruby/faker) a lot.)
 
+It also shields us from DB-specific behavior:
+
+```ruby
+[7] pry(main)> VACOLS::Case.last
+[2021-12-07 12:37:24 -0500]   VACOLS::Case Load (32.0ms)  SELECT  "BRIEFF".* FROM "BRIEFF" ORDER BY "BRIEFF"."BFKEY" DESC FETCH FIRST :a1 ROWS ONLY  [["LIMIT", 1]]
+[2021-12-07 12:37:24 -0500]   Column definitions (147.9ms)  SELECT cols.column_name AS name, cols.data_type AS sql_type, cols.data_default, cols.nullable, cols.virtual_column, cols.hidden_column, cols.data_type_owner AS sql_type_owner, DECODE(cols.data_type, 'NUMBER', data_precision, 'FLOAT', data_precision, 'VARCHAR2', DECODE(char_used, 'C', char_length, data_length), 'RAW', DECODE(char_used, 'C', char_length, data_length), 'CHAR', DECODE(char_used, 'C', char_length, data_length), NULL) AS limit, DECODE(data_type, 'NUMBER', data_scale, NULL) AS scale, comments.comments as column_comment FROM all_tab_cols cols, all_col_comments comments WHERE cols.owner = 'VACOLS_DEV' AND cols.table_name = 'BRIEFF' AND cols.hidden_column = 'NO' AND cols.owner = comments.owner AND cols.table_name = comments.table_name AND cols.column_name = comments.column_name ORDER BY cols.column_id
+=> nil
+```
+
 ## Test suite
