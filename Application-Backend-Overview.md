@@ -100,10 +100,27 @@ It also shields us from DB-specific behavior:
           is distributed to the first available judge
 ```
 
+### Feature tests
+
+Feature tests (in `spec/feature/`) run in Chrome. Beyond being more of an end-to-end test, this can help you find obscure parts of the app, or set up contrived test data. Also note that:
+* `binding.pry` in a test will pause execution and drop you into a REPL. Good for testing in general, but specifically in Feature tests, you can do this to pause the test and allow you to manually interact with the UI. (Type `continue` when you're done.)
+* Setting `CI=true` in front of running a feature test will run in headless mode so Chrome doesn't keep stealing the focus
+
+### Flaky tests
+While we do much better than some other projects, there exist tests with intermittent failures. We refer to these as [flaky tests](https://github.com/department-of-veterans-affairs/caseflow/wiki/Backend-Process-Flaky-Tests) (or just "flakes"). (Note that there is a [:flakey-boy: emoji](https://emoji.slack-edge.com/T03FECE8V/flakey-boy/856416062eb621b8.png) you are strongly encouraged in discussions because the emoji is grrrrreat.)
+
+Candidly, we are probably too casual about putting up with flaky tests. If a test fails once, it's easy to just re-run it and move on. We should probably be more aggressive. That said, some of the current failures are fairly tricky to debug.
+
+Some helpful resources:
+* [[Flakey Test Remedies]]
+* Tests that regularly fail after 7pm Eastern are probably timezone-related date bugs (`Time.now` vs. `Time.now.utc`)
+* Circle CI [Insights](https://app.circleci.com/insights/github/department-of-veterans-affairs/caseflow/workflows/build/tests?branch=master&reporting-window=last-30-days) are somewhat helpful in identifying the worst offenders.
+
 ## Miscellany
 * There's a wiki page for the [[Backend Working Group]]
 * We have a small, informal [[Ruby Style Guide]]
 * I have some strong opinions about wikis I want to impart on you:
   * [WP:BOLD](https://en.wikipedia.org/wiki/Wikipedia:Be_bold) -- The Caseflow wiki (not to mention Google Docs used in meetings) is meant to be a living document, not authoritative documentation. It's not just OK to edit it; it's welcomed!
-  * The wiki shouldn't just cover deep technical workings; it should start with a basic overview. Before explaining how we distribute [[CAVC Remands]], we try to answer "What _is_ a CAVC remand?" Often, wiki page authors are the developers who want to jot down technical notes for others and the more basic overview gets missed. Y'all are likely in a great place to help fix this.
+  * The wiki shouldn't just cover deep technical workings; pages should start with a basic overview. Before explaining how we distribute [[CAVC Remands]], we try to answer "What _is_ a CAVC remand?" Often, wiki page authors are the developers who want to jot down technical notes for others and the more basic overview gets missed. Y'all are likely in a great place to help fix this.
   * Wiki pages should link to other wiki pages when possible.
+* There is *so* much history in DSVA Slack. If you get stuck on a weird error, try searching Slack history.
