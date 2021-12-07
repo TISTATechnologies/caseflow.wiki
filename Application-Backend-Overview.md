@@ -34,8 +34,40 @@ We use [Bundler](https://bundler.io/) to manage local, per-project sets of gems.
 
 After running `bundle install` or `bundle update` locally, [Gemfile.lock](https://github.com/department-of-veterans-affairs/caseflow/blob/master/Gemfile.lock) is written, articulating exact versions and the dependencies between packages.
 
-## Other stuff
-* ActiveRecord
-* Convention over configuration
-* Test sutie
-* Rails magic/metaprogramming; method_missing as an example
+## Rails-isms
+
+Rails is an (IMHO) fairly easy-to-use framework built on top of Ruby.
+
+The [Rails Doctrine](https://rubyonrails.org/doctrine/) consists of nine items (there will not be a quiz), but if I had to sum up Rails in a nutshell, I'd say:
+* Rails is big on convention over configuration. Your production config goes in `config/environments/production.rb`; it just does.
+* Code can be beautiful. It should at least be readable. (Rails says "Optimize for programmer happiness")
+* Lots of magic via metaprogramming. `2.weeks.ago` is a real thing. [method_missing](https://www.leighhalliday.com/ruby-metaprogramming-method-missing) is powerful magic.
+
+[ActiveRecord](https://guides.rubyonrails.org/active_record_basics.html) is the default (and ubiquitous) ORM for Rails. It allows us to write expressive code without building out lots of boilerplate in our models.
+
+```ruby
+[1] pry(main)> User.last
+[2021-12-07 12:28:01 -0500]   User Load (8.5ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT $1  [["LIMIT", 1]]
+=> #<User:0x00007f8bd2d52108
+ id: 2000016654,
+ created_at: Mon, 27 Jul 2020 18:53:56 UTC +00:00,
+ css_id: "LEONAJVACO",
+ efolder_documents_fetched_at: Mon, 31 May 2021 18:00:37 UTC +00:00,
+ email: "rosendo_mitchell@boyer.biz",
+ full_name: "Mavis Kunde",
+ last_login_at: Thu, 03 Jun 2021 20:31:45 UTC +00:00,
+ roles: ["Reader", "Mail Intake"],
+ selected_regional_office: nil,
+ station_id: "101",
+ status: "active",
+ status_updated_at: nil,
+ updated_at: Thu, 03 Jun 2021 20:31:45 UTC +00:00>
+
+[3] pry(main)> User.where(full_name: "Lauren Roth").count
+[2021-12-07 12:28:49 -0500]    (8.5ms)  SELECT COUNT(*) FROM "users" WHERE "users"."full_name" = $1  [["full_name", "Lauren Roth"]]
+=> 4105
+```
+
+(This is not PII. We use [faker](https://github.com/faker-ruby/faker) a lot.)
+
+## Test suite
