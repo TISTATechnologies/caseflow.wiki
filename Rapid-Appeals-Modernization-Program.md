@@ -1,3 +1,5 @@
+Rapid Appeals Modernization Program (RAMP), is a program that allowed veterans to participate in a simplified version of the AMA process more than a year before the AMA launched, by converting eligible legacy appeals into supplemental claims or higher level reviews.
+
 The two types of RAMP forms are:
 
 1) **RAMP Election** - This is the form used to opt-in _all_ eligible legacy appeals, and create either a supplemental claim or higher level review to process them. Additionally, it creates the appropriate EP in VBMS to process the supplemental claim or higher level review.
