@@ -1,0 +1,3 @@
+The Board built an **Interactive Decision Template (IDT)** that populates Veteran data from VACOLS/Caseflow, text from the Code of Federal Regulations (CFR), and other legal language "snippets" in Microsoft Word. It's essentially a letter generation tool. All attorneys and judges use the IDT. BVA Dispatch employees also use the IDT to review and print decision letters.
+
+IDT is not maintained by the Caseflow team, but IDT makes calls to the Caseflow API. See [[Working with IDT]] for more.
