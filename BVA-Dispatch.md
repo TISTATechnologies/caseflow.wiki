@@ -2,7 +2,7 @@
 
 BVA Dispatch is an administrative team at the Board of Veteran's Appeals. They are responsible for mailing BVA decision letters to the Veteran, their representative, and congress member (if applicable). They also perform quality and accuracy checks on data in Caseflow/VACOLS before the decision leaves the Board and is in the Veteran's hands. The team includes one individual who handles returned decision letters with incorrect mailing addresses. 
 
-The Board built an Interactive Decision Template (IDT) that populates Veteran data from VACOLS/Caseflow, text from the Code of Federal Regulations (CFR), and other legal language "snippets" in Microsoft Word. It's essentially a letter generation tool. All attorneys and judges use the IDT. BVA Dispatch employees also use the IDT to review and print decision letters.
+The Board built an [[Interactive Decision Template (IDT)]] that populates Veteran data from VACOLS/Caseflow, text from the Code of Federal Regulations (CFR), and other legal language "snippets" in Microsoft Word. It's essentially a letter generation tool. All attorneys and judges use the IDT. BVA Dispatch employees also use the IDT to review and print decision letters.
 
 This work was focused on understanding how BVA Dispatch could use Caseflow to review and mail decision letters and piloting new functionality with a small group of users. 
 
