@@ -1,5 +1,5 @@
 The Intake application includes the following:
-1. Intaking an Appeal, Higher-level Review, Supplemental Claim, RAMP Election, and RAMP refiling
+1. Intaking an Appeal, Higher-level Review, Supplemental Claim, [[RAMP|Rapid Appeals Modernization Program]] Election, and RAMP refiling
 1. Editing the issues on Decision Reviews
 1. The queue for non-compensation or pension business lines
 1. Seeing the asyncable jobs page, or seeing the details for a specific job
