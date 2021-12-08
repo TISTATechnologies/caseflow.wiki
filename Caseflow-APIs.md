@@ -2,7 +2,7 @@
 
 Caseflow provides HTTP APIs for consumption by external services. Generally these APIs expose
 Caseflow data in a read-only pattern via specific queries, although some API endpoints do allow for modifying
-Caseflow data (e.g. Caseflow Jobs, IDT, Decision Review API).
+Caseflow data (e.g. Caseflow Jobs, [[IDT|Interactive Decision Template (IDT)]], Decision Review API).
 
 All API responses are in JSON format.
 
