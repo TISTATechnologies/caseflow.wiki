@@ -31,7 +31,7 @@ Judges & acting judges |Caseflow Queue<br>Caseflow Reader<br>Caseflow Hearings<b
 [BVA Dispatch](https://github.com/department-of-veterans-affairs/caseflow/wiki/BVA-Dispatch)|Caseflow Queue<br>Caseflow Reader<br>Interactive Decision Template
 [Quality Review](https://github.com/department-of-veterans-affairs/caseflow/wiki/Quality-Review)|Caseflow Queue<br>Caseflow Reader
 Litigation Support | Caseflow Queue<br>Caseflow Reader
-Advanced on the Docket (AOD)|Caseflow Queue<br>Caseflow Reader
+[[Advance on Docket (AOD)]] | Caseflow Queue<br>Caseflow Reader
 [VSOs](https://github.com/department-of-veterans-affairs/caseflow/wiki/VSOs)|Caseflow Queue<br>Caseflow Reader<br>Caseflow Hearings
 Private attorneys and claims agents |Caseflow Queue<br>Caseflow Reader<br>Caseflow Hearings
 
