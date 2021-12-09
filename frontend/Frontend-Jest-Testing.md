@@ -7,6 +7,4 @@ These should include (but are not necessarily limited to):
 ## Basic Principles
 - Tests should be written in files that closely mirror the file structure of the code that is being tested. They should be nested in the same folder structure, and mirror the file names of those being tested — simply switch to `.test.js` as the file extension.
 
-## Replacing Karma Tests with Jest
-There are approximately 50 remaining Karma tests to be phased out with Jest capture in the following [**spreadsheet**](https://docs.google.com/spreadsheets/d/1kssRKvecfLFMpKeJsNQKhZxsXTQPJehQ4J6Ty2n7Me8/edit#gid=0)
 
