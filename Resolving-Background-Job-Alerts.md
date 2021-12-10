@@ -34,6 +34,9 @@ Another solution may be to cancel the task. Prior fixes:
 Related links:
 * https://github.com/department-of-veterans-affairs/appeals-deployment/wiki/Bat-Team-Quick-Ref#Cancel-IHP-Task
 
+### AppealsWithClosedRootTaskOpenChildrenQuery
+Ask Teams for help, for example see [this Slack thread](https://dsva.slack.com/archives/CJL810329/p1639132296051600).
+
 ## TasksAssignedToInactiveUsers
 
 Check if the user is listed in [Reassign Tasks for Inactive Accounts Part 3 #16275](https://github.com/department-of-veterans-affairs/caseflow/issues/16275) and remind Echo to address the inactive user. If the user is not listed, let Echo know.
