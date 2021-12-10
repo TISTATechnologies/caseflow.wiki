@@ -56,7 +56,7 @@ If stuck for too long, then this job will notify Tango for manual intervention.
 
   - This job provides a count of appeals that might not be closed based on open children tasks under a closed `RootTask`.
   - Likely cause: A user acts on a dispatched appeal, e.g., MailTask, TrackVeteranTask (maybe a new POA is assigned?), 
-    which could be a valid action. TODO: If the action is valid, the job should be updated to ignore certain task types (e.g., [PR #16500](https://github.com/department-of-veterans-affairs/caseflow/pull/16500)).
+    which could be a valid action. If the action is valid, the job should be updated to ignore certain task types (e.g., [PR #16500](https://github.com/department-of-veterans-affairs/caseflow/pull/16500) and [PR #17041](https://github.com/department-of-veterans-affairs/caseflow/pull/17041)).
 
 ### TasksAssignedToInactiveUsers (lack of UI for self-service)
 
