@@ -27,6 +27,8 @@ Questions to consider:
 * https://github.com/department-of-veterans-affairs/caseflow/issues/15121
 </details>
 
+Tip: To find all the "TODO" items, click Edit and use the browser to search for "TODO".
+
 ---
 ## Due to user action
 <details><summary>Typical solution: update UI or user training</summary>
@@ -65,7 +67,7 @@ If stuck for too long, then this job will notify Tango for manual intervention.
     - In addition to the `TasksAssignedToInactiveUsersChecker` job, we can monitor the tasks in Metabase -- [Metabase chart showing Tasks assigned to Inactive Users](https://query.prod.appeals.va.gov/question/250) and also [Task counts assigned to/by Inactive users](https://query.prod.appeals.va.gov/question/122) and [Tasks assigned to/by Inactive users](https://query.prod.appeals.va.gov/question/123).
   - There are [hearing-related tasks assigned to inactive users](https://dsva.slack.com/archives/C3EAF3Q15/p1624901529219700). Contact Tango to address them.
   - TODO: [Ensure original tasks are cancelled during bulk reassignment #14600](https://github.com/department-of-veterans-affairs/caseflow/issues/14600)
-  - TODO: Caseflow needs a UI that allows a user to reassign task. This relies on users to know which tasks to reassign (i.e. all tasks assigned to inactive user).
+  - TODO Add feature: Caseflow needs a UI that allows a user to reassign task. This relies on users to know which tasks to reassign (i.e. all tasks assigned to inactive user).
 
 ### No updates in N days (lack of user action)
 See [Stuck Appeal dashboard](https://query.prod.appeals.va.gov/dashboard/40-stuck-appeals), specifically:
@@ -81,8 +83,10 @@ See [Stuck Appeal dashboard](https://query.prod.appeals.va.gov/dashboard/40-stuc
 
 ### Unexpected task assignment
 
--   TODO: For org-tasks (those assigned to orgs) with a `def self.default_assignee`, get statistics on tasks that aren't assigned to the `default_assignee`. Assess if there are any problems and maybe create a Metabase chart to monitor any trends or anomalies.
-    -   Tasks that define `default_assignee`: many `*MailTask`s, `ColocatedTask`, `FoiaColocatedTask`, `MissingHearingTranscriptsColocatedTask`, `ScheduleHearingColocatedTask`, and `TranslationColocatedTask`
+-   TODO: For org-tasks (those assigned to orgs) with a `def self.default_assignee`, get statistics on tasks that aren't assigned to the `default_assignee`. 
+    - Tasks that define `default_assignee`: many `*MailTask`s, `ColocatedTask`, `FoiaColocatedTask`, `MissingHearingTranscriptsColocatedTask`, `ScheduleHearingColocatedTask`, and `TranslationColocatedTask`
+    - To check in prod: `ScheduleHearingTask.group(:appeal_type, :assigned_to_type, :assigned_to_id).count` -- see `CheckTaskTree#expected_assignee_hash`
+    - Assess if there are any problems and maybe create a Metabase chart to monitor any trends or anomalies. Check out related chart [Time spent on tasks grouped by assignee type](https://query.prod.appeals.va.gov/question/316-overall-time-spent-on-tasks-by-assignee-type).
 
 <details><summary>Investigation</summary>
         
