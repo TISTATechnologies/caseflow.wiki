@@ -83,10 +83,49 @@ See [Stuck Appeal dashboard](https://query.prod.appeals.va.gov/dashboard/40-stuc
 
 ### Unexpected task assignment
 
--   TODO: For org-tasks (those assigned to orgs) with a `def self.default_assignee`, get statistics on tasks that aren't assigned to the `default_assignee`. 
-    - Tasks that define `default_assignee`: many `*MailTask`s, `ColocatedTask`, `FoiaColocatedTask`, `MissingHearingTranscriptsColocatedTask`, `ScheduleHearingColocatedTask`, and `TranslationColocatedTask`
-    - To check in prod: `ScheduleHearingTask.group(:appeal_type, :assigned_to_type, :assigned_to_id).count` -- see `CheckTaskTree#expected_assignee_hash`
-    - Assess if there are any problems and maybe create a Metabase chart to monitor any trends or anomalies. Check out related chart [Time spent on tasks grouped by assignee type](https://query.prod.appeals.va.gov/question/316-overall-time-spent-on-tasks-by-assignee-type).
+-  For org-tasks (those assigned to orgs) with a `def self.default_assignee`, get statistics on tasks that aren't assigned to the `default_assignee`. 
+    - Tasks that define `default_assignee`: many `*MailTask`s, `FoiaColocatedTask`, `MissingHearingTranscriptsColocatedTask`, `ScheduleHearingColocatedTask`, and `TranslationColocatedTask`
+    - To check in prod:
+
+```ruby
+TranslationColocatedTask.group(:assigned_to_type, :assigned_to_id).count
+=> {["Organization", 214]=>888}
+FoiaColocatedTask.group(:assigned_to_type, :assigned_to_id).count
+=> {["Organization", 202]=>8932}
+MissingHearingTranscriptsColocatedTask.group(:assigned_to_type, :assigned_to_id).count
+=> {["Organization", 224]=>1389}
+
+ScheduleHearingColocatedTask.joins(:parent).includes(:parent).where.not(parents_tasks: { type: 
+"ScheduleHearingColocatedTask" }).group(:assigned_to_type, :assigned_to_id).count.sort
+=> [[["Organization", 20], 616], [["Organization", 23], 65]]
+
+ScheduleHearingColocatedTask.where(assigned_to: Organization.find(20)).pluck(:created_at).max
+=> Tue, 14 Dec 2021 09:49:58 EST -05:00
+ScheduleHearingColocatedTask.where(assigned_to: Organization.find(23)).pluck(:created_at).max
+=> Mon, 05 Aug 2019 14:52:00 EDT -04:00
+# Looks like the default_assignee was changed in 2019
+
+MailTask.joins(:parent).includes(:parent).where.not(parents_tasks: { type: MailTask.descendants.map(&:name) }).group(:assigned_to_type, :assigned_to_id).count.sort
+=> [[["Organization", 18], 31318],
+ [["Organization", 23], 1],
+ [["Organization", 24], 1],
+ [["Organization", 202], 1],
+ [["Organization", 213], 1],
+ [["Organization", 225], 1],
+ [["Organization", 330], 1],
+ [["Organization", 474], 380]]
+Organization.where(id: [18,23,24,202,213,225,330,474]).pluck(:id, :type, :name).sort
+=> [[18, "MailTeam", "Mail"],
+ [23, "Colocated", "VLJ Support Staff"],
+ [24, "AodTeam", "AOD"],
+ [202, "PrivacyTeam", "Privacy Team"],
+ [213, "LitigationSupport", "Litigation Support"],
+ [225, "HearingAdmin", "Hearing Admin"],
+ [330, "CaseReview", "Case Review"],
+ [474, "ClerkOfTheBoard", "Clerk of the Board"]]
+```
+
+Assess if there are any problems and maybe create a Metabase chart to monitor any trends or anomalies. Look for outliers in [Time spent on tasks grouped by assignee type](https://query.prod.appeals.va.gov/question/316-overall-time-spent-on-tasks-by-assignee-type).
 
 <details><summary>Investigation</summary>
         
