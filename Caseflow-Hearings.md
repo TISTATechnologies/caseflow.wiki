@@ -14,7 +14,7 @@ There are four hearing formats conducted by the Board:
  - **Video hearing (also known as a Regional Office (RO) hearing):** the Veteran, the  Veteran’s representative (if any) and witnesses (if any) attend the hearing in a  hearing room at a VA regional office or VA satellite location. The judge presides  over the hearing via video conference. 
 - **Central Office (CO) hearing:** the Veteran, the  Veteran’s representative (if any), and witnesses (if any) attend the hearing in a hearing room at the Board’s headquarters in Washington, DC. The judge presides over the hearing in person.
  - **Travel Board hearing:** the Veteran, the  Veteran’s representative (if any), and witnesses (if any) attend the hearing in a  hearing room at a VA regional office. The judge presides over the hearing in  person by traveling to the regional office. 
-     - _Travel Board hearings are available only for appeals in the Legacy appeal  stream. Scheduling Travel Board hearings is currently handled in VACOLS and is not  supported by Caseflow. However, unscheduled Travel Board hearings can be converted to other hearing formats in Caseflow._
+     - _Travel Board hearings are available only for appeals in the Legacy appeal  stream.
 
 ### Hearing dispositions
 
