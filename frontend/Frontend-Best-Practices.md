@@ -17,3 +17,9 @@ The Caseflow code base itself shows a swath of this history. Most components wer
 * [Testing](./Frontend-Jest-Testing)
 * [Things to Avoid](Frontend-Things-to-Avoid)
 * [Accessibility](../Accessibility)
+
+### Other Links
+* 🗂 [Frontend Working Group Folder](https://drive.google.com/drive/folders/1JFPk89OlrvL2uPMRiAV-TPZUIj1EEwg2)
+* 📌 [Caseflow Style Guide](https://www.caseflowdemo.com/styleguide)
+* 📌 [Storybook](https://www.caseflowdemo.com/storybook/?path=/story/commons-introduction--page)
+* 📌 [Outdated Dependencies](https://docs.google.com/spreadsheets/d/1vvFosIUqEf4ekdhUq7aV4e_h7-gTmGn1cNjKWJe_KUQ/edit?pli=1#gid=0&fvid=625855751)
