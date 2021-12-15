@@ -167,14 +167,10 @@ TODO: [Investigate odd mail task trees #13269](https://github.com/department-of-
 > We don't expect colocated org tasks to be children of a colocated user's task
 > Concern is with reporting and these tasks possibly not closing correctly when complete.
 
-**MailTasks assignee**
-
-TODO: Based on [MailTasks in prod](https://github.com/department-of-veterans-affairs/appeals-team/blob/master/Project%20Folders/Tasks/tasktrees/descr/tasks-overview.md#mailtasks), 3 MailTasks (i.e., AppealWithdrawalMailTask, PrivacyActRequestMailTask, ClearAndUnmistakeableErrorMailTask) are assigned to orgs only - Why do they not have child user tasks? What task actions are available and do they make sense? Are they stuck?
-
-
 ### Appeals without active task
 
-* TODO: [Metabase chart - Appeals without active task](https://query.prod.appeals.va.gov/question/252)
+* TODO: Monitor [Metabase chart - Appeals without active task](https://query.prod.appeals.va.gov/question/252)
+  * Example: [Slack thread](https://dsva.slack.com/archives/CJL810329/p1639604747118600?thread_ts=1639564551.107600&cid=CJL810329)
 * TODO: [some potentially stuck appeals that are not covered by existing stuck-appeal checkers](https://dsva.slack.com/archives/CJL810329/p1626451183101000) - ticket [https://vajira.max.gov/browse/CASEFLOW-1981](https://vajira.max.gov/browse/CASEFLOW-1981)
 
 
