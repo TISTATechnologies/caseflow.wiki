@@ -31,7 +31,7 @@ Tip: To find all the "TODO" items, click Edit and use the browser to search for 
 
 ---
 ## Due to user action
-<details><summary>Typical solution: update UI or user training</summary>
+<details open=true><summary>Typical solution: update UI or user training</summary>
 
 ### Actions causing appeal to be cancelled
 
@@ -79,7 +79,7 @@ See [Stuck Appeal dashboard](https://query.prod.appeals.va.gov/dashboard/40-stuc
 ---
 ## Due to manual modification
 
-<details><summary>Typical solution: engineer training and documentation</summary>
+<details open=true><summary>Typical solution: engineer training and documentation</summary>
 
 ### Unexpected task assignment
 
@@ -214,7 +214,7 @@ TODO: [Clean up open tasks with closed parents #13438](https://github.com/depart
 
 ---
 ## Due to bug
-<details><summary>Typical solution: update code</summary>
+<details open=true><summary>Typical solution: update code</summary>
 
 
 ### Buggy task tree
@@ -268,7 +268,7 @@ Solved by PR [Handle edge cases for EvidenceSubmissionWindowTasks #15598](https:
 
 ---
 ## Due to (external) VACOLS
-<details><summary>Examples</summary>
+<details open=true><summary>Examples</summary>
 
 ### UntrackedLegacyAppealsChecker
 finds "legacy appeals charged to CASEFLOW in VACOLS with no active Caseflow tasks"
@@ -299,7 +299,7 @@ Symptom: Sentry alert
 </details>
 
 ## Due to (external) VBMS
-<details><summary>Examples</summary>
+<details open=true><summary>Examples</summary>
 
 ### Can't upload decision doc (from IDT) to VBMS
 
